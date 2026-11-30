@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| Status | 🟡 Páginas propostas no PR 7; revisão pendente |
+| Status | 🟡 4 artigos novos e plano de divulgação no PR do T30; revisão contábil pendente |
 | Marco | C |
 | Prioridade | P1 gratuito |
 | Pontos | A estimar após revisar o código existente |
@@ -29,9 +29,15 @@ O PR 7 propõe 52 páginas por atividade, exemplos calculados e melhorias de apr
 - [ ] Valores dos exemplos vêm do motor; falha do cálculo não vira número inventado.
 - [ ] Conteúdo apresenta limitações e uma chamada coerente para usar a ferramenta; não promete atender modelo ou regime não suportado.
 - [ ] Revisar duplicação, links, canônicas, compartilhamento e indexação das páginas efetivamente publicadas.
-- [ ] Preparar um exemplo de publicação curta por semana como opção de ritmo, sem obrigação diária ou meta garantida de audiência.
-- [ ] Entregar rascunhos para o dono publicar; nenhuma postagem ou mensagem a terceiros é enviada automaticamente.
+- [x] Preparar um exemplo de publicação curta por semana como opção de ritmo, sem obrigação diária ou meta garantida de audiência. (30/11: 14 roteiros e 8 posts no [plano](../divulgacao-organica.md); o ritmo diário é opção pedida pelo Mateus, não obrigação.)
+- [x] Entregar rascunhos para o dono publicar; nenhuma postagem ou mensagem a terceiros é enviada automaticamente. (30/11: rascunhos no plano; nada foi publicado pelo agente.)
 - [ ] Registrar páginas e dúvidas observadas no Search Console quando houver dados, sem afirmar demanda ou volume de buscas não medido.
+
+## Andamento em 30/11/2026
+
+- Quatro artigos novos em `site/src/dados/conteudo.ts`: guarda de histórico, como se preparar para 2027, crédito de CBS e IBS, o que é CBS. Sem número em reais e sem a alíquota provisória.
+- Plano de divulgação orgânica de 2 semanas (R$ 0): [docs/divulgacao-organica.md](../divulgacao-organica.md), com link para o documento completo.
+- Ainda abertos: revisão contábil dos artigos que citam a LC 214 (critério 1), conferência no deploy (critério 4) e Search Console (critério 7, depende do T20).
 
 ## Verificação
 

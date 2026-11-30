@@ -6,12 +6,16 @@ O conteúdo público fica em `site/src/dados/conteudo.ts`, versionado junto com 
 
 | Rota | Objetivo |
 |---|---|
-| `/artigos` | Índice dos cinco guias |
+| `/artigos` | Índice dos guias |
 | `/artigos/como-calcular-cbs-e-ibs` | Dados da operação, conta percentual e leitura do resultado |
 | `/artigos/quanto-vou-pagar-em-2027` | Limites da estimativa por venda e planejamento da apuração |
 | `/artigos/linha-do-tempo-2026-a-2033` | Etapas da substituição dos tributos sobre o consumo |
 | `/artigos/reforma-no-simples-nacional` | Simples, opção regular de CBS/IBS e limites do simulador |
 | `/artigos/o-que-e-cclasstrib` | Classificação da operação e consulta às tabelas |
+| `/artigos/guardar-historico-reforma-tributaria` | T30: guarda de documentos, prazo dos créditos, apuração assistida e o que é exagero |
+| `/artigos/como-se-preparar-para-2027` | T30: sete passos para o dono de empresa chegar a 2027 |
+| `/artigos/credito-de-cbs-e-ibs` | T30: não cumulatividade, condições e prazo de 5 anos do crédito |
+| `/artigos/o-que-e-cbs` | T30: o que é a CBS, transição de 2026 a 2028 e onde ver a alíquota usada |
 | `/glossario` | CBS, IBS, IS, crédito, não cumulatividade, split payment e alíquota de referência |
 
 Cada página tem título, descrição e URL canônica. O sitemap inclui índice, glossário e artigos quando a indexação está habilitada. Cabeçalho e rodapé levam ao conteúdo; a navegação do conteúdo também funciona no celular. Todo artigo termina com um link para `/#calculadora`. Slugs desconhecidos usam `notFound()` e exibem uma mensagem em português. Com streaming, o Next.js pode responder HTTP 200 quando já enviou o início da página; a mensagem de ausência e `noindex` são conferidos além do status ([documentação](https://nextjs.org/docs/app/api-reference/file-conventions/route-segment-config/dynamicParams)).
@@ -28,6 +32,10 @@ Cada página tem título, descrição e URL canônica. O sitemap inclui índice,
 | [Calculadora da Receita](https://github.com/ReceitaFederal/calculadora-rtc-regime-regular) | Contexto do motor oficial que originou o porte |
 
 O informe consultado explica o significado dos campos; ele não é usado como tabela vigente de códigos. O artigo remete ao índice oficial para a versão atual. O texto sobre Simples não reproduz prazos de opção, porque publicações oficiais de datas diferentes apresentam calendários alterados. O visitante é direcionado ao portal oficial para confirmar o prazo aplicável.
+
+## Artigos do T30 (30/11/2026)
+
+Os quatro artigos marcados T30 acima vieram do [plano de conteúdo orgânico](divulgacao-organica.md). Os artigos de lei citados (LC 214/2025, arts. 46, 47, 54, 336 e 378) seguem a leitura registrada em `docs/guarda-de-historico.md` (PR #41), feita no texto compilado do Planalto em 30/11/2026. Nesta sessão o site do Planalto não abriu pela rede do agente, então os artigos **não foram conferidos de novo** aqui. Antes do merge, confira esses artigos na lei e peça a revisão do contador (T21). Nenhum artigo traz valor em reais nem a alíquota provisória.
 
 ## Regras editoriais
 

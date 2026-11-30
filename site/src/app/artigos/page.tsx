@@ -5,7 +5,7 @@ import { ARTIGOS } from "@/dados/conteudo";
 
 export const metadata: Metadata = {
   title: "Guias da reforma tributária",
-  description: "Cinco guias sobre CBS, IBS, Simples Nacional, cClassTrib e a transição de 2026 a 2033, com fontes oficiais.",
+  description: "Guias sobre CBS, IBS, créditos, Simples Nacional, cClassTrib, guarda de histórico e a transição de 2026 a 2033, com fontes oficiais.",
   alternates: { canonical: "/artigos" },
 };
 

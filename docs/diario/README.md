@@ -30,3 +30,4 @@ Uma entrada por entrega, com escopo, pesquisa, decisões, arquivos relevantes, e
 | 28/11/2026 | T39: critérios e evidências dos dois lançamentos, primeira conferência em produção | [Entrega T39](2026-11-28-t39.md) |
 | 30/11/2026 | T43: linha do tempo do histórico, planilha para o contador e anotações | [Entrega T43](2026-11-30-t43.md) |
 | 30/11/2026 | T44: lançar com custo zero, PRs juntados e medição de visitas | [Entrega T44](2026-11-30-t44.md) |
+| 30/11/2026 | T30: plano de divulgação orgânica e quatro artigos | [Entrega T30](2026-11-30-t30-divulgacao.md) |
