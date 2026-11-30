@@ -21,3 +21,4 @@ Uma entrada por entrega, com escopo, pesquisa, decisões, arquivos relevantes, e
 | 27/11/2026 | Revisão de segurança severa | [Revisão de segurança](2026-11-27-revisao-seguranca.md) |
 | 27/11/2026 | T37: acesso grátis, prévia e assinatura no servidor | [Entrega T37](2026-11-27-t37.md) |
 | 27/11/2026 | Nomes das variáveis do Asaas iguais aos da Vercel (T14) | [Nomes da Vercel](2026-11-27-nomes-vercel.md) |
+| 30/11/2026 | T30: plano de divulgação orgânica e quatro artigos | [Entrega T30](2026-11-30-t30-divulgacao.md) |

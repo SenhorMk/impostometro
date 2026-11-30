@@ -9,7 +9,8 @@ Comece pelo [guia de agentes](../AGENTS.md), consulte o [backlog](backlog.md) e 
 | [Arquitetura](arquitetura.md) | Componentes, fluxo de cálculo e vocabulário técnico |
 | [Decisões](decisoes.md) | Escolhas e seus motivos |
 | [Skills](skills.md) | Pesquisa de skills, disponibilidade e aplicação por ticket |
-| [Conteúdo editorial](conteudo.md) | Fontes, rotas e manutenção dos cinco artigos e glossário |
+| [Conteúdo editorial](conteudo.md) | Fontes, rotas e manutenção dos artigos e glossário |
+| [Divulgação orgânica](divulgacao-organica.md) | Plano de 2 semanas com R$ 0: canais, calendário, roteiros, posts, pautas SEO e medição |
 | [Busca](busca.md) | Dicionário, consulta oficial, vigências, API e limites |
 | [Banco](banco.md) | Preparação Supabase, esquema, permissões e bloqueios de provisionamento |
 | [Monitoramento e backup](monitoramento.md) | Sentry, `/api/saude`, alerta de site fora do ar, backup e restauração |
