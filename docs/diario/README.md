@@ -25,3 +25,4 @@ Uma entrada por entrega, com escopo, pesquisa, decisões, arquivos relevantes, e
 | 27/11/2026 | T35: premissas e classificações confirmadas | [Entrega T35](2026-11-27-t35.md) |
 | 28/11/2026 | LGPD: política completa, baixar meus dados, aceites por versão e contas inativas (T40–T42) | [LGPD](2026-11-28-lgpd.md) |
 | 28/11/2026 | T27: relatório do período em PDF e planilha | [Entrega T27](2026-11-28-t27.md) |
+| 28/11/2026 | T38: navegação, teclado, erros e carregamento da jornada grátis | [Entrega T38](2026-11-28-t38.md) |
