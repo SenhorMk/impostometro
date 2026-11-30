@@ -31,3 +31,4 @@ Uma entrada por entrega, com escopo, pesquisa, decisões, arquivos relevantes, e
 | 30/11/2026 | T43: linha do tempo do histórico, planilha para o contador e anotações | [Entrega T43](2026-11-30-t43.md) |
 | 30/11/2026 | T44: lançar com custo zero, PRs juntados e medição de visitas | [Entrega T44](2026-11-30-t44.md) |
 | 30/11/2026 | T30: plano de divulgação orgânica e quatro artigos | [Entrega T30](2026-11-30-t30-divulgacao.md) |
+| 30/11/2026 | Memória de classificações no inventário LGPD e reconferência do T39 | [Acompanhamento](2026-11-30-acompanhamento-lgpd-t39.md) |

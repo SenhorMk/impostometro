@@ -37,6 +37,26 @@ export type Tratamento = {
 /** Prazo de inatividade para apagar a conta sozinha (T42). Igual ao SQL 20261128120000_lgpd.sql. */
 export const MESES_INATIVIDADE = 24;
 
+/** Chaves que o site grava no navegador (localStorage). */
+export const CHAVES_NAVEGADOR = {
+  aceite: "termos-aceitos",
+  local: "calc:local",
+  /** + CNPJ/CPF da empresa: classificações confirmadas por ela (T35) */
+  classificacoes: "calcula-reforma:classificacoes:",
+} as const;
+
+/** Das chaves que existem no navegador, quais entram no "Baixar meus dados". */
+export function chavesParaExportar(existentes: string[]): string[] {
+  return existentes.filter(
+    (c) => c === CHAVES_NAVEGADOR.aceite || c === CHAVES_NAVEGADOR.local || c.startsWith(CHAVES_NAVEGADOR.classificacoes),
+  );
+}
+
+/** Ao apagar a conta: o aceite e as classificações da empresa saem também do navegador. Estado e cidade ficam (não são da conta). */
+export function chavesParaApagar(existentes: string[]): string[] {
+  return existentes.filter((c) => c === CHAVES_NAVEGADOR.aceite || c.startsWith(CHAVES_NAVEGADOR.classificacoes));
+}
+
 export const TRATAMENTOS: Tratamento[] = [
   {
     id: "simulacao",
@@ -137,6 +157,17 @@ export const TRATAMENTOS: Tratamento[] = [
     base: "contrato",
     retencao: "Até você apagar o cálculo (a qualquer momento) ou a conta.",
     onde: "Supabase, em São Paulo. Os arquivos XML nunca saem do seu computador.",
+    conta: true,
+  },
+  {
+    id: "classificacoes",
+    nome: "Classificações confirmadas (só no navegador)",
+    dados:
+      "CNPJ ou CPF da empresa das notas e, para cada produto (NCM e CFOP), a classificação (cClassTrib) que você confirmou. Fica só neste navegador: não é enviado para nós.",
+    finalidade: "Não pedir de novo a mesma confirmação na próxima importação da mesma empresa.",
+    base: "contrato",
+    retencao: "Até você limpar os dados do navegador ou apagar a conta neste navegador.",
+    onde: "Só no seu navegador (armazenamento local).",
     conta: true,
   },
   {

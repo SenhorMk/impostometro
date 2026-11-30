@@ -12,7 +12,7 @@ import { useEffect, useState } from "react";
 import { REGIMES, UFS, VERSAO_TERMOS, validarEmpresa, type Empresa } from "@/lib/contas";
 import { useAcesso, type EstadoAcesso } from "@/lib/acesso-cliente";
 import { contarEvento } from "@/lib/funil";
-import { gravarAceite } from "@/lib/lgpd-navegador";
+import { gravarAceite, limparNavegadorDaConta } from "@/lib/lgpd-navegador";
 import { cabecalhoLogin, useSessao } from "@/lib/sessao";
 import { supabase } from "@/lib/supabase-navegador";
 import { AssinaturaConta } from "./AssinaturaConta";
@@ -348,6 +348,7 @@ function ApagarConta({ acesso, usuarioId }: { acesso: EstadoAcesso | null; usuar
       setApagando(false);
       return;
     }
+    limparNavegadorDaConta();
     await sb.auth.signOut({ scope: "local" });
     router.push("/?conta=apagada");
   }

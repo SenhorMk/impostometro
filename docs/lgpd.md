@@ -39,6 +39,7 @@ Controlador: **Decisão do T40** (quem é: o Mateus como pessoa física ou uma e
 | Aceites | clientes | versão e data de cada aceite | provar o combinado | contrato | até apagar a conta | Supabase (`perfis`, `aceites_termos`) |
 | Empresa | clientes | UF, cidade, regime, CNPJ e razão social opcionais | preencher cálculos | contrato | até apagar | Supabase (`empresas`) |
 | Histórico | clientes | resultados; nas notas: data, número, cidade, itens (sem cliente final) | reabrir e comparar | contrato | até apagar o cálculo ou a conta | Supabase (`calculos`) |
+| Classificações confirmadas | clientes | CNPJ/CPF da empresa + NCM\|CFOP → cClassTrib confirmado | não perguntar de novo na próxima importação | contrato | até limpar o navegador; apagar a conta limpa neste navegador | só no navegador (`calcula-reforma:classificacoes:<empresa>`), nunca enviado |
 | Assinatura | clientes | ids do Asaas, situação, valor, validade; no Asaas: nome, CPF/CNPJ, e-mail | cobrar e liberar acesso | contrato; no Asaas também obrigação legal | site: até apagar; Asaas: prazo legal (em geral 5 anos) | Supabase (`assinaturas`), Asaas |
 | Atendimento | quem escreve | conteúdo do e-mail | responder e provar atendimento | exercício regular de direitos | até 5 anos do último contato | caixa do `CONTATO_EMAIL` |
 | Pedidos atendidos | ninguém identificado | total por dia de contas apagadas e dados baixados | provar atendimento (art. 6º, X) | obrigação de responsabilização | sem prazo (não identifica) | Supabase (`lgpd_registro`) |
