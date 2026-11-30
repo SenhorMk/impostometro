@@ -4,6 +4,7 @@ Registro curto do que foi decidido, quando e por quê. Novas decisões entram no
 
 | Data | Decisão | Por quê | Status |
 |---|---|---|---|
+| 2026-11-30 | Histórico vira "linha do tempo" por mês das vendas, com planilha e anotação (T43). Marketing só com o que a LC 214/2025 diz (arts. 46, 54, 336 e 378), nunca "obrigatório" | a lei não obriga ninguém a usar um histórico como o nosso; o valor real é conferir a apuração assistida e não perder crédito. Pesquisa em `guarda-de-historico.md` | código em PR; SQL e revisão de texto pendentes |
 | 2026-11-27 | Segurança em camadas antes da assinatura: pagamento confirmado no Asaas (não só pelo token), tetos no banco, limite de pedidos e CSP "sem nonce" | um token vazado não pode liberar acesso; abuso de chave publicável é barrado no próprio banco; CSP com nonce deixaria todas as páginas dinâmicas. Detalhes em `seguranca.md` | feito, aguardando SQL e revisão |
 | 2026-11-26 | Apresentar calculadora como disponível, importador como prévia e assinatura como preparação; contato inicial por issues públicas do projeto | pedido de começar por um site confiável; não prometer preço, data ou funcionalidades não validadas. O canal informa que não aceita dados fiscais privados | implementado no T33; revisão e publicação pendentes |
 | 2026-11-26 | Relatório para o contador = planilha CSV gerada no navegador (não PDF) | o contador quer mexer nos números no Excel; CSV não precisa de biblioteca nem de servidor. PDF fica no T27, depois do MVP | feito |

@@ -152,6 +152,7 @@ Migração: `supabase/migrations/20261126160000_historico_calculos.sql`. **Ainda
 
 - Tabela `calculos`: origem (`manual` ou `xml`), título, totais em centavos, itens calculados e com erro, as três versões (calculadora, tabelas da calculadora, nossa tabela de alíquotas) e `detalhe` (jsonb, resultado completo, até 5.000.000 bytes).
 - Quem grava é o navegador da pessoa logada, com a chave publicável. RLS: cada conta lê, grava e apaga só as próprias linhas; não há update (um cálculo guardado não muda). `usuario_id` é preenchido pelo banco (`auth.uid()`).
+- T43 (`20261130120000_historico_linha_do_tempo.sql`, **ainda não aplicada**): colunas `periodo_inicio`, `periodo_fim` (datas das vendas) e `anotacao` (até 500 caracteres). A pessoa só pode alterar `anotacao` (grant por coluna + política de update do dono); números e versões continuam imutáveis. O site funciona sem ela.
 - Gatilho `limitar_calculos_por_conta`: no máximo 2.000 cálculos por conta. (Primeiro tentei pôr o limite na própria regra de RLS e o Postgres recusou com "infinite recursion": regra não pode consultar a própria tabela. Por isso o gatilho.)
 - Apagar a conta apaga o histórico (`on delete cascade`).
 

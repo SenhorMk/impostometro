@@ -1,17 +1,27 @@
 "use client";
 
 /**
- * Histórico de cálculos da conta (T18).
- * Lista com data, origem (manual ou XML) e totais. Reabrir mostra o resultado exatamente
- * como saiu na hora, com a versão da calculadora e das alíquotas usadas: nada é recalculado.
+ * Histórico de cálculos da conta (T18) organizado em linha do tempo por mês (T43).
+ * Reabrir mostra o resultado exatamente como saiu na hora, com a versão da calculadora e das
+ * alíquotas usadas: nada é recalculado. A soma de cada mês é só a soma dos cálculos guardados.
  */
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { emPercentual, emReais } from "@/lib/formato";
-import type { CalculoSalvo, Detalhe } from "@/lib/historico";
-import { abrirDoHistorico, apagarDoHistorico, listarHistorico } from "@/lib/historico-navegador";
+import { VERSAO_TABELA } from "@/lib/aliquotas";
+import { dataBR, emPercentual, emReais } from "@/lib/formato";
+import {
+  feitoComOutraTabela,
+  LIMITE_ANOTACAO,
+  linhaDoTempo,
+  planilhaDoHistorico,
+  type CalculoSalvo,
+  type Detalhe,
+  type MesDaLinha,
+} from "@/lib/historico";
+import { abrirDoHistorico, anotarNoHistorico, apagarDoHistorico, listarHistorico } from "@/lib/historico-navegador";
 import { useSessao } from "@/lib/sessao";
 import { Resultado } from "./Resultado";
+import { PrazosDaReforma } from "./PrazosDaReforma";
 import { ResultadoLote } from "./ResultadoLote";
 
 const reais = (centavos: number) => emReais(centavos / 100);
@@ -22,7 +32,7 @@ type Aberto = { id: string; estado: "carregando" | "erro" } | { id: string; esta
 export function Historico() {
   const sessao = useSessao();
   const usuario = sessao.configurado ? sessao.usuario : null;
-  const [lista, setLista] = useState<{ dono: string; itens: CalculoSalvo[] } | { dono: string; erro: true } | null>(null);
+  const [lista, setLista] = useState<{ dono: string; itens: CalculoSalvo[]; anotacoes: boolean } | { dono: string; erro: true } | null>(null);
   const [aberto, setAberto] = useState<Aberto | null>(null);
   const [apagando, setApagando] = useState<string | null>(null);
   const [erroApagar, setErroApagar] = useState(false);
@@ -31,7 +41,7 @@ export function Historico() {
     if (!usuario) return;
     let vivo = true;
     listarHistorico().then(
-      (itens) => vivo && setLista({ dono: usuario.id, itens }),
+      ({ itens, anotacoes }) => vivo && setLista({ dono: usuario.id, itens, anotacoes }),
       () => vivo && setLista({ dono: usuario.id, erro: true }),
     );
     return () => {
@@ -54,6 +64,7 @@ export function Historico() {
   }
 
   const carregada = lista && usuario && lista.dono === usuario.id ? lista : null;
+  const itens = carregada && "itens" in carregada ? carregada.itens : null;
 
   async function abrir(id: string) {
     if (aberto?.id === id) return setAberto(null);
@@ -80,6 +91,74 @@ export function Historico() {
     }
   }
 
+  function anotado(id: string, anotacao: string | null) {
+    setLista((l) => (l && "itens" in l ? { ...l, itens: l.itens.map((c) => (c.id === id ? { ...c, anotacao } : c)) } : l));
+  }
+
+  const meses = itens ? linhaDoTempo(itens) : [];
+
+  function cartao(c: CalculoSalvo, repetido: boolean) {
+    const total = c.cbs_centavos + c.ibs_centavos;
+    const estaAberto = aberto?.id === c.id;
+    return (
+      <li key={c.id} className="rounded-2xl border border-borda bg-white">
+        <div className="flex flex-wrap items-start justify-between gap-3 p-4">
+          <div className="min-w-0">
+            <p className="text-xs text-suave">
+              {quando.format(new Date(c.criado_em))} ·{" "}
+              <span className="rounded-full bg-marca-50 px-2 py-0.5 font-medium text-marca-800">
+                {c.origem === "xml" ? "XML de notas" : "Simulação manual"}
+              </span>
+              {feitoComOutraTabela(c, VERSAO_TABELA) && (
+                <span className="ml-1 rounded-full bg-amber-50 px-2 py-0.5 font-medium text-amber-900" title="A tabela de alíquotas mudou depois deste cálculo. Os números guardados continuam os da época.">
+                  tabela de alíquotas {c.versao_tabela_aliquotas}
+                </span>
+              )}
+              {repetido && <span className="ml-1 rounded-full bg-red-50 px-2 py-0.5 font-medium text-red-800">parece repetido</span>}
+            </p>
+            <p className="mt-1 font-medium">{c.titulo}</p>
+            <p className="mt-0.5 text-sm text-suave">
+              CBS {reais(c.cbs_centavos)} · IBS {reais(c.ibs_centavos)} · base {reais(c.base_centavos)}
+              {c.itens_com_erro > 0 && <span className="text-red-700"> · {c.itens_com_erro} sem cálculo</span>}
+            </p>
+            {c.periodo_inicio && (
+              <p className="mt-0.5 text-xs text-suave">
+                Vendas {c.periodo_inicio === c.periodo_fim || !c.periodo_fim ? `de ${dataBR(c.periodo_inicio)}` : `de ${dataBR(c.periodo_inicio)} a ${dataBR(c.periodo_fim)}`}
+              </p>
+            )}
+            {c.anotacao && <p className="mt-1 rounded-lg bg-fundo px-2 py-1 text-sm">📝 {c.anotacao}</p>}
+          </div>
+          <div className="sm:text-right">
+            <p className="text-lg font-semibold">{reais(total)}</p>
+            {c.base_centavos > 0 && <p className="text-xs text-suave">{emPercentual((total / c.base_centavos) * 100)} da base</p>}
+          </div>
+        </div>
+        <div className="flex flex-wrap gap-4 border-t border-borda px-4 py-2 text-sm">
+          <button type="button" className="font-medium text-marca-700 underline" onClick={() => abrir(c.id)} aria-expanded={estaAberto}>
+            {estaAberto ? "Fechar" : "Reabrir"}
+          </button>
+          <button
+            type="button"
+            className="text-suave underline hover:text-red-700 disabled:opacity-60"
+            disabled={apagando === c.id}
+            onClick={() => apagar(c.id)}
+          >
+            {apagando === c.id ? "Apagando…" : "Apagar"}
+          </button>
+          {carregada && "anotacoes" in carregada && carregada.anotacoes && <Anotar c={c} aoSalvar={anotado} />}
+        </div>
+        {estaAberto && aberto && (
+          <div className="space-y-4 border-t border-borda bg-fundo p-4">
+            <Versoes c={c} />
+            {aberto.estado === "carregando" && <p className="text-sm text-suave">Abrindo…</p>}
+            {aberto.estado === "erro" && <p className="text-sm text-red-800">Não conseguimos abrir este cálculo agora. Tente de novo.</p>}
+            {aberto.estado === "pronto" && <DetalheSalvo detalhe={aberto.detalhe} c={c} />}
+          </div>
+        )}
+      </li>
+    );
+  }
+
   return (
     <div className="space-y-6">
       <div>
@@ -88,10 +167,17 @@ export function Historico() {
         </Link>
         <h1 className="mt-2 text-3xl font-bold tracking-tight">Histórico de cálculos</h1>
         <p className="mt-1 text-sm text-suave">
-          Cada simulação e cada lote de XML que você calcula logado fica guardado aqui, com a versão da calculadora e das
-          alíquotas usadas. Assim dá para comparar meses mesmo depois que as regras mudarem.
+          Cada simulação e cada lote de XML que você calcula logado fica guardado aqui, separado pelo mês das vendas, com a
+          versão da calculadora e das alíquotas usadas. Assim dá para comparar meses mesmo depois que as regras mudarem.
         </p>
+        {itens && itens.length > 0 && (
+          <button type="button" className="botao-secundario mt-4" onClick={() => baixarHistorico(itens)}>
+            Baixar o histórico em planilha (para o contador)
+          </button>
+        )}
       </div>
+
+      <PrazosDaReforma />
 
       {erroApagar && <p className="rounded-xl bg-red-50 p-3 text-sm text-red-800">Não conseguimos apagar agora. Tente de novo.</p>}
 
@@ -113,56 +199,14 @@ export function Historico() {
           </div>
         </div>
       ) : (
-        <ul className="space-y-3">
-          {carregada.itens.map((c) => {
-            const total = c.cbs_centavos + c.ibs_centavos;
-            const estaAberto = aberto?.id === c.id;
-            return (
-              <li key={c.id} className="rounded-2xl border border-borda bg-white">
-                <div className="flex flex-wrap items-start justify-between gap-3 p-4">
-                  <div className="min-w-0">
-                    <p className="text-xs text-suave">
-                      {quando.format(new Date(c.criado_em))} ·{" "}
-                      <span className="rounded-full bg-marca-50 px-2 py-0.5 font-medium text-marca-800">
-                        {c.origem === "xml" ? "XML de notas" : "Simulação manual"}
-                      </span>
-                    </p>
-                    <p className="mt-1 font-medium">{c.titulo}</p>
-                    <p className="mt-0.5 text-sm text-suave">
-                      CBS {reais(c.cbs_centavos)} · IBS {reais(c.ibs_centavos)} · base {reais(c.base_centavos)}
-                      {c.itens_com_erro > 0 && <span className="text-red-700"> · {c.itens_com_erro} sem cálculo</span>}
-                    </p>
-                  </div>
-                  <div className="sm:text-right">
-                    <p className="text-lg font-semibold">{reais(total)}</p>
-                    {c.base_centavos > 0 && <p className="text-xs text-suave">{emPercentual((total / c.base_centavos) * 100)} da base</p>}
-                  </div>
-                </div>
-                <div className="flex flex-wrap gap-4 border-t border-borda px-4 py-2 text-sm">
-                  <button type="button" className="font-medium text-marca-700 underline" onClick={() => abrir(c.id)} aria-expanded={estaAberto}>
-                    {estaAberto ? "Fechar" : "Reabrir"}
-                  </button>
-                  <button
-                    type="button"
-                    className="text-suave underline hover:text-red-700 disabled:opacity-60"
-                    disabled={apagando === c.id}
-                    onClick={() => apagar(c.id)}
-                  >
-                    {apagando === c.id ? "Apagando…" : "Apagar"}
-                  </button>
-                </div>
-                {estaAberto && aberto && (
-                  <div className="space-y-4 border-t border-borda bg-fundo p-4">
-                    <Versoes c={c} />
-                    {aberto.estado === "carregando" && <p className="text-sm text-suave">Abrindo…</p>}
-                    {aberto.estado === "erro" && <p className="text-sm text-red-800">Não conseguimos abrir este cálculo agora. Tente de novo.</p>}
-                    {aberto.estado === "pronto" && <DetalheSalvo detalhe={aberto.detalhe} c={c} />}
-                  </div>
-                )}
-              </li>
-            );
-          })}
-        </ul>
+        <ol className="space-y-8" aria-label="Linha do tempo por mês">
+          {meses.map((m) => (
+            <li key={m.mes}>
+              <CabecalhoDoMes m={m} />
+              <ul className="mt-3 space-y-3">{m.calculos.map((c) => cartao(c, m.possiveis_repetidos.includes(c.id)))}</ul>
+            </li>
+          ))}
+        </ol>
       )}
     </div>
   );
@@ -209,4 +253,100 @@ function DetalheSalvo({ detalhe, c }: { detalhe: Detalhe | null; c: CalculoSalvo
       notas={detalhe.lidas}
     />
   );
+}
+
+function CabecalhoDoMes({ m }: { m: MesDaLinha }) {
+  const total = m.cbs_centavos + m.ibs_centavos;
+  const n = m.calculos.length;
+  return (
+    <div className="border-b border-tinta pb-2">
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <h2 className="text-xl font-semibold first-letter:uppercase">{m.rotulo}</h2>
+        <p className="text-sm">
+          <span className="text-suave">
+            {n} {n === 1 ? "cálculo" : "cálculos"} · soma CBS {reais(m.cbs_centavos)} + IBS {reais(m.ibs_centavos)} ={" "}
+          </span>
+          <span className="font-semibold">{reais(total)}</span>
+        </p>
+      </div>
+      <ul className="mt-1 space-y-0.5 text-xs text-suave">
+        <li>A soma junta os cálculos guardados deste mês, como foram feitos. Não é a apuração oficial do mês.</li>
+        {m.possiveis_repetidos.length > 0 && (
+          <li className="text-red-800">Há cálculos que parecem repetidos (mesmo título e mesmos valores): eles entram duas vezes na soma. Apague o que sobrar.</li>
+        )}
+        {m.versoes_aliquotas.length > 1 && <li>Neste mês há cálculos feitos com tabelas de alíquotas diferentes ({m.versoes_aliquotas.join(", ")}).</li>}
+        {m.algum_com_varios_meses && <li>Algum lote tem notas de mais de um mês; ele aparece no mês da primeira nota.</li>}
+        {m.algum_pela_data_do_calculo && <li>Algum cálculo antigo não guardou a data das vendas; ele aparece no mês em que foi feito.</li>}
+        {m.itens_com_erro > 0 && <li>{m.itens_com_erro} {m.itens_com_erro === 1 ? "item ficou" : "itens ficaram"} sem cálculo e não {m.itens_com_erro === 1 ? "entra" : "entram"} na soma.</li>}
+      </ul>
+    </div>
+  );
+}
+
+function Anotar({ c, aoSalvar }: { c: CalculoSalvo; aoSalvar: (id: string, anotacao: string | null) => void }) {
+  const [editando, setEditando] = useState(false);
+  const [texto, setTexto] = useState(c.anotacao ?? "");
+  const [estado, setEstado] = useState<"parado" | "salvando" | "erro">("parado");
+  const campo = `anotacao-${c.id}`;
+
+  if (!editando) {
+    return (
+      <button type="button" className="text-suave underline hover:text-tinta" onClick={() => (setTexto(c.anotacao ?? ""), setEditando(true))}>
+        {c.anotacao ? "Editar anotação" : "Anotar"}
+      </button>
+    );
+  }
+
+  async function salvar(e: React.FormEvent) {
+    e.preventDefault();
+    setEstado("salvando");
+    try {
+      aoSalvar(c.id, await anotarNoHistorico(c.id, texto));
+      setEstado("parado");
+      setEditando(false);
+    } catch {
+      setEstado("erro");
+    }
+  }
+
+  return (
+    <form onSubmit={salvar} className="w-full space-y-2">
+      <label htmlFor={campo} className="block text-xs text-suave">
+        Anotação só sua (ex.: &quot;enviado ao contador em 05/02&quot;). Não escreva CPF, nomes de clientes nem senhas.
+      </label>
+      <textarea
+        id={campo}
+        className="w-full rounded-lg border border-borda p-2 text-sm"
+        rows={2}
+        maxLength={LIMITE_ANOTACAO}
+        value={texto}
+        onChange={(e) => setTexto(e.target.value)}
+        aria-describedby={estado === "erro" ? `${campo}-erro` : undefined}
+      />
+      {estado === "erro" && (
+        <p id={`${campo}-erro`} className="text-xs text-red-800">
+          Não conseguimos salvar a anotação agora. Tente de novo.
+        </p>
+      )}
+      <div className="flex gap-3">
+        <button type="submit" className="font-medium text-marca-700 underline disabled:opacity-60" disabled={estado === "salvando"}>
+          {estado === "salvando" ? "Salvando…" : "Salvar anotação"}
+        </button>
+        <button type="button" className="text-suave underline" onClick={() => setEditando(false)}>
+          Cancelar
+        </button>
+      </div>
+    </form>
+  );
+}
+
+function baixarHistorico(itens: CalculoSalvo[]) {
+  const url = URL.createObjectURL(new Blob([planilhaDoHistorico(itens)], { type: "text/csv;charset=utf-8" }));
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `historico-calculos-${new Date().toISOString().slice(0, 10)}.csv`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
 }

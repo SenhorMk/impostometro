@@ -18,6 +18,7 @@ Comece pelo [guia de agentes](../AGENTS.md), consulte o [backlog](backlog.md) e 
 | [Deploy](deploy.md) | Configuração de produção e indexação |
 | [Manutenção](manutencao.md) | Atualização do motor, tabelas e atividades |
 | [Estratégia da assinatura](estrategia-assinatura.md) | Pesquisa de referências internacionais, proposta paga e plano de validação comercial |
+| [Guardar histórico](guarda-de-historico.md) | O que a LC 214 exige de guarda e prazos, o que é exagero e textos de marketing honestos (T43) |
 | [Segurança](seguranca.md) | Revisão de segurança, o que foi corrigido, tarefas nas contas e limitações |
 | [Acesso](acesso.md) | Quem pode usar o quê: simulação grátis, prévia, assinatura e `MODO_ACESSO` (T37) |
 | [LGPD](lgpd.md) | Dados pessoais: registro das operações, bases legais, retenção, direitos, incidente e regra para quem mexe no projeto |
