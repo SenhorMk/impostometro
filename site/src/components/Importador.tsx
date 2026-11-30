@@ -252,7 +252,6 @@ export function Importador({ limiteNotas = LIMITE_NOTAS }: { limiteNotas?: numbe
     const premissas = resumirPremissas(comClassificacao, anteriores.length + 1, confirmar ? new Date().toISOString() : null);
     setResultado({ notas: final, ...versoes, premissas });
     setNotasDoResultado(comClassificacao);
-    setResultado({ notas: final, ...versoes });
     contarEvento("importacao_resultado");
     setProgresso(null);
     if (confirmar && empresa !== "todas") guardarMemoria(empresa, premissas, armazenamento());

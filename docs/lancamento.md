@@ -15,9 +15,6 @@ Tipo de evidência (o mesmo item pode precisar de mais de um):
 
 Situação: ✅ verificado · 🟡 parcial (o que falta está escrito) · ❌ falta · ⏸️ depende de PR ainda não aprovado.
 
-## Medição
-- [ ] Funil contando: depois de um teste, `select * from funil_diario order by dia desc;` mostra visita, cálculo, importação, relatório, cadastro, assinatura e cancelamento ([`funil.md`](funil.md))
-- [ ] Search Console e medição de visitas (T20)
 Regras: código em PR, teste simulado ou variável salva **não** contam como validação em produção. Nada é marcado sem evidência. Nenhum serviço pago é contratado por suposição. Sem prazos inventados: cada pendência diz quem age e como conferir.
 
 ## Versão conferida
