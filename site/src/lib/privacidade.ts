@@ -69,6 +69,16 @@ export const TRATAMENTOS: Tratamento[] = [
     conta: false,
   },
   {
+    id: "visitas",
+    nome: "Medição de visitas",
+    dados: "Página vista (sem o que vem depois do \"?\"), site de origem, país, tipo de aparelho e navegador. Sem cookie e sem identificar a pessoa.",
+    finalidade: "Saber quais páginas e quais divulgações trazem visitantes.",
+    base: "legitimo-interesse",
+    retencao: "Pelo prazo do Vercel Web Analytics; o painel mostra o último mês.",
+    onde: "Vercel (Web Analytics).",
+    conta: false,
+  },
+  {
     id: "acesso",
     nome: "Registros técnicos de acesso",
     dados: "Endereço IP, data, página pedida e navegador, gravados automaticamente pela hospedagem.",

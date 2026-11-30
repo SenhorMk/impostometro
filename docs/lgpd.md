@@ -32,6 +32,7 @@ Controlador: **Decisão do T40** (quem é: o Mateus como pessoa física ou uma e
 | Simulação grátis | visitantes | atividade, valor, cidade (nenhum dado pessoal) | calcular | não é dado pessoal | não guarda; UF/cidade no navegador | Vercel `gru1` |
 | Buscas sem resultado | visitantes | termo buscado, versão, data | melhorar dicionário | legítimo interesse | 30 dias (cron diário) | Supabase `sa-east-1` |
 | Funil | visitantes | total por dia e etapa | medir desistência | legítimo interesse (anônimo) | sem prazo (não identifica) | Supabase |
+| Medição de visitas | visitantes | página sem parâmetros, origem, país, aparelho; sem cookie | saber o que traz visitantes | legítimo interesse (não identifica) | prazo do Vercel Web Analytics | Vercel (fora do Brasil) |
 | Registros de acesso | visitantes | IP, data, página, navegador | segurança e rate limit | legítimo interesse | memória: 1 min; logs: prazo do plano Vercel/Supabase | Vercel, Supabase |
 | Erros técnicos | visitantes | mensagem e página (sem PII) | corrigir falhas | legítimo interesse | prazo do plano Sentry | Sentry (fora do Brasil) |
 | Conta | clientes | e-mail, datas, provedor de login | entrar e separar dados | contrato | até apagar; 24 meses sem acesso | Supabase Auth; provedor SMTP; Google (opcional) |

@@ -36,6 +36,14 @@ Como foi conferido: páginas e APIs públicas lidas pela ferramenta da Vercel (a
 2. **O SQL da revisão de segurança não está no banco.** A função `limitar_buscas_sem_resultado` (criada por `20261127210000_revisao_seguranca.sql`) não existe. Sem ele, `apagar_minha_conta` não confere a assinatura antes de apagar, e o contador do funil aceita "assinatura" e "cancelamento" vindos do navegador. **Próximo passo (Mateus):** colar o arquivo no SQL Editor (cópia em `supabase-contas/` na pasta do projeto). Conferir: `select proname from pg_proc where proname = 'limitar_buscas_sem_resultado';` devolve uma linha.
 3. **Contato sem e-mail.** `/contato` diz que o e-mail "abre junto com as contas"; `CONTATO_EMAIL` não existe na Vercel. Para divulgar, o visitante precisa de um canal. **Próximo passo (Mateus):** criar um e-mail do produto e cadastrar `CONTATO_EMAIL` (e `CONTROLADOR_NOME`, que vem com o PR #36). Conferir: o e-mail aparece em `/contato` e em `/privacidade`.
 
+### Reconferência de 30/11/2026, 14h40 (T44)
+
+Mesmo deploy (`6a77373`). Achados 1, 2 e 3 **continuam abertos**: `/api/acesso` ainda responde `"vendeAssinatura": true`; nenhum dos 4 SQLs pendentes está no banco; `CONTATO_EMAIL` não existe. Achado novo:
+
+4. **O login por e-mail não chega para o público.** O Supabase está com o e-mail embutido, que só entrega para os membros da equipe do projeto e no máximo 2 por hora (documentação do Supabase, "not meant for production use"). O banco tem 0 contas. Sem isso, o botão "Quero ser avisado" (que leva a `/entrar`) não funciona para visitantes. **Próximo passo (Mateus):** SMTP próprio pelo Resend (grátis), passo 5 do [`lancamento-custo-zero.md`](lancamento-custo-zero.md). Conferir: entrar com um e-mail de fora da equipe.
+
+Ordem do lançamento de hoje, com os serviços grátis: [`lancamento-custo-zero.md`](lancamento-custo-zero.md).
+
 ## Marco A · Divulgar a calculadora grátis
 
 Bloqueia só a divulgação. Não depende da assinatura.
@@ -44,7 +52,7 @@ Bloqueia só a divulgação. Não depende da assinatura.
 |---|---|---|---|---|---|
 | A1 | Domínio próprio com HTTPS | ✅ | P | `calculareforma.mkautobots.site` verificado na Vercel; `strict-transport-security: max-age=63072000; includeSubDomains` | Se o nome final mudar (T04), repetir esta linha (Mateus) |
 | A2 | Rastreamento correto | ✅ | P | `/robots.txt` libera o site e bloqueia `/api/`; `/sitemap.xml` com 64 endereços no domínio; `/contato` com canônica no domínio; `/importar` com `noindex` | — |
-| A3 | Search Console | ❌ | I | Não há registro de verificação da propriedade | Verificar o domínio por DNS e enviar o sitemap (Mateus). **Não bloqueia** a divulgação |
+| A3 | Search Console | ❌ | I | Não há registro de verificação da propriedade. Código pronto no PR do T44: variável `GOOGLE_SITE_VERIFICATION` | Criar a variável, redeploy, verificar e enviar o sitemap (Mateus, passo 6 do [`lancamento-custo-zero.md`](lancamento-custo-zero.md)). **Não bloqueia** a divulgação |
 | A4 | Calculadora funcional | 🟡 | L, P | CI verde no `main` (porte × oficial 100% idêntico e dourados); `/api/saude` ok em 52 ms; funil de produção registrou 1 `calculo_gratis` em 27/11; `/api/municipios` responde. Jornada completa testada localmente no T38 (PR #38) | Fazer **um cálculo no celular** no endereço de produção e anotar aqui (Mateus ou agente com navegador) |
 | A5 | Apresentação coerente com o que existe | 🟡 | P | Página inicial promete grátis sem cadastro (verdade) e mostra a assinatura como "abre em janeiro de 2027", com botão "Quero ser avisado" | Corrigir o achado 1 (assinatura à venda no sandbox) (Mateus) |
 | A6 | Informações de uso e privacidade | 🟡 | P, C | `/termos` e `/privacidade` no ar; aviso "não é do governo" e licença MIT no rodapé de todas as páginas | Merge do PR #36 (política completa); revisão por advogado (T21) é recomendada, **não** bloqueia o grátis (Mateus) |
@@ -108,3 +116,4 @@ Nenhum serviço pago foi contratado. Os limites abaixo foram conferidos em 28/11
 | Data | Commit | Quem | Resultado |
 |---|---|---|---|
 | 28/11/2026 | `6a77373` | agente (T39, PR deste ticket) | Marco A: HTTPS, rastreamento e segurança de cabeçalhos ok; 3 achados (assinatura sandbox à venda, SQL de segurança ausente, contato sem e-mail). Marco B: nada validado em produção ainda |
+| 30/11/2026 | `6a77373` | agente (T44) | Achados 1–3 continuam; achado 4: login por e-mail só para a equipe (SMTP embutido). 0 contas; funil com 41 visitas e 1 cálculo desde 27/11 |

@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Mono, IBM_Plex_Sans, Newsreader } from "next/font/google";
+import { MedicaoVisitas } from "@/components/MedicaoVisitas";
 import { SITE } from "@/lib/config";
 import { INDEXAR_SITE, URL_SITE } from "@/lib/seo";
 import "./globals.css";
@@ -28,6 +29,12 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image" },
   applicationName: SITE.nome,
   formatDetection: { telephone: false },
+  // Search Console e Bing Webmaster (grátis): cole só o código do "meta tag" na Vercel.
+  // Sem a variável, nada é impresso. Passo a passo em docs/lancamento-custo-zero.md.
+  verification: {
+    google: process.env.GOOGLE_SITE_VERIFICATION || undefined,
+    other: process.env.BING_SITE_VERIFICATION ? { "msvalidate.01": process.env.BING_SITE_VERIFICATION } : undefined,
+  },
 };
 
 export const viewport: Viewport = { themeColor: "#faf9f5" };
@@ -35,7 +42,10 @@ export const viewport: Viewport = { themeColor: "#faf9f5" };
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="pt-BR" className={`${textoFonte.variable} ${numerosFonte.variable} ${tituloFonte.variable} h-full antialiased`}>
-      <body className="flex min-h-full flex-col font-sans">{children}</body>
+      <body className="flex min-h-full flex-col font-sans">
+        {children}
+        <MedicaoVisitas />
+      </body>
     </html>
   );
 }

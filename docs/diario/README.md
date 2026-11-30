@@ -28,3 +28,5 @@ Uma entrada por entrega, com escopo, pesquisa, decisões, arquivos relevantes, e
 | 28/11/2026 | T38: navegação, teclado, erros e carregamento da jornada grátis | [Entrega T38](2026-11-28-t38.md) |
 | 28/11/2026 | T22: funil com importação e relatório, leitura e canal de sugestões | [Entrega T22](2026-11-28-t22.md) |
 | 28/11/2026 | T39: critérios e evidências dos dois lançamentos, primeira conferência em produção | [Entrega T39](2026-11-28-t39.md) |
+| 30/11/2026 | T43: linha do tempo do histórico, planilha para o contador e anotações | [Entrega T43](2026-11-30-t43.md) |
+| 30/11/2026 | T44: lançar com custo zero, PRs juntados e medição de visitas | [Entrega T44](2026-11-30-t44.md) |

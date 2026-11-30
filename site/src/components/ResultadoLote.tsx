@@ -6,6 +6,7 @@
  */
 import { useState } from "react";
 import { dataBR, emPercentual, emReais } from "@/lib/formato";
+import { contarEvento } from "@/lib/funil";
 import type { ItemCalculado, NotaCalculada } from "@/lib/lote";
 import type { ItemNota, NotaLida } from "@/lib/nfe";
 import { nomeDaPlanilha, planilhaDoLote } from "@/lib/planilha";
@@ -119,10 +120,16 @@ export function ResultadoLote({ resultado, notas, cobertura }: { resultado: Lote
           arquivos são montados no seu navegador: não ficam guardados conosco nem viram link público.
         </p>
         <div className="mt-3 flex flex-wrap gap-3">
-          <button type="button" className="botao-primario" onClick={() => setRelatorio(montarRelatorio(resultado, notas, cobertura ?? null, new Date()))}>
+          <button type="button" className="botao-primario" onClick={() => {
+            contarEvento("relatorio"); // T22: só o total do dia
+            setRelatorio(montarRelatorio(resultado, notas, cobertura ?? null, new Date()));
+          }}>
             Relatório em PDF
           </button>
-          <button type="button" className="botao-secundario" onClick={() => baixarPlanilha(resultado, notas, cobertura)}>
+          <button type="button" className="botao-secundario" onClick={() => {
+            contarEvento("relatorio"); // T22: só o total do dia
+            baixarPlanilha(resultado, notas, cobertura);
+          }}>
             Planilha (.csv para Excel)
           </button>
         </div>

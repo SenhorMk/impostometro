@@ -26,6 +26,7 @@ A prioridade é tornar o site confiável e utilizável, depois abrir a entrega p
 | [T40](tickets/T40-lgpd-politica-e-registro.md) · Cumprir a LGPD: política completa, registro das operações e canal do titular | A/B | 🟡 Código em PR; controlador e revisão jurídica pendentes | https://github.com/SenhorMk/impostometro/issues/33 |
 | [T41](tickets/T41-direitos-do-titular-na-conta.md) · Direitos do titular em Minha conta: baixar meus dados e aceite de cada versão | B | 🟡 Código em PR; SQL pendente | https://github.com/SenhorMk/impostometro/issues/34 |
 | [T42](tickets/T42-retencao-e-contas-inativas.md) · Retenção: apagar contas inativas automaticamente | B | 🟡 SQL em PR; prazo a confirmar | https://github.com/SenhorMk/impostometro/issues/35 |
+| [T44](tickets/T44-lancamento-custo-zero.md) · Lançar o MVP com custo zero | A | 🟡 Plano e código em PR; passos de painel com o Mateus ([`lancamento-custo-zero.md`](lancamento-custo-zero.md)) | (PR do T44) |
 | [T39](tickets/T39-criterios-de-lancamento-gratuito-e-pago.md) · Registrar os critérios e evidências dos dois lançamentos | A | 🟡 Lista em [`lancamento.md`](lancamento.md) conferida em 28/11; 3 achados para divulgar | https://github.com/SenhorMk/impostometro/issues/26 |
 
 Os quadros originais abaixo registram o planejamento anterior e serão reconciliados conforme cada entrega; a ordem desta revisão prevalece. Nenhum critério novo foi marcado como concluído nesta decomposição.
