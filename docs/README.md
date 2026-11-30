@@ -9,17 +9,23 @@ Comece pelo [guia de agentes](../AGENTS.md), consulte o [backlog](backlog.md) e 
 | [Arquitetura](arquitetura.md) | Componentes, fluxo de cálculo e vocabulário técnico |
 | [Decisões](decisoes.md) | Escolhas e seus motivos |
 | [Skills](skills.md) | Pesquisa de skills, disponibilidade e aplicação por ticket |
-| [Conteúdo editorial](conteudo.md) | Fontes, rotas e manutenção dos cinco artigos e glossário |
+| [Conteúdo editorial](conteudo.md) | Fontes, rotas e manutenção dos artigos e glossário |
+| [Divulgação orgânica](divulgacao-organica.md) | Plano de 2 semanas com R$ 0: canais, calendário, roteiros, posts, pautas SEO e medição |
 | [Busca](busca.md) | Dicionário, consulta oficial, vigências, API e limites |
 | [Banco](banco.md) | Preparação Supabase, esquema, permissões e bloqueios de provisionamento |
 | [Monitoramento e backup](monitoramento.md) | Sentry, `/api/saude`, alerta de site fora do ar, backup e restauração |
+| [Lançar com custo zero](lancamento-custo-zero.md) | Ordem do lançamento de hoje, serviços grátis e quando deixam de ser, plano de conteúdo orgânico (T44) |
 | [Checklist de lançamento](lancamento.md) | O que precisa estar pronto antes de abrir a assinatura |
 | [Diário de desenvolvimento](diario/README.md) | Histórico das entregas, evidências e pendências |
 | [Deploy](deploy.md) | Configuração de produção e indexação |
 | [Manutenção](manutencao.md) | Atualização do motor, tabelas e atividades |
 | [Estratégia da assinatura](estrategia-assinatura.md) | Pesquisa de referências internacionais, proposta paga e plano de validação comercial |
+| [Guardar histórico](guarda-de-historico.md) | O que a LC 214 exige de guarda e prazos, o que é exagero e textos de marketing honestos (T43) |
 | [Segurança](seguranca.md) | Revisão de segurança, o que foi corrigido, tarefas nas contas e limitações |
 | [Acesso](acesso.md) | Quem pode usar o quê: simulação grátis, prévia, assinatura e `MODO_ACESSO` (T37) |
+| [LGPD](lgpd.md) | Dados pessoais: registro das operações, bases legais, retenção, direitos, incidente e regra para quem mexe no projeto |
+| [Relatório](relatorio.md) | Relatório do período para o contador (T27): PDF, planilha, campos e garantias dos centavos |
+| [Funil](funil.md) | Etapas medidas sem dado pessoal, como ler e canal de sugestões (T22) |
 
 ## Fluxo de uma entrega
 

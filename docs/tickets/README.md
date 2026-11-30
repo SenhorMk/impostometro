@@ -38,16 +38,21 @@ A divulgação gratuita e a abertura da assinatura têm critérios separados no 
 | [T19](T19-5-artigos-base-e-glossario.md) | 5 artigos base e glossário | E6 Conteúdo e SEO | S3 | P1 | 3 | 🟡 Implementado; revisão contábil pendente |
 | [T20](T20-seo-tecnico-e-medicao.md) | Publicar o domínio oficial com indexação verificável | Lançamento confiável | A | P0 gratuito | A estimar | 🟡 Configuração parcial; produção a conferir |
 | [T21](T21-termos-privacidade-e-aviso-nao-oficial.md) | Publicar identidade contato e informações de uso verdadeiras | Lançamento confiável | A | P0 gratuito | A estimar | 🟡 Textos existentes; revisão pendente |
-| [T22](T22-funil-medido-e-checklist-de-lancamento.md) | Medir os primeiros usos e recolher feedback sem recrutar empresas | Lançamento confiável | A | P1 gratuito | A estimar | 🟡 Funil no main (PR 6); SQL aplicado; medição pendente |
+| [T22](T22-funil-medido-e-checklist-de-lancamento.md) | Medir os primeiros usos e recolher feedback sem recrutar empresas | Lançamento confiável | A | P1 gratuito | A estimar | 🟡 Etapas de importação/relatório, leitura e canal de sugestões em PR; SQL pendente |
 | [T33](T33-site-claro-e-confiavel.md) | Apresentar um site claro e confiável com oferta verdadeira | Lançamento confiável | A | P0 gratuito | A estimar | 🟡 Visual substituído pelo redesign (PR 7); textos e critérios a revisar sobre o novo visual |
-| [T38](T38-jornada-acessivel-e-sem-falhas.md) | Validar navegação cálculo e importação no celular e computador | Lançamento confiável | A | P0 gratuito e assinatura | A estimar | ⏳ A fazer |
+| [T38](T38-jornada-acessivel-e-sem-falhas.md) | Validar navegação cálculo e importação no celular e computador | Lançamento confiável | A | P0 gratuito e assinatura | A estimar | 🟡 Jornada grátis verificada e corrigida em PR; produção e jornada paga pendentes |
 | [T37](T37-acesso-gratis-previa-e-assinatura.md) | Separar acesso gratuito prévia e assinatura no servidor | Lançamento confiável | B | P0 assinatura | A estimar | 🟡 Código no main (PR 30); validação real pendente |
-| [T34](T34-periodo-e-integridade-das-notas.md) | Preparar o período e mostrar a cobertura real das notas | Lançamento confiável | B | P0 assinatura | A estimar | ⏳ A fazer |
-| [T35](T35-premissas-e-classificacoes-confirmadas.md) | Registrar premissas e confirmação das classificações | Lançamento confiável | B | P0 assinatura | A estimar | ⏳ A fazer |
-| [T27](T27-relatorio-revisavel-do-periodo.md) | Entregar relatório revisável do período em PDF e planilha | Lançamento confiável | B | P0 assinatura | A estimar | ⏳ A fazer |
+| [T34](T34-periodo-e-integridade-das-notas.md) | Preparar o período e mostrar a cobertura real das notas | Lançamento confiável | B | P0 assinatura | 5 | 🟡 Em revisão |
+| [T35](T35-premissas-e-classificacoes-confirmadas.md) | Registrar premissas e confirmação das classificações | Lançamento confiável | B | P0 assinatura | 5 | 🟡 Em revisão |
+| [T27](T27-relatorio-revisavel-do-periodo.md) | Entregar relatório revisável do período em PDF e planilha | Lançamento confiável | B | P0 assinatura | A estimar | 🟡 Código em PR (depende do PR #32); PDF e planilha no navegador |
 | [T36](T36-cenarios-versionados-e-comparacao.md) | Comparar cenários da mesma análise preservando premissas | Lançamento confiável | C | P1 após primeira entrega paga | A estimar | ⏳ A fazer |
-| [T30](T30-conteudo-util-e-divulgacao-organica.md) | Publicar conteúdo útil e preparar divulgação orgânica sustentável | Lançamento confiável | C | P1 gratuito | A estimar | 🟡 Páginas por setor no main (PR 7); revisão pendente |
-| [T39](T39-criterios-de-lancamento-gratuito-e-pago.md) | Registrar os critérios e evidências dos dois lançamentos | Lançamento confiável | A | P0 por marco | A estimar | ⏳ A fazer |
+| [T43](T43-linha-do-tempo-do-historico.md) | Linha do tempo do histórico, planilha para o contador e anotações | Lançamento confiável | B | P1 assinatura | 3 | 🟡 Código em PR; SQL pendente |
+| [T30](T30-conteudo-util-e-divulgacao-organica.md) | Publicar conteúdo útil e preparar divulgação orgânica sustentável | Lançamento confiável | C | P1 gratuito | A estimar | 🟡 Páginas por setor no main (PR 7); 4 artigos e plano de divulgação em PR; revisão contábil pendente |
+| [T40](T40-lgpd-politica-e-registro.md) | Cumprir a LGPD: política completa, registro das operações e canal do titular | LGPD | A e B | P0 assinatura | 3 | 🟡 Código em PR; decisões do Mateus pendentes |
+| [T41](T41-direitos-do-titular-na-conta.md) | Direitos do titular em Minha conta: baixar meus dados e aceite de cada versão | LGPD | B | P0 assinatura | 3 | 🟡 Código em PR; SQL pendente |
+| [T42](T42-retencao-e-contas-inativas.md) | Retenção: apagar contas inativas automaticamente | LGPD | B | P1 | 1 | 🟡 SQL em PR; prazo a confirmar |
+| [T39](T39-criterios-de-lancamento-gratuito-e-pago.md) | Registrar os critérios e evidências dos dois lançamentos | Lançamento confiável | A | P0 por marco | 3 | 🟡 Lista feita; lançamentos pendentes |
+| [T44](T44-lancamento-custo-zero.md) | Lançar o MVP com custo zero | Lançamento confiável | A | P0 gratuito | 3 | 🟡 Plano e código em PR; passos de painel pendentes |
 
 ## Marcos de implementação
 

@@ -1,6 +1,9 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { calculoLote, calculoManual, LIMITE_DETALHE_BYTES, paraCentavos, tamanhoJson } from "./historico.ts";
+import {
+  calculoLote, calculoManual, feitoComOutraTabela, LIMITE_DETALHE_BYTES, linhaDoTempo, mesDeReferencia, paraCentavos,
+  planilhaDoHistorico, tamanhoJson, type CalculoSalvo,
+} from "./historico.ts";
 import type { NotaCalculada } from "./lote.ts";
 import type { NotaLida } from "./nfe.ts";
 import type { ResultadoCalculo } from "./tipos.ts";
@@ -37,6 +40,7 @@ test("simulação manual guarda totais, versões e o resultado inteiro", () => {
   assert.deepEqual([c.base_centavos, c.cbs_centavos, c.ibs_centavos], [100000, 11200, 100]);
   assert.deepEqual([c.versao_motor, c.versao_tabela_motor, c.versao_tabela_aliquotas], ["1.2.3", "V123", "2027-01"]);
   assert.equal(c.detalhe?.tipo, "manual");
+  assert.deepEqual([c.periodo_inicio, c.periodo_fim], ["2027-01-01", "2027-01-01"]);
 });
 
 test("erro de cálculo não vai para o histórico", () => {
@@ -45,7 +49,7 @@ test("erro de cálculo não vai para o histórico", () => {
 
 const nota = (chave: string, data: string, base: number, cbs: number, ibs: number, erros = 0): [NotaCalculada, NotaLida] => [
   { chave, dataCalculo: data, itens: [], totais: { baseCentavos: base, cbsCentavos: cbs, ibsCentavos: ibs, itensCalculados: 2, itensComErro: erros } },
-  { arquivo: "segredo.xml", chave, modelo: "NF-e", numero: "1", serie: "1", data, municipio: 3550308, uf: "SP", itens: [], avisos: ["x"] },
+  { arquivo: "segredo.xml", chave, modelo: "NF-e", numero: "1", serie: "1", data, municipio: 3550308, uf: "SP", itens: [], avisos: ["x"], emitente: "00000000000000", autorizacao: { situacao: "sem_protocolo" } },
 ];
 
 test("lote soma as notas, mostra o período e não guarda nome de arquivo", () => {
@@ -57,6 +61,7 @@ test("lote soma as notas, mostra o período e não guarda nome de arquivo", () =
   assert.deepEqual([c.base_centavos, c.cbs_centavos, c.ibs_centavos, c.itens_calculados, c.itens_com_erro], [15000, 1680, 15, 4, 1]);
   assert.ok(c.detalhe && c.detalhe.tipo === "xml");
   assert.ok(!JSON.stringify(c.detalhe).includes("segredo.xml"));
+  assert.deepEqual([c.periodo_inicio, c.periodo_fim], ["2027-01-05", "2027-01-20"]);
 });
 
 test("lote enorme guarda só os totais", () => {
@@ -73,4 +78,57 @@ test("tamanho em bytes conta acentos", () => {
 
 test("lote vazio ou sem versão não é guardado", () => {
   assert.equal(calculoLote({ notas: [], lidas: [], versaoMotor: "1", versaoTabelaMotor: "V", versaoTabelaAliquotas: "x" }), null);
+});
+
+/* T43 · linha do tempo */
+
+const salvo = (id: string, extra: Partial<CalculoSalvo> = {}): CalculoSalvo => ({
+  id, criado_em: "2027-03-10T15:00:00Z", origem: "xml", titulo: `lote ${id}`,
+  base_centavos: 10000, cbs_centavos: 1120, ibs_centavos: 10, itens_calculados: 1, itens_com_erro: 0,
+  versao_motor: "1.2.3", versao_tabela_motor: "V1", versao_tabela_aliquotas: "2027-01",
+  periodo_inicio: "2027-02-01", periodo_fim: "2027-02-28", anotacao: null, ...extra,
+});
+
+test("mês de referência: o das vendas; sem período, o do cálculo no horário de Brasília", () => {
+  assert.deepEqual(mesDeReferencia(salvo("a")), { mes: "2027-02", peloPeriodo: true });
+  // 01/03 às 01h UTC ainda é 28/02 em Brasília
+  assert.deepEqual(mesDeReferencia({ periodo_inicio: null, criado_em: "2027-03-01T01:00:00Z" }), { mes: "2027-02", peloPeriodo: false });
+});
+
+test("linha do tempo soma por mês, do mais recente ao mais antigo, e avisa o que pode enganar", () => {
+  const meses = linhaDoTempo([
+    salvo("a"),
+    salvo("b", { titulo: "outro", versao_tabela_aliquotas: "2027-06", itens_com_erro: 2 }),
+    salvo("c", { periodo_inicio: "2027-01-30", periodo_fim: "2027-02-02" }),
+    salvo("d", { periodo_inicio: null, periodo_fim: null, criado_em: "2027-04-02T12:00:00Z" }),
+  ]);
+  assert.deepEqual(meses.map((m) => m.mes), ["2027-04", "2027-02", "2027-01"]);
+  const fev = meses[1];
+  assert.equal(fev.rotulo, "fevereiro de 2027");
+  assert.deepEqual([fev.base_centavos, fev.cbs_centavos, fev.ibs_centavos, fev.itens_com_erro], [20000, 2240, 20, 2]);
+  assert.deepEqual(fev.versoes_aliquotas, ["2027-01", "2027-06"]);
+  assert.equal(meses[2].algum_com_varios_meses, true);
+  assert.equal(meses[0].algum_pela_data_do_calculo, true);
+  assert.equal(fev.algum_pela_data_do_calculo, false);
+});
+
+test("cálculos com mesmo título e mesmos valores no mês são marcados como possíveis repetidos", () => {
+  const [m] = linhaDoTempo([salvo("a", { titulo: "igual" }), salvo("b", { titulo: "igual" }), salvo("c")]);
+  assert.deepEqual(m.possiveis_repetidos, ["a", "b"]);
+  assert.equal(m.cbs_centavos, 3360); // a soma conta os dois, e a tela avisa
+});
+
+test("aviso de tabela de alíquotas diferente da atual", () => {
+  assert.equal(feitoComOutraTabela(salvo("a"), "2027-01"), false);
+  assert.equal(feitoComOutraTabela(salvo("a"), "2027-06"), true);
+});
+
+test("planilha do histórico: mesmos centavos, versões, anotação protegida e aviso de simulação", () => {
+  const csv = planilhaDoHistorico([salvo("a", { anotacao: "=HYPERLINK(1)" }), salvo("b", { criado_em: "2027-01-01T12:00:00Z", origem: "manual", titulo: "Bar; centro" })]);
+  assert.ok(csv.startsWith("\uFEFF"));
+  const linhas = csv.split("\r\n");
+  assert.match(linhas[0], /^\uFEFFMês de referência;Feito em;Origem/);
+  assert.match(linhas[1], /Simulação manual;"Bar; centro";01\/02\/2027;28\/02\/2027;100,00;11,20;0,10;11,30;1;0;1\.2\.3;V1;2027-01;$/);
+  assert.match(linhas[2], /;'=HYPERLINK\(1\)$/);
+  assert.match(csv, /não é escrituração nem apuração oficial/);
 });

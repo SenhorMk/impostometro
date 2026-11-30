@@ -21,3 +21,13 @@ Uma entrada por entrega, com escopo, pesquisa, decisões, arquivos relevantes, e
 | 27/11/2026 | Revisão de segurança severa | [Revisão de segurança](2026-11-27-revisao-seguranca.md) |
 | 27/11/2026 | T37: acesso grátis, prévia e assinatura no servidor | [Entrega T37](2026-11-27-t37.md) |
 | 27/11/2026 | Nomes das variáveis do Asaas iguais aos da Vercel (T14) | [Nomes da Vercel](2026-11-27-nomes-vercel.md) |
+| 27/11/2026 | T34: o que entra na análise das notas e a cobertura real | [Entrega T34](2026-11-27-t34.md) |
+| 27/11/2026 | T35: premissas e classificações confirmadas | [Entrega T35](2026-11-27-t35.md) |
+| 28/11/2026 | LGPD: política completa, baixar meus dados, aceites por versão e contas inativas (T40–T42) | [LGPD](2026-11-28-lgpd.md) |
+| 28/11/2026 | T27: relatório do período em PDF e planilha | [Entrega T27](2026-11-28-t27.md) |
+| 28/11/2026 | T38: navegação, teclado, erros e carregamento da jornada grátis | [Entrega T38](2026-11-28-t38.md) |
+| 28/11/2026 | T22: funil com importação e relatório, leitura e canal de sugestões | [Entrega T22](2026-11-28-t22.md) |
+| 28/11/2026 | T39: critérios e evidências dos dois lançamentos, primeira conferência em produção | [Entrega T39](2026-11-28-t39.md) |
+| 30/11/2026 | T43: linha do tempo do histórico, planilha para o contador e anotações | [Entrega T43](2026-11-30-t43.md) |
+| 30/11/2026 | T44: lançar com custo zero, PRs juntados e medição de visitas | [Entrega T44](2026-11-30-t44.md) |
+| 30/11/2026 | T30: plano de divulgação orgânica e quatro artigos | [Entrega T30](2026-11-30-t30-divulgacao.md) |

@@ -120,6 +120,106 @@ export const ARTIGOS: Artigo[] = [
       ], fontes: ["motor"] },
     ],
   },
+  {
+    slug: "guardar-historico-reforma-tributaria",
+    titulo: "Preciso guardar histórico na reforma tributária? O que a LC 214 diz",
+    descricao: "Prazo de 5 anos dos créditos de CBS e IBS, apuração assistida, guarda de documentos e o que é exagero, com os artigos da lei.",
+    atualizadoEm: "2026-11-30",
+    secoes: [
+      { titulo: "A lei não manda comprar sistema", paragrafos: [
+        "A obrigação da empresa continua sendo emitir notas, escriturar e guardar os documentos fiscais. Nenhum artigo da LC 214/2025 obriga a usar um sistema de histórico ou um simulador. Frases como \"sem histórico você vai ser multado\" ou \"guarde por 10 anos\" não têm base na lei.",
+        "Os comprovantes da escrituração que repercutem em anos futuros continuam guardados até a decadência, como já acontecia antes da reforma (art. 336). Em regra, isso significa 5 anos.",
+      ], fontes: ["lei"] },
+      { titulo: "Crédito de CBS e IBS tem prazo", paragrafos: [
+        "O direito de usar um crédito de CBS ou IBS acaba 5 anos depois do período seguinte ao da apropriação do crédito (art. 54). Quem não sabe de que mês veio cada crédito corre o risco de deixar valores vencerem.",
+        "O crédito depende de documento fiscal eletrônico idôneo e de o imposto da etapa anterior ter sido extinto, em regra pago (art. 47). Por isso o histórico de notas e pagamentos sustenta o crédito.",
+      ], fontes: ["lei", "glossario"] },
+      { titulo: "Apuração assistida: conferir é o que importa", paragrafos: [
+        "Na apuração assistida, o governo apresenta o saldo do período para a empresa. Se a empresa confirmar, o valor vira confissão de dívida. Se ela não se manifestar no prazo, o saldo apresentado é presumido correto (art. 46).",
+        "Ter números próprios, organizados por mês, é o jeito mais simples de conferir essa proposta a tempo. Leve a conferência ao contador antes do fim do prazo.",
+      ], fontes: ["lei"] },
+      { titulo: "Créditos antigos de PIS e Cofins", paragrafos: [
+        "Os créditos de PIS e Cofins que não forem usados até a extinção dessas contribuições continuam válidos no mesmo prazo e podem abater a CBS, desde que estejam registrados na escrituração (art. 378). Na virada de 2027, vale saber quanto a empresa tinha de crédito antigo.",
+      ], fontes: ["lei"] },
+      { titulo: "Onde este site ajuda e onde não ajuda", paragrafos: [
+        "Assinantes guardam cada cálculo com a versão da calculadora e da tabela de alíquotas usadas, para comparar meses e levar ao contador. Esse histórico é uma ferramenta de conferência: não é escrituração, não é livro fiscal e não substitui as notas fiscais.",
+        "Este texto resume a lei para empresários e não é parecer jurídico ou contábil. Antes de decidir, confirme com o seu contador.",
+      ] },
+    ],
+  },
+  {
+    slug: "como-se-preparar-para-2027",
+    titulo: "Como se preparar para 2027: 7 passos para o dono de empresa",
+    descricao: "Lista prática para chegar a 2027 com notas, preços e créditos em ordem, sem prometer economia e com as fontes oficiais.",
+    atualizadoEm: "2026-11-30",
+    secoes: [
+      { titulo: "1. Saiba o que muda em 2027", paragrafos: [
+        "Em 2027 a CBS substitui PIS e Cofins, o IBS tem uma cobrança de transição pequena e o Imposto Seletivo começa. ICMS e ISS só passam a cair a partir de 2029. A linha do tempo completa está no guia de 2026 a 2033.",
+      ], fontes: ["transicao"] },
+      { titulo: "2. Liste o que você vende", paragrafos: [
+        "Separe os produtos e serviços que mais pesam no faturamento. Para cada um, simule uma venda na calculadora e anote se há redução e qual artigo da lei a fundamenta. Itens que a calculadora não conseguir calcular precisam de análise do contador.",
+      ], fontes: ["motor"] },
+      { titulo: "3. Confira a classificação das notas", paragrafos: [
+        "Cada item da nota passa a levar a classificação tributária de CBS e IBS (cClassTrib). Pergunte ao fornecedor do seu emissor de notas quando os campos novos estarão disponíveis e confira os códigos com o contador.",
+      ], fontes: ["nfe", "informe"] },
+      { titulo: "4. Organize os créditos", paragrafos: [
+        "Na CBS e no IBS, a empresa desconta créditos das compras quando a lei permite. Guarde as notas de compra e saiba de que mês veio cada crédito: ele vale por 5 anos. Pergunte ao contador quanto sobra de crédito de PIS e Cofins na virada.",
+      ], fontes: ["lei", "glossario"] },
+      { titulo: "5. Revise preços com cuidado", paragrafos: [
+        "O imposto de uma venda não é o imposto do mês, porque os créditos entram na conta. Antes de mudar preço, compare cenários com o contador. Evite repassar um número tirado de uma única simulação.",
+      ] },
+      { titulo: "6. Prepare-se para conferir a apuração", paragrafos: [
+        "Com a apuração assistida, o governo vai propor o saldo do período. Se a empresa não se manifestar no prazo, o valor proposto vale. Combine com o contador quem confere e com quais números.",
+      ], fontes: ["lei"] },
+      { titulo: "7. Acompanhe a alíquota", paragrafos: [
+        "A alíquota de referência da CBS é fixada pelo Senado e ainda pode mudar. A calculadora deste site mostra em cada resultado a alíquota usada, o status e a fonte. Refaça as simulações importantes quando a tabela for atualizada.",
+      ], fontes: ["lei"] },
+    ],
+  },
+  {
+    slug: "credito-de-cbs-e-ibs",
+    titulo: "Crédito de CBS e IBS: o que é, quando nasce e quanto tempo vale",
+    descricao: "Entenda a não cumulatividade da CBS e do IBS, as condições para usar o crédito e o prazo de 5 anos previsto na LC 214.",
+    atualizadoEm: "2026-11-30",
+    secoes: [
+      { titulo: "O que é o crédito", paragrafos: [
+        "CBS e IBS são não cumulativos: o imposto pago nas etapas anteriores pode ser descontado do imposto das vendas da empresa, quando a lei admite. Esse valor descontável é o crédito.",
+        "Por isso o imposto de uma venda, sozinho, não diz quanto a empresa vai recolher no mês. A conta do período considera débitos das vendas, créditos das compras e ajustes.",
+      ], fontes: ["glossario", "lei"] },
+      { titulo: "Quando o crédito pode ser usado", paragrafos: [
+        "Em regra, o crédito exige documento fiscal eletrônico idôneo e que o imposto da etapa anterior tenha sido extinto, por exemplo pago (art. 47). Uma compra não gera crédito aproveitável automaticamente: há exceções e vedações na lei.",
+      ], fontes: ["lei"] },
+      { titulo: "Prazo de 5 anos", paragrafos: [
+        "O direito de usar o crédito acaba após 5 anos, contados do primeiro dia do período seguinte ao da apropriação (art. 54). Controlar a origem de cada crédito por mês evita perder valores.",
+        "Créditos antigos de PIS e Cofins registrados na escrituração continuam válidos no mesmo prazo e podem abater a CBS (art. 378).",
+      ], fontes: ["lei"] },
+      { titulo: "O que esta calculadora faz", paragrafos: [
+        "A calculadora estima CBS e IBS de uma venda, com a memória de cálculo oficial. A versão atual não desconta créditos de compras nem fecha a apuração do mês. Leve as simulações e as notas de compra ao contador.",
+      ], fontes: ["motor"] },
+    ],
+  },
+  {
+    slug: "o-que-e-cbs",
+    titulo: "O que é CBS: o imposto que substitui PIS e Cofins em 2027",
+    descricao: "CBS em linguagem simples: quem cobra, o que substitui, como fica em 2027 e onde conferir a alíquota usada na simulação.",
+    atualizadoEm: "2026-11-30",
+    secoes: [
+      { titulo: "CBS em uma frase", paragrafos: [
+        "CBS é a Contribuição sobre Bens e Serviços, de competência federal. Ela substitui PIS e Cofins a partir de 2027, dentro da reforma tributária do consumo.",
+        "Ao lado dela estão o IBS, de estados e municípios, que substitui ICMS e ISS aos poucos até 2033, e o Imposto Seletivo, sobre bens e serviços prejudiciais à saúde ou ao meio ambiente.",
+      ], fontes: ["transicao", "lei"] },
+      { titulo: "Como fica em 2026, 2027 e 2028", paragrafos: [
+        "Em 2026 a CBS e o IBS funcionam em fase de teste. Em 2027 e 2028 a CBS é cobrada pela alíquota de referência com redutor de 0,1 ponto percentual, enquanto o IBS tem uma cobrança de transição de 0,1%.",
+      ], fontes: ["transicao"] },
+      { titulo: "Qual é a alíquota", paragrafos: [
+        "A alíquota de referência é fixada por resolução do Senado. Algumas operações têm redução prevista em lei, então a alíquota efetiva pode ser menor que a de referência.",
+        "Este artigo não repete o percentual porque ele ainda pode mudar. Cada resultado da calculadora mostra a alíquota usada, o status (definitiva ou provisória) e a fonte.",
+      ], fontes: ["lei"] },
+      { titulo: "Como ver a CBS de uma venda", paragrafos: [
+        "Na calculadora, escreva o que você vende e o valor. O resultado separa CBS, IBS estadual e IBS municipal, com a redução aplicada e o artigo da lei. É uma estimativa de uma venda; a apuração do mês considera créditos e é feita com o contador.",
+      ], fontes: ["motor"] },
+    ],
+  },
 ];
 
 export const GLOSSARIO: { id: string; termo: string; definicao: string; fontes: Fonte[] }[] = [

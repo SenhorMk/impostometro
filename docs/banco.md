@@ -152,6 +152,7 @@ Migração: `supabase/migrations/20261126160000_historico_calculos.sql`. **Ainda
 
 - Tabela `calculos`: origem (`manual` ou `xml`), título, totais em centavos, itens calculados e com erro, as três versões (calculadora, tabelas da calculadora, nossa tabela de alíquotas) e `detalhe` (jsonb, resultado completo, até 5.000.000 bytes).
 - Quem grava é o navegador da pessoa logada, com a chave publicável. RLS: cada conta lê, grava e apaga só as próprias linhas; não há update (um cálculo guardado não muda). `usuario_id` é preenchido pelo banco (`auth.uid()`).
+- T43 (`20261130120000_historico_linha_do_tempo.sql`, **ainda não aplicada**): colunas `periodo_inicio`, `periodo_fim` (datas das vendas) e `anotacao` (até 500 caracteres). A pessoa só pode alterar `anotacao` (grant por coluna + política de update do dono); números e versões continuam imutáveis. O site funciona sem ela.
 - Gatilho `limitar_calculos_por_conta`: no máximo 2.000 cálculos por conta. (Primeiro tentei pôr o limite na própria regra de RLS e o Postgres recusou com "infinite recursion": regra não pode consultar a própria tabela. Por isso o gatilho.)
 - Apagar a conta apaga o histórico (`on delete cascade`).
 
@@ -167,3 +168,21 @@ Migração: `supabase/migrations/20261126170000_funil_diario.sql`. **Ainda não 
 - Limitação: como qualquer contador sem login, alguém pode chamar a função à toa e inflar números. Serve para tendência e taxas de conversão, não como número exato.
 
 Conferido num Postgres 17 local: soma por dia, recusa etapa desconhecida (ex.: um e-mail), `anon` e `authenticated` não leem a tabela nem a visão.
+
+## LGPD: aceites, pedidos atendidos e contas inativas (T40–T42)
+
+Migração: `supabase/migrations/20261128120000_lgpd.sql`. **Ainda não aplicada**: rodar no SQL Editor depois do `20261127210000_revisao_seguranca.sql`. Pode rodar de novo.
+
+- `aceites_termos`: cada aceite (versão e data), sem apagar os anteriores. A conta só **lê** as próprias linhas; quem grava é `aceitar_termos(versao)`, que também atualiza `perfis`. Os aceites que já estavam em `perfis` entram no histórico ao rodar.
+- `lgpd_registro (dia, tipo, total)`: contas apagadas pela pessoa, contas apagadas por inatividade e cópias dos dados baixadas, por dia. Ninguém da API lê.
+- `apagar_minha_conta()` passa a somar no registro (mesma regra da revisão de segurança).
+- `apagar_contas_inativas()`: no `pg_cron`, todo dia 1º às 4h10 UTC; apaga contas sem acesso há 24 meses e sem assinatura viva ou válida.
+
+Conferido em PGlite (Postgres 17) com todas as migrações do repositório: aceite pela função grava perfil e histórico e não duplica no clique repetido; visitante não aceita; ninguém grava direto em `aceites_termos`; outra conta não lê os aceites; conta logada não chama `registrar_lgpd` nem `apagar_contas_inativas` nem lê `lgpd_registro`; a limpeza apagou só as duas contas inativas sem assinatura (manteve a de acesso recente e a de assinatura ativa); rodar o SQL duas vezes não duplica nada. Detalhes em [`lgpd.md`](lgpd.md).
+## Funil: importação, relatório e leitura (T22)
+
+Migração: `supabase/migrations/20261128150000_funil_importacao.sql`. **Ainda não aplicada**: rodar no SQL Editor depois do `20261127210000_revisao_seguranca.sql`. Pode rodar de novo.
+
+- Etapas novas aceitas em `funil_diario`: `importacao_inicio`, `importacao_resultado`, `relatorio`.
+- `funil_semanal` ganha as três colunas e `leitura` (aviso de poucos dados com menos de 100 visitas na semana).
+- Conferido em PGlite com as migrações do repositório: etapas novas somam; um e-mail como etapa é recusado; visitante não soma `assinatura`; visitante não lê a visão. Definições em [`funil.md`](funil.md).

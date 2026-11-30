@@ -9,20 +9,25 @@ A prioridade é tornar o site confiável e utilizável, depois abrir a entrega p
 | [T20](tickets/T20-seo-tecnico-e-medicao.md) · Publicar o domínio oficial com indexação verificável | A | 🟡 Configuração parcial; produção a conferir | https://github.com/SenhorMk/impostometro/issues/11 |
 | [T33](tickets/T33-site-claro-e-confiavel.md) · Apresentar um site claro e confiável com oferta verdadeira | A | 🟡 Implementado e verificado localmente; revisão e publicação pendentes | https://github.com/SenhorMk/impostometro/issues/10 |
 | [T21](tickets/T21-termos-privacidade-e-aviso-nao-oficial.md) · Publicar identidade contato e informações de uso verdadeiras | A | 🟡 Textos existentes; revisão pendente | https://github.com/SenhorMk/impostometro/issues/12 |
-| [T38](tickets/T38-jornada-acessivel-e-sem-falhas.md) · Validar navegação cálculo e importação no celular e computador | A | ⏳ A fazer | https://github.com/SenhorMk/impostometro/issues/13 |
+| [T38](tickets/T38-jornada-acessivel-e-sem-falhas.md) · Validar navegação cálculo e importação no celular e computador | A | 🟡 Jornada grátis verificada e corrigida em PR; produção e jornada paga pendentes | https://github.com/SenhorMk/impostometro/issues/13 |
 | [T07](tickets/T07-backup-diario-e-monitoramento.md) · Operar com verificação de saúde e recuperação dos dados | A | 🟡 Implementação proposta no PR 6 | https://github.com/SenhorMk/impostometro/issues/14 |
 | [T13](tickets/T13-login-com-link-por-e-mail.md) · Validar o acesso real por e-mail e esconder provedores indisponíveis | B | 🟡 Código e SMTP existentes; sessão real pendente | https://github.com/SenhorMk/impostometro/issues/15 |
 | [T15](tickets/T15-cadastro-minimo-da-empresa.md) · Validar empresa e isolamento entre contas reais de teste | B | 🟡 Formulário e tabela existentes; integração a validar | https://github.com/SenhorMk/impostometro/issues/16 |
 | [T14](tickets/T14-assinatura-recorrente-e-limite-do-plano.md) · Concluir Asaas com pagamento acesso e cancelamento verificáveis | B | 🟡 Código existente; Asaas completo não validado | https://github.com/SenhorMk/impostometro/issues/17 |
-| [T37](tickets/T37-acesso-gratis-previa-e-assinatura.md) · Separar acesso gratuito prévia e assinatura no servidor | B | ⏳ A fazer | https://github.com/SenhorMk/impostometro/issues/18 |
-| [T34](tickets/T34-periodo-e-integridade-das-notas.md) · Preparar o período e mostrar a cobertura real das notas | B | ⏳ A fazer | https://github.com/SenhorMk/impostometro/issues/19 |
-| [T35](tickets/T35-premissas-e-classificacoes-confirmadas.md) · Registrar premissas e confirmação das classificações | B | ⏳ A fazer | https://github.com/SenhorMk/impostometro/issues/20 |
+| [T37](tickets/T37-acesso-gratis-previa-e-assinatura.md) · Separar acesso gratuito prévia e assinatura no servidor | B | 🟡 Código na main (PR 30); falta criar MODO_ACESSO na Vercel e validar em produção | https://github.com/SenhorMk/impostometro/issues/18 |
+| [T34](tickets/T34-periodo-e-integridade-das-notas.md) · Preparar o período e mostrar a cobertura real das notas | B | 🟡 Em revisão: empresa, mês, repetidas, canceladas, lacunas e cobertura parcial | https://github.com/SenhorMk/impostometro/issues/19 |
+| [T35](tickets/T35-premissas-e-classificacoes-confirmadas.md) · Registrar premissas e confirmação das classificações | B | 🟡 Em revisão: origem de cada classificação, rascunho, revisões e reaproveitamento por empresa | https://github.com/SenhorMk/impostometro/issues/20 |
 | [T18](tickets/T18-historico-de-calculos.md) · Integrar histórico com reabertura fiel e isolamento | B | 🟡 Código proposto no PR 6 | https://github.com/SenhorMk/impostometro/issues/21 |
-| [T27](tickets/T27-relatorio-revisavel-do-periodo.md) · Entregar relatório revisável do período em PDF e planilha | B | ⏳ A fazer | https://github.com/SenhorMk/impostometro/issues/22 |
+| [T27](tickets/T27-relatorio-revisavel-do-periodo.md) · Entregar relatório revisável do período em PDF e planilha | B | 🟡 Código em PR (depende do PR #32); PDF e planilha no navegador | https://github.com/SenhorMk/impostometro/issues/22 |
 | [T36](tickets/T36-cenarios-versionados-e-comparacao.md) · Comparar cenários da mesma análise preservando premissas | C | ⏳ A fazer | https://github.com/SenhorMk/impostometro/issues/23 |
-| [T22](tickets/T22-funil-medido-e-checklist-de-lancamento.md) · Medir os primeiros usos e recolher feedback sem recrutar empresas | A | 🟡 Funil proposto no PR 6 | https://github.com/SenhorMk/impostometro/issues/24 |
-| [T30](tickets/T30-conteudo-util-e-divulgacao-organica.md) · Publicar conteúdo útil e preparar divulgação orgânica sustentável | C | 🟡 Páginas propostas no PR 7; revisão pendente | https://github.com/SenhorMk/impostometro/issues/25 |
-| [T39](tickets/T39-criterios-de-lancamento-gratuito-e-pago.md) · Registrar os critérios e evidências dos dois lançamentos | A | ⏳ A fazer | https://github.com/SenhorMk/impostometro/issues/26 |
+| [T43](tickets/T43-linha-do-tempo-do-historico.md) · Linha do tempo do histórico, planilha para o contador e anotações | B | 🟡 Código em PR; SQL 20261130120000 pendente | (PR do T43) |
+| [T22](tickets/T22-funil-medido-e-checklist-de-lancamento.md) · Medir os primeiros usos e recolher feedback sem recrutar empresas | A | 🟡 Etapas de importação/relatório, leitura e canal de sugestões em PR; SQL pendente | https://github.com/SenhorMk/impostometro/issues/24 |
+| [T30](tickets/T30-conteudo-util-e-divulgacao-organica.md) · Publicar conteúdo útil e preparar divulgação orgânica sustentável | C | 🟡 4 artigos novos e plano de divulgação no PR do T30; revisão contábil pendente | https://github.com/SenhorMk/impostometro/issues/25 |
+| [T40](tickets/T40-lgpd-politica-e-registro.md) · Cumprir a LGPD: política completa, registro das operações e canal do titular | A/B | 🟡 Código em PR; controlador e revisão jurídica pendentes | https://github.com/SenhorMk/impostometro/issues/33 |
+| [T41](tickets/T41-direitos-do-titular-na-conta.md) · Direitos do titular em Minha conta: baixar meus dados e aceite de cada versão | B | 🟡 Código em PR; SQL pendente | https://github.com/SenhorMk/impostometro/issues/34 |
+| [T42](tickets/T42-retencao-e-contas-inativas.md) · Retenção: apagar contas inativas automaticamente | B | 🟡 SQL em PR; prazo a confirmar | https://github.com/SenhorMk/impostometro/issues/35 |
+| [T44](tickets/T44-lancamento-custo-zero.md) · Lançar o MVP com custo zero | A | 🟡 Plano e código em PR; passos de painel com o Mateus ([`lancamento-custo-zero.md`](lancamento-custo-zero.md)) | (PR do T44) |
+| [T39](tickets/T39-criterios-de-lancamento-gratuito-e-pago.md) · Registrar os critérios e evidências dos dois lançamentos | A | 🟡 Lista em [`lancamento.md`](lancamento.md) conferida em 28/11; 3 achados para divulgar | https://github.com/SenhorMk/impostometro/issues/26 |
 
 Os quadros originais abaixo registram o planejamento anterior e serão reconciliados conforme cada entrega; a ordem desta revisão prevalece. Nenhum critério novo foi marcado como concluído nesta decomposição.
 
@@ -83,6 +88,7 @@ Lançamento 1 (calculadora grátis pública): meta 23/12/2026. Lançamento 2 (as
 | T37 | Acesso grátis, prévia e assinatura decididos no servidor | 🟡 | matriz em [`acesso.md`](acesso.md). `MODO_ACESSO` (`previa`, `assinatura`, `fechado`); chave faltando fecha a importação em vez de abrir. Em revisão |
 | T18 | Histórico de cálculos | 🟡 | `/conta/historico`: lista, reabrir com as versões e apagar. Falta rodar o SQL no Supabase |
 | T22 | Funil medido e checklist de lançamento | 🟡 | contadores por dia sem dado pessoal; checklist em [`lancamento.md`](lancamento.md); página `/contato` (e-mail em `CONTATO_EMAIL`). Falta rodar o SQL e os itens do Mateus no checklist |
+| LGPD | Princípios da LGPD em todo o trabalho (T40–T42) | 🟡 | política completa, registro das operações, baixar meus dados, aceite por versão e limpeza de contas inativas. SQL `20261128120000_lgpd.sql` pendente ([`lgpd.md`](lgpd.md)) |
 | SEG | Revisão de segurança severa | 🟡 | correções no código e SQL novo em revisão; Mateus roda o SQL e faz as tarefas de conta ([`seguranca.md`](seguranca.md)) |
 
 ## Depois do MVP (P2)
