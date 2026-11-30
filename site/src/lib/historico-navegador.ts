@@ -5,11 +5,16 @@
  * Usa o login da pessoa (chave publicável + RLS): cada conta só mexe nas próprias linhas.
  * Sem login ou sem contas configuradas, salvar não faz nada.
  */
-import type { CalculoSalvo, Detalhe, NovoCalculo } from "./historico";
+import { LIMITE_ANOTACAO, type CalculoSalvo, type Detalhe, type NovoCalculo } from "./historico";
 import { supabase } from "./supabase-navegador";
 
 const COLUNAS_LISTA =
   "id, criado_em, origem, titulo, base_centavos, cbs_centavos, ibs_centavos, itens_calculados, itens_com_erro, versao_motor, versao_tabela_motor, versao_tabela_aliquotas";
+/** Colunas do T43 (migração 20261130120000). Enquanto o SQL não roda no Supabase, o site segue sem elas. */
+const COLUNAS_T43 = "periodo_inicio, periodo_fim, anotacao";
+
+/** O banco ainda não tem as colunas do T43? (Postgres 42703 = coluna não existe; PGRST204 = PostgREST não achou a coluna) */
+const semColunasT43 = (e: { code?: string } | null) => e?.code === "42703" || e?.code === "PGRST204";
 
 /** Grava no histórico se houver alguém logado. Nunca atrapalha o cálculo: falhas só vão para o console. */
 export async function salvarNoHistorico(calculo: NovoCalculo | null): Promise<"salvo" | "sem-login" | "falha"> {
@@ -17,7 +22,14 @@ export async function salvarNoHistorico(calculo: NovoCalculo | null): Promise<"s
   if (!sb || !calculo) return "sem-login";
   const { data } = await sb.auth.getSession();
   if (!data.session) return "sem-login";
-  const { error } = await sb.from("calculos").insert(calculo);
+  let { error } = await sb.from("calculos").insert(calculo);
+  if (semColunasT43(error)) {
+    // Banco sem a migração do T43: grava sem o período (a lista usa a data do cálculo).
+    const semPeriodo = { ...calculo };
+    delete semPeriodo.periodo_inicio;
+    delete semPeriodo.periodo_fim;
+    ({ error } = await sb.from("calculos").insert(semPeriodo));
+  }
   if (error) {
     console.warn("Não foi possível salvar no histórico", error.code);
     return "falha";
@@ -25,10 +37,24 @@ export async function salvarNoHistorico(calculo: NovoCalculo | null): Promise<"s
   return "salvo";
 }
 
-export async function listarHistorico(limite = 100): Promise<CalculoSalvo[]> {
-  const { data, error } = await supabase()!.from("calculos").select(COLUNAS_LISTA).order("criado_em", { ascending: false }).limit(limite);
+/** Lista o histórico. `anotacoes` diz se o banco já aceita anotar (migração do T43 aplicada). */
+export async function listarHistorico(limite = 2000): Promise<{ itens: CalculoSalvo[]; anotacoes: boolean }> {
+  const consulta = (colunas: string) =>
+    supabase()!.from("calculos").select(colunas).order("criado_em", { ascending: false }).limit(limite);
+  const novo = await consulta(`${COLUNAS_LISTA}, ${COLUNAS_T43}`);
+  if (!novo.error) return { itens: (novo.data ?? []) as unknown as CalculoSalvo[], anotacoes: true };
+  if (!semColunasT43(novo.error)) throw new Error(novo.error.message);
+  const antigo = await consulta(COLUNAS_LISTA);
+  if (antigo.error) throw new Error(antigo.error.message);
+  return { itens: (antigo.data ?? []) as unknown as CalculoSalvo[], anotacoes: false };
+}
+
+/** Grava (ou apaga, com texto vazio) a anotação de um cálculo. Só a coluna anotacao pode ser alterada. */
+export async function anotarNoHistorico(id: string, texto: string): Promise<string | null> {
+  const anotacao = texto.trim().slice(0, LIMITE_ANOTACAO) || null;
+  const { error } = await supabase()!.from("calculos").update({ anotacao }).eq("id", id);
   if (error) throw new Error(error.message);
-  return (data ?? []) as CalculoSalvo[];
+  return anotacao;
 }
 
 export async function abrirDoHistorico(id: string): Promise<Detalhe | null> {
