@@ -23,6 +23,7 @@ Comece pelo [guia de agentes](../AGENTS.md), consulte o [backlog](backlog.md) e 
 | [Acesso](acesso.md) | Quem pode usar o quê: simulação grátis, prévia, assinatura e `MODO_ACESSO` (T37) |
 | [LGPD](lgpd.md) | Dados pessoais: registro das operações, bases legais, retenção, direitos, incidente e regra para quem mexe no projeto |
 | [Relatório](relatorio.md) | Relatório do período para o contador (T27): PDF, planilha, campos e garantias dos centavos |
+| [Funil](funil.md) | Etapas medidas sem dado pessoal, como ler e canal de sugestões (T22) |
 
 ## Fluxo de uma entrega
 

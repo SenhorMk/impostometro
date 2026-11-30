@@ -39,6 +39,7 @@ import {
   type Premissas,
 } from "@/lib/premissas";
 import { salvarNoHistorico } from "@/lib/historico-navegador";
+import { contarEvento } from "@/lib/funil";
 import { cabecalhoLogin } from "@/lib/sessao";
 import { ResultadoLote, type LoteCalculado } from "./ResultadoLote";
 
@@ -140,6 +141,7 @@ export function Importador({ limiteNotas = LIMITE_NOTAS }: { limiteNotas?: numbe
       return;
     }
     setLendo(true);
+    contarEvento("importacao_inicio"); // T22: só o total do dia, sem dado nenhum dos arquivos
     try {
       const { xmls, rejeitadas: rej } = await abrirArquivos(arquivos);
       const novas: NotaLida[] = [];
@@ -250,6 +252,8 @@ export function Importador({ limiteNotas = LIMITE_NOTAS }: { limiteNotas?: numbe
     const premissas = resumirPremissas(comClassificacao, anteriores.length + 1, confirmar ? new Date().toISOString() : null);
     setResultado({ notas: final, ...versoes, premissas });
     setNotasDoResultado(comClassificacao);
+    setResultado({ notas: final, ...versoes });
+    contarEvento("importacao_resultado");
     setProgresso(null);
     if (confirmar && empresa !== "todas") guardarMemoria(empresa, premissas, armazenamento());
     // T18: guarda no histórico da conta (só os dados fiscais; sem esperar, sem travar a tela).

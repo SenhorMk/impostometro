@@ -179,3 +179,10 @@ Migração: `supabase/migrations/20261128120000_lgpd.sql`. **Ainda não aplicada
 - `apagar_contas_inativas()`: no `pg_cron`, todo dia 1º às 4h10 UTC; apaga contas sem acesso há 24 meses e sem assinatura viva ou válida.
 
 Conferido em PGlite (Postgres 17) com todas as migrações do repositório: aceite pela função grava perfil e histórico e não duplica no clique repetido; visitante não aceita; ninguém grava direto em `aceites_termos`; outra conta não lê os aceites; conta logada não chama `registrar_lgpd` nem `apagar_contas_inativas` nem lê `lgpd_registro`; a limpeza apagou só as duas contas inativas sem assinatura (manteve a de acesso recente e a de assinatura ativa); rodar o SQL duas vezes não duplica nada. Detalhes em [`lgpd.md`](lgpd.md).
+## Funil: importação, relatório e leitura (T22)
+
+Migração: `supabase/migrations/20261128150000_funil_importacao.sql`. **Ainda não aplicada**: rodar no SQL Editor depois do `20261127210000_revisao_seguranca.sql`. Pode rodar de novo.
+
+- Etapas novas aceitas em `funil_diario`: `importacao_inicio`, `importacao_resultado`, `relatorio`.
+- `funil_semanal` ganha as três colunas e `leitura` (aviso de poucos dados com menos de 100 visitas na semana).
+- Conferido em PGlite com as migrações do repositório: etapas novas somam; um e-mail como etapa é recusado; visitante não soma `assinatura`; visitante não lê a visão. Definições em [`funil.md`](funil.md).
