@@ -49,7 +49,7 @@ Conferido pelo agente (Vercel e banco só em leitura, nenhum valor de chave aber
 - **Nenhum dos 4 SQLs pendentes está no banco** (só existem as funções `apagar_minha_conta`, `contar_evento`, `limitar_calculos_por_conta`).
 - **0 contas criadas**: o login por e-mail nunca foi testado com alguém de fora. Pelo limite do e-mail embutido do Supabase (só equipe, 2 por hora), hoje a lista de espera **não funcionaria** para o público.
 - Funil: 39 visitas e 1 cálculo em 27/11; 2 visitas em 28/11.
-- 7 PRs abertos (#32, #36 a #41) que conflitavam entre si. Este PR junta os 7 com os conflitos resolvidos (seção 5).
+- 8 PRs abertos (#32, #36 a #42) que conflitavam entre si. Este PR junta os 8 com os conflitos resolvidos (seção 5).
 
 ## 4. Ordem do lançamento (hoje e amanhã)
 
@@ -64,7 +64,7 @@ Cada passo diz quem faz e como conferir. Tempo estimado entre parênteses (Supos
    4. `20261130120000_historico_linha_do_tempo.sql`
 
    Conferir: `select proname from pg_proc where proname in ('limitar_buscas_sem_resultado','aceitar_termos');` devolve 2 linhas.
-2. **Fazer o merge deste PR** com o botão **"Create a merge commit"** (não "Squash"), para o GitHub marcar os 7 PRs antigos como incluídos (Mateus, 2 min). O deploy novo sai sozinho.
+2. **Fazer o merge deste PR** com o botão **"Create a merge commit"** (não "Squash"), para o GitHub marcar os 8 PRs antigos como incluídos (Mateus, 2 min). O deploy novo sai sozinho.
 
    Conferir: `/api/acesso` responde `"vendeAssinatura": false`.
 3. **Ligar o Web Analytics na Vercel** (Mateus, 1 min): projeto `impostometro` → aba **Analytics** → **Enable**. Não precisa de redeploy.
@@ -95,15 +95,16 @@ Teste completo do Asaas no sandbox, teste real de R$ 1, revisão dos termos por 
 
 **Regra de reinvestimento** (Suposição, para o Mateus decidir): as primeiras receitas pagam, nesta ordem, (1) Vercel Pro ou a mudança de hospedagem, já que o Hobby não permite cobrar; (2) Supabase Pro (backup diário), quando houver dados de assinantes; (3) domínio próprio `.com.br`; (4) revisão do advogado e do contador.
 
-## 5. Os 7 PRs abertos viraram um só
+## 5. Os 8 PRs abertos viraram um só
 
-Os PRs #32, #36, #37, #38, #39, #40 e #41 estavam prontos, mas brigavam entre si (todos mexiam nos índices da documentação e dois mexiam no mesmo arquivo do histórico). Fazer o merge um por um travaria no segundo. Este PR junta os 7, nesta ordem: #36 (LGPD), #41 (T43), #32 (T34/T35), #37 (T27), #38 (T38), #39 (T22), #40 (T39), e resolve os conflitos:
+Os PRs #32, #36, #37, #38, #39, #40, #41 e, depois, o #42 (T30, artigos e divulgação) estavam prontos, mas brigavam entre si (todos mexiam nos índices da documentação e dois mexiam no mesmo arquivo do histórico). Fazer o merge um por um travaria no segundo. Este PR junta os 8, nesta ordem: #36 (LGPD), #41 (T43), #32 (T34/T35), #37 (T27), #38 (T38), #39 (T22), #40 (T39), #42 (T30), e resolve os conflitos:
 
 - índices da documentação (`docs/README.md`, `docs/diario/README.md`, `docs/decisoes.md`, `docs/banco.md`): ficaram as linhas dos dois lados;
 - `docs/backlog.md` e `docs/tickets/README.md`: tiradas as linhas repetidas de T22 e T39, ficando o status mais novo;
 - `site/src/lib/historico.ts`: ficaram as duas importações (T43 e T35);
 - `site/src/components/Importador.tsx`: ficou o resultado com as premissas (T35) mais a contagem do funil (T22);
-- `docs/lancamento.md`: ficou a versão do T39.
+- `docs/lancamento.md`: ficou a versão do T39;
+- T30 no backlog e no índice: ficou o status do PR #42.
 
 Acréscimo pedido no T22: o botão do relatório (PDF e planilha, T27) agora soma a etapa `relatorio` do funil.
 
@@ -123,19 +124,9 @@ Objetivo: levar empresário para a **calculadora grátis** e para a lista de esp
 
 Ferramentas grátis: **CapCut** (editar vídeo), **Canva** (capas e prints), **Meta Business Suite** (agendar Instagram e Facebook), agendamento nativo do LinkedIn e do YouTube.
 
-### Primeira semana (1 post por dia, reaproveitando o mesmo material)
+### Roteiros prontos
 
-| Dia | Tema | Gancho (primeiros 3 segundos) | Chamada |
-|---|---|---|---|
-| 1 | O que muda em 2027 | "Em 2027 começa a CBS. Você sabe quanto a sua empresa vai pagar?" | "Faça a conta grátis, sem cadastro: link na bio" |
-| 2 | Cálculo ao vivo para um restaurante | "Fiz a conta da CBS de um restaurante em 20 segundos" (gravar a tela) | idem |
-| 3 | Transparência | "De onde vem esse número? A calculadora mostra a lei e o artigo de cada redução" | idem |
-| 4 | Simples Nacional | "Sou do Simples: a reforma me afeta?" (resumo do artigo do site) | link do artigo |
-| 5 | Cálculo ao vivo para outro setor (pergunte nos comentários qual) | "Você pediu, eu calculei: [setor]" | idem |
-| 6 | Calendário 2026–2033 | "A reforma não acontece de uma vez: o que muda em cada ano" | link do artigo da linha do tempo |
-| 7 | Bastidores | "Fiz um site que usa a calculadora que o governo publicou como código aberto" (história do projeto) | "Entre na lista para quando abrir a importação de notas" |
-
-Depois da primeira semana: repetir o formato que mais trouxe visitas (ver **Analytics → Referrers** na Vercel e o funil `select * from funil_semanal;`) e responder dúvidas dos comentários com vídeos novos.
+O plano completo de 2 semanas (01/12 a 14/12/2026), com 14 roteiros de vídeo, 8 posts e 12 pautas de artigo, está em [`divulgacao-organica.md`](divulgacao-organica.md) (T30, PR #42, incluído neste PR). Rotina sugerida lá: 1 hora por dia (1 vídeo, 1 post com número real, responder comentários). Use links com `?utm_source=instagram` (ou o canal) para o funil separar as origens; a medição de visitas tira esses parâmetros antes de enviar, então a origem aparece em **Referrers**, não na URL.
 
 ### Como saber se está funcionando
 
@@ -147,7 +138,7 @@ Depois da primeira semana: repetir o formato que mais trouxe visitas (ver **Anal
 
 | Item | Onde | Custo |
 |---|---|---|
-| Os 7 PRs juntos, com conflitos resolvidos | seção 5 | — |
+| Os 8 PRs juntos, com conflitos resolvidos | seção 5 | — |
 | Medição de visitas sem cookie (Vercel Web Analytics), tirando tudo depois do `?` e do `#` do endereço antes de enviar (o link de login traz um código no endereço) | `site/src/components/MedicaoVisitas.tsx`, `site/src/app/layout.tsx` | grátis |
 | Tag de verificação do Google e do Bing por variável | `site/src/app/layout.tsx`, `site/.env.example` | grátis |
 | Medição de visitas na política de privacidade e no registro LGPD; `VERSAO_TERMOS` sobe para `2026-11-30` | `site/src/lib/privacidade.ts`, `docs/lgpd.md`, `site/src/lib/contas.ts` | — |
