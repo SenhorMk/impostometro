@@ -7,7 +7,7 @@
 | Prioridade | P1 gratuito |
 | Pontos | 2 |
 | Depende de | T04 (nome), T33 (identidade visual), T13 (modelos de e-mail) |
-| GitHub | PR deste ticket (ver diário) |
+| GitHub | [PR #49](https://github.com/SenhorMk/impostometro/pull/49) |
 
 ## História
 
