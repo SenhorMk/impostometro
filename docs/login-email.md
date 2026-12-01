@@ -89,9 +89,20 @@ Desde o T46 (01/12/2026) cada modelo começa com o logo "Calcula Reforma by mkau
 <p style="color:#57554f;font-size:12px">Calcula Reforma by mkautobots · site independente, não é do governo.</p>
 ```
 
+**Change Email Address** · assunto: `Confirme a troca de e-mail no Calcula Reforma` (T45, área da conta)
+
+```html
+<p><img src="{{ .SiteURL }}/marca/calcula-reforma-mkautobots-email.png" width="240" alt="Calcula Reforma by mkautobots" style="display:block;border:0;height:auto"></p>
+<h2>Troca de e-mail</h2>
+<p>Pediram para trocar o e-mail da sua conta de {{ .Email }} para {{ .NewEmail }}.</p>
+<p><a href="{{ .SiteURL }}/conta/seguranca?token_hash={{ .TokenHash }}&type=email_change">Confirmar a troca</a></p>
+<p>Com "Secure email change" ligado, chega um e-mail destes no endereço atual e outro no novo: a troca só vale depois dos dois. O link vale por 1 hora. Se não foi você, não clique e troque a sua senha.</p>
+<p style="color:#57554f;font-size:12px">Calcula Reforma by mkautobots · site independente, não é do governo.</p>
+```
+
 ### 3. Endereços de retorno (URL Configuration → Redirect URLs)
 
-Acrescentar `https://calculareforma.mkautobots.site/conta/senha` (os de `/conta` já estão).
+Acrescentar `https://calculareforma.mkautobots.site/conta/senha` e `https://calculareforma.mkautobots.site/conta/seguranca` (os de `/conta` já estão).
 
 ### Conferir
 

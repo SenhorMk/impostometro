@@ -1,6 +1,6 @@
-import { cancelarAssinatura, criarAssinatura, criarCliente, ErroAsaas, linkAsaasSeguro, linkDaPrimeiraCobranca } from "@/lib/asaas";
+import { cancelarAssinatura, criarAssinatura, criarCliente, ErroAsaas, linkAsaasSeguro, linkDaPrimeiraCobranca, listarCobrancasDoCliente } from "@/lib/asaas";
 import { assinaturaDe, assinaturaObrigatoria, cobrancaDisponivel } from "@/lib/acesso";
-import { hojeBrasil, precoCentavos, temAcesso } from "@/lib/assinatura";
+import { cobrancasParaTela, hojeBrasil, precoCentavos, temAcesso } from "@/lib/assinatura";
 import { documentoPagador } from "@/lib/contas";
 import { CorpoInvalido, dentroDoLimite, ipDoPedido, lerJson, muitosPedidos } from "@/lib/limite";
 import { admin, usuarioDoPedido } from "@/lib/supabase-servidor";
@@ -10,6 +10,10 @@ import { SITE } from "@/lib/config";
  * POST /api/assinatura  { documento, nome }  →  { link }   (T14)
  * Cria (ou reaproveita) o cliente no Asaas, cria a assinatura mensal e devolve o link da
  * página de pagamento do Asaas, onde a pessoa escolhe Pix, cartão ou boleto.
+ *
+ * GET /api/assinatura  →  { cobrancas: Cobranca[] }   (área da conta, 01/12/2026)
+ * As cobranças da pessoa, lidas no Asaas na hora (nada é guardado no site): vencimento, valor,
+ * situação e o link da fatura ou do comprovante. Funciona em qualquer modo, para quem já assinou.
  *
  * DELETE /api/assinatura  →  { ok }
  * Cancela sozinho, sem falar com ninguém. O acesso vale até o fim do mês já pago.
@@ -114,6 +118,21 @@ export async function POST(request: Request) {
     }
     if (!link) return Response.json({ erro: "A assinatura foi criada, mas o link de pagamento não veio. Confira o seu e-mail." }, { status: 502 });
     return Response.json({ link });
+  } catch (e) {
+    return falha(e);
+  }
+}
+
+export async function GET(request: Request) {
+  if (!cobrancaDisponivel()) return Response.json({ cobrancas: [] });
+  const usuario = await usuarioDoPedido(request);
+  if (!usuario) return Response.json({ erro: "Entre na sua conta." }, { status: 401 });
+  if (!dentroDoLimite(`assinatura:ver:${usuario.id}`, 20)) return muitosPedidos();
+  try {
+    const atual = await assinaturaDe(usuario.id);
+    if (!atual?.asaas_cliente_id) return Response.json({ cobrancas: [] });
+    const lista = await listarCobrancasDoCliente(atual.asaas_cliente_id);
+    return Response.json({ cobrancas: cobrancasParaTela(lista, linkAsaasSeguro) }, { headers: { "Cache-Control": "no-store" } });
   } catch (e) {
     return falha(e);
   }

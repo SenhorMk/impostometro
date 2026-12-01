@@ -125,7 +125,7 @@ export function decidirImportacao(
       limiteNotas: 0,
       status: 402,
       mensagem: "Importar notas é para assinantes. A simulação de uma venda continua grátis.",
-      proximoPasso: { texto: "Assinar na minha conta", href: "/conta" },
+      proximoPasso: { texto: "Assinar na minha conta", href: "/conta/assinatura" },
     };
   return liberado();
 }

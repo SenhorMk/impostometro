@@ -23,9 +23,9 @@ export function Logotipo({ tamanho = "normal" }: { tamanho?: "normal" | "grande"
   const grande = tamanho === "grande";
   return (
     <span className="flex items-center gap-2.5">
-      <SeloMk className={grande ? "h-11 w-11" : "h-9 w-9"} />
+      <SeloMk className={grande ? "h-11 w-11" : "h-8 w-8 sm:h-9 sm:w-9"} />
       <span className="flex flex-col leading-none">
-        <span className={`whitespace-nowrap font-serif font-semibold tracking-tight ${grande ? "text-2xl" : "text-xl"}`}>
+        <span className={`whitespace-nowrap font-serif font-semibold tracking-tight ${grande ? "text-2xl" : "text-lg sm:text-xl"}`}>
           Calcula Reforma
         </span>
         <span className="mt-1 whitespace-nowrap font-mono text-[10px] uppercase tracking-[0.18em] text-suave">

@@ -45,11 +45,11 @@ export function AssinaturaConta({ usuarioId, acesso }: { usuarioId: string; aces
     };
   }, [usuarioId]);
 
-  if (linha === undefined || !acesso) return <p className="rounded-2xl border border-borda bg-white p-5 text-sm text-suave">Carregando a assinatura…</p>;
+  if (linha === undefined || !acesso) return <p className="border border-borda bg-white p-5 sm:p-6 text-sm text-suave">Carregando a assinatura…</p>;
 
   if (!linha && !acesso.vendeAssinatura) {
     return (
-      <section className="rounded-2xl border border-borda bg-white p-5">
+      <section className="border border-borda bg-white p-5 sm:p-6">
         <h2 className="text-lg font-semibold">Assinatura</h2>
         <p className="mt-1 text-sm text-suave">
           {acesso.situacao === "previa"
@@ -95,7 +95,7 @@ export function AssinaturaConta({ usuarioId, acesso }: { usuarioId: string; aces
   const podeAssinar = acesso.vendeAssinatura && (!linha || linha.status === "cancelada" || linha.status === "suspensa" || (!temAcessoAgora && linha.status !== "pendente"));
 
   return (
-    <section className="rounded-2xl border border-borda bg-white p-5">
+    <section className="border border-borda bg-white p-5 sm:p-6">
       <h2 className="text-lg font-semibold">Assinatura</h2>
 
       {linha && temAcessoAgora && linha.status !== "cancelada" && (
@@ -104,8 +104,8 @@ export function AssinaturaConta({ usuarioId, acesso }: { usuarioId: string; aces
             <strong className="text-marca-700">Assinante</strong> · {preco} · acesso até {dataBR(linha.valido_ate!)}
           </p>
           {linha.status === "atrasada" && (
-            <p className="mt-2 rounded-xl bg-amber-50 p-3 text-sm text-amber-900">
-              A última cobrança está atrasada. Pague pelo e-mail do Asaas para não perder o acesso depois de {dataBR(linha.valido_ate!)}.
+            <p className="mt-2 bg-amber-50 p-3 text-sm text-amber-900">
+              A última cobrança está atrasada. Pague pelo link na lista de cobranças abaixo para não perder o acesso depois de {dataBR(linha.valido_ate!)}.
             </p>
           )}
           {!podeCancelar ? null : !confirmarCancelar ? (
@@ -113,7 +113,7 @@ export function AssinaturaConta({ usuarioId, acesso }: { usuarioId: string; aces
               Cancelar assinatura
             </button>
           ) : (
-            <div className="mt-4 rounded-xl bg-fundo p-3 text-sm">
+            <div className="mt-4 bg-fundo p-3 text-sm">
               <p>Cancelar agora? Não haverá novas cobranças e o acesso continua até {dataBR(linha.valido_ate!)}.</p>
               <div className="mt-3 flex flex-wrap gap-2">
                 <button type="button" className="botao-secundario px-4 py-2 text-sm" disabled={ocupado} onClick={cancelar}>
@@ -149,7 +149,7 @@ export function AssinaturaConta({ usuarioId, acesso }: { usuarioId: string; aces
       )}
 
       {linha?.status === "suspensa" && (
-        <p className="mt-2 rounded-xl bg-red-50 p-3 text-sm text-red-800">O pagamento foi estornado ou contestado, e a assinatura foi suspensa.</p>
+        <p className="mt-2 bg-red-50 p-3 text-sm text-red-800">O pagamento foi estornado ou contestado, e a assinatura foi suspensa.</p>
       )}
 
       {!acesso.vendeAssinatura && linha && !temAcessoAgora && linha.status !== "pendente" && linha.status !== "suspensa" && (
@@ -182,7 +182,7 @@ export function AssinaturaConta({ usuarioId, acesso }: { usuarioId: string; aces
           <p className="text-xs text-suave">O Asaas pede CPF ou CNPJ para emitir a cobrança.</p>
         </form>
       )}
-      {erro && <p role="alert" className="mt-3 rounded-xl bg-red-50 p-3 text-sm text-red-800">{erro}</p>}
+      {erro && <p role="alert" className="mt-3 bg-red-50 p-3 text-sm text-red-800">{erro}</p>}
     </section>
   );
 }

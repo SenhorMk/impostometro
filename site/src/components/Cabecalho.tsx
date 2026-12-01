@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Logotipo } from "@/components/marca/Marca";
 import { SITE } from "@/lib/config";
+import { LinkConta } from "./LinkConta";
 
 export function Cabecalho() {
   return (
@@ -17,12 +18,10 @@ export function Cabecalho() {
           <Link href="/#perguntas" className="text-suave hover:text-tinta">Dúvidas</Link>
         </nav>
         <div className="flex items-center gap-2">
-          <Link href="/artigos" className="px-2 py-2 text-sm font-medium text-suave hover:text-tinta max-[379px]:hidden md:hidden">
+          <Link href="/artigos" className="hidden px-2 py-2 text-sm font-medium text-suave hover:text-tinta sm:block md:hidden">
             Guias
           </Link>
-          <Link href="/entrar" className="hidden px-3 py-2 text-sm font-medium text-suave hover:text-tinta sm:block">
-            Entrar
-          </Link>
+          <LinkConta />
           <Link href="/#calculadora" className="botao-primario whitespace-nowrap px-3.5 py-2 text-sm">
             Calcular<span className="hidden sm:inline">&nbsp;grátis</span>
           </Link>
