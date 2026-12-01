@@ -15,6 +15,15 @@ Depois de entrar, o site **mantém o login no aparelho** (sessão renovada sozin
 
 Na conta, "Criar ou trocar a senha" serve para quem entrou por link ou Google e quer passar a usar senha.
 
+## Conta criada pelo link não tem senha (01/12/2026)
+
+Quem cria a conta pelo link do e-mail (ou pelo Google) não tem senha. Se tentar entrar com uma, recebe erro. O site explica isso em quatro lugares, sem revelar se o e-mail tem conta:
+
+- a mensagem de erro de e-mail e senha (`ERRO_SENHA` em `link-acesso.ts`), com botões "Entrar pelo link" e "Criar uma senha";
+- uma nota curta embaixo do campo de senha e o texto de "Esqueci minha senha (ou ainda não tenho uma)";
+- uma pergunta nas dúvidas da página inicial;
+- na conta, "Você ainda não tem senha" em Acesso e segurança e um passo em "O que falta". Isso usa a função `minha_conta_tem_senha()` (SQL `20261201230000`), que só responde sim ou não sobre a própria conta. Sem o SQL, aparece o texto genérico.
+
 ## O problema de 01/12/2026 e a correção
 
 O primeiro teste real: o link foi **pedido no iPhone** e **aberto no computador**. O login usa PKCE: o navegador que pede o link guarda uma chave secreta, e só ele consegue trocar o link pela sessão. No outro navegador, o site voltava "sem login", sem explicar. Os registros do Supabase mostram o pedido (`/otp`, Safari do iPhone), a confirmação (`/verify`, Opera no Windows) e nenhuma troca de sessão depois.

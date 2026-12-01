@@ -22,7 +22,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { VERSAO_TERMOS } from "@/lib/contas";
-import { limparCodigo, mensagemErroLogin, problemaDaSenha, SENHA_MINIMA } from "@/lib/link-acesso";
+import { ERRO_SENHA, limparCodigo, mensagemErroLogin, problemaDaSenha, SENHA_MINIMA } from "@/lib/link-acesso";
 import { useSessao } from "@/lib/sessao";
 import { supabase } from "@/lib/supabase-navegador";
 import { useCaptcha } from "./Captcha";
@@ -235,7 +235,8 @@ export function Entrar() {
         {modo === "entrar" && "Entre com o e-mail e a senha que você cadastrou."}
         {modo === "criar" && "Leva 30 segundos: e-mail, senha e uma confirmação no seu e-mail (só na primeira vez)."}
         {modo === "link" && "Receba no e-mail um link e um código de 6 números. Se for a primeira vez, a conta é criada na hora."}
-        {modo === "esqueci" && "Digite o e-mail da conta. Mandamos um link e um código para você criar uma senha nova."}
+        {modo === "esqueci" &&
+          "Digite o e-mail da conta. Mandamos um link e um código para você criar uma senha nova. Serve também para quem criou a conta pelo link do e-mail ou pelo Google e ainda não tem senha."}
       </p>
 
       <form
@@ -294,6 +295,12 @@ export function Entrar() {
             <label className="mt-2 flex items-center gap-2 text-xs text-suave">
               <input type="checkbox" checked={verSenha} onChange={(e) => setVerSenha(e.target.checked)} /> Mostrar senha
             </label>
+            {modo === "entrar" && (
+              <p className="mt-2 text-xs text-suave">
+                Criou a conta pelo link do e-mail ou pelo Google? Ela ainda não tem senha: entre pelo link ou crie uma em &quot;Esqueci minha
+                senha&quot;.
+              </p>
+            )}
           </>
         )}
 
@@ -329,11 +336,21 @@ export function Entrar() {
           {erro}
         </p>
       )}
+      {modo === "entrar" && erro === ERRO_SENHA && (
+        <div className="mt-2 flex flex-wrap gap-2">
+          <button type="button" className="botao-secundario px-3 py-2 text-sm" onClick={() => trocarModo("link")}>
+            Entrar pelo link
+          </button>
+          <button type="button" className="botao-secundario px-3 py-2 text-sm" onClick={() => trocarModo("esqueci")}>
+            Criar uma senha
+          </button>
+        </div>
+      )}
 
       <div className="mt-5 flex flex-col gap-2 text-sm">
         {modo === "entrar" && (
           <button type="button" className="text-left text-marca-700 underline" onClick={() => trocarModo("esqueci")}>
-            Esqueci minha senha
+            Esqueci minha senha (ou ainda não tenho uma)
           </button>
         )}
         {modo !== "link" && (

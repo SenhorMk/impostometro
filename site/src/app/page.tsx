@@ -39,6 +39,10 @@ const PERGUNTAS = [
     r: "Não. A simulação é grátis e não pede cadastro. A conta só é necessária para quem assina e quer importar as notas fiscais do mês.",
   },
   {
+    p: "Criei a conta pelo link do e-mail e a senha não funciona. E agora?",
+    r: "A conta criada pelo link do e-mail (ou pelo Google) ainda não tem senha. Entre de novo pelo link ou pelo código de 6 números que chega no e-mail. Se quiser passar a usar senha, toque em \"Esqueci minha senha\" na tela de entrar, ou crie uma em Minha conta, Acesso e segurança.",
+  },
+  {
     p: "Serve para empresas do Simples Nacional?",
     r: "Por enquanto a calculadora cobre o regime regular (lucro presumido e lucro real). O Simples Nacional vem logo depois, quando a Receita completar a versão oficial do cálculo para o Simples.",
   },

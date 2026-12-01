@@ -44,4 +44,5 @@ test("erro de login não revela se o e-mail existe", () => {
   assert.equal(b, c);
   assert.match(mensagemErroLogin({ status: 429 })!, /Muitas tentativas/);
   assert.equal(mensagemErroLogin(null), null);
+  assert.match(a!, /ainda não tem senha/);
 });

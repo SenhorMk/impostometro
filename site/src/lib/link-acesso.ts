@@ -68,6 +68,13 @@ export function problemaDaSenha(senha: string, email = ""): string | null {
 }
 
 /**
+ * Erro de e-mail e senha. Explica o caso mais comum de confusão (01/12/2026): conta criada pelo link
+ * do e-mail não tem senha. Vale para qualquer e-mail, com ou sem conta, então não revela nada.
+ */
+export const ERRO_SENHA =
+  "E-mail ou senha não conferem. Se você criou a conta pelo link do e-mail (ou pelo Google), ela ainda não tem senha: entre pelo link ou crie uma senha em \"Esqueci minha senha\".";
+
+/**
  * Mensagens de login que NÃO contam se o e-mail tem conta (segurança): erro de senha,
  * conta inexistente e e-mail não confirmado viram a mesma frase.
  */
@@ -76,5 +83,5 @@ export function mensagemErroLogin(erro: { status?: number; code?: string; messag
   if (erro.status === 429 || erro.code === "over_request_rate_limit" || erro.code === "over_email_send_rate_limit")
     return "Muitas tentativas seguidas. Espere alguns minutos e tente de novo.";
   if (erro.code === "weak_password") return "Essa senha é fraca. Use pelo menos 8 caracteres, com letras e números.";
-  return "E-mail ou senha não conferem (ou o e-mail ainda não foi confirmado). Confira e tente de novo, ou entre por um link no e-mail.";
+  return ERRO_SENHA;
 }

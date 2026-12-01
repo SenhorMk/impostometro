@@ -14,6 +14,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { mensagemErroLogin } from "@/lib/link-acesso";
 import { supabase } from "@/lib/supabase-navegador";
+import { useTemSenha } from "@/lib/tem-senha";
 import { AtividadeConta } from "./AtividadeConta";
 import { Bloco, TituloSecao, useConta } from "./PainelConta";
 
@@ -31,6 +32,7 @@ export const emailValido = (e: string) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e
 export function Seguranca() {
   const { usuario } = useConta();
   const identidades = usuario.identities ?? [];
+  const temSenha = useTemSenha(usuario.id);
 
   return (
     <div className="space-y-6">
@@ -41,12 +43,19 @@ export function Seguranca() {
       <TrocarEmail />
 
       <Bloco titulo="Senha">
-        <p className="mt-1 text-sm text-suave">
-          Entrou por link ou pelo Google? Crie uma senha para entrar mais rápido. Também serve para trocar a atual. Ela vai direto
-          para o sistema de login (Supabase), que guarda só uma versão embaralhada: nem nós conseguimos ler.
+        {temSenha === false && (
+          <p className="mt-2 bg-amber-50 p-3 text-sm text-amber-900">
+            <strong>Você ainda não tem senha.</strong> A sua conta foi criada pelo link do e-mail ou pelo Google, então por enquanto
+            você entra só por eles. Crie uma senha para poder entrar também com e-mail e senha.
+          </p>
+        )}
+        {temSenha === true && <p className="mt-1 text-sm font-medium">Você já tem senha.</p>}
+        <p className="mt-2 text-sm text-suave">
+          {temSenha === null && "Entrou por link ou pelo Google? A conta ainda não tem senha: crie uma para entrar mais rápido. "}
+          A senha vai direto para o sistema de login (Supabase), que guarda só uma versão embaralhada: nem nós conseguimos ler.
         </p>
-        <Link href="/conta/senha" className="botao-secundario mt-4">
-          Criar ou trocar a senha
+        <Link href="/conta/senha" className={`${temSenha === false ? "botao-primario" : "botao-secundario"} mt-4`}>
+          {temSenha === false ? "Criar minha senha" : temSenha === true ? "Trocar a senha" : "Criar ou trocar a senha"}
         </Link>
       </Bloco>
 
