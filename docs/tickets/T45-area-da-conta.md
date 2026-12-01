@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| Status | 🟡 Código em PR; modelo de e-mail "Change Email Address" no Supabase pendente; teste com conta real pendente |
+| Status | 🟡 Na main (PR #48, 01/12); modelo de e-mail e Redirect URL feitos no Supabase (01/12); teste da troca com conta real pendente |
 | Marco | B |
 | Prioridade | P1 (UI/UX da conta, pedido do Mateus em 01/12/2026) |
 | Pontos | 5 |
@@ -26,7 +26,8 @@ Como assinante, quero uma área da conta organizada, com menu, onde eu ache sozi
 - [x] Cabeçalho mostra "Minha conta" (ou "Conta" no celular) quando a pessoa está logada.
 - [x] LGPD: inventário (`privacidade.ts`), `docs/lgpd.md` e `VERSAO_TERMOS` (2026-12-02) atualizados.
 - [x] Lint, testes (141), tipos e build; prints de celular (390 px) e computador (1366 px) sem rolagem lateral.
-- [ ] Modelo "Change Email Address" colado no Supabase (texto em `docs/login-email.md`) e troca de e-mail testada com conta real.
+- [x] Modelo "Change Email Address" e Redirect URL `/conta/seguranca` configurados no Supabase (Mateus, 01/12).
+- [ ] Troca de e-mail testada com conta real.
 - [ ] Cobranças conferidas no sandbox do Asaas.
 
 ## Fora do escopo
