@@ -53,7 +53,7 @@ A divulgação gratuita e a abertura da assinatura têm critérios separados no 
 | [T42](T42-retencao-e-contas-inativas.md) | Retenção: apagar contas inativas automaticamente | LGPD | B | P1 | 1 | 🟡 SQL em PR; prazo a confirmar |
 | [T39](T39-criterios-de-lancamento-gratuito-e-pago.md) | Registrar os critérios e evidências dos dois lançamentos | Lançamento confiável | A | P0 por marco | 3 | 🟡 Lista feita; lançamentos pendentes |
 | [T44](T44-lancamento-custo-zero.md) | Lançar o MVP com custo zero | Lançamento confiável | A | P0 gratuito | 3 | 🟡 Plano e código em PR; passos de painel pendentes |
-| [T45](T45-area-da-conta.md) | Área da conta completa | Assinatura | B | P1 | 5 | 🟡 Código em PR; modelo de e-mail pendente |
+| [T45](T45-area-da-conta.md) | Área da conta completa | Assinatura | B | P1 | 5 | 🟡 Na main; teste da troca de e-mail pendente |
 
 ## Marcos de implementação
 
