@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { aplicarEvento, hojeBrasil, precoCentavos, somarMes, temAcesso } from "./assinatura.ts";
+import { aplicarEvento, cobrancasParaTela, hojeBrasil, precoCentavos, somarMes, temAcesso } from "./assinatura.ts";
 
 test("somarMes não pula o fim do mês", () => {
   assert.equal(somarMes("2027-01-31"), "2027-02-28");
@@ -45,4 +45,33 @@ test("preço: R$ 29 por padrão; variável só aceita a partir de R$ 1", () => {
   assert.equal(precoCentavos({ ASSINATURA_PRECO_CENTAVOS: "100" }), 100);
   assert.equal(precoCentavos({ ASSINATURA_PRECO_CENTAVOS: "5" }), 2900);
   assert.equal(hojeBrasil(new Date("2027-01-01T02:00:00Z")), "2026-12-31");
+});
+
+test("cobranças para a conta: em português, mais recente primeiro, link só se for seguro", () => {
+  const seguro = (l: unknown) => (typeof l === "string" && l.startsWith("https://www.asaas.com/") ? l : null);
+  const lista = cobrancasParaTela(
+    [
+      { dueDate: "2027-01-10", value: 29, status: "RECEIVED", billingType: "PIX", clientPaymentDate: "2027-01-09", invoiceUrl: "https://www.asaas.com/i/1", transactionReceiptUrl: "https://www.asaas.com/comprovantes/1" },
+      { dueDate: "2027-02-10", value: 29.9, status: "OVERDUE", invoiceUrl: "https://www.asaas.com/i/2" },
+      { dueDate: "2027-03-10", value: 29, status: "PENDING", invoiceUrl: "https://golpe.example/i/3" },
+      { dueDate: "2027-04-10", value: 29, status: "REFUNDED", invoiceUrl: "https://www.asaas.com/i/4" },
+      { dueDate: "data ruim", value: 29, status: "PENDING" },
+      { dueDate: "2027-05-10", value: 29, status: "ALGO_NOVO" },
+    ],
+    seguro,
+  );
+  assert.deepEqual(
+    lista.map((c) => [c.vencimento, c.situacao, c.rotulo, c.valorCentavos, c.link]),
+    [
+      ["2027-05-10", "outra", "Outra situação", 2900, null],
+      ["2027-04-10", "estornada", "Estornada", 2900, null],
+      ["2027-03-10", "aberta", "Aguardando pagamento", 2900, null],
+      ["2027-02-10", "vencida", "Vencida", 2990, "https://www.asaas.com/i/2"],
+      ["2027-01-10", "paga", "Paga", 2900, "https://www.asaas.com/comprovantes/1"],
+    ],
+  );
+  assert.equal(lista[4].pagaEm, "2027-01-09");
+  assert.equal(lista[4].forma, "Pix");
+  assert.equal(lista[3].pagaEm, null);
+  assert.equal(cobrancasParaTela(lista.map(() => ({ dueDate: "2027-01-01", status: "PENDING" })), seguro, 2).length, 2);
 });

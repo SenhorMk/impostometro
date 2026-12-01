@@ -40,7 +40,7 @@ export default function Privacidade() {
       <main className="mx-auto w-full max-w-3xl px-4 py-14 text-sm leading-relaxed text-suave [&_h2]:mt-10 [&_h2]:text-lg [&_h2]:font-semibold [&_h2]:text-tinta [&_h3]:mt-6 [&_h3]:font-semibold [&_h3]:text-tinta">
         <h1 className="text-3xl font-bold text-tinta">Política de privacidade</h1>
         <p className="mt-2">
-          Versão {VERSAO_TERMOS} (28 de novembro de 2026). Segue a Lei Geral de Proteção de Dados (Lei 13.709/2018, a LGPD).
+          Versão {VERSAO_TERMOS} (2 de dezembro de 2026). Segue a Lei Geral de Proteção de Dados (Lei 13.709/2018, a LGPD).
         </p>
 
         <div className="mt-6 rounded-2xl border border-borda bg-white p-5 text-tinta">
@@ -121,7 +121,7 @@ export default function Privacidade() {
 
         <h2>Como protegemos</h2>
         <ul className="mt-2 list-disc space-y-1.5 pl-5">
-          <li>Conexão sempre criptografada (HTTPS) e login sem senha (link por e-mail ou Google).</li>
+          <li>Conexão sempre criptografada (HTTPS). A senha, se você criar uma, fica só no serviço de login, guardada embaralhada (ninguém consegue ler); também dá para entrar sem senha, por link ou código no e-mail.</li>
           <li>Regras no banco de dados que deixam cada conta ver e mudar só as próprias informações.</li>
           <li>Chaves de acesso guardadas só no servidor, nunca no navegador nem no código.</li>
           <li>Leitura das notas no seu computador, descartando nome, CPF/CNPJ e endereço do cliente final.</li>

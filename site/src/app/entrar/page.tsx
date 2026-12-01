@@ -6,7 +6,7 @@ import { Rodape } from "@/components/Rodape";
 export const metadata: Metadata = { title: "Entrar", robots: { index: false } };
 
 /**
- * Entrar ou criar conta (T13): Google ou link por e-mail, pelo login do Supabase.
+ * Entrar ou criar conta (T13): e-mail e senha, link ou código por e-mail, ou Google, pelo login do Supabase.
  * Sem SUPABASE_URL e SUPABASE_PUBLISHABLE_KEY configuradas, a página só explica que as contas abrem em janeiro.
  */
 export default function PaginaEntrar() {

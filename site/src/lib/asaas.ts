@@ -8,6 +8,7 @@
  *  - ASAAS_URL: opcional, para trocar o endereço da API.
  */
 import { ambienteAsaas, chaveAsaas } from "./asaas-config.ts";
+import type { CobrancaAsaas } from "./assinatura.ts";
 
 const ENDERECOS = { sandbox: "https://api-sandbox.asaas.com/v3", producao: "https://api.asaas.com/v3" };
 
@@ -91,6 +92,15 @@ export function buscarCobranca(cobrancaId: string) {
     "GET",
     `/payments/${encodeURIComponent(cobrancaId)}`,
   );
+}
+
+/**
+ * Cobranças de um cliente no Asaas (de todas as assinaturas dele), para a página da conta.
+ * Por cliente, e não por assinatura, porque uma assinatura cancelada some da API junto com as pendentes.
+ */
+export async function listarCobrancasDoCliente(clienteId: string, limite = 24): Promise<CobrancaAsaas[]> {
+  const r = await chamar<{ data?: CobrancaAsaas[] }>("GET", `/payments?customer=${encodeURIComponent(clienteId)}&limit=${limite}`);
+  return Array.isArray(r.data) ? r.data : [];
 }
 
 /** Status de cobrança que significam "dinheiro confirmado" no Asaas. */

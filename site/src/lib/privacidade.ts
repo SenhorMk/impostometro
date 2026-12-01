@@ -101,8 +101,8 @@ export const TRATAMENTOS: Tratamento[] = [
   {
     id: "conta",
     nome: "Conta",
-    dados: "E-mail, data de criação e do último acesso, forma de entrar (link por e-mail ou Google).",
-    finalidade: "Entrar sem senha e mostrar o que é seu.",
+    dados: "E-mail (e o e-mail novo, enquanto uma troca espera confirmação), senha (se você criar uma; guardada só embaralhada, ninguém consegue ler), data de criação e do último acesso, forma de entrar (senha, link por e-mail ou Google).",
+    finalidade: "Entrar na conta, mostrar o que é seu e confirmar trocas de e-mail pelos dois endereços.",
     base: "contrato",
     retencao: `Até você apagar a conta. Contas sem nenhum acesso há ${MESES_INATIVIDADE} meses e sem assinatura ativa são apagadas sozinhas.`,
     onde: "Supabase, em São Paulo. O e-mail com o link de acesso passa pelo provedor de e-mail configurado no Supabase.",
@@ -147,7 +147,7 @@ export const TRATAMENTOS: Tratamento[] = [
     finalidade: "Cobrar a assinatura e liberar o acesso de assinante.",
     base: "contrato",
     retencao:
-      "No site, até apagar a conta. No Asaas, pelo prazo que a lei exige para registros de pagamento e fiscais (em geral 5 anos), mesmo depois de cancelar.",
+      "No site, até apagar a conta. A lista de cobranças que aparece na conta é lida do Asaas na hora e não fica guardada no site. No Asaas, pelo prazo que a lei exige para registros de pagamento e fiscais (em geral 5 anos), mesmo depois de cancelar.",
     onde: "Supabase (São Paulo) e Asaas (instituição de pagamento brasileira).",
     conta: true,
   },
@@ -165,10 +165,10 @@ export const TRATAMENTOS: Tratamento[] = [
 
 /** Direitos do titular (art. 18) e como exercer cada um no site. */
 export const DIREITOS: { direito: string; como: string }[] = [
-  { direito: "Saber se tratamos dados seus e acessá-los", como: "Minha conta → Baixar meus dados, ou pelo e-mail de contato." },
-  { direito: "Corrigir dados incompletos ou errados", como: "Minha conta → Dados da empresa. Para trocar o e-mail, escreva para o contato." },
-  { direito: "Levar seus dados para outro serviço (portabilidade)", como: "Minha conta → Baixar meus dados (arquivo JSON, formato aberto)." },
-  { direito: "Apagar seus dados", como: "Apague um cálculo no histórico ou a conta inteira em Minha conta. Os dados somem na hora." },
+  { direito: "Saber se tratamos dados seus e acessá-los", como: "Minha conta → Privacidade e dados → Baixar meus dados, ou pelo e-mail de contato." },
+  { direito: "Corrigir dados incompletos ou errados", como: "Minha conta → Empresa. O e-mail se troca em Minha conta → Acesso e segurança." },
+  { direito: "Levar seus dados para outro serviço (portabilidade)", como: "Minha conta → Privacidade e dados → Baixar meus dados (arquivo JSON, formato aberto)." },
+  { direito: "Apagar seus dados", como: "Apague um cálculo no histórico, limpe o navegador ou apague a conta inteira em Minha conta → Privacidade e dados. Os dados somem na hora." },
   { direito: "Saber com quem compartilhamos", como: "Nesta página, na coluna “Onde fica”." },
   { direito: "Se opor a um tratamento ou pedir revisão", como: "Escreva para o e-mail de contato explicando o pedido." },
   { direito: "Reclamar à ANPD", como: "Autoridade Nacional de Proteção de Dados, em gov.br/anpd." },
@@ -176,6 +176,16 @@ export const DIREITOS: { direito: string; como: string }[] = [
 
 /** Prazo que nos damos para responder pedidos sobre dados (art. 19, II: até 15 dias). */
 export const PRAZO_RESPOSTA_DIAS = 15;
+
+/**
+ * O que o site guarda só no navegador (localStorage), sem ir para o banco. A conta lista e
+ * limpa estas chaves (Privacidade e dados) e o "Baixar meus dados" inclui o conteúdo delas.
+ * Chave nova no navegador? Acrescente aqui.
+ */
+export const CHAVES_NAVEGADOR: { chave: string; descricao: string }[] = [
+  { chave: "calc:local", descricao: "Estado e cidade da última simulação" },
+  { chave: "termos-aceitos", descricao: "Aceite dos termos feito antes de confirmar o e-mail" },
+];
 
 // ----------------------------------------------------------------------------------------
 // "Baixar meus dados" (T41)
