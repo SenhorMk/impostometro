@@ -10,6 +10,7 @@ import { temAcesso, type Assinatura } from "@/lib/assinatura";
 import { REGIMES, type Empresa } from "@/lib/contas";
 import { dataBR } from "@/lib/formato";
 import { supabase } from "@/lib/supabase-navegador";
+import { useTemSenha } from "@/lib/tem-senha";
 import { TituloSecao, useConta } from "./PainelConta";
 
 const quando = new Intl.DateTimeFormat("pt-BR", { dateStyle: "short", timeZone: "America/Sao_Paulo" });
@@ -23,6 +24,7 @@ type Resumo = {
 
 export function VisaoGeral() {
   const { usuario, acesso } = useConta();
+  const temSenha = useTemSenha(usuario.id);
   const [resumo, setResumo] = useState<Resumo | null | "erro">(null);
 
   useEffect(() => {
@@ -86,6 +88,7 @@ export function VisaoGeral() {
   const passos: Passo[] = r
     ? ([
         !r.empresa && { texto: "Informe a cidade e o regime da empresa", href: "/conta/empresa", acao: "Preencher" },
+        temSenha === false && { texto: "Crie uma senha: a conta foi criada pelo link do e-mail ou pelo Google e ainda não tem uma", href: "/conta/seguranca", acao: "Criar senha" },
         r.calculos === 0 && { texto: "Faça o primeiro cálculo: ele fica guardado no histórico", href: "/#calculadora", acao: "Calcular" },
         acesso?.vendeAssinatura && !assinante && r.assinatura?.status !== "pendente" && {
           texto: "Assine para importar o XML de todas as notas do mês",
