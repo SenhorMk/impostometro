@@ -13,6 +13,7 @@ import { VERSAO_TERMOS } from "@/lib/contas";
 import { juntarDados } from "@/lib/lgpd-navegador";
 import { montarExportacao, nomeArquivoExportacao } from "@/lib/privacidade";
 import { supabase } from "@/lib/supabase-navegador";
+import { Bloco } from "./PainelConta";
 
 export function MeusDados({ usuario }: { usuario: User }) {
   const [estado, setEstado] = useState<"pronto" | "juntando" | "baixado" | "erro">("pronto");
@@ -40,8 +41,8 @@ export function MeusDados({ usuario }: { usuario: User }) {
   }
 
   return (
-    <section className="rounded-2xl border border-borda bg-white p-5 text-sm">
-      <h2 className="text-lg font-semibold">Seus dados</h2>
+    <Bloco titulo="Baixar meus dados">
+      <div className="text-sm">
       <p className="mt-1 text-suave">
         Baixe uma cópia de tudo o que a sua conta guarda (e-mail, aceites, empresa, assinatura e histórico) num arquivo aberto (JSON),
         para conferir ou levar para outro serviço. O que cada dado é, por que guardamos e por quanto tempo está na{" "}
@@ -55,7 +56,7 @@ export function MeusDados({ usuario }: { usuario: User }) {
       </button>
       {estado === "baixado" && <p className="mt-3 text-marca-700">Pronto. O arquivo foi para a pasta de downloads do seu navegador.</p>}
       {estado === "erro" && (
-        <p className="mt-3 rounded-xl bg-red-50 p-3 text-red-800">
+        <p className="mt-3 bg-red-50 p-3 text-red-800">
           Não conseguimos juntar os dados agora. Tente de novo ou peça pelo{" "}
           <Link href="/contato" className="underline">
             contato
@@ -64,13 +65,21 @@ export function MeusDados({ usuario }: { usuario: User }) {
         </p>
       )}
       <p className="mt-4 text-suave">
-        Para corrigir, use os dados da empresa acima. Para apagar, apague um cálculo no histórico ou a conta inteira abaixo. Outros pedidos
-        (trocar o e-mail, se opor a um uso, saber mais) vão pelo{" "}
+        Para corrigir, use{" "}
+        <Link href="/conta/empresa" className="text-marca-700 underline">
+          Empresa
+        </Link>{" "}
+        ou troque o e-mail em{" "}
+        <Link href="/conta/seguranca" className="text-marca-700 underline">
+          Acesso e segurança
+        </Link>
+        . Para apagar, apague um cálculo no histórico ou a conta inteira abaixo. Outros pedidos (se opor a um uso, saber mais) vão pelo{" "}
         <Link href="/contato" className="text-marca-700 underline">
           contato
         </Link>
         .
       </p>
-    </section>
+      </div>
+    </Bloco>
   );
 }

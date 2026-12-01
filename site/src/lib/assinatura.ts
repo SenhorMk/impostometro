@@ -69,3 +69,76 @@ export function aplicarEvento(
       return null;
   }
 }
+
+// ----------------------------------------------------------------------------------------
+// Cobranças na conta (área da conta, 01/12/2026): a lista vem do Asaas na hora, não fica guardada.
+
+/** Como o Asaas descreve uma cobrança (só os campos que a conta mostra). */
+export type CobrancaAsaas = {
+  id?: string;
+  dueDate?: string;
+  value?: number;
+  status?: string;
+  paymentDate?: string | null;
+  clientPaymentDate?: string | null;
+  billingType?: string;
+  invoiceUrl?: string | null;
+  transactionReceiptUrl?: string | null;
+};
+
+export type SituacaoCobranca = "paga" | "aberta" | "vencida" | "estornada" | "outra";
+
+/** Uma cobrança pronta para a tela, em português e sem nada além do necessário. */
+export type Cobranca = {
+  vencimento: string;
+  valorCentavos: number;
+  situacao: SituacaoCobranca;
+  rotulo: string;
+  pagaEm: string | null;
+  forma: string | null;
+  /** fatura (para pagar) ou comprovante (já paga), sempre um link HTTPS do próprio Asaas */
+  link: string | null;
+};
+
+const SITUACOES: Record<string, [SituacaoCobranca, string]> = {
+  RECEIVED: ["paga", "Paga"],
+  CONFIRMED: ["paga", "Paga"],
+  RECEIVED_IN_CASH: ["paga", "Paga"],
+  PENDING: ["aberta", "Aguardando pagamento"],
+  AWAITING_RISK_ANALYSIS: ["aberta", "Em análise pelo Asaas"],
+  OVERDUE: ["vencida", "Vencida"],
+  REFUNDED: ["estornada", "Estornada"],
+  REFUND_REQUESTED: ["estornada", "Estorno pedido"],
+  REFUND_IN_PROGRESS: ["estornada", "Estorno em andamento"],
+  CHARGEBACK_REQUESTED: ["estornada", "Contestada no cartão"],
+  CHARGEBACK_DISPUTE: ["estornada", "Contestada no cartão"],
+  AWAITING_CHARGEBACK_REVERSAL: ["estornada", "Contestada no cartão"],
+};
+
+const FORMAS: Record<string, string> = { PIX: "Pix", CREDIT_CARD: "Cartão de crédito", BOLETO: "Boleto", UNDEFINED: "" };
+
+const data = (d: unknown): string | null => (typeof d === "string" && /^\d{4}-\d{2}-\d{2}$/.test(d) ? d : null);
+
+/**
+ * Converte a lista do Asaas para a tela: mais recente primeiro, no máximo `limite` itens.
+ * `linkSeguro` decide quais links podem ir para a pessoa (só HTTPS do Asaas: ver asaas.ts).
+ */
+export function cobrancasParaTela(lista: CobrancaAsaas[], linkSeguro: (l: unknown) => string | null, limite = 24): Cobranca[] {
+  return lista
+    .filter((c) => data(c.dueDate))
+    .map((c): Cobranca => {
+      const [situacao, rotulo] = SITUACOES[c.status ?? ""] ?? ["outra", "Outra situação"];
+      const valor = typeof c.value === "number" && Number.isFinite(c.value) ? Math.round(c.value * 100) : 0;
+      return {
+        vencimento: data(c.dueDate)!,
+        valorCentavos: valor,
+        situacao,
+        rotulo,
+        pagaEm: situacao === "paga" ? (data(c.clientPaymentDate) ?? data(c.paymentDate)) : null,
+        forma: (situacao === "paga" && FORMAS[c.billingType ?? ""]) || null,
+        link: linkSeguro(situacao === "paga" ? (c.transactionReceiptUrl ?? c.invoiceUrl) : situacao === "estornada" ? null : c.invoiceUrl),
+      };
+    })
+    .sort((a, b) => (a.vencimento < b.vencimento ? 1 : a.vencimento > b.vencimento ? -1 : 0))
+    .slice(0, limite);
+}
