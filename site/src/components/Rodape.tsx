@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Logotipo } from "@/components/marca/Marca";
 import { SITE } from "@/lib/config";
 
 /** T21: aviso de "não oficial" e crédito da licença MIT em todas as páginas. */
@@ -7,12 +8,17 @@ export function Rodape() {
     <footer className="mt-auto border-t border-tinta bg-papel">
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 text-sm text-suave md:grid-cols-[2fr_1fr_1fr]">
         <div>
-          <p className="font-serif text-lg font-semibold text-tinta">{SITE.nome}</p>
-          <p className="mt-2 max-w-md leading-relaxed">
+          <p className="text-tinta">
+            <Logotipo />
+          </p>
+          <p className="mt-4 max-w-md leading-relaxed">
             Este site <strong>não é do governo</strong> e não tem ligação com a Receita Federal. Os cálculos usam a
             calculadora de tributos publicada pela Receita Federal do Brasil como software livre (licença MIT,
             Copyright © 2026 Receita Federal do Brasil), sem alterações. Os resultados são simulações e não
             substituem a orientação do seu contador.
+          </p>
+          <p className="mt-3 max-w-md leading-relaxed">
+            {SITE.nome} é um produto da {SITE.marca}.
           </p>
         </div>
         <div>

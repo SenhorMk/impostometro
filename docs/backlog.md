@@ -47,7 +47,8 @@ Lançamento 1 (calculadora grátis pública): meta 23/12/2026. Lançamento 2 (as
 | T01 | Rodar o motor oficial e medir RAM e tempo | ✅ | v1.7.2, 12 ms por cálculo, ~600 MB. `calculadora/` |
 | T02 | 30 operações de referência (testes dourados) | ✅ | `testes-dourados/`. 6 conferidas à mão; falta revisão de contador |
 | T03 | Tabela de alíquotas 2027 versionada | ✅ | `site/src/dados/aliquotas.json`. CBS 11,2% provisória até 15/12/2026 |
-| T04 | Nome, domínio, preço, regime, quem programa | 🧑 | nome e preço provisórios em `site/src/lib/config.ts` |
+| T04 | Nome, domínio, preço, regime, quem programa | 🧑 | marca decidida em 01/12/2026: "Calcula Reforma by mkautobots" no domínio `calculareforma.mkautobots.site` (T46, [`marca.md`](marca.md)); preço ainda provisório em `site/src/lib/config.ts` |
+| T46 | Marca com o selo mkautobots e imagens do site | 🟡 | logo, favicon, imagem de compartilhamento, e-mails e 3 ilustrações em PR; busca no INPI com o Mateus |
 
 ## Sprint 1 · Infra e motor
 
