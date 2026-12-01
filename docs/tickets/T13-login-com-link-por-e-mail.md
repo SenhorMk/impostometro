@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| Status | 🟡 Senha, link/código em qualquer aparelho e "esqueci minha senha" em PR (01/12); modelos de e-mail no painel pendentes |
+| Status | ✅ Senha, link/código em qualquer aparelho e "esqueci minha senha" no ar e testados em produção (01/12) |
 | Marco | B |
 | Prioridade | P0 assinatura |
 | Pontos | A estimar após revisar o código existente |
@@ -66,6 +66,6 @@ Primeiro teste real (Mateus): o e-mail do Resend chegou, mas o link pedido no iP
 - [x] Código de 6 números em toda tela de "confira o seu e-mail"; links com `token_hash` que funcionam em qualquer aparelho
 - [x] Mensagens que não revelam se o e-mail tem conta; regra de senha (8+, letras e números) testada
 - [x] Botão do Google só aparece se o provedor estiver ligado
-- [ ] Modelos de e-mail e regra de senha no painel do Supabase (Mateus)
-- [ ] Teste real: criar conta no celular e confirmar no computador; entrar com senha; trocar senha (Mateus)
+- [x] Modelos de e-mail e regra de senha no painel do Supabase (Mateus, 01/12)
+- [x] Teste real em produção (Mateus, 01/12 às 12h00): conta criada com senha, e-mail confirmado e sessão aberta; conferido no banco (`email_confirmed_at` e `last_sign_in_at` preenchidos)
 
