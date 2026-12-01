@@ -8,7 +8,7 @@
 import Link from "next/link";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { VERSAO_TERMOS } from "@/lib/contas";
-import { CHAVES_NAVEGADOR } from "@/lib/privacidade";
+import { CHAVES_NAVEGADOR, chaveDoItem } from "@/lib/privacidade";
 import { supabase } from "@/lib/supabase-navegador";
 import { ApagarConta } from "./ApagarConta";
 import { MeusDados } from "./MeusDados";
@@ -98,7 +98,8 @@ const nada = () => () => {};
 /** Chaves guardadas neste navegador, separadas por quebra de linha (texto, para comparar fácil). */
 function lerChaves(): string {
   try {
-    return CHAVES_NAVEGADOR.filter((c) => localStorage.getItem(c.chave) !== null)
+    const existentes = Object.keys(localStorage);
+    return CHAVES_NAVEGADOR.filter((c) => existentes.some((e) => chaveDoItem(c.chave, e)))
       .map((c) => c.chave)
       .join("\n");
   } catch {
@@ -114,7 +115,9 @@ function NesteNavegador() {
 
   function limpar() {
     try {
-      for (const c of CHAVES_NAVEGADOR) localStorage.removeItem(c.chave);
+      for (const e of Object.keys(localStorage)) {
+        if (CHAVES_NAVEGADOR.some((c) => chaveDoItem(c.chave, e))) localStorage.removeItem(e);
+      }
     } catch {
       /* sem acesso ao armazenamento do navegador: não há o que limpar */
     }

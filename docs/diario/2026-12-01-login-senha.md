@@ -27,3 +27,7 @@ Depois, o Mateus pediu login com e-mail e senha ("a pessoa precisa conseguir log
 
 - Criar conta, entrar com senha e o código não foram testados contra o Supabase real (a rede do agente não alcança o Supabase). Teste real com o Mateus depois dos passos do painel.
 - Até os modelos de e-mail mudarem, o link do e-mail continua só no mesmo navegador e o e-mail não traz o código.
+
+## Resultado em produção (01/12, 12h00)
+
+Mateus fez os 3 ajustes do painel (regra de senha, modelos de e-mail com `token_hash` e código, Redirect URL `/conta/senha`) e o teste: conta criada com senha, e-mail confirmado e sessão aberta. Conferido no banco (só leitura): `email_confirmed_at` e `last_sign_in_at` preenchidos, senha cadastrada.

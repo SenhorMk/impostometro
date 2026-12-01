@@ -46,8 +46,21 @@ Formato do Excel brasileiro: separador `;`, vírgula decimal, sem separador de m
 
 Depois das linhas: o total dos itens calculados, a revisão (ou rascunho), as versões e o bloco **Resumo do período** em duas colunas (rótulo; valor): empresa, período, cenário, data de geração (UTC), notas incluídas, notas fora da soma por motivo, pendências, itens não calculados, avisos e "Como ler".
 
+## Comparação de cenários (T36)
+
+Quando a pessoa muda as classificações e calcula de novo, a tela mostra **o que mudou em relação a uma revisão anterior** (a última, ou outra que ela escolher). Nada é recalculado: a comparação só lê os dois resultados (`site/src/lib/cenarios.ts`).
+
+- Diferença = revisão atual − revisão original, em CBS, IBS e CBS + IBS, e em % quando o total original é maior que zero.
+- **De onde vem a diferença**: cada item vai para um grupo, e os grupos somam a diferença total ao centavo:
+  - mudança de classificação, da data do cenário, de alíquotas ou de versão da calculadora;
+  - mais de uma mudança no mesmo item (não dividimos entre as causas);
+  - item calculado em só um dos cenários (diferença "não comparável");
+  - notas que só estão num dos cenários (vendas diferentes, nunca efeito de premissa nem da reforma).
+- O PDF ganha a seção "Comparação" e há uma **Planilha da comparação** (CSV, mesmo formato da planilha do lote): totais lado a lado, grupos, o que mudou, avisos e uma linha por item que mudou (documento, chave, item, descrição, NCM, grupo, o que mudou, CBS + IBS de cada lado e diferença). Diferenças negativas saem como número (ex.: `-5,34`), para o Excel somar.
+
 ## Limitações
 
 - O PDF depende da janela de impressão do navegador (no celular: Compartilhar → Imprimir → Salvar como PDF). Escolha deliberada para não colocar biblioteca nova nem servidor de PDF.
 - Sem XLSX: o CSV abre direto no Excel e no Google Planilhas.
 - Lotes muito grandes (milhares de itens) geram PDFs de dezenas de páginas; a planilha é o formato indicado para eles.
+- Comparação só entre revisões feitas na mesma tela; comparar duas análises salvas no histórico fica para depois (T36).

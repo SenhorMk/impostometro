@@ -23,6 +23,7 @@ Uma entrada por entrega, com escopo, pesquisa, decisões, arquivos relevantes, e
 | 27/11/2026 | Nomes das variáveis do Asaas iguais aos da Vercel (T14) | [Nomes da Vercel](2026-11-27-nomes-vercel.md) |
 | 27/11/2026 | T34: o que entra na análise das notas e a cobertura real | [Entrega T34](2026-11-27-t34.md) |
 | 27/11/2026 | T35: premissas e classificações confirmadas | [Entrega T35](2026-11-27-t35.md) |
+| 30/11/2026 | T36: comparar cenários da mesma análise | [Entrega T36](2026-11-30-t36.md) |
 | 28/11/2026 | LGPD: política completa, baixar meus dados, aceites por versão e contas inativas (T40–T42) | [LGPD](2026-11-28-lgpd.md) |
 | 28/11/2026 | T27: relatório do período em PDF e planilha | [Entrega T27](2026-11-28-t27.md) |
 | 28/11/2026 | T38: navegação, teclado, erros e carregamento da jornada grátis | [Entrega T38](2026-11-28-t38.md) |
@@ -31,6 +32,7 @@ Uma entrada por entrega, com escopo, pesquisa, decisões, arquivos relevantes, e
 | 30/11/2026 | T43: linha do tempo do histórico, planilha para o contador e anotações | [Entrega T43](2026-11-30-t43.md) |
 | 30/11/2026 | T44: lançar com custo zero, PRs juntados e medição de visitas | [Entrega T44](2026-11-30-t44.md) |
 | 30/11/2026 | T30: plano de divulgação orgânica e quatro artigos | [Entrega T30](2026-11-30-t30-divulgacao.md) |
+| 30/11/2026 | Memória de classificações no inventário LGPD e reconferência do T39 | [Acompanhamento](2026-11-30-acompanhamento-lgpd-t39.md) |
 | 01/12/2026 | T13: login com senha e link que funciona em qualquer aparelho | [Login com senha](2026-12-01-login-senha.md) |
 | 01/12/2026 | T45: área da conta com menu, cobranças, troca de e-mail, segurança e privacidade | [Entrega T45](2026-12-01-t45-conta.md) |
 | 01/12/2026 | T46: marca "Calcula Reforma by mkautobots", favicon, e-mails e ilustrações | [Entrega T46](2026-12-01-t46-marca.md) |

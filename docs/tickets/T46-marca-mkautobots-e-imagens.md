@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| Status | 🟡 Código em PR; busca no INPI e modelos de e-mail com o Mateus |
+| Status | 🟡 Na main (PR #49); busca no INPI e modelos de e-mail com o Mateus |
 | Marco | A (divulgar a calculadora grátis) |
 | Prioridade | P1 gratuito |
 | Pontos | 2 |

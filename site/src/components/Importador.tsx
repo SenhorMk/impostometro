@@ -24,6 +24,7 @@ import { ErroZip, filtroXmlDoZip, lerNota, type EventoNota, type NotaLida } from
 import { documentoLegivel, mesLegivel, nomeDoMotivo, prepararAnalise, type Escopo, type MotivoFora } from "@/lib/preparo";
 import { calculoLote } from "@/lib/historico";
 import { resumirCobertura } from "@/lib/relatorio";
+import { compararCenarios, type Cenario } from "@/lib/cenarios";
 import {
   aplicarClassificacoes,
   contextoDoItem,
@@ -42,6 +43,7 @@ import { salvarNoHistorico } from "@/lib/historico-navegador";
 import { contarEvento } from "@/lib/funil";
 import { cabecalhoLogin } from "@/lib/sessao";
 import { ResultadoLote, type LoteCalculado } from "./ResultadoLote";
+import { ComparacaoCenarios } from "./ComparacaoCenarios";
 
 const LIMITE_NOTAS = 500;
 const NOTAS_POR_PEDIDO = 50;
@@ -101,7 +103,10 @@ export function Importador({ limiteNotas = LIMITE_NOTAS }: { limiteNotas?: numbe
   /** notas como foram calculadas (com a classificação usada em cada item) */
   const [notasDoResultado, setNotasDoResultado] = useState<NotaLida[]>([]);
   /** revisões anteriores desta análise, nesta tela (o histórico da conta guarda todas) */
-  const [anteriores, setAnteriores] = useState<{ premissas: Premissas; totalCentavos: number; quando: string }[]>([]);
+  const [anteriores, setAnteriores] = useState<{ premissas: Premissas; totalCentavos: number; quando: string; cenario: Cenario }[]>([]);
+  /** T36: quando o resultado atual foi calculado, e com qual revisão anterior ele está sendo comparado */
+  const [calculadoEm, setCalculadoEm] = useState("");
+  const [comparandoCom, setComparandoCom] = useState<number | null>(null);
   const [erro, setErro] = useState<string | null>(null);
 
   const preparo = useMemo(
@@ -252,6 +257,8 @@ export function Importador({ limiteNotas = LIMITE_NOTAS }: { limiteNotas?: numbe
     const premissas = resumirPremissas(comClassificacao, anteriores.length + 1, confirmar ? new Date().toISOString() : null);
     setResultado({ notas: final, ...versoes, premissas });
     setNotasDoResultado(comClassificacao);
+    setCalculadoEm(new Date().toISOString());
+    setComparandoCom(null);
     contarEvento("importacao_resultado");
     setProgresso(null);
     if (confirmar && empresa !== "todas") guardarMemoria(empresa, premissas, armazenamento());
@@ -263,7 +270,9 @@ export function Importador({ limiteNotas = LIMITE_NOTAS }: { limiteNotas?: numbe
   function novaRevisao() {
     if (resultado?.premissas) {
       const total = resultado.notas.reduce((s, n) => s + n.totais.cbsCentavos + n.totais.ibsCentavos, 0);
-      setAnteriores([...anteriores, { premissas: resultado.premissas, totalCentavos: total, quando: new Date().toISOString() }]);
+      // T36: guarda o resultado inteiro, como estava, para comparar depois (nunca é alterado).
+      const cenario: Cenario = { nome: `Revisão ${resultado.premissas.revisao}`, calculadoEm, lote: resultado, notas: notasDoResultado };
+      setAnteriores([...anteriores, { premissas: resultado.premissas, totalCentavos: total, quando: new Date().toISOString(), cenario }]);
     }
     setResultado(null);
     setConfirmado(false);
@@ -274,6 +283,14 @@ export function Importador({ limiteNotas = LIMITE_NOTAS }: { limiteNotas?: numbe
     setResultado(null);
     setAnteriores([]);
   }
+
+  /** T36: compara o resultado atual com uma revisão anterior (a última, se a pessoa não escolher outra). */
+  const comparacao = useMemo(() => {
+    if (!resultado?.premissas || anteriores.length === 0) return null;
+    const original = anteriores[comparandoCom ?? anteriores.length - 1]?.cenario;
+    if (!original) return null;
+    return compararCenarios(original, { nome: `Revisão ${resultado.premissas.revisao}`, calculadoEm, lote: resultado, notas: notasDoResultado });
+  }, [resultado, anteriores, comparandoCom, calculadoEm, notasDoResultado]);
 
   function recomecar() {
     setLidas([]);
@@ -417,15 +434,24 @@ export function Importador({ limiteNotas = LIMITE_NOTAS }: { limiteNotas?: numbe
             resultado={resultado}
             notas={notasDoResultado}
             cobertura={resumirCobertura(preparo)}
+            comparacao={comparacao ?? undefined}
           />
+          {comparacao && (
+            <ComparacaoCenarios
+              comparacao={comparacao}
+              opcoes={anteriores.map((a) => a.cenario.nome)}
+              escolhida={comparandoCom ?? anteriores.length - 1}
+              onEscolher={setComparandoCom}
+            />
+          )}
           {aClassificar.length > 0 && (
             <div className="rounded-2xl border border-borda bg-white p-4 text-sm">
               {anteriores.length > 0 && resultado.premissas && (
                 <p className="mb-2 text-suave">
-                  Mudanças em relação à revisão {anteriores.at(-1)!.premissas.revisao}:{" "}
+                  Classificações mudadas em relação à revisão {anteriores.at(-1)!.premissas.revisao}:{" "}
                   {mudancasEntre(anteriores.at(-1)!.premissas, resultado.premissas)
                     .map((m) => `${contextoLegivel(m.contexto)}: ${m.de} → ${m.para}`)
-                    .join("; ") || "nenhuma classificação mudou (só a confirmação)"}
+                    .join("; ") || "nenhuma (só a confirmação)"}
                   .
                 </p>
               )}

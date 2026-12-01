@@ -7,6 +7,7 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import type { EstadoAcesso } from "@/lib/acesso-cliente";
+import { limparNavegadorDaConta } from "@/lib/lgpd-navegador";
 import { cabecalhoLogin } from "@/lib/sessao";
 import { supabase } from "@/lib/supabase-navegador";
 
@@ -43,6 +44,7 @@ export function ApagarConta({ acesso, usuarioId }: { acesso: EstadoAcesso | null
       setApagando(false);
       return;
     }
+    limparNavegadorDaConta();
     await sb.auth.signOut({ scope: "local" });
     router.push("/?conta=apagada");
   }
