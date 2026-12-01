@@ -37,6 +37,26 @@ export type Tratamento = {
 /** Prazo de inatividade para apagar a conta sozinha (T42). Igual ao SQL 20261128120000_lgpd.sql. */
 export const MESES_INATIVIDADE = 24;
 
+/** Nomes das chaves que o site grava no navegador (localStorage). A lista explicada está em CHAVES_NAVEGADOR. */
+export const CHAVES_LOCAIS = {
+  aceite: "termos-aceitos",
+  local: "calc:local",
+  /** + CNPJ/CPF da empresa: classificações confirmadas por ela (T35) */
+  classificacoes: "calcula-reforma:classificacoes:",
+} as const;
+
+/** Das chaves que existem no navegador, quais entram no "Baixar meus dados". */
+export function chavesParaExportar(existentes: string[]): string[] {
+  return existentes.filter(
+    (c) => c === CHAVES_LOCAIS.aceite || c === CHAVES_LOCAIS.local || c.startsWith(CHAVES_LOCAIS.classificacoes),
+  );
+}
+
+/** Ao apagar a conta: o aceite e as classificações da empresa saem também do navegador. Estado e cidade ficam (não são da conta). */
+export function chavesParaApagar(existentes: string[]): string[] {
+  return existentes.filter((c) => c === CHAVES_LOCAIS.aceite || c.startsWith(CHAVES_LOCAIS.classificacoes));
+}
+
 export const TRATAMENTOS: Tratamento[] = [
   {
     id: "simulacao",
@@ -140,6 +160,17 @@ export const TRATAMENTOS: Tratamento[] = [
     conta: true,
   },
   {
+    id: "classificacoes",
+    nome: "Classificações confirmadas (só no navegador)",
+    dados:
+      "CNPJ ou CPF da empresa das notas e, para cada produto (NCM e CFOP), a classificação (cClassTrib) que você confirmou. Fica só neste navegador: não é enviado para nós.",
+    finalidade: "Não pedir de novo a mesma confirmação na próxima importação da mesma empresa.",
+    base: "contrato",
+    retencao: "Até você limpar os dados do navegador ou apagar a conta neste navegador.",
+    onde: "Só no seu navegador (armazenamento local).",
+    conta: true,
+  },
+  {
     id: "assinatura",
     nome: "Assinatura",
     dados:
@@ -183,9 +214,15 @@ export const PRAZO_RESPOSTA_DIAS = 15;
  * Chave nova no navegador? Acrescente aqui.
  */
 export const CHAVES_NAVEGADOR: { chave: string; descricao: string }[] = [
-  { chave: "calc:local", descricao: "Estado e cidade da última simulação" },
-  { chave: "termos-aceitos", descricao: "Aceite dos termos feito antes de confirmar o e-mail" },
+  { chave: CHAVES_LOCAIS.local, descricao: "Estado e cidade da última simulação" },
+  { chave: CHAVES_LOCAIS.aceite, descricao: "Aceite dos termos feito antes de confirmar o e-mail" },
+  { chave: CHAVES_LOCAIS.classificacoes, descricao: "Classificações que você confirmou nas notas, por empresa" },
 ];
+
+/** A chave guardada `existente` pertence ao item `chave` da lista? (Chave terminada em ":" é prefixo.) */
+export function chaveDoItem(chave: string, existente: string): boolean {
+  return chave.endsWith(":") ? existente.startsWith(chave) : existente === chave;
+}
 
 // ----------------------------------------------------------------------------------------
 // "Baixar meus dados" (T41)

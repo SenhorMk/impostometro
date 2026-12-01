@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { BASES_LEGAIS, CHAVES_NAVEGADOR, TRATAMENTOS, montarExportacao, nomeArquivoExportacao, type DadosDaConta } from "./privacidade.ts";
+import { BASES_LEGAIS, CHAVES_NAVEGADOR, TRATAMENTOS, chavesParaApagar, chavesParaExportar, montarExportacao, nomeArquivoExportacao, type DadosDaConta } from "./privacidade.ts";
 
 test("inventário: todo tratamento tem finalidade, base legal conhecida, retenção e local", () => {
   const ids = new Set<string>();
@@ -49,6 +49,16 @@ test("exportação: com a tabela de aceites, lista o histórico completo", () =>
 
 test("nome do arquivo leva a data", () => {
   assert.equal(nomeArquivoExportacao(new Date("2026-11-28T23:00:00Z")), "meus-dados-2026-11-28.json");
+});
+
+test("navegador: exporta aceite, cidade e classificações; ao apagar a conta, limpa só o que é da conta", () => {
+  const existentes = ["termos-aceitos", "calc:local", "calcula-reforma:classificacoes:12345678000199", "outra-coisa"];
+  assert.deepEqual(chavesParaExportar(existentes), existentes.slice(0, 3));
+  assert.deepEqual(chavesParaApagar(existentes), ["termos-aceitos", "calcula-reforma:classificacoes:12345678000199"]);
+});
+
+test("a memória de classificações está no inventário", () => {
+  assert.ok(TRATAMENTOS.some((t) => t.id === "classificacoes" && t.conta));
 });
 
 test("chaves do navegador batem com as que o site usa", async () => {
