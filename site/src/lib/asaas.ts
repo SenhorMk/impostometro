@@ -94,6 +94,11 @@ export function buscarCobranca(cobrancaId: string) {
   );
 }
 
+/** Uma assinatura, lida direto no Asaas (para conferir avisos de cancelamento). */
+export function buscarAssinatura(assinaturaId: string) {
+  return chamar<{ id: string; status?: string; deleted?: boolean }>("GET", `/subscriptions/${encodeURIComponent(assinaturaId)}`);
+}
+
 /**
  * Cobranças de um cliente no Asaas (de todas as assinaturas dele), para a página da conta.
  * Por cliente, e não por assinatura, porque uma assinatura cancelada some da API junto com as pendentes.
@@ -102,9 +107,6 @@ export async function listarCobrancasDoCliente(clienteId: string, limite = 24): 
   const r = await chamar<{ data?: CobrancaAsaas[] }>("GET", `/payments?customer=${encodeURIComponent(clienteId)}&limit=${limite}`);
   return Array.isArray(r.data) ? r.data : [];
 }
-
-/** Status de cobrança que significam "dinheiro confirmado" no Asaas. */
-export const COBRANCA_PAGA = new Set(["CONFIRMED", "RECEIVED", "RECEIVED_IN_CASH"]);
 
 /**
  * Segurança: o site só manda a pessoa para links HTTPS do próprio Asaas

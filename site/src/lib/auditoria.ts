@@ -1,0 +1,54 @@
+/**
+ * Registro de atividades no SERVIDOR (T48, trilha de auditoria). Explicação em docs/auditoria.md.
+ *
+ * O banco já registra sozinho (por gatilhos) login, saída, senha, e-mail, termos, empresa,
+ * histórico e assinatura. Aqui ficam só as coisas que o banco não vê:
+ *  - importação de notas feita com a conta aberta (quantas notas e itens; nunca os valores);
+ *  - bloqueios: limite de pedidos, importação negada, aviso falso ou sem token no webhook.
+ *
+ * Regras:
+ *  - nunca atrapalha a resposta: grava depois de responder (after) e ignora qualquer erro;
+ *  - nada de dado pessoal no detalhe; o IP é mascarado no banco (189.40.12.0/24);
+ *  - bloqueios repetidos do mesmo IP viram 1 registro a cada 10 minutos (por instância), e o
+ *    banco tem teto diário, para um ataque não encher a tabela.
+ */
+import { after } from "next/server";
+import { dentroDoLimite, ipDoPedido } from "./limite.ts";
+import { admin } from "./supabase-servidor.ts";
+
+type Detalhe = Record<string, string | number | boolean | null>;
+
+function gravar(p: { usuario: string | null; tipo: string; detalhe?: Detalhe; ip?: string | null; resultado?: "ok" | "negado" | "erro"; origem?: "conta" | "servidor" | "asaas" }) {
+  const sb = admin();
+  if (!sb) return;
+  const ip = p.ip && p.ip !== "local" ? p.ip : null;
+  after(async () => {
+    try {
+      await sb.rpc("registrar_atividade", {
+        usuario: p.usuario,
+        tipo: p.tipo,
+        detalhe: p.detalhe ?? {},
+        ip,
+        resultado: p.resultado ?? "ok",
+        origem: p.origem ?? "servidor",
+      });
+    } catch {
+      /* registro nunca derruba o site */
+    }
+  });
+}
+
+/** Importação de notas com a conta aberta. Sem conta (prévia), não há de quem registrar. */
+export function registrarImportacao(request: Request, usuarioId: string, notas: number, itens: number, situacao: string) {
+  gravar({ usuario: usuarioId, tipo: "importacao", detalhe: { notas, itens, situacao }, ip: ipDoPedido(request) });
+}
+
+/**
+ * Um pedido barrado. `motivo` curto e sem dado pessoal (ex.: "limite_de_pedidos", "assinatura_necessaria").
+ * `usuarioId` só quando a pessoa estava logada.
+ */
+export function registrarBloqueio(request: Request, motivo: string, rota: string, usuarioId: string | null = null, origem: "servidor" | "asaas" = "servidor") {
+  const ip = ipDoPedido(request);
+  if (!dentroDoLimite(`auditoria:${motivo}:${rota}:${usuarioId ?? ip}`, 1, 600_000)) return;
+  gravar({ usuario: usuarioId, tipo: "bloqueio", detalhe: { motivo, rota }, ip, resultado: "negado", origem });
+}

@@ -139,6 +139,17 @@ export const TRATAMENTOS: Tratamento[] = [
     conta: true,
   },
   {
+    id: "atividades",
+    nome: "Registro de atividades da conta",
+    dados:
+      "O que aconteceu na conta e quando: entradas e saídas (com tipo de aparelho, navegador e a rede sem o último número do IP, por exemplo 189.40.12.0/24), conta criada, senha e e-mail trocados, termos aceitos, empresa e histórico alterados, assinatura, importações (só quantas notas) e pedidos barrados por segurança. Nunca e-mail, CPF, CNPJ, valores ou senha.",
+    finalidade: "Segurança: você e nós conseguirmos ver quem fez o quê e quando, descobrir acessos estranhos e investigar abusos.",
+    base: "legitimo-interesse",
+    retencao: "6 meses, com limpeza diária automática. Ninguém, nem você, consegue alterar um registro. Apagar a conta apaga os registros dela.",
+    onde: "Supabase, em São Paulo. Você vê os seus em Minha conta → Acesso e segurança.",
+    conta: true,
+  },
+  {
     id: "empresa",
     nome: "Dados da empresa",
     dados: "Estado, cidade e regime. CNPJ e razão social só se você quiser informar.",
@@ -240,6 +251,8 @@ export type DadosDaConta = {
   empresa: Record<string, unknown> | null;
   assinatura: Record<string, unknown> | null;
   calculos: Record<string, unknown>[];
+  /** registro de atividades da conta (T48); vazio enquanto o SQL não roda */
+  atividades?: Record<string, unknown>[];
   /** o que está guardado só neste navegador */
   navegador: Record<string, string | null>;
 };
@@ -256,7 +269,7 @@ export function montarExportacao(d: DadosDaConta, geradoEm: Date, versaoTermos: 
       versao_da_politica: versaoTermos,
       lei: "Lei 13.709/2018 (LGPD), art. 18, II e V",
       fora_deste_arquivo:
-        "Nome, CPF ou CNPJ e e-mail de quem paga ficam no Asaas, que não deixa o site ler esses dados de volta. Registros técnicos de acesso (IP) ficam na Vercel e no Supabase por pouco tempo. Para recebê-los, escreva para o contato.",
+        "Nome, CPF ou CNPJ e e-mail de quem paga ficam no Asaas, que não deixa o site ler esses dados de volta. Registros técnicos de acesso com o IP completo ficam na Vercel e no Supabase por pouco tempo (o registro de atividades acima guarda só o IP mascarado). Para recebê-los, escreva para o contato.",
     },
     tratamentos: TRATAMENTOS.filter((t) => t.conta).map((t) => ({
       nome: t.nome,
@@ -270,6 +283,7 @@ export function montarExportacao(d: DadosDaConta, geradoEm: Date, versaoTermos: 
     empresa: d.empresa,
     assinatura: d.assinatura,
     historico_de_calculos: d.calculos,
+    registro_de_atividades: d.atividades ?? [],
     guardado_neste_navegador: d.navegador,
   };
 }

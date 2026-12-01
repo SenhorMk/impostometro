@@ -1,4 +1,5 @@
 import { cancelarAssinatura, criarAssinatura, criarCliente, ErroAsaas, linkAsaasSeguro, linkDaPrimeiraCobranca, listarCobrancasDoCliente } from "@/lib/asaas";
+import { registrarBloqueio } from "@/lib/auditoria";
 import { assinaturaDe, assinaturaObrigatoria, cobrancaDisponivel } from "@/lib/acesso";
 import { cobrancasParaTela, hojeBrasil, precoCentavos, temAcesso } from "@/lib/assinatura";
 import { documentoPagador } from "@/lib/contas";
@@ -51,7 +52,10 @@ export async function POST(request: Request) {
   if (!assinaturaObrigatoria()) return indisponivel();
   const usuario = await usuarioDoPedido(request);
   if (!usuario) return Response.json({ erro: "Entre na sua conta." }, { status: 401 });
-  if (!dentroDoLimite(`assinatura:ip:${ipDoPedido(request)}`, 10) || !dentroDoLimite(`assinatura:conta:${usuario.id}`, 5)) return muitosPedidos();
+  if (!dentroDoLimite(`assinatura:ip:${ipDoPedido(request)}`, 10) || !dentroDoLimite(`assinatura:conta:${usuario.id}`, 5)) {
+    registrarBloqueio(request, "limite_de_pedidos", "assinatura", usuario.id);
+    return muitosPedidos();
+  }
 
   let corpo: { documento?: unknown; nome?: unknown };
   try {

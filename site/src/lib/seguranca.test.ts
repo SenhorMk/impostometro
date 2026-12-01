@@ -8,6 +8,8 @@ import { zipSync, unzipSync, strToU8 } from "fflate";
 import { linkAsaasSeguro } from "./asaas.ts";
 import { CorpoInvalido, dentroDoLimite, ipDoPedido, lerJson, zerarLimites } from "./limite.ts";
 import { ErroZip, filtroXmlDoZip, lerNota, xmlSuspeito } from "./nfe.ts";
+import { aplicarEvento, avisoConfere, oQueConferir } from "./assinatura.ts";
+import { limparEvento } from "./monitoramento.ts";
 
 test("limite por minuto: bloqueia depois do máximo e libera na janela seguinte", () => {
   zerarLimites();
@@ -64,4 +66,51 @@ test("zip: só abre .xml e recusa zip bomba pelo tamanho descompactado", () => {
 
   const muitos = zipSync({ "1.xml": strToU8("<a/>"), "2.xml": strToU8("<a/>"), "3.xml": strToU8("<a/>") });
   assert.throws(() => unzipSync(muitos, { filter: filtroXmlDoZip(2) }), ErroZip);
+});
+
+// ---------------------------------------------------------------------------------------
+// Revisão de 01/12/2026
+
+test("webhook: aviso de atraso, estorno ou cancelamento só vale se o Asaas confirmar", () => {
+  const sub = "sub_da_pessoa";
+  // atraso de verdade
+  assert.equal(avisoConfere("PAYMENT_OVERDUE", sub, { cobranca: { status: "OVERDUE", subscription: sub } }), true);
+  // aviso falso: a cobrança está paga no Asaas
+  assert.equal(avisoConfere("PAYMENT_OVERDUE", sub, { cobranca: { status: "RECEIVED", subscription: sub } }), false);
+  // aviso falso: cobrança de OUTRA assinatura (a do atacante) apontando para a da vítima
+  assert.equal(avisoConfere("PAYMENT_REFUNDED", sub, { cobranca: { status: "REFUNDED", subscription: "sub_do_atacante" } }), false);
+  assert.equal(avisoConfere("PAYMENT_CHARGEBACK_REQUESTED", sub, { cobranca: { status: "CHARGEBACK_REQUESTED", subscription: sub } }), true);
+  assert.equal(avisoConfere("PAYMENT_CONFIRMED", sub, { cobranca: { status: "PENDING", subscription: sub } }), false);
+  assert.equal(avisoConfere("PAYMENT_CONFIRMED", sub, { cobranca: null }), false);
+  // cancelamento: só se o Asaas disser que acabou
+  assert.equal(avisoConfere("SUBSCRIPTION_DELETED", sub, { assinatura: { status: "ACTIVE", deleted: false } }), false);
+  assert.equal(avisoConfere("SUBSCRIPTION_DELETED", sub, { assinatura: { status: "ACTIVE", deleted: true } }), true);
+  assert.equal(avisoConfere("SUBSCRIPTION_INACTIVATED", sub, { assinatura: { status: "INACTIVE" } }), true);
+  assert.equal(avisoConfere("SUBSCRIPTION_DELETED", sub, { assinatura: "nao-existe" }), true);
+  assert.equal(avisoConfere("SUBSCRIPTION_DELETED", sub, { assinatura: {} }), false);
+  // aviso desconhecido nunca muda nada
+  assert.equal(oQueConferir("PAYMENT_CHECKOUT_VIEWED"), null);
+  assert.equal(avisoConfere("PAYMENT_CHECKOUT_VIEWED", sub, {}), false);
+});
+
+test("webhook: reenviar o pagamento antigo não reativa assinatura suspensa por estorno", () => {
+  const suspensa = { status: "suspensa" as const, valido_ate: "2027-03-13" };
+  // pagamento de janeiro (já usado antes do estorno) → ignorado
+  assert.equal(aplicarEvento(suspensa, "PAYMENT_CONFIRMED", { dueDate: "2027-01-10" }), null);
+  assert.equal(aplicarEvento(suspensa, "PAYMENT_CONFIRMED", { dueDate: "2027-02-10" }), null);
+  // pagamento novo, que estende o acesso → volta a valer
+  assert.deepEqual(aplicarEvento(suspensa, "PAYMENT_CONFIRMED", { dueDate: "2027-03-10" }), { status: "ativa", valido_ate: "2027-04-13" });
+});
+
+test("Sentry: endereços vão sem o código do link de login", () => {
+  const evento = limparEvento({
+    type: undefined,
+    request: { url: "https://site/conta/senha?token_hash=SEGREDO&type=recovery", headers: { a: "b" } },
+    breadcrumbs: [{ category: "navigation", data: { from: "/entrar", to: "/conta#access_token=SEGREDO" } }, { data: { url: "/api/x?q=1" } }],
+    user: { email: "x@y.z" },
+  } as never);
+  const texto = JSON.stringify(evento);
+  assert.ok(!texto.includes("SEGREDO"));
+  assert.ok(!texto.includes("x@y.z"));
+  assert.equal(evento.request?.url, "https://site/conta/senha");
 });

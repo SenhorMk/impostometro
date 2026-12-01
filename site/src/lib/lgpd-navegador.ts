@@ -44,6 +44,10 @@ export async function juntarDados(sb: SupabaseClient, usuario: User): Promise<Da
     if (!data || data.length < 50) break;
   }
 
+  // T48: registro de atividades (até 5.000, os mais recentes; ficam no máximo 6 meses).
+  const atividades = await sb.from("registro_atividades").select("criado_em, tipo, origem, resultado, detalhe, ip").order("criado_em", { ascending: false }).limit(5000);
+  if (atividades.error && !faltaNoBanco(atividades.error.code)) throw new Error(`registro_atividades: ${atividades.error.message}`);
+
   const navegador: Record<string, string | null> = {};
   try {
     for (const chave of chavesParaExportar(Object.keys(localStorage))) navegador[chave] = localStorage.getItem(chave);
@@ -64,6 +68,7 @@ export async function juntarDados(sb: SupabaseClient, usuario: User): Promise<Da
     empresa: await um("empresas"),
     assinatura: await um("assinaturas"),
     calculos,
+    atividades: (atividades.data ?? []) as Record<string, unknown>[],
     navegador,
   };
 }

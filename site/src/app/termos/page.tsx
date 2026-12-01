@@ -18,7 +18,7 @@ export default function Termos() {
       <Cabecalho />
       <main className="mx-auto w-full max-w-2xl px-4 py-14 text-sm leading-relaxed text-suave [&_h2]:mt-8 [&_h2]:text-lg [&_h2]:font-semibold [&_h2]:text-tinta">
         <h1 className="text-3xl font-bold text-tinta">Termos de uso</h1>
-        <p className="mt-2">Versão {VERSAO_TERMOS} (2 de dezembro de 2026). Ainda não revisada por advogado.</p>
+        <p className="mt-2">Versão {VERSAO_TERMOS} (3 de dezembro de 2026). Ainda não revisada por advogado.</p>
         <h2>O que é o {SITE.nome}</h2>
         <p>
           Um site independente que simula a CBS e o IBS da reforma tributária usando a calculadora de tributos

@@ -1,4 +1,5 @@
 import { CorpoInvalido, lerJson, limitarPorIp } from "@/lib/limite";
+import { registrarBloqueio } from "@/lib/auditoria";
 import { calcular } from "@/lib/motor";
 import type { PedidoCalculo } from "@/lib/tipos";
 
@@ -10,7 +11,10 @@ import type { PedidoCalculo } from "@/lib/tipos";
 export async function POST(request: Request) {
   // Segurança: no máximo 60 simulações por minuto por IP (uma pessoa de verdade faz poucas).
   const limite = limitarPorIp(request, "calcular", 60);
-  if (limite) return limite;
+  if (limite) {
+    registrarBloqueio(request, "limite_de_pedidos", "calcular");
+    return limite;
+  }
   let corpo: Partial<PedidoCalculo>;
   try {
     corpo = (await lerJson(request, 4_096)) as Partial<PedidoCalculo>; // o pedido real tem ~150 bytes

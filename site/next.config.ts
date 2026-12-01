@@ -16,12 +16,13 @@ const supabase = process.env.SUPABASE_URL ? new URL(process.env.SUPABASE_URL).or
 
 const csp = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${desenvolvimento ? " 'unsafe-eval'" : ""}${previa ? " https://vercel.live" : ""}`,
+  // challenges.cloudflare.com: CAPTCHA do login (Turnstile), src/components/Captcha.tsx
+  `script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com${desenvolvimento ? " 'unsafe-eval'" : ""}${previa ? " https://vercel.live" : ""}`,
   "style-src 'self' 'unsafe-inline'",
   `img-src 'self' blob: data:${previa ? " https://vercel.live https://vercel.com" : ""}`,
   "font-src 'self'",
   `connect-src 'self'${supabase ? ` ${supabase} ${supabase.replace(/^https:/, "wss:")}` : ""} https://*.ingest.sentry.io https://*.ingest.us.sentry.io${previa ? " https://vercel.live wss://ws-us3.pusher.com" : ""}`,
-  `frame-src ${previa ? "https://vercel.live" : "'none'"}`,
+  `frame-src https://challenges.cloudflare.com${previa ? " https://vercel.live" : ""}`,
   "worker-src 'self' blob:",
   "object-src 'none'",
   "base-uri 'self'",
@@ -61,6 +62,8 @@ const nextConfig: NextConfig = {
     // T07: o DSN do Sentry é público por natureza (só serve para ENVIAR erros ao projeto).
     NEXT_PUBLIC_SENTRY_DSN: process.env.SENTRY_DSN ?? "",
     NEXT_PUBLIC_AMBIENTE: process.env.VERCEL_ENV ?? "local",
+    // CAPTCHA do login (Turnstile): a chave do SITE é pública por natureza. A secreta fica no Supabase.
+    NEXT_PUBLIC_TURNSTILE_SITE_KEY: process.env.TURNSTILE_SITE_KEY ?? "",
   },
   partialPrefetching: true,
   turbopack: {

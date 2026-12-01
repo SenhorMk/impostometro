@@ -1,10 +1,74 @@
 # Segurança do site
 
-Revisão "severa" feita em 27/11/2026, antes de abrir a assinatura. Cobre o código da `main`, o PR #6 (histórico e funil, cujas tabelas já estão no banco) e a configuração real do Supabase (lida sem alterar nada). Este arquivo explica **o que foi olhado, o que foi corrigido, o que o Mateus precisa fazer nas contas e o que ficou para depois**.
+Duas revisões: a "severa" de 27/11/2026, antes de abrir a assinatura, e a segunda, de 01/12/2026 (logo abaixo), depois do login com senha e da área da conta. Cobre o código da `main`, o PR #6 (histórico e funil, cujas tabelas já estão no banco) e a configuração real do Supabase (lida sem alterar nada). Este arquivo explica **o que foi olhado, o que foi corrigido, o que o Mateus precisa fazer nas contas e o que ficou para depois**.
 
 Como ler as gravidades: **Alta** = alguém consegue tirar dinheiro, acesso ou dados de outra pessoa; **Média** = dá prejuízo ou abuso, mas sem dados de terceiros; **Baixa** = endurecimento, boa prática.
 
-## 1. O que estava bom (não mudou)
+## Revisão de 01/12/2026 (segunda revisão, T47)
+
+Desde a primeira revisão entraram a LGPD (#36), o histórico com linha do tempo (#41), o login com senha e código (#46), a área da conta com troca de e-mail, sessões e cobranças (#48), a marca (#49) e a comparação (#51). Esta revisão olhou o que mudou e repassou o resto. Desta vez houve **testes contra a produção** (só leituras e pedidos que não mudam nada), feitos de dentro do navegador, na página do site.
+
+### O que foi testado e passou (nada a corrigir)
+
+| Ataque clássico | Como foi testado | Resultado |
+|---|---|---|
+| Ler ou gravar dados de outra conta (IDOR) | banco de produção: permissões e regras (RLS) de todas as 10 tabelas e 1 visão; e, com a chave pública, tentar ler/gravar cada tabela | RLS ligada em tudo; cada conta só vê as próprias linhas; visitante recebe "permission denied" em todas as tabelas e funções sensíveis |
+| Chamar funções do banco que não deveria | com a chave pública: `apagar_minha_conta`, `apagar_contas_inativas`, `registrar_lgpd`, `contar_evento('assinatura')` | todas recusadas (42501) |
+| Usar a parte paga de graça | `/api/calcular-lote` com 21 notas na prévia; `/api/assinatura` sem login e com token falso; regras do `MODO_ACESSO` no código | prévia barra em 20 notas (413); sem login = 401; token forjado (inclusive dizendo ser `service_role`) = 401; segredo faltando nunca abre a importação |
+| Webhook falso do Asaas | `POST /api/asaas/webhook` sem token e com token chutado | 401 nos dois |
+| Link de login levando para site de golpe (open redirect) | link de login do Supabase com `redirect_to` para `example.com`, para um `*.vercel.app` qualquer e para `calculareforma.mkautobots.site.example.com` | os três caem no nosso site, não no endereço de fora; o código do site não tem nenhum redirecionamento que aceite endereço vindo da URL |
+| Descobrir se um e-mail tem conta (enumeração) | leitura do código de entrar, criar conta, esqueci a senha e trocar e-mail | todas as mensagens são iguais para "tem conta" e "não tem conta" |
+| Injeção (SQL, filtro do banco) e XSS | entradas com `'--`, `<script>`, `__proto__`, `constructor`; busca no código por `innerHTML`, `eval`, filtros montados com texto | tudo validado ou recusado; o único `dangerouslySetInnerHTML` (dados estruturados do Google) escapa o `<` |
+| XML malicioso (XXE, "XML bomba", "zip bomba", arquivo enorme) | testes automáticos (`seguranca.test.ts`) | recusados; o XML é lido só no navegador e nunca vai ao servidor |
+| CSRF | leitura das rotas | as rotas usam `Authorization: Bearer`, não cookie: outro site não consegue agir em nome da pessoa |
+| Cabeçalhos | resposta real de produção | CSP, HSTS (2 anos), `X-Frame-Options: DENY`, `nosniff`, `Referrer-Policy`, `Permissions-Policy` presentes |
+| Segredos vazados | todo o histórico do git (102 commits), o JavaScript que vai para o navegador (build com segredos "isca") e arquivos expostos (`/.env`, `/.git/config`, mapas de código) | nenhum segredo no git nem no navegador; `/.env` e `/.git` dão 404; mapas de código não são publicados |
+| Corpo gigante | `/api/calcular` com 10 KB | 413 |
+| Dados pessoais em logs | busca em todos os `console.*` do servidor e logs de erro da Vercel da última hora | só um caso (abaixo, corrigido); logs de produção vazios de erros |
+| Dependências | `npm audit` | 0 no que vai para o site; 1 crítica só em ferramenta de desenvolvimento (corrigida) |
+
+### O que foi achado e corrigido neste PR
+
+| # | Gravidade | Problema | Correção |
+|---|---|---|---|
+| 1 | Média | **Webhook aceitava atraso, estorno e cancelamento só pelo token.** Se o token vazasse, alguém que soubesse o id da assinatura de outra pessoa podia suspender ou cancelar o acesso dela com um aviso falso (o pagamento já era conferido desde nov/2026). | Todo aviso que muda a assinatura agora é **conferido no próprio Asaas**: a cobrança tem que estar mesmo atrasada/estornada e ser daquela assinatura; o cancelamento só vale se o Asaas disser que a assinatura acabou. `webhook/route.ts`, `avisoConfere` em `assinatura.ts`. |
+| 2 | Baixa | **Aviso de pagamento antigo reenviado reativava assinatura suspensa por estorno** (precisa do token). | Suspensa só volta com pagamento que estende o acesso. `aplicarEvento`. |
+| 3 | Baixa | **Histórico: quem chamasse o banco direto podia mandar a data do cálculo** e furar o limite de 30 gravações por minuto (o teto de 2.000 cálculos e 100 MB continuava valendo). | SQL novo: o banco sempre define a data e o id. |
+| 4 | Baixa | **Perfil: a data do aceite dos termos podia ser escolhida** por quem chamasse o banco direto. | SQL novo: o banco sempre define as datas. |
+| 5 | Baixa | **Sentry podia receber o código do link de login/senha** (fica no endereço por um instante). Ainda não há Sentry ligado, mas ficaria assim que ligasse. | O endereço vai sem nada depois de `?` e `#`, também no rastro de navegação. `monitoramento.ts`. |
+| 6 | Baixa | **Log do servidor com a chave da nota fiscal** quando um cálculo do lote falhava. A chave contém o CNPJ (ou CPF) de quem emitiu. | O log não leva mais a chave. `lote.ts`. |
+| 7 | Baixa | `cross-spawn` com falha crítica, mas só no Windows e só em ferramenta de desenvolvimento (não vai para o site). | `npm audit fix` (só o `package-lock.json`). |
+
+Testes novos em `seguranca.test.ts` (aviso falso de atraso, estorno e cancelamento; aviso de outra assinatura; reativação por aviso antigo; endereço limpo no Sentry). SQL testado num Postgres local (PGlite), inclusive rodando duas vezes.
+
+### O que falta (depende do Mateus; passos no `PARA-FAZER-MATEUS.txt`)
+
+| Gravidade | O quê | Por quê |
+|---|---|---|
+| ✅ Feito | **Regra de limite no Firewall da Vercel**: publicada em 01/12/2026 e conferida pela ferramenta da Vercel (`/api/*` menos o webhook, 100 pedidos por minuto por IP, janela fixa) | o limite do código vale por instância; um ataque espalhado passa. O Firewall é a barreira de verdade e tem regra grátis |
+| Média | **CAPTCHA no login** (Cloudflare Turnstile, grátis). Código pronto (`site/src/components/Captcha.tsx`): entrar, criar conta, link/código e "esqueci a senha" mandam o token. Ordem certa: 1) `TURNSTILE_SITE_KEY` (chave pública, `0x4...`) na Vercel, Production; 2) publicar o site de novo; 3) só então ligar "Captcha protection" no Supabase com a chave secreta. Ligar no Supabase antes do passo 2 trava o login de todos | hoje um robô pode testar muitas senhas ou pedir muitos e-mails de login para terceiros; o Supabase limita, mas não barra. O agente faz o código quando a conta Cloudflare existir |
+| Média | **2FA** no GitHub, Vercel, Supabase, Asaas e Resend | quem entra numa dessas contas tem a chave do cofre |
+| ✅ Feito | **Rodar o SQL** `20261201200000_revisao_seguranca_2.sql` (gatilhos conferidos no banco em 01/12) | itens 3 e 4 acima |
+| Baixa | **Alertas do GitHub** (Dependabot e Secret scanning, grátis em repositório público) | avisam sozinhos de dependência vulnerável ou segredo commitado por engano. O repositório é **público**: o código pode ser lido por qualquer pessoa (por isso nada de segredo nele, o que foi conferido) |
+| Baixa | **Proteger a `main`** exigindo a CI verde (não deu para conferir daqui) | ninguém sobe código sem os testes |
+| Baixa | **Chaves antigas do Supabase** (`anon` e `service_role` no formato JWT) ainda ativas | se a Vercel usa só as chaves novas (`sb_publishable_...` e `sb_secret_...`), desligar as antigas tira uma porta a mais. Conferir antes, senão o site para |
+| Baixa | **Proteção contra senhas vazadas** (Supabase) desligada | recurso do plano Pro; com o plano grátis, a regra de senha do site (8+ caracteres, letras e números, sem as mais comuns) segura parte |
+
+### O que não foi testado contra a produção, e por quê
+
+- **Pagamento de verdade e webhook com token certo:** o site está em `MODO_ACESSO=previa` e o token não deve sair da Vercel. Coberto por testes automáticos e pela jornada do sandbox (T14).
+- **Força bruta de senha e de código de 6 números:** testar dispararia o bloqueio do Supabase e e-mails reais. O Supabase limita tentativas por IP e o código vence; o CAPTCHA acima fecha a porta.
+- **Ler ou mudar dados com uma conta logada de outra pessoa:** não usamos a conta de ninguém. O isolamento foi conferido nas regras do banco e em 01/12 com uma transação desfeita (diário de 01/12, issues).
+
+### Limitações que continuam (conhecidas e aceitas)
+
+- CSP com `'unsafe-inline'` nos scripts (exigência do Next sem deixar todas as páginas dinâmicas). O login fica guardado no navegador (padrão do Supabase): um XSS roubaria a sessão. Por isso o cuidado com XSS acima.
+- O funil de visitas pode ser inflado por um visitante (sem dado pessoal).
+- A pessoa consegue mudar os números do **próprio** histórico chamando o banco direto (não afeta ninguém nem a cobrança).
+
+## Primeira revisão (27/11/2026)
+
+### 1. O que estava bom (não mudou)
 
 - **RLS em todas as tabelas.** Conferido no banco de produção: `perfis`, `empresas`, `assinaturas`, `calculos`, `asaas_eventos`, `funil_diario` e `buscas_sem_resultado` têm RLS ligada e permissões mínimas. Cada conta só lê as próprias linhas; ninguém de fora lê `asaas_eventos`, `funil_diario` ou `buscas_sem_resultado`. A pessoa logada só **lê** a própria assinatura (quem grava é o servidor).
 - **Chave secreta só no servidor.** `SUPABASE_SECRET_KEY`, `ASAAS_API_KEY`, `ASAAS_API_KEY_SANDBOX`, `Token_Autenticacao` e `Token_Autenticacao_Sandbox` só aparecem em rotas de API. O `next.config.ts` só repassa ao navegador a URL e a chave **publicável** do Supabase. Nenhum segredo no histórico do git (procurado em todos os commits).
@@ -14,7 +78,7 @@ Como ler as gravidades: **Alta** = alguém consegue tirar dinheiro, acesso ou da
 - **Sem CSRF**: as rotas usam `Authorization: Bearer`, não cookie, então outro site não consegue fazer pedidos em nome da pessoa.
 - **Dependências**: `npm audit` sem nenhuma vulnerabilidade conhecida (27/11/2026).
 
-## 2. O que foi corrigido neste PR
+### 2. O que foi corrigido no PR #28
 
 | # | Gravidade | Problema | Correção |
 |---|---|---|---|
@@ -35,7 +99,7 @@ Como ler as gravidades: **Alta** = alguém consegue tirar dinheiro, acesso ou da
 
 Testes novos em `site/src/lib/seguranca.test.ts` (limite, corpo grande, link do Asaas, XML bomba, XXE e zip bomba). O SQL novo foi testado num Postgres local (PGlite) com as migrações reais, simulando visitante, conta logada e servidor.
 
-### O que cada cabeçalho faz (resumo)
+#### O que cada cabeçalho faz (resumo)
 
 - **Content-Security-Policy**: lista de onde a página pode carregar scripts e falar com servidores. Se alguém conseguir injetar um `<script src="site-malicioso">`, o navegador bloqueia. Liberados: o próprio site, o Supabase do projeto e o Sentry (PR #6). Nas prévias da Vercel também a barra de comentários (`vercel.live`).
 - **Strict-Transport-Security**: o navegador passa a usar só HTTPS no domínio por 2 anos.
@@ -43,7 +107,7 @@ Testes novos em `site/src/lib/seguranca.test.ts` (limite, corpo grande, link do 
 - **Referrer-Policy**: outros sites só veem o domínio de onde a pessoa veio, não o endereço completo.
 - **Permissions-Policy**: câmera, microfone, localização etc. desligados.
 
-## 3. O que o Mateus precisa fazer (também em `PARA-FAZER-MATEUS.txt`)
+### 3. O que o Mateus precisa fazer (também em `PARA-FAZER-MATEUS.txt`)
 
 1. **Rodar o SQL** `supabase/migrations/20261127210000_revisao_seguranca.sql` no SQL Editor do Supabase (pode rodar de novo sem problema). Sem ele, os itens 3, 7, 8 e 9 não valem.
 2. **Token do webhook forte**: pelo menos 32 caracteres aleatórios (por exemplo, gerado por um gerenciador de senhas). Nunca colar no chat.
@@ -53,7 +117,7 @@ Testes novos em `site/src/lib/seguranca.test.ts` (limite, corpo grande, link do 
 6. **Vercel > projeto > Firewall > Rate Limiting** (se o plano permitir): uma regra para `/api/` com uns 100 pedidos por minuto por IP. É a barreira **global**; a do código vale só por instância.
 7. **GitHub > Settings > Branches**: proteger a `main` exigindo a CI verde antes do merge.
 
-## 4. Limitações conhecidas e próximos passos
+### 4. Limitações conhecidas e próximos passos
 
 - **Rate limit na memória.** Cada instância da Vercel conta separado, então um ataque distribuído passa. Resolve com a regra do Firewall (item 6) ou, no futuro, um contador no Upstash/Redis.
 - **CSP com `'unsafe-inline'` nos scripts.** O Next precisa de scripts inline; a alternativa com "nonce" obriga todas as páginas a serem geradas a cada visita (mais lento e mais caro). Ainda assim a CSP bloqueia scripts de outros domínios. Futuro: testar o SRI experimental do Next.

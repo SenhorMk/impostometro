@@ -54,6 +54,9 @@ export function aplicarEvento(
     case "PAYMENT_RECEIVED": {
       if (!pagamento?.dueDate || !/^\d{4}-\d{2}-\d{2}$/.test(pagamento.dueDate)) return null;
       const novo = somarDias(somarMes(pagamento.dueDate), TOLERANCIA_DIAS);
+      // Segurança (01/12/2026): assinatura suspensa por estorno só volta com um pagamento que
+      // estenda o acesso. Reenviar o aviso de um mês antigo (já pago antes do estorno) não reativa.
+      if (atual.status === "suspensa" && atual.valido_ate && novo <= atual.valido_ate) return null;
       const valido_ate = atual.valido_ate && atual.valido_ate > novo ? atual.valido_ate : novo;
       return { status: "ativa", valido_ate };
     }
@@ -68,6 +71,49 @@ export function aplicarEvento(
     default:
       return null;
   }
+}
+
+/**
+ * Segurança (revisão de 01/12/2026): o webhook só aplica um aviso depois de conferir no próprio
+ * Asaas que ele é verdade. Antes só o "pagamento confirmado" era conferido; agora atrasos,
+ * estornos e cancelamentos também. Assim, mesmo com o token do webhook vazado, ninguém
+ * consegue cancelar ou suspender a assinatura de outra pessoa com um aviso falso.
+ *
+ * `cobranca`: a cobrança lida no Asaas (avisos PAYMENT_*). `assinatura`: a assinatura lida no
+ * Asaas (avisos SUBSCRIPTION_*), ou "nao-existe" se o Asaas respondeu 404.
+ * Devolve true se o aviso confere com o que o Asaas diz agora.
+ */
+export const STATUS_QUE_CONFIRMAM: Record<string, ReadonlySet<string>> = {
+  PAYMENT_CONFIRMED: new Set(["CONFIRMED", "RECEIVED", "RECEIVED_IN_CASH"]),
+  PAYMENT_RECEIVED: new Set(["CONFIRMED", "RECEIVED", "RECEIVED_IN_CASH"]),
+  PAYMENT_OVERDUE: new Set(["OVERDUE"]),
+  PAYMENT_REFUNDED: new Set(["REFUNDED", "REFUND_REQUESTED", "REFUND_IN_PROGRESS"]),
+  PAYMENT_CHARGEBACK_REQUESTED: new Set(["CHARGEBACK_REQUESTED", "CHARGEBACK_DISPUTE", "AWAITING_CHARGEBACK_REVERSAL"]),
+};
+
+export function avisoConfere(
+  evento: string,
+  assinaturaId: string,
+  conferido: { cobranca?: { status?: string; subscription?: string | null } | null; assinatura?: { status?: string; deleted?: boolean } | "nao-existe" | null },
+): boolean {
+  const esperados = STATUS_QUE_CONFIRMAM[evento];
+  if (esperados) {
+    const c = conferido.cobranca;
+    return Boolean(c && c.subscription === assinaturaId && c.status && esperados.has(c.status));
+  }
+  if (evento === "SUBSCRIPTION_DELETED" || evento === "SUBSCRIPTION_INACTIVATED") {
+    const a = conferido.assinatura;
+    if (a === "nao-existe") return true;
+    return Boolean(a && (a.deleted === true || (a.status !== undefined && a.status !== "ACTIVE")));
+  }
+  return false;
+}
+
+/** O aviso precisa ler uma cobrança ("cobranca"), a assinatura ("assinatura") ou nada (aviso que não muda nada). */
+export function oQueConferir(evento: string): "cobranca" | "assinatura" | null {
+  if (STATUS_QUE_CONFIRMAM[evento]) return "cobranca";
+  if (evento === "SUBSCRIPTION_DELETED" || evento === "SUBSCRIPTION_INACTIVATED") return "assinatura";
+  return null;
 }
 
 // ----------------------------------------------------------------------------------------
