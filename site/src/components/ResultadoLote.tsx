@@ -14,6 +14,7 @@ import { motivosNaoCalculados } from "@/lib/preparo";
 import { ehRascunho, type Premissas } from "@/lib/premissas";
 import { montarRelatorio, type Cobertura, type Relatorio } from "@/lib/relatorio";
 import { RelatorioImpressao } from "./RelatorioImpressao";
+import type { Comparacao } from "@/lib/cenarios";
 
 export type LoteCalculado = {
   notas: NotaCalculada[];
@@ -30,7 +31,18 @@ const reais = (centavos: number) => emReais(centavos / 100);
 /** cobertura (T34/T27): o que esta soma representa. Ausente em lotes antigos do histórico. */
 export type { Cobertura };
 
-export function ResultadoLote({ resultado, notas, cobertura }: { resultado: LoteCalculado; notas: NotaParaMostrar[]; cobertura?: Cobertura }) {
+/** comparacao (T36): diferença em relação a uma revisão anterior; vai junto no PDF. */
+export function ResultadoLote({
+  resultado,
+  notas,
+  cobertura,
+  comparacao,
+}: {
+  resultado: LoteCalculado;
+  notas: NotaParaMostrar[];
+  cobertura?: Cobertura;
+  comparacao?: Comparacao;
+}) {
   const t = resultado.notas.reduce(
     (s, n) => ({
       base: s.base + n.totais.baseCentavos,
@@ -135,7 +147,7 @@ export function ResultadoLote({ resultado, notas, cobertura }: { resultado: Lote
         </div>
         <p className="mt-2 text-xs text-suave">No PDF, escolha &quot;Salvar como PDF&quot; na janela de impressão.</p>
       </div>
-      {relatorio && <RelatorioImpressao relatorio={relatorio} aoTerminar={terminar} />}
+      {relatorio && <RelatorioImpressao relatorio={relatorio} comparacao={comparacao} aoTerminar={terminar} />}
 
       <ul className="space-y-3">
         {resultado.notas.map((n, k) => (

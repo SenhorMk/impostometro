@@ -9,6 +9,7 @@ import type { NotaCalculada } from "./lote.ts";
 import type { NotaLida } from "./nfe.ts";
 import type { Premissas } from "./premissas.ts";
 import { montarRelatorio, type Cobertura } from "./relatorio.ts";
+import { mudancasDoItem, NOME_DO_GRUPO, type Comparacao } from "./cenarios.ts";
 
 export type NotaParaPlanilha = Pick<NotaLida, "chave" | "modelo" | "numero" | "serie" | "data" | "uf" | "itens">;
 export type Versoes = { versaoMotor: string; versaoTabelaMotor: string; versaoTabelaAliquotas: string };
@@ -34,9 +35,11 @@ export function celula(v: string): string {
 
 /** Código só com números (chave de 44 dígitos, NCM com zero à esquerda): o Excel estragaria
  * como número (1,23E+43, ou 01022990 → 1022990). ="..." faz o Excel mostrar como texto. */
-type Celula = string | { codigo: string };
+type Celula = string | { codigo: string } | { numero: string };
 const codigo = (v: string): Celula => (/^\d+$/.test(v) ? { codigo: v } : v);
-const escrever = (c: Celula) => (typeof c === "string" ? celula(c) : `="${c.codigo}"`);
+/** Número gerado por nós (pode ser negativo, como uma diferença): vai cru, para o Excel somar. */
+const numero = (v: string): Celula => (/^-?\d+(,\d+)?$/.test(v) ? { numero: v } : v);
+const escrever = (c: Celula) => (typeof c === "string" ? celula(c) : "codigo" in c ? `="${c.codigo}"` : c.numero);
 
 export function planilhaDoLote(
   notas: NotaCalculada[],
@@ -94,4 +97,42 @@ export function nomeDaPlanilha(lidas: Pick<NotaLida, "data">[]): string {
   const datas = lidas.map((n) => n.data).filter(Boolean).sort();
   const periodo = datas.length ? (datas[0] === datas.at(-1) ? datas[0] : `${datas[0]}_a_${datas.at(-1)}`) : "notas";
   return `cbs-ibs-${periodo}.csv`;
+}
+
+// ---------- Comparação de cenários (T36) ----------
+
+/** Planilha da comparação: os mesmos números, grupos e avisos da tela. Nada é recalculado. */
+export function planilhaDaComparacao(c: Comparacao, geradoEm = new Date()): string {
+  const linhas: Celula[][] = [];
+  linhas.push(["Comparação de cenários"]);
+  linhas.push(["Gerado em (UTC)", geradoEm.toISOString().slice(0, 16).replace("T", " ")]);
+  linhas.push(["Cenário original", `${c.original.nome} · calculado em ${c.original.calculadoEm.slice(0, 16).replace("T", " ")} (UTC) · ${c.original.versoes}`]);
+  linhas.push(["Cenário novo", `${c.alternativo.nome} · calculado em ${c.alternativo.calculadoEm.slice(0, 16).replace("T", " ")} (UTC) · ${c.alternativo.versoes}`]);
+  linhas.push([]);
+  linhas.push(["", "Original (R$)", "Novo (R$)", "Diferença (R$)"]);
+  const o = c.original.totais;
+  const r = (v: number) => numero(reais(v));
+  const n = c.alternativo.totais;
+  linhas.push(["Base", r(o.baseCentavos), r(n.baseCentavos), r(c.diferenca.baseCentavos)]);
+  linhas.push(["CBS", r(o.cbsCentavos), r(n.cbsCentavos), r(c.diferenca.cbsCentavos)]);
+  linhas.push(["IBS", r(o.ibsCentavos), r(n.ibsCentavos), r(c.diferenca.ibsCentavos)]);
+  linhas.push(["CBS + IBS", r(o.totalCentavos), r(n.totalCentavos), r(c.diferenca.totalCentavos)]);
+  linhas.push(["Variação de CBS + IBS (%)", c.percentual === null ? (c.semPercentual ?? "") : numero(c.percentual.toFixed(2).replace(".", ","))]);
+  linhas.push([]);
+  linhas.push(["De onde vem a diferença", "Itens", "Diferença (R$)"]);
+  for (const g of c.grupos) linhas.push([g.nome, String(g.itens), r(g.diferencaCentavos)]);
+  for (const m of c.mudancasGerais) linhas.push(["O que mudou", m]);
+  for (const a of c.avisos) linhas.push(["Aviso", a]);
+  linhas.push([]);
+  linhas.push(["Documento", "Chave de acesso", "Item", "Descrição", "NCM", "Grupo", "O que mudou", "CBS + IBS original (R$)", "CBS + IBS novo (R$)", "Diferença (R$)"]);
+  for (const i of c.itens) {
+    const lado = (l: typeof i.original) => (!l ? "" : l.calculado ? r(l.cbsCentavos + l.ibsCentavos) : `não calculado: ${l.motivo ?? ""}`);
+    linhas.push([
+      i.documento, codigo(i.chave), String(i.item), i.descricao, codigo(i.ncm), NOME_DO_GRUPO[i.grupo], mudancasDoItem(i),
+      lado(i.original), lado(i.alternativo), i.diferencaCentavos === null ? "não comparável" : r(i.diferencaCentavos),
+    ]);
+  }
+  linhas.push([]);
+  linhas.push(["Como ler", "Diferença = novo − original. Os grupos somam a diferença total. Notas que só existem num cenário são vendas diferentes, não efeito de premissa nem da reforma. Simulação com a calculadora oficial da Receita Federal (licença MIT): não substitui a apuração oficial."]);
+  return "﻿" + linhas.map((l) => l.map(escrever).join(";")).join("\r\n") + "\r\n";
 }

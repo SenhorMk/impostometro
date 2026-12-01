@@ -13,11 +13,12 @@ import { createPortal } from "react-dom";
 import { SITE } from "@/lib/config";
 import { dataBR, emPercentual, emReais } from "@/lib/formato";
 import type { Relatorio } from "@/lib/relatorio";
+import { mudancasDoItem, type Comparacao } from "@/lib/cenarios";
 
 const reais = (c: number | undefined) => (c === undefined ? "" : emReais(c / 100));
 const pct = (t: string | undefined) => (t ? `${t.replace(".", ",")}%` : "");
 
-export function RelatorioImpressao({ relatorio, aoTerminar }: { relatorio: Relatorio; aoTerminar: () => void }) {
+export function RelatorioImpressao({ relatorio, comparacao, aoTerminar }: { relatorio: Relatorio; comparacao?: Comparacao; aoTerminar: () => void }) {
   useEffect(() => {
     const fim = () => aoTerminar();
     window.addEventListener("afterprint", fim);
@@ -127,6 +128,8 @@ export function RelatorioImpressao({ relatorio, aoTerminar }: { relatorio: Relat
         )}
       </section>
 
+      {comparacao && <SecaoComparacao c={comparacao} />}
+
       <section>
         <h2>Premissas e versões</h2>
         {r.premissas && (
@@ -227,5 +230,98 @@ export function RelatorioImpressao({ relatorio, aoTerminar }: { relatorio: Relat
       </footer>
     </div>,
     document.body,
+  );
+}
+
+const comSinal = (c: number) => (c > 0 ? `+${emReais(c / 100)}` : emReais(c / 100));
+
+/** T36: as mesmas diferenças, grupos e avisos da tela e da planilha da comparação. */
+function SecaoComparacao({ c }: { c: Comparacao }) {
+  return (
+    <section>
+      <h2>
+        Comparação: {c.alternativo.nome} × {c.original.nome}
+      </h2>
+      <table className="relatorio-resumo">
+        <thead>
+          <tr>
+            <th></th>
+            <td>{c.original.nome}</td>
+            <td>{c.alternativo.nome}</td>
+            <td>Diferença</td>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th>CBS</th>
+            <td>{reais(c.original.totais.cbsCentavos)}</td>
+            <td>{reais(c.alternativo.totais.cbsCentavos)}</td>
+            <td>{comSinal(c.diferenca.cbsCentavos)}</td>
+          </tr>
+          <tr>
+            <th>IBS</th>
+            <td>{reais(c.original.totais.ibsCentavos)}</td>
+            <td>{reais(c.alternativo.totais.ibsCentavos)}</td>
+            <td>{comSinal(c.diferenca.ibsCentavos)}</td>
+          </tr>
+          <tr>
+            <th>
+              <strong>CBS + IBS</strong>
+            </th>
+            <td>{reais(c.original.totais.totalCentavos)}</td>
+            <td>{reais(c.alternativo.totais.totalCentavos)}</td>
+            <td>
+              <strong>{comSinal(c.diferenca.totalCentavos)}</strong>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p>{c.percentual === null ? c.semPercentual : `Variação de CBS + IBS: ${c.percentual > 0 ? "+" : ""}${emPercentual(c.percentual)}.`}</p>
+      <ul>
+        {c.grupos
+          .filter((g) => g.grupo !== "sem_mudanca")
+          .map((g) => (
+            <li key={g.grupo}>
+              {g.nome} ({g.itens} {g.itens === 1 ? "item" : "itens"}): {comSinal(g.diferencaCentavos)}
+            </li>
+          ))}
+        {c.mudancasGerais.map((m) => (
+          <li key={m}>{m}</li>
+        ))}
+      </ul>
+      {c.avisos.length > 0 && (
+        <ul className="relatorio-avisos">
+          {c.avisos.map((a) => (
+            <li key={a}>{a}</li>
+          ))}
+        </ul>
+      )}
+      {c.itens.length > 0 && (
+        <table className="relatorio-detalhe">
+          <thead>
+            <tr>
+              <th>Nota · item</th>
+              <th>O que mudou</th>
+              <th className="num">Original</th>
+              <th className="num">Atual</th>
+              <th className="num">Diferença</th>
+            </tr>
+          </thead>
+          <tbody>
+            {c.itens.map((i) => (
+              <tr key={`${i.chave}-${i.item}`}>
+                <td>
+                  {i.documento}, item {i.item}. {i.descricao || "sem descrição"}
+                </td>
+                <td>{mudancasDoItem(i)}</td>
+                <td className="num">{i.original?.calculado ? reais(i.original.cbsCentavos + i.original.ibsCentavos) : i.original ? "não calculado" : "—"}</td>
+                <td className="num">{i.alternativo?.calculado ? reais(i.alternativo.cbsCentavos + i.alternativo.ibsCentavos) : i.alternativo ? "não calculado" : "—"}</td>
+                <td className="num">{i.diferencaCentavos === null ? "não comparável" : comSinal(i.diferencaCentavos)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
+    </section>
   );
 }

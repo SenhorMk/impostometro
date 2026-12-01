@@ -2,10 +2,10 @@
 
 | Campo | Valor |
 |---|---|
-| Status | ⏳ A fazer |
+| Status | 🟡 Em revisão (PR): comparação entre revisões da mesma análise |
 | Marco | C |
 | Prioridade | P1 após primeira entrega paga |
-| Pontos | A estimar após revisar o código existente |
+| Pontos | 3 |
 | Depende de | T18, T35, T27 |
 | GitHub | https://github.com/SenhorMk/impostometro/issues/23 |
 
@@ -25,12 +25,14 @@ Há motor versionado e proposta de histórico. Este ticket não implementa os tr
 
 ## Critérios de aceite
 
-- [ ] Cenários comparáveis usam o mesmo conjunto de notas ou explicam quais documentos e itens mudaram.
-- [ ] Resultado original permanece imutável; o novo cenário registra versões, autor e alterações.
-- [ ] Diferenças em reais e percentuais reconciliam com os cenários; base zero ou cálculo incompleto tem tratamento explícito.
-- [ ] Comparação identifica mudanças de data, alíquotas e classificação; não rotula duas vendas distintas como efeito da reforma.
-- [ ] Se entrar valor de referência externo, sua origem é informada pelo usuário e não é inventada pelo sistema.
-- [ ] Relatório exportado preserva as mesmas diferenças e limitações exibidas na tela.
+- [x] Cenários comparáveis usam o mesmo conjunto de notas ou explicam quais documentos e itens mudaram. (itens casados por chave + número; nota que só existe de um lado aparece listada e num grupo separado)
+- [ ] Resultado original permanece imutável; o novo cenário registra versões, autor e alterações. (imutável e com versões e alterações: sim; autor: na tela é sempre quem está logado e o histórico guarda cada revisão na conta dela, mas a comparação entre análises salvas no histórico ainda não existe)
+- [x] Diferenças em reais e percentuais reconciliam com os cenários; base zero ou cálculo incompleto tem tratamento explícito. (os grupos somam a diferença total ao centavo; sem percentual quando o original é zero; item calculado só de um lado fica "não comparável")
+- [x] Comparação identifica mudanças de data, alíquotas e classificação; não rotula duas vendas distintas como efeito da reforma. (também versão da calculadora; mais de uma mudança no mesmo item não é dividida entre as causas)
+- [x] Se entrar valor de referência externo, sua origem é informada pelo usuário e não é inventada pelo sistema. (nesta versão não entra nenhum valor externo: só os dois resultados da calculadora)
+- [x] Relatório exportado preserva as mesmas diferenças e limitações exibidas na tela. (seção "Comparação" no PDF e "Planilha da comparação" em CSV, com os mesmos números, grupos e avisos)
+
+Verificado em: testes automáticos (`cenarios.test.ts`, amostras sintéticas) e site local no computador e no iPhone 13 (revisão 1 × revisão 2 com uma classificação mudada: −R$ 11,80, −50,00%, iguais na tela, no PDF e na planilha). Não verificado em produção nem com conta real.
 
 ## Verificação
 
