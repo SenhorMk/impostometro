@@ -1,7 +1,7 @@
 import { timingSafeEqual } from "node:crypto";
-import { buscarCobranca, COBRANCA_PAGA } from "@/lib/asaas";
+import { buscarAssinatura, buscarCobranca, ErroAsaas } from "@/lib/asaas";
 import { tokenWebhookAsaas } from "@/lib/asaas-config";
-import { aplicarEvento, type Assinatura } from "@/lib/assinatura";
+import { aplicarEvento, avisoConfere, oQueConferir, type Assinatura } from "@/lib/assinatura";
 import { CorpoInvalido, lerJson } from "@/lib/limite";
 import { admin } from "@/lib/supabase-servidor";
 
@@ -14,9 +14,11 @@ import { admin } from "@/lib/supabase-servidor";
  *  1. o Asaas manda o token configurado no webhook no cabeçalho "asaas-access-token"; ele
  *     precisa ser igual a Token_Autenticacao (produção) ou Token_Autenticacao_Sandbox,
  *     conforme ASAAS_ENVIROMENT (comparação em tempo constante);
- *  2. aviso de PAGAMENTO CONFIRMADO não é aceito só pela palavra do aviso: o site pergunta
- *     ao próprio Asaas (com a chave da API) se aquela cobrança está mesmo paga e se é daquela
- *     assinatura. Assim, mesmo que o token vaze, ninguém libera acesso de graça;
+ *  2. NENHUM aviso que muda a assinatura é aceito só pela palavra do aviso: o site pergunta
+ *     ao próprio Asaas (com a chave da API) se aquela cobrança está mesmo paga, atrasada ou
+ *     estornada e se é daquela assinatura, ou se a assinatura foi mesmo cancelada. Assim, mesmo
+ *     que o token vaze, ninguém libera acesso de graça nem cancela a assinatura de outra pessoa
+ *     (o pagamento desde nov/2026; atraso, estorno e cancelamento desde a revisão de 01/12/2026);
  *  3. o mesmo aviso pode chegar mais de uma vez (ou duas vezes ao mesmo tempo): primeiro
  *     "reservamos" o id em asaas_eventos e só quem conseguiu reservar processa;
  *  4. corpo maior que 64 KB é recusado.
@@ -37,8 +39,6 @@ type Aviso = {
   payment?: { id?: string; subscription?: string | null; dueDate?: string };
   subscription?: { id?: string };
 };
-
-const PAGAMENTO_CONFIRMADO = new Set(["PAYMENT_CONFIRMED", "PAYMENT_RECEIVED"]);
 
 export async function POST(request: Request) {
   if (!tokenConfere(request.headers.get("asaas-access-token"))) return Response.json({ erro: "token inválido" }, { status: 401 });
@@ -76,16 +76,28 @@ export async function POST(request: Request) {
     if (linha.error) return desistir();
     if (!linha.data) return Response.json({ ok: true, ignorado: "assinatura desconhecida" });
 
-    let pagamento = aviso.payment;
-    if (PAGAMENTO_CONFIRMADO.has(evento)) {
+    // Confere o aviso no próprio Asaas antes de mudar qualquer coisa.
+    let pagamento: { dueDate?: string } | undefined;
+    const conferir = oQueConferir(evento);
+    if (!conferir) return Response.json({ ok: true, ignorado: "aviso que não muda a assinatura" });
+    if (conferir === "cobranca") {
       const cobrancaId = aviso.payment?.id;
-      if (!cobrancaId) return Response.json({ ok: true, ignorado: "pagamento sem id" });
+      if (!cobrancaId || typeof cobrancaId !== "string") return Response.json({ ok: true, ignorado: "cobrança sem id" });
       const cobranca = await buscarCobranca(cobrancaId);
-      if (!cobranca.status || !COBRANCA_PAGA.has(cobranca.status) || cobranca.subscription !== assinaturaId) {
-        console.warn("[webhook] aviso de pagamento não confere com o Asaas", { cobrancaId, status: cobranca.status });
-        return Response.json({ ok: true, ignorado: "pagamento não confere com o Asaas" });
+      if (!avisoConfere(evento, assinaturaId, { cobranca })) {
+        console.warn("[webhook] aviso não confere com o Asaas", { evento, cobrancaId, status: cobranca.status });
+        return Response.json({ ok: true, ignorado: "aviso não confere com o Asaas" });
       }
       pagamento = { dueDate: cobranca.dueDate }; // usa a data do Asaas, não a do aviso
+    } else {
+      const assinatura = await buscarAssinatura(assinaturaId).catch((e) => {
+        if (e instanceof ErroAsaas && e.status === 404) return "nao-existe" as const;
+        throw e;
+      });
+      if (!avisoConfere(evento, assinaturaId, { assinatura })) {
+        console.warn("[webhook] aviso não confere com o Asaas", { evento, assinaturaId });
+        return Response.json({ ok: true, ignorado: "aviso não confere com o Asaas" });
+      }
     }
 
     const novo = aplicarEvento(linha.data as Assinatura, evento, pagamento);

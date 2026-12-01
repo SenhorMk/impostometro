@@ -110,7 +110,8 @@ export function calcularNota(nota: NotaParaCalcular): NotaCalculada {
     }
     resposta = r.corpo as Json;
   } catch (e) {
-    console.error("[lote] falha ao calcular nota", nota.chave, e);
+    // A chave da nota tem o CNPJ/CPF de quem emitiu: não vai para o log (LGPD).
+    console.error("[lote] falha ao calcular nota", e instanceof Error ? e.message : e);
     return erroEmTodos("A calculadora não conseguiu calcular esta nota.", "FALHA_TECNICA");
   }
 
