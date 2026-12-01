@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| Status | 🟡 Código em PR; SQL 20261201200000 e tarefas de conta com o Mateus |
+| Status | 🟡 Código em PR; SQL aplicado e Firewall ligado (01/12); 2FA, proteção da `main` e CAPTCHA com o Mateus |
 | Marco | A |
 | Prioridade | P0 (pedido do Mateus em 01/12/2026: "ter certeza que não tem vazamento de dados") |
 | Pontos | 3 |
@@ -24,8 +24,9 @@ Como dono do site, quero ter certeza de que nenhuma conta lê dados de outra, de
 - [x] Cabeçalhos de produção; `npm audit`; dados pessoais em logs.
 - [x] Correções com testes; lint, testes, tipos e build.
 - [x] Relatório em linguagem simples em `docs/seguranca.md`.
-- [ ] SQL `20261201200000_revisao_seguranca_2.sql` rodado no SQL Editor (Mateus).
-- [ ] Firewall da Vercel, 2FA, alertas do GitHub e proteção da `main` (Mateus).
+- [x] SQL `20261201200000_revisao_seguranca_2.sql` rodado no SQL Editor (Mateus, 01/12; gatilhos conferidos no banco).
+- [x] Firewall da Vercel: regra `/api` publicada e conferida (01/12).
+- [ ] 2FA, alertas do GitHub (Mateus disse que fez) e proteção da `main` (Mateus).
 - [ ] CAPTCHA no login (depende da conta Cloudflare do Mateus).
 
 ## Notas

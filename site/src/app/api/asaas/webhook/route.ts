@@ -1,4 +1,5 @@
 import { timingSafeEqual } from "node:crypto";
+import { registrarBloqueio } from "@/lib/auditoria";
 import { buscarAssinatura, buscarCobranca, ErroAsaas } from "@/lib/asaas";
 import { tokenWebhookAsaas } from "@/lib/asaas-config";
 import { aplicarEvento, avisoConfere, oQueConferir, type Assinatura } from "@/lib/assinatura";
@@ -41,7 +42,10 @@ type Aviso = {
 };
 
 export async function POST(request: Request) {
-  if (!tokenConfere(request.headers.get("asaas-access-token"))) return Response.json({ erro: "token inválido" }, { status: 401 });
+  if (!tokenConfere(request.headers.get("asaas-access-token"))) {
+    registrarBloqueio(request, "webhook_sem_token_valido", "asaas/webhook", null, "asaas");
+    return Response.json({ erro: "token inválido" }, { status: 401 });
+  }
   const sb = admin();
   if (!sb) return Response.json({ erro: "banco não configurado" }, { status: 503 });
 
@@ -86,6 +90,7 @@ export async function POST(request: Request) {
       const cobranca = await buscarCobranca(cobrancaId);
       if (!avisoConfere(evento, assinaturaId, { cobranca })) {
         console.warn("[webhook] aviso não confere com o Asaas", { evento, cobrancaId, status: cobranca.status });
+        registrarBloqueio(request, "aviso_asaas_nao_confere", "asaas/webhook", (linha.data as { usuario_id: string }).usuario_id, "asaas");
         return Response.json({ ok: true, ignorado: "aviso não confere com o Asaas" });
       }
       pagamento = { dueDate: cobranca.dueDate }; // usa a data do Asaas, não a do aviso
@@ -96,6 +101,7 @@ export async function POST(request: Request) {
       });
       if (!avisoConfere(evento, assinaturaId, { assinatura })) {
         console.warn("[webhook] aviso não confere com o Asaas", { evento, assinaturaId });
+        registrarBloqueio(request, "aviso_asaas_nao_confere", "asaas/webhook", (linha.data as { usuario_id: string }).usuario_id, "asaas");
         return Response.json({ ok: true, ignorado: "aviso não confere com o Asaas" });
       }
     }

@@ -45,10 +45,10 @@ Testes novos em `seguranca.test.ts` (aviso falso de atraso, estorno e cancelamen
 
 | Gravidade | O quê | Por quê |
 |---|---|---|
-| Média | **Regra de limite no Firewall da Vercel** (conferido hoje: o projeto não tem nenhuma regra) | o limite do código vale por instância; um ataque espalhado passa. O Firewall é a barreira de verdade e tem regra grátis |
+| ✅ Feito | **Regra de limite no Firewall da Vercel**: publicada em 01/12/2026 e conferida pela ferramenta da Vercel (`/api/*` menos o webhook, 100 pedidos por minuto por IP, janela fixa) | o limite do código vale por instância; um ataque espalhado passa. O Firewall é a barreira de verdade e tem regra grátis |
 | Média | **CAPTCHA no login** (Cloudflare Turnstile, grátis) | hoje um robô pode testar muitas senhas ou pedir muitos e-mails de login para terceiros; o Supabase limita, mas não barra. O agente faz o código quando a conta Cloudflare existir |
 | Média | **2FA** no GitHub, Vercel, Supabase, Asaas e Resend | quem entra numa dessas contas tem a chave do cofre |
-| Baixa | **Rodar o SQL** `20261201200000_revisao_seguranca_2.sql` | itens 3 e 4 acima |
+| ✅ Feito | **Rodar o SQL** `20261201200000_revisao_seguranca_2.sql` (gatilhos conferidos no banco em 01/12) | itens 3 e 4 acima |
 | Baixa | **Alertas do GitHub** (Dependabot e Secret scanning, grátis em repositório público) | avisam sozinhos de dependência vulnerável ou segredo commitado por engano. O repositório é **público**: o código pode ser lido por qualquer pessoa (por isso nada de segredo nele, o que foi conferido) |
 | Baixa | **Proteger a `main`** exigindo a CI verde (não deu para conferir daqui) | ninguém sobe código sem os testes |
 | Baixa | **Chaves antigas do Supabase** (`anon` e `service_role` no formato JWT) ainda ativas | se a Vercel usa só as chaves novas (`sb_publishable_...` e `sb_secret_...`), desligar as antigas tira uma porta a mais. Conferir antes, senão o site para |

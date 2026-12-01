@@ -13,7 +13,7 @@ test("inventário: todo tratamento tem finalidade, base legal conhecida, retenç
     }
   }
   // cada tabela com dado pessoal da conta aparece no inventário
-  for (const id of ["conta", "aceites", "empresa", "historico", "assinatura"]) assert.ok(ids.has(id), id);
+  for (const id of ["conta", "aceites", "empresa", "historico", "assinatura", "atividades"]) assert.ok(ids.has(id), id);
 });
 
 const dados: DadosDaConta = {
@@ -68,4 +68,10 @@ test("chaves do navegador batem com as que o site usa", async () => {
   const chaves = CHAVES_NAVEGADOR.map((c) => c.chave);
   assert.ok(entrar.includes(`CHAVE_ACEITE = "${chaves[1]}"`));
   assert.ok(calc.includes(`"${chaves[0]}"`));
+});
+
+test("exportação: leva o registro de atividades da conta (T48)", () => {
+  const e = montarExportacao({ ...dados, atividades: [{ tipo: "login", ip: "189.40.12.0/24" }] }, new Date("2026-12-01T12:00:00Z"), "2026-12-03");
+  assert.equal(e.registro_de_atividades.length, 1);
+  assert.deepEqual(montarExportacao(dados, new Date(), "x").registro_de_atividades, []);
 });

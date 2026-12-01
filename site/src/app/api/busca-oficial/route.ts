@@ -1,4 +1,5 @@
 import { after } from "next/server";
+import { registrarBloqueio } from "@/lib/auditoria";
 import { buscarOficiais, VERSAO_TABELA_OFICIAL } from "@/lib/busca-oficial";
 import { buscarAtividades } from "@/lib/busca";
 import { buscarCodigos } from "@/lib/codigos";
@@ -11,7 +12,10 @@ import { dentroDoLimite, ipDoPedido, limitarPorIp } from "@/lib/limite";
 export function GET(request: Request) {
   // Segurança: a busca roda a cada letra digitada, então o limite é folgado.
   const limite = limitarPorIp(request, "busca-oficial", 120);
-  if (limite) return limite;
+  if (limite) {
+    registrarBloqueio(request, "limite_de_pedidos", "busca-oficial");
+    return limite;
+  }
   const q = new URL(request.url).searchParams.get("q")?.trim() ?? "";
   if (q.length < 2 || q.length > 120) {
     return Response.json({ mensagem: "Digite de 2 a 120 caracteres para buscar." }, { status: 400 });

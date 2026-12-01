@@ -29,6 +29,7 @@ A prioridade é tornar o site confiável e utilizável, depois abrir a entrega p
 | [T44](tickets/T44-lancamento-custo-zero.md) · Lançar o MVP com custo zero | A | 🟡 Plano e código em PR; passos de painel com o Mateus ([`lancamento-custo-zero.md`](lancamento-custo-zero.md)) | (PR do T44) |
 | [T45](tickets/T45-area-da-conta.md) · Área da conta completa (menu, cobranças, e-mail, segurança e privacidade) | B | 🟡 Na main (PR #48); Supabase configurado; teste da troca de e-mail com conta real pendente | https://github.com/SenhorMk/impostometro/pull/48 |
 | [T47](tickets/T47-segunda-revisao-de-seguranca.md) · Segunda revisão de segurança (banco, rotas, webhook, login, segredos), com testes em produção | A | 🟡 Código em PR; SQL 20261201200000 e tarefas de conta com o Mateus ([`seguranca.md`](seguranca.md)) | (PR do T47) |
+| [T48](tickets/T48-registro-de-atividades.md) · Registro de atividades: quem fez o quê e quando, só leitura, 6 meses ([`auditoria.md`](auditoria.md)) | A | 🟡 Código em PR; SQL 20261201220000 com o Mateus | (PR do T47/T48) |
 | [T39](tickets/T39-criterios-de-lancamento-gratuito-e-pago.md) · Registrar os critérios e evidências dos dois lançamentos | A | ✅ Lista mantida em lancamento.md (reconferida em 01/12) | https://github.com/SenhorMk/impostometro/issues/26 |
 
 Os quadros originais abaixo registram o planejamento anterior e serão reconciliados conforme cada entrega; a ordem desta revisão prevalece. Nenhum critério novo foi marcado como concluído nesta decomposição.

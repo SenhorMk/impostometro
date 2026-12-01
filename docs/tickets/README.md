@@ -56,6 +56,7 @@ A divulgação gratuita e a abertura da assinatura têm critérios separados no 
 | [T45](T45-area-da-conta.md) | Área da conta completa | Assinatura | B | P1 | 5 | 🟡 Na main; teste da troca de e-mail pendente |
 | [T46](T46-marca-mkautobots-e-imagens.md) | Marca "Calcula Reforma by mkautobots" e imagens do site | Lançamento confiável | A | P1 gratuito | 2 | 🟡 Na main; busca no INPI e modelos de e-mail pendentes (Mateus) |
 | [T47](T47-segunda-revisao-de-seguranca.md) | Segunda revisão de segurança | Lançamento confiável | A | P0 | 3 | 🟡 Código em PR; SQL e tarefas de conta com o Mateus |
+| [T48](T48-registro-de-atividades.md) | Registro de atividades (trilha de auditoria) | Lançamento confiável | A | P0 | 3 | 🟡 Código em PR; SQL com o Mateus |
 
 ## Marcos de implementação
 

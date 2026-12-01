@@ -41,6 +41,7 @@ Controlador: **Decisão do T40** (quem é: o Mateus como pessoa física ou uma e
 | Histórico | clientes | resultados; nas notas: data, número, cidade, itens (sem cliente final) | reabrir e comparar | contrato | até apagar o cálculo ou a conta | Supabase (`calculos`) |
 | Classificações confirmadas | clientes | CNPJ/CPF da empresa + NCM\|CFOP → cClassTrib confirmado | não perguntar de novo na próxima importação | contrato | até limpar o navegador; apagar a conta limpa neste navegador | só no navegador (`calcula-reforma:classificacoes:<empresa>`), nunca enviado |
 | Assinatura | clientes | ids do Asaas, situação, valor, validade; no Asaas: nome, CPF/CNPJ, e-mail | cobrar e liberar acesso | contrato; no Asaas também obrigação legal | site: até apagar; Asaas: prazo legal (em geral 5 anos) | Supabase (`assinaturas`), Asaas |
+| Registro de atividades (T48) | clientes e visitantes barrados | tipo de ação, data, aparelho/navegador resumidos, IP mascarado (/24 ou /48); nunca e-mail, CPF, CNPJ, valores ou senha | segurança e auditoria (quem fez o quê e quando) | legítimo interesse | 6 meses, limpeza diária; apagar a conta apaga os da conta | Supabase (`registro_atividades`) |
 | Atendimento | quem escreve | conteúdo do e-mail | responder e provar atendimento | exercício regular de direitos | até 5 anos do último contato | caixa do `CONTATO_EMAIL` |
 | Pedidos atendidos | ninguém identificado | total por dia de contas apagadas e dados baixados | provar atendimento (art. 6º, X) | obrigação de responsabilização | sem prazo (não identifica) | Supabase (`lgpd_registro`) |
 
@@ -68,6 +69,8 @@ Prazo de resposta: **até 15 dias** (art. 19, II). Registrar cada pedido atendid
 - **Pendência (Decisão do T40):** o Marco Civil da Internet (Lei 12.965/2014, art. 15) obriga provedores de aplicação constituídos como **pessoa jurídica** com fins econômicos a guardar registros de acesso (IP, data e hora) por 6 meses. Hoje o site não guarda isso além do que a Vercel e o Supabase mantêm. Se o produto for operado por uma empresa, avaliar com advogado e, se preciso, ligar a retenção de logs (Vercel Log Drains ou similar) com acesso restrito.
 
 ## 5. Consultas úteis (SQL Editor, só o Mateus)
+
+Registro de atividades (quem fez o quê e quando): consultas prontas em [`auditoria.md`](auditoria.md).
 
 ```sql
 -- pedidos atendidos por mês
@@ -119,3 +122,10 @@ Também em `PARA-FAZER-MATEUS.txt`:
 - Troca de e-mail: o Supabase guarda o e-mail novo enquanto espera as duas confirmações (tratamento "Conta").
 - "Guardado só neste navegador" lista e limpa as chaves de `CHAVES_NAVEGADOR` (`privacidade.ts`); chave nova no navegador entra lá.
 - `VERSAO_TERMOS` subiu para `2026-12-02` (textos de "Conta", "Assinatura" e dos direitos mudaram).
+
+## Registro de atividades (T48, 01/12/2026)
+
+- Tabela nova `registro_atividades`, gravada por gatilhos do banco e pelo servidor; a pessoa só lê as próprias linhas (Minha conta → Acesso e segurança) e elas entram no "Baixar meus dados".
+- Minimização: IP mascarado no próprio banco (`mascarar_ip`), navegador reduzido a "Chrome / Android" (`resumir_navegador`), campos alterados da empresa só pelo nome. Detalhe limitado a 2 KB.
+- Prazo de 6 meses (igual ao art. 15 do Marco Civil para registros de acesso). **Decisão do T40 (advogado):** o art. 15 pede o IP completo; guardamos mascarado por minimização. Se o advogado disser que precisa do IP completo, muda só a função `mascarar_ip`.
+- `VERSAO_TERMOS` subiu para `2026-12-03` (quem tem conta aceita de novo).

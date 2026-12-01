@@ -1,4 +1,5 @@
 import { acessoImportacao, cobrancaDisponivel } from "@/lib/acesso";
+import { registrarBloqueio } from "@/lib/auditoria";
 import { vendeAssinatura } from "@/lib/acesso-regras";
 import { limitarPorIp } from "@/lib/limite";
 
@@ -11,7 +12,10 @@ import { limitarPorIp } from "@/lib/limite";
  */
 export async function GET(request: Request) {
   const limite = limitarPorIp(request, "acesso", 60);
-  if (limite) return limite;
+  if (limite) {
+    registrarBloqueio(request, "limite_de_pedidos", "acesso");
+    return limite;
+  }
   const { modo, decisao } = await acessoImportacao(request);
   return Response.json(
     {

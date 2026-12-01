@@ -1,4 +1,5 @@
 import { acessoImportacao, respostaNegada } from "@/lib/acesso";
+import { registrarBloqueio, registrarImportacao } from "@/lib/auditoria";
 import { CorpoInvalido, dentroDoLimite, ipDoPedido, lerJson, muitosPedidos } from "@/lib/limite";
 import { calcularLote, LIMITE_NOTAS_POR_PEDIDO, validarLote, type NotaParaCalcular } from "@/lib/lote";
 
@@ -12,12 +13,24 @@ export async function POST(request: Request) {
   // T37: quem pode importar é decidido aqui, no servidor (matriz em docs/acesso.md).
   // Segurança: primeiro um limite por IP (antes de gastar uma consulta ao login), depois por conta.
   const ip = ipDoPedido(request);
-  if (!dentroDoLimite(`lote:ip:${ip}`, 60)) return muitosPedidos();
+  if (!dentroDoLimite(`lote:ip:${ip}`, 60)) {
+    registrarBloqueio(request, "limite_de_pedidos", "calcular-lote");
+    return muitosPedidos();
+  }
   const { usuario, decisao } = await acessoImportacao(request);
-  if (decisao.status !== 200) return respostaNegada(decisao);
-  if (usuario && !dentroDoLimite(`lote:conta:${usuario.id}`, 30)) return muitosPedidos();
+  if (decisao.status !== 200) {
+    registrarBloqueio(request, `importacao_${decisao.situacao}`, "calcular-lote", usuario?.id ?? null);
+    return respostaNegada(decisao);
+  }
+  if (usuario && !dentroDoLimite(`lote:conta:${usuario.id}`, 30)) {
+    registrarBloqueio(request, "limite_de_pedidos", "calcular-lote", usuario.id);
+    return muitosPedidos();
+  }
   // Prévia: aberta a todos, então segura mais o volume por IP (6 lotes a cada 10 minutos).
-  if (decisao.situacao === "previa" && !dentroDoLimite(`lote:previa:${ip}`, 6, 600_000)) return muitosPedidos();
+  if (decisao.situacao === "previa" && !dentroDoLimite(`lote:previa:${ip}`, 6, 600_000)) {
+    registrarBloqueio(request, "limite_da_previa", "calcular-lote", usuario?.id ?? null);
+    return muitosPedidos();
+  }
   let corpo: unknown;
   try {
     corpo = await lerJson(request, 4_000_000); // 50 notas grandes cabem com folga; a Vercel corta em 4,5 MB
@@ -29,5 +42,8 @@ export async function POST(request: Request) {
   const maximo = Math.min(LIMITE_NOTAS_POR_PEDIDO, decisao.limiteNotas);
   if ((corpo as { notas: unknown[] }).notas.length > maximo)
     return Response.json({ erro: `Na prévia gratuita, mande no máximo ${maximo} notas por vez.`, situacao: decisao.situacao }, { status: 413 });
-  return Response.json(calcularLote((corpo as { notas: NotaParaCalcular[] }).notas));
+  const notas = (corpo as { notas: NotaParaCalcular[] }).notas;
+  // T48: registro de atividades (só quantidades, nunca valores ou chaves das notas).
+  if (usuario) registrarImportacao(request, usuario.id, notas.length, notas.reduce((n, nota) => n + nota.itens.length, 0), decisao.situacao);
+  return Response.json(calcularLote(notas));
 }

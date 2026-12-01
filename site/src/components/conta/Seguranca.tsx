@@ -14,6 +14,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { mensagemErroLogin } from "@/lib/link-acesso";
 import { supabase } from "@/lib/supabase-navegador";
+import { AtividadeConta } from "./AtividadeConta";
 import { Bloco, TituloSecao, useConta } from "./PainelConta";
 
 const quando = new Intl.DateTimeFormat("pt-BR", { dateStyle: "long", timeStyle: "short", timeZone: "America/Sao_Paulo" });
@@ -76,6 +77,8 @@ export function Seguranca() {
           Não reconhece o último acesso? Troque a senha e use &quot;Sair de todos os aparelhos&quot; abaixo.
         </p>
       </Bloco>
+
+      <AtividadeConta />
 
       <SairDeTudo />
     </div>

@@ -1,4 +1,5 @@
 import { buscarCodigos, especiaisPorCodigo } from "@/lib/codigos";
+import { registrarBloqueio } from "@/lib/auditoria";
 import { limitarPorIp } from "@/lib/limite";
 
 /**
@@ -11,7 +12,10 @@ import { limitarPorIp } from "@/lib/limite";
  */
 export async function GET(request: Request) {
   const limite = limitarPorIp(request, "codigos", 120);
-  if (limite) return limite;
+  if (limite) {
+    registrarBloqueio(request, "limite_de_pedidos", "codigos");
+    return limite;
+  }
   const params = new URL(request.url).searchParams;
   const lista = params.get("codigos");
   if (lista !== null) {
