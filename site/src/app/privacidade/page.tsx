@@ -121,7 +121,7 @@ export default function Privacidade() {
 
         <h2>Como protegemos</h2>
         <ul className="mt-2 list-disc space-y-1.5 pl-5">
-          <li>Conexão sempre criptografada (HTTPS) e login sem senha (link por e-mail ou Google).</li>
+          <li>Conexão sempre criptografada (HTTPS). A senha, se você criar uma, fica só no serviço de login, guardada embaralhada (ninguém consegue ler); também dá para entrar sem senha, por link ou código no e-mail.</li>
           <li>Regras no banco de dados que deixam cada conta ver e mudar só as próprias informações.</li>
           <li>Chaves de acesso guardadas só no servidor, nunca no navegador nem no código.</li>
           <li>Leitura das notas no seu computador, descartando nome, CPF/CNPJ e endereço do cliente final.</li>

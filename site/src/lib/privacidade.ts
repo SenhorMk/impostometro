@@ -101,8 +101,8 @@ export const TRATAMENTOS: Tratamento[] = [
   {
     id: "conta",
     nome: "Conta",
-    dados: "E-mail, data de criação e do último acesso, forma de entrar (link por e-mail ou Google).",
-    finalidade: "Entrar sem senha e mostrar o que é seu.",
+    dados: "E-mail, senha (se você criar uma; guardada só embaralhada, ninguém consegue ler), data de criação e do último acesso, forma de entrar (senha, link por e-mail ou Google).",
+    finalidade: "Entrar na conta e mostrar o que é seu.",
     base: "contrato",
     retencao: `Até você apagar a conta. Contas sem nenhum acesso há ${MESES_INATIVIDADE} meses e sem assinatura ativa são apagadas sozinhas.`,
     onde: "Supabase, em São Paulo. O e-mail com o link de acesso passa pelo provedor de e-mail configurado no Supabase.",
