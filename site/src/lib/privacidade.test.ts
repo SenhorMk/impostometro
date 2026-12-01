@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { BASES_LEGAIS, TRATAMENTOS, chavesParaApagar, chavesParaExportar, montarExportacao, nomeArquivoExportacao, type DadosDaConta } from "./privacidade.ts";
+import { BASES_LEGAIS, CHAVES_NAVEGADOR, TRATAMENTOS, chavesParaApagar, chavesParaExportar, montarExportacao, nomeArquivoExportacao, type DadosDaConta } from "./privacidade.ts";
 
 test("inventário: todo tratamento tem finalidade, base legal conhecida, retenção e local", () => {
   const ids = new Set<string>();
@@ -59,4 +59,13 @@ test("navegador: exporta aceite, cidade e classificações; ao apagar a conta, l
 
 test("a memória de classificações está no inventário", () => {
   assert.ok(TRATAMENTOS.some((t) => t.id === "classificacoes" && t.conta));
+});
+
+test("chaves do navegador batem com as que o site usa", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const entrar = await readFile(new URL("../components/Entrar.tsx", import.meta.url), "utf8");
+  const calc = await readFile(new URL("../components/Calculadora.tsx", import.meta.url), "utf8");
+  const chaves = CHAVES_NAVEGADOR.map((c) => c.chave);
+  assert.ok(entrar.includes(`CHAVE_ACEITE = "${chaves[1]}"`));
+  assert.ok(calc.includes(`"${chaves[0]}"`));
 });

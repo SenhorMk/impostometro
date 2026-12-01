@@ -13,7 +13,7 @@
  * Só funções puras (testadas em premissas.test.ts). Nada aqui muda o motor.
  */
 import type { ItemNota, NotaLida } from "./nfe.ts";
-import { CHAVES_NAVEGADOR } from "./privacidade.ts";
+import { CHAVES_LOCAIS } from "./privacidade.ts";
 
 export type OrigemClassificacao = "nota" | "confirmada" | "sugerida";
 
@@ -109,7 +109,7 @@ export function contextoLegivel(contexto: string): string {
 // ---------- Memória de escolhas confirmadas, por empresa (no navegador) ----------
 
 type Armazenamento = Pick<Storage, "getItem" | "setItem">;
-const chaveMemoria = (empresa: string) => `${CHAVES_NAVEGADOR.classificacoes}${empresa}`;
+const chaveMemoria = (empresa: string) => `${CHAVES_LOCAIS.classificacoes}${empresa}`;
 const CODIGO = /^\d{6}$/;
 
 /** Escolhas confirmadas antes para ESTA empresa. Sem empresa identificada, nada é reaproveitado. */

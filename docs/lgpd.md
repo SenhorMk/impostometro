@@ -16,7 +16,7 @@ A fonte única do inventário no código é `site/src/lib/privacidade.ts` (lida 
 | Finalidade e adequação | Cada dado tinha uso claro, mas a política não dizia a finalidade de cada um | Finalidade de cada tratamento escrita na política e aqui (T40) |
 | Necessidade (minimização) | Bom: simulação sem dado pessoal, XML lido no navegador, cliente final descartado, CNPJ opcional, funil só com totais, buscas sem IP | Mantido; regra da seção 7 para não piorar |
 | Livre acesso | Faltava: a pessoa não tinha como ver tudo o que guardamos | **Baixar meus dados** em Minha conta (T41) |
-| Qualidade | Empresa editável | Mantido; troca de e-mail pelo contato |
+| Qualidade | Empresa editável | Mantido; a pessoa troca o e-mail sozinha em Minha conta → Acesso e segurança, confirmado nos dois endereços (T45) |
 | Transparência | Política em rascunho, sem base legal, sem operadores, sem prazos completos, sem canal | Política reescrita com base legal, prazo, local e operadores de cada dado (T40) |
 | Segurança e prevenção | Revisão severa no PR #28 (RLS, chaves só no servidor, limites, cabeçalhos) | Mantido; plano de incidente na seção 6 |
 | Não discriminação | Não há decisão automatizada sobre pessoas | Mantido |
@@ -35,7 +35,7 @@ Controlador: **Decisão do T40** (quem é: o Mateus como pessoa física ou uma e
 | Medição de visitas | visitantes | página sem parâmetros, origem, país, aparelho; sem cookie | saber o que traz visitantes | legítimo interesse (não identifica) | prazo do Vercel Web Analytics | Vercel (fora do Brasil) |
 | Registros de acesso | visitantes | IP, data, página, navegador | segurança e rate limit | legítimo interesse | memória: 1 min; logs: prazo do plano Vercel/Supabase | Vercel, Supabase |
 | Erros técnicos | visitantes | mensagem e página (sem PII) | corrigir falhas | legítimo interesse | prazo do plano Sentry | Sentry (fora do Brasil) |
-| Conta | clientes | e-mail, datas, provedor de login | entrar e separar dados | contrato | até apagar; 24 meses sem acesso | Supabase Auth; provedor SMTP; Google (opcional) |
+| Conta | clientes | e-mail, senha opcional (só o código embaralhado do Supabase), datas, provedor de login | entrar e separar dados | contrato | até apagar; 24 meses sem acesso | Supabase Auth; provedor SMTP; Google (opcional) |
 | Aceites | clientes | versão e data de cada aceite | provar o combinado | contrato | até apagar a conta | Supabase (`perfis`, `aceites_termos`) |
 | Empresa | clientes | UF, cidade, regime, CNPJ e razão social opcionais | preencher cálculos | contrato | até apagar | Supabase (`empresas`) |
 | Histórico | clientes | resultados; nas notas: data, número, cidade, itens (sem cliente final) | reabrir e comparar | contrato | até apagar o cálculo ou a conta | Supabase (`calculos`) |
@@ -50,8 +50,8 @@ Transferência internacional (art. 33): os dados das contas ficam no Brasil (Sup
 
 | Direito | Como a pessoa exerce | Como atender pelo contato |
 |---|---|---|
-| Confirmação e acesso | Minha conta → Baixar meus dados | Pedir que escreva do e-mail da conta; rodar a consulta da seção 5 |
-| Correção | Minha conta → Dados da empresa | E-mail: Supabase → Authentication → Users → trocar e-mail |
+| Confirmação e acesso | Minha conta → Privacidade e dados → Baixar meus dados | Pedir que escreva do e-mail da conta; rodar a consulta da seção 5 |
+| Correção | Minha conta → Empresa; e-mail em Minha conta → Acesso e segurança | Se a pessoa não consegue: Supabase → Authentication → Users → trocar e-mail |
 | Anonimização, bloqueio ou eliminação | Apagar cálculo ou conta (imediato) | Supabase → Authentication → Users → Delete user (cascata). Antes, cancelar a assinatura no Asaas |
 | Portabilidade | Baixar meus dados (JSON) | Mesmo arquivo |
 | Informação sobre compartilhamento | Política, seção "Com quem compartilhamos" | — |
@@ -112,3 +112,10 @@ Também em `PARA-FAZER-MATEUS.txt`:
 3. Criar o `CONTATO_EMAIL` (e-mail do produto) na Vercel: é também o canal de privacidade.
 4. **Decisão do T42:** confirmar 24 meses para apagar contas inativas.
 5. Revisão de advogado da política e dos termos (T21), incluindo o ponto do Marco Civil (seção 4).
+
+## Área da conta (T45, 01/12/2026)
+
+- Nenhum dado novo é guardado. A lista de cobranças vem do Asaas na hora (`GET /api/assinatura`, com login e limite de pedidos) e não é gravada no site nem em log.
+- Troca de e-mail: o Supabase guarda o e-mail novo enquanto espera as duas confirmações (tratamento "Conta").
+- "Guardado só neste navegador" lista e limpa as chaves de `CHAVES_NAVEGADOR` (`privacidade.ts`); chave nova no navegador entra lá.
+- `VERSAO_TERMOS` subiu para `2026-12-02` (textos de "Conta", "Assinatura" e dos direitos mudaram).

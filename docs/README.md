@@ -14,6 +14,7 @@ Comece pelo [guia de agentes](../AGENTS.md), consulte o [backlog](backlog.md) e 
 | [Busca](busca.md) | Dicionário, consulta oficial, vigências, API e limites |
 | [Banco](banco.md) | Preparação Supabase, esquema, permissões e bloqueios de provisionamento |
 | [Monitoramento e backup](monitoramento.md) | Sentry, `/api/saude`, alerta de site fora do ar, backup e restauração |
+| [Login por e-mail](login-email.md) | Senha, link e código de acesso; correção do link aberto em outro aparelho; passos do painel do Supabase (T13) |
 | [Lançar com custo zero](lancamento-custo-zero.md) | Ordem do lançamento de hoje, serviços grátis e quando deixam de ser, plano de conteúdo orgânico (T44) |
 | [Checklist de lançamento](lancamento.md) | O que precisa estar pronto antes de abrir a assinatura |
 | [Diário de desenvolvimento](diario/README.md) | Histórico das entregas, evidências e pendências |

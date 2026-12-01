@@ -73,7 +73,7 @@ Bloqueia a cobrança, não a calculadora grátis. Cada item precisa ser validado
 
 | # | Ticket | Critério para este marco | Situação | Tipo | Evidência hoje | Próximo passo (quem) |
 |---|---|---|---|---|---|---|
-| B1 | T13 | Link de login chega por e-mail no domínio de produção e abre a sessão | 🟡 | L | Código na `main`; diário de 26/11 diz que a entrega do link ainda não foi testada; Site URL do Supabase documentado com o endereço antigo (`impostometro-opal`) | Atualizar Site URL e retorno `/conta` no Supabase para o domínio; entrar uma vez e anotar (Mateus) |
+| B1 | T13 | Login no domínio de produção (senha, link ou código) abre a sessão | ✅ | I, P | 01/12/2026: SMTP do Resend, Site URL e modelos de e-mail configurados; Mateus criou conta com senha no celular, confirmou o e-mail e entrou; banco mostra e-mail confirmado e último acesso às 15h00 UTC ([`login-email.md`](login-email.md)) | — |
 | B2 | T15 | Empresa salva e isolada entre duas contas reais | 🟡 | L | RLS ativa em `empresas`; 0 linhas no banco (nenhum teste real) | Criar duas contas de teste e conferir que uma não vê a outra (agente + Mateus) |
 | B3 | T37 | Acesso decidido no servidor conforme `MODO_ACESSO` | ✅ | L, P | `/api/acesso` em produção responde `previa`, limite de 20 notas, sem venda (30/11) | Trocar para `assinatura` só depois do B4 (Mateus) |
 | B4 | T14 | Pagamento, liberação e cancelamento confirmados pelo Asaas e iguais no banco | ❌ | — | `assinaturas` e `asaas_eventos` vazias; nenhum pagamento de teste registrado | Teste no sandbox (passos no [`banco.md`](banco.md)), depois o teste real de R$ 1 em produção (Mateus) |
@@ -122,3 +122,4 @@ Nenhum serviço pago foi contratado. Os limites abaixo foram conferidos em 28/11
 | 28/11/2026 | `6a77373` | agente (T39, PR deste ticket) | Marco A: HTTPS, rastreamento e segurança de cabeçalhos ok; 3 achados (assinatura sandbox à venda, SQL de segurança ausente, contato sem e-mail). Marco B: nada validado em produção ainda |
 | 30/11/2026 | `88a92b4` | agente (acompanhamento do T39) | Achado 1 resolvido (`vendeAssinatura: false`). Continuam: SQLs de segurança (`20261127210000`), LGPD (`20261128120000`) e funil (`20261128150000`) não aplicados; `CONTATO_EMAIL` ausente |
 | 30/11/2026 | `6a77373` | agente (T44) | Achados 1–3 continuam; achado 4: login por e-mail só para a equipe (SMTP embutido). 0 contas; funil com 41 visitas e 1 cálculo desde 27/11 |
+| 01/12/2026 | `3ed1b45` | agente + Mateus (T13) | Login com senha, link e código testado em produção (B1 ✅). Primeiro teste falhou por link aberto em outro aparelho; corrigido no PR #46 |
