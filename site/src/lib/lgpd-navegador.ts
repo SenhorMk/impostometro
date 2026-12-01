@@ -5,9 +5,8 @@
  * Usa o login da pessoa (chave publicável + RLS): só lê e grava as próprias linhas.
  */
 import type { SupabaseClient, User } from "@supabase/supabase-js";
-import { CHAVE_ACEITE } from "@/components/Entrar";
 import { VERSAO_TERMOS } from "./contas";
-import type { DadosDaConta } from "./privacidade";
+import { CHAVES_NAVEGADOR, type DadosDaConta } from "./privacidade";
 
 /** O banco ainda não tem a função/tabela (SQL 20261128120000_lgpd.sql não rodou). */
 const faltaNoBanco = (codigo?: string) => codigo === "PGRST202" || codigo === "PGRST205" || codigo === "42883" || codigo === "42P01";
@@ -47,7 +46,7 @@ export async function juntarDados(sb: SupabaseClient, usuario: User): Promise<Da
 
   const navegador: Record<string, string | null> = {};
   try {
-    for (const chave of [CHAVE_ACEITE, "calc:local"]) navegador[chave] = localStorage.getItem(chave);
+    for (const { chave } of CHAVES_NAVEGADOR) navegador[chave] = localStorage.getItem(chave);
   } catch {
     /* sem acesso ao armazenamento do navegador */
   }

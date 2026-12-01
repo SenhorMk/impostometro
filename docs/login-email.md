@@ -81,9 +81,18 @@ Troque o corpo de cada modelo pelo texto abaixo (o assunto pode ser o sugerido).
 <p>O link e o código valem por 1 hora. Se não foi você, ignore este e-mail: sua senha continua a mesma.</p>
 ```
 
+**Change Email Address** · assunto: `Confirme a troca de e-mail no Calcula Reforma` (T45, área da conta)
+
+```html
+<h2>Troca de e-mail</h2>
+<p>Pediram para trocar o e-mail da sua conta de {{ .Email }} para {{ .NewEmail }}.</p>
+<p><a href="{{ .SiteURL }}/conta/seguranca?token_hash={{ .TokenHash }}&type=email_change">Confirmar a troca</a></p>
+<p>Com "Secure email change" ligado, chega um e-mail destes no endereço atual e outro no novo: a troca só vale depois dos dois. O link vale por 1 hora. Se não foi você, não clique e troque a sua senha.</p>
+```
+
 ### 3. Endereços de retorno (URL Configuration → Redirect URLs)
 
-Acrescentar `https://calculareforma.mkautobots.site/conta/senha` (os de `/conta` já estão).
+Acrescentar `https://calculareforma.mkautobots.site/conta/senha` e `https://calculareforma.mkautobots.site/conta/seguranca` (os de `/conta` já estão).
 
 ### Conferir
 

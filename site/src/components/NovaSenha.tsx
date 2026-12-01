@@ -91,7 +91,7 @@ export function NovaSenha() {
       <div className="rounded-3xl border border-borda p-7 text-center" role="status">
         <h1 className="text-2xl font-bold">Senha salva</h1>
         <p className="mt-3 text-sm text-suave">Da próxima vez, entre com {email} e a senha nova.</p>
-        <button type="button" className="botao-primario mt-6 w-full" onClick={() => router.push("/conta")}>
+        <button type="button" className="botao-primario mt-6 w-full" onClick={() => router.push("/conta/seguranca")}>
           Ir para a minha conta
         </button>
       </div>
@@ -100,7 +100,10 @@ export function NovaSenha() {
 
   return (
     <form onSubmit={salvar} noValidate className="rounded-3xl border border-borda p-7">
-      <h1 className="text-2xl font-bold">Criar ou trocar a senha</h1>
+      <Link href="/conta/seguranca" className="text-sm text-suave underline hover:text-tinta">
+        ← Acesso e segurança
+      </Link>
+      <h1 className="mt-2 text-2xl font-bold">Criar ou trocar a senha</h1>
       <p className="mt-2 text-sm text-suave">Conta: {email}</p>
       <label htmlFor="senha" className="rotulo mt-5">
         Senha nova

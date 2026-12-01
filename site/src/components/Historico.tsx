@@ -162,11 +162,8 @@ export function Historico() {
   return (
     <div className="space-y-6">
       <div>
-        <Link href="/conta" className="text-sm text-suave underline hover:text-tinta">
-          ← Minha conta
-        </Link>
-        <h1 className="mt-2 text-3xl font-bold tracking-tight">Histórico de cálculos</h1>
-        <p className="mt-1 text-sm text-suave">
+        <h1 className="font-serif text-3xl font-semibold tracking-tight">Histórico de cálculos</h1>
+        <p className="mt-2 max-w-2xl text-sm text-suave">
           Cada simulação e cada lote de XML que você calcula logado fica guardado aqui, separado pelo mês das vendas, com a
           versão da calculadora e das alíquotas usadas. Assim dá para comparar meses mesmo depois que as regras mudarem.
         </p>

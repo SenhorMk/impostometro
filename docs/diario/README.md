@@ -32,3 +32,4 @@ Uma entrada por entrega, com escopo, pesquisa, decisões, arquivos relevantes, e
 | 30/11/2026 | T44: lançar com custo zero, PRs juntados e medição de visitas | [Entrega T44](2026-11-30-t44.md) |
 | 30/11/2026 | T30: plano de divulgação orgânica e quatro artigos | [Entrega T30](2026-11-30-t30-divulgacao.md) |
 | 01/12/2026 | T13: login com senha e link que funciona em qualquer aparelho | [Login com senha](2026-12-01-login-senha.md) |
+| 01/12/2026 | T45: área da conta com menu, cobranças, troca de e-mail, segurança e privacidade | [Entrega T45](2026-12-01-t45-conta.md) |

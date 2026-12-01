@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { SITE } from "@/lib/config";
+import { LinkConta } from "./LinkConta";
 
 export function Cabecalho() {
   return (
@@ -20,9 +21,7 @@ export function Cabecalho() {
           <Link href="/artigos" className="px-2 py-2 text-sm font-medium text-suave hover:text-tinta md:hidden">
             Guias
           </Link>
-          <Link href="/entrar" className="hidden px-3 py-2 text-sm font-medium text-suave hover:text-tinta sm:block">
-            Entrar
-          </Link>
+          <LinkConta />
           <Link href="/#calculadora" className="botao-primario whitespace-nowrap px-3.5 py-2 text-sm">
             Calcular<span className="hidden sm:inline">&nbsp;grátis</span>
           </Link>
