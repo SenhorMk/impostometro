@@ -37,7 +37,7 @@ export function RelatorioImpressao({ relatorio, comparacao, aoTerminar }: { rela
   return createPortal(
     <div id="relatorio-impressao" className="relatorio">
       <header>
-        <p className="relatorio-marca">{SITE.nome} · relatório revisável do período</p>
+        <p className="relatorio-marca">{SITE.nomeCompleto} · relatório revisável do período</p>
         <h1>CBS e IBS das vendas: {r.periodo}</h1>
         <p>
           Empresa: <strong>{r.empresa}</strong> · {r.cenario} · gerado em {geradoEm}

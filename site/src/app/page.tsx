@@ -5,6 +5,7 @@ import { Cabecalho } from "@/components/Cabecalho";
 import { Calculadora } from "@/components/Calculadora";
 import { DadosEstruturados } from "@/components/DadosEstruturados";
 import { LinhaDoTempo } from "@/components/inicio/LinhaDoTempo";
+import { IlustracaoCarimbo, IlustracaoImportar } from "@/components/marca/Ilustracoes";
 import { Recibo } from "@/components/inicio/Recibo";
 import { Setores } from "@/components/inicio/Setores";
 import { Rodape } from "@/components/Rodape";
@@ -12,7 +13,7 @@ import { ARTIGOS } from "@/dados/conteudo";
 import { PLANOS, PRECO_ASSINATURA_NUMERO, SITE } from "@/lib/config";
 import { ATIVIDADES, atividadePorId, calcularExemplo, EXEMPLO_PADRAO } from "@/lib/exemplos";
 import { dataBR } from "@/lib/formato";
-import { URL_SITE } from "@/lib/seo";
+import { ORGANIZACAO, URL_SITE } from "@/lib/seo";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
@@ -79,8 +80,10 @@ export default async function Inicio() {
       "@context": "https://schema.org",
       "@type": "WebApplication",
       name: SITE.nome,
+      alternateName: SITE.nomeCompleto,
       url: URL_SITE.href,
       description: SITE.descricao,
+      provider: ORGANIZACAO,
       applicationCategory: "FinanceApplication",
       operatingSystem: "Qualquer navegador",
       inLanguage: "pt-BR",
@@ -90,7 +93,7 @@ export default async function Inicio() {
         { "@type": "Offer", name: PLANOS.assinante.nome, price: PRECO_ASSINATURA_NUMERO, priceCurrency: "BRL" },
       ],
     },
-    { "@context": "https://schema.org", "@type": "WebSite", name: SITE.nome, url: URL_SITE.href, inLanguage: "pt-BR" },
+    { "@context": "https://schema.org", "@type": "WebSite", name: SITE.nome, alternateName: SITE.nomeCompleto, url: URL_SITE.href, inLanguage: "pt-BR", publisher: ORGANIZACAO },
   ];
 
   return (
@@ -206,10 +209,15 @@ export default async function Inicio() {
               <a href="#calculadora" className="botao-secundario mt-8">Calcular agora</a>
             </div>
             <div className="py-8 md:pl-10">
-              <p className="rotulo-secao">{PLANOS.assinante.nome} · abre em janeiro de 2027</p>
-              <p className="mt-3 font-serif text-5xl font-semibold">
-                {PLANOS.assinante.preco}<span className="font-sans text-base font-normal text-suave">{PLANOS.assinante.periodo}</span>
-              </p>
+              <div className="flex items-start justify-between gap-4">
+                <div>
+                  <p className="rotulo-secao">{PLANOS.assinante.nome} · abre em janeiro de 2027</p>
+                  <p className="mt-3 font-serif text-5xl font-semibold">
+                    {PLANOS.assinante.preco}<span className="font-sans text-base font-normal text-suave">{PLANOS.assinante.periodo}</span>
+                  </p>
+                </div>
+                <IlustracaoImportar className="-mt-2 h-auto w-32 shrink-0 sm:w-44" />
+              </div>
               <ul className="mt-6 space-y-2 text-sm">
                 {PLANOS.assinante.itens.map((i) => <li key={i} className="border-b border-borda pb-2">{i}</li>)}
               </ul>
@@ -249,8 +257,11 @@ export default async function Inicio() {
               </details>
             ))}
           </div>
-          <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border border-tinta bg-white p-6">
-            <p className="font-serif text-2xl font-semibold">Faça a conta de uma venda sua.</p>
+          <div className="mt-12 flex flex-wrap items-center justify-between gap-6 border border-tinta bg-white p-6">
+            <div className="flex items-center gap-6">
+              <IlustracaoCarimbo className="hidden h-28 w-auto shrink-0 sm:block" />
+              <p className="font-serif text-2xl font-semibold">Faça a conta de uma venda sua.</p>
+            </div>
             <a href="#calculadora" className="botao-primario">Calcular grátis</a>
           </div>
         </Secao>

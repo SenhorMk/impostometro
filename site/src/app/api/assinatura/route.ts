@@ -4,6 +4,7 @@ import { cobrancasParaTela, hojeBrasil, precoCentavos, temAcesso } from "@/lib/a
 import { documentoPagador } from "@/lib/contas";
 import { CorpoInvalido, dentroDoLimite, ipDoPedido, lerJson, muitosPedidos } from "@/lib/limite";
 import { admin, usuarioDoPedido } from "@/lib/supabase-servidor";
+import { SITE } from "@/lib/config";
 
 /**
  * POST /api/assinatura  { documento, nome }  →  { link }   (T14)
@@ -81,7 +82,7 @@ export async function POST(request: Request) {
       valorCentavos: valor,
       vencimento: hojeBrasil(),
       usuarioId: usuario.id,
-      descricao: "Assinatura mensal Calcula Reforma",
+      descricao: `Assinatura mensal ${SITE.nomeCompleto}`,
     });
     const link = linkAsaasSeguro((await linkDaPrimeiraCobranca(assinatura.id).catch(() => null)) ?? assinatura.paymentLink);
 

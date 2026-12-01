@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     description: SITE.descricao,
     locale: "pt_BR",
     type: "website",
-    siteName: SITE.nome,
+    siteName: SITE.nomeCompleto,
   },
   twitter: { card: "summary_large_image" },
   applicationName: SITE.nome,

@@ -53,41 +53,51 @@ Projeto **impostometro** → **Authentication**.
 
 Troque o corpo de cada modelo pelo texto abaixo (o assunto pode ser o sugerido). `{{ .SiteURL }}` é o Site URL configurado em URL Configuration.
 
+Desde o T46 (01/12/2026) cada modelo começa com o logo "Calcula Reforma by mkautobots" (PNG em `site/public/marca/`, porque o Gmail não mostra SVG) e termina com a assinatura da marca. O logo só aparece depois que o PR do T46 estiver no ar.
+
 **Confirm signup** · assunto: `Confirme seu e-mail no Calcula Reforma`
 
 ```html
+<p><img src="{{ .SiteURL }}/marca/calcula-reforma-mkautobots-email.png" width="240" alt="Calcula Reforma by mkautobots" style="display:block;border:0;height:auto"></p>
 <h2>Confirme seu e-mail</h2>
 <p>Falta só um passo para criar sua conta no Calcula Reforma.</p>
 <p><a href="{{ .SiteURL }}/conta?token_hash={{ .TokenHash }}&type=email">Confirmar meu e-mail</a></p>
 <p>Ou digite este código no site: <strong style="font-size:20px;letter-spacing:4px">{{ .Token }}</strong></p>
 <p>O link e o código valem por 1 hora. Se não foi você, ignore este e-mail.</p>
+<p style="color:#57554f;font-size:12px">Calcula Reforma by mkautobots · site independente, não é do governo.</p>
 ```
 
 **Magic Link** · assunto: `Seu acesso ao Calcula Reforma`
 
 ```html
+<p><img src="{{ .SiteURL }}/marca/calcula-reforma-mkautobots-email.png" width="240" alt="Calcula Reforma by mkautobots" style="display:block;border:0;height:auto"></p>
 <h2>Seu acesso</h2>
 <p><a href="{{ .SiteURL }}/conta?token_hash={{ .TokenHash }}&type=email">Entrar no Calcula Reforma</a></p>
 <p>Ou digite este código no site: <strong style="font-size:20px;letter-spacing:4px">{{ .Token }}</strong></p>
 <p>O link e o código valem por 1 hora e funcionam uma vez. Se não foi você, ignore este e-mail.</p>
+<p style="color:#57554f;font-size:12px">Calcula Reforma by mkautobots · site independente, não é do governo.</p>
 ```
 
 **Reset Password** · assunto: `Crie uma senha nova no Calcula Reforma`
 
 ```html
+<p><img src="{{ .SiteURL }}/marca/calcula-reforma-mkautobots-email.png" width="240" alt="Calcula Reforma by mkautobots" style="display:block;border:0;height:auto"></p>
 <h2>Senha nova</h2>
 <p><a href="{{ .SiteURL }}/conta/senha?token_hash={{ .TokenHash }}&type=recovery">Criar uma senha nova</a></p>
 <p>Ou digite este código no site: <strong style="font-size:20px;letter-spacing:4px">{{ .Token }}</strong></p>
 <p>O link e o código valem por 1 hora. Se não foi você, ignore este e-mail: sua senha continua a mesma.</p>
+<p style="color:#57554f;font-size:12px">Calcula Reforma by mkautobots · site independente, não é do governo.</p>
 ```
 
 **Change Email Address** · assunto: `Confirme a troca de e-mail no Calcula Reforma` (T45, área da conta)
 
 ```html
+<p><img src="{{ .SiteURL }}/marca/calcula-reforma-mkautobots-email.png" width="240" alt="Calcula Reforma by mkautobots" style="display:block;border:0;height:auto"></p>
 <h2>Troca de e-mail</h2>
 <p>Pediram para trocar o e-mail da sua conta de {{ .Email }} para {{ .NewEmail }}.</p>
 <p><a href="{{ .SiteURL }}/conta/seguranca?token_hash={{ .TokenHash }}&type=email_change">Confirmar a troca</a></p>
 <p>Com "Secure email change" ligado, chega um e-mail destes no endereço atual e outro no novo: a troca só vale depois dos dois. O link vale por 1 hora. Se não foi você, não clique e troque a sua senha.</p>
+<p style="color:#57554f;font-size:12px">Calcula Reforma by mkautobots · site independente, não é do governo.</p>
 ```
 
 ### 3. Endereços de retorno (URL Configuration → Redirect URLs)

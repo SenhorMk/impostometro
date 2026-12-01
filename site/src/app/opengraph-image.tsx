@@ -1,5 +1,5 @@
 import { ImageResponse } from "next/og";
-import { SITE } from "@/lib/config";
+import { LOGOTIPO, SELO_MK } from "@/components/marca/desenho";
 
 /**
  * Imagem que aparece quando alguém compartilha o link no WhatsApp, LinkedIn etc.
@@ -26,24 +26,14 @@ export default function ImagemCompartilhamento() {
           fontFamily: "sans-serif",
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: 18, fontSize: 34, fontWeight: 700 }}>
-          <div
-            style={{
-              width: 64,
-              height: 64,
-              borderRadius: 4,
-              background: "#141414",
-              color: "#faf9f5",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              fontSize: 36,
-            }}
-          >
-            %
-          </div>
-          {SITE.nome}
-        </div>
+        {/* Marca inteira em contorno (mesmo desenho de public/marca/calcula-reforma-mkautobots.svg). */}
+        <svg width={LOGOTIPO.largura * 1.25} height={80} viewBox={`0 0 ${LOGOTIPO.largura} 64`}>
+          <rect width="64" height="64" fill="#141414" />
+          <rect x="4.5" y="4.5" width="55" height="55" fill="none" stroke="#faf9f5" strokeWidth="2" />
+          <path d={SELO_MK} fill="#faf9f5" />
+          <path d={LOGOTIPO.nome} fill="#141414" />
+          <path d={LOGOTIPO.por} fill="#57554f" />
+        </svg>
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ display: "flex", flexWrap: "wrap", fontSize: 72, fontWeight: 800, lineHeight: 1.1, letterSpacing: -2 }}>
             Quanto de imposto a sua empresa paga&nbsp;<span style={{ background: "#fbe88a" }}>a partir de 2027</span>

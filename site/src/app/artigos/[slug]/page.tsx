@@ -4,7 +4,7 @@ import { FontesConteudo, PaginaConteudo } from "@/components/Conteudo";
 import { DadosEstruturados } from "@/components/DadosEstruturados";
 import { ARTIGOS, artigoPorSlug } from "@/dados/conteudo";
 import { SITE } from "@/lib/config";
-import { URL_SITE } from "@/lib/seo";
+import { ORGANIZACAO, URL_SITE } from "@/lib/seo";
 
 export function generateStaticParams() {
   return ARTIGOS.map(({ slug }) => ({ slug }));
@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: PageProps<"/artigos/[slug]">)
     title: artigo.titulo,
     description: artigo.descricao,
     alternates: { canonical: `/artigos/${artigo.slug}` },
-    openGraph: { type: "article", title: artigo.titulo, description: artigo.descricao, modifiedTime: artigo.atualizadoEm, locale: "pt_BR", siteName: SITE.nome },
+    openGraph: { type: "article", title: artigo.titulo, description: artigo.descricao, modifiedTime: artigo.atualizadoEm, locale: "pt_BR", siteName: SITE.nomeCompleto },
   };
 }
 
@@ -47,7 +47,7 @@ export default async function Artigo({ params }: PageProps<"/artigos/[slug]">) {
             dateModified: artigo.atualizadoEm,
             inLanguage: "pt-BR",
             mainEntityOfPage: new URL(`/artigos/${artigo.slug}`, URL_SITE).href,
-            publisher: { "@type": "Organization", name: SITE.nome },
+            publisher: ORGANIZACAO,
           },
           {
             "@context": "https://schema.org",

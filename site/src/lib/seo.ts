@@ -15,3 +15,14 @@ export const INDEXAR_SITE = Boolean(endereco) &&
   URL_SITE.protocol === "https:" &&
   process.env.NODE_ENV === "production" &&
   (!process.env.VERCEL_ENV || process.env.VERCEL_ENV === "production");
+
+/**
+ * Quem assina o site para o Google (schema.org). A mkautobots é a dona da marca
+ * "Calcula Reforma by mkautobots" (T46); o logo é o selo "mk" de public/marca/.
+ */
+export const ORGANIZACAO = {
+  "@type": "Organization",
+  name: "mkautobots",
+  url: URL_SITE.href,
+  logo: new URL("/marca/selo-mk-512.png", URL_SITE).href,
+};

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PaginaConteudo } from "@/components/Conteudo";
+import { IlustracaoGuia } from "@/components/marca/Ilustracoes";
 import { ARTIGOS } from "@/dados/conteudo";
 
 export const metadata: Metadata = {
@@ -12,6 +13,7 @@ export const metadata: Metadata = {
 export default function Artigos() {
   return (
     <PaginaConteudo titulo="Guias da reforma tributária" descricao="Entenda os termos e confira o que considerar antes de simular uma venda.">
+      <IlustracaoGuia className="mt-8 h-auto w-full max-w-sm" />
       <ul className="mt-10 grid gap-5">
         {ARTIGOS.map((artigo) => (
           <li key={artigo.slug} className="rounded-2xl border border-borda p-6">

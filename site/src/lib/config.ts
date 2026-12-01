@@ -3,9 +3,15 @@
  * SUPOSIÇÕES (decisões do T04, ainda do Mateus): nome, preço e limites do plano.
  */
 export const SITE = {
-  // Nome provisório. "Impostômetro" já é marca conhecida da Associação Comercial de SP,
-  // então não usamos esse nome no site. Trocar quando o T04 decidir.
+  // "Impostômetro" já é marca conhecida da Associação Comercial de SP, então não usamos esse nome.
+  // Decisão de 01/12/2026 (T46): a marca é "Calcula Reforma by mkautobots", com o selo "mk".
+  // "Calcula Reforma" sozinho é descritivo e fraco como marca; a parte que distingue é a mkautobots
+  // (domínio do Mateus). Detalhes e o passo da busca no INPI em docs/marca.md.
   nome: "Calcula Reforma",
+  /** Dona da marca, que assina o produto ("by mkautobots"). */
+  marca: "mkautobots",
+  /** Nome completo, usado onde o nome aparece sozinho (rede social, Google, e-mails). */
+  nomeCompleto: "Calcula Reforma by mkautobots",
   descricao:
     "Descubra em 2 minutos quanto sua empresa vai pagar de CBS e IBS em 2027. Grátis, sem cadastro e com a conta aberta, usando a calculadora oficial da Receita Federal.",
 };
