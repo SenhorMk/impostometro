@@ -22,36 +22,36 @@ A divulgação gratuita e a abertura da assinatura têm critérios separados no 
 | [T04](T04-decisoes-do-mateus-nome-dominio-preco.md) | Decisões do Mateus: nome, domínio, preço e regime | E0 Estudo e decisões | S0 | P0 | 1 | 🧑 Depende do Mateus |
 | [T05](T05-colocar-no-ar-vercel-e-supabase.md) | Colocar no ar: Vercel e Supabase | E1 Infraestrutura | S1 | P0 | 5 | 🟡 Parcial (site no ar na Vercel) |
 | [T06](T06-repositorio-ci-e-deploy-automatico.md) | Repositório, CI e deploy automático | E1 Infraestrutura | S1 | P0 | 3 | ✅ Feito |
-| [T07](T07-backup-diario-e-monitoramento.md) | Operar com verificação de saúde e recuperação dos dados | Lançamento confiável | A | P0 gratuito básico; P0 assinatura recuperação | A estimar | 🟡 Código no main; falta o Mateus (Sentry, alerta, backup) |
+| [T07](T07-backup-diario-e-monitoramento.md) | Operar com verificação de saúde e recuperação dos dados | Lançamento confiável | A | P0 gratuito básico; P0 assinatura recuperação | A estimar | 🟡 Saúde no ar; faltam Sentry, alerta e backup com restauração (Mateus) |
 | [T08](T08-servico-de-calculo.md) | Serviço de cálculo | E2 Motor de cálculo | S1 | P0 | 5 | ✅ Feito (falta gravar no banco) |
 | [T08b](T08b-porte-da-calculadora-para-typescript-roda.md) | Porte da calculadora para TypeScript (roda dentro do site) | E2 Motor de cálculo | S1 | P0 | 8 | ✅ Feito |
 | [T09](T09-testes-dourados-no-ci.md) | Testes dourados no CI | E2 Motor de cálculo | S2 | P0 | 2 | ✅ Feito |
 | [T10](T10-busca-o-que-voce-vende.md) | Busca “o que você vende?” | E3 Calculadora grátis | S2 | P0 | 5 | ✅ Busca e registro validados; deploy no T05 |
 | [T11](T11-simulacao-rapida-sem-cadastro.md) | Simulação rápida sem cadastro | E3 Calculadora grátis | S2 | P0 | 5 | ✅ Feito |
 | [T12](T12-como-chegamos-nisso.md) | “Como chegamos nisso” | E3 Calculadora grátis | S3 | P0 | 3 | ✅ Feito |
-| [T13](T13-login-com-link-por-e-mail.md) | Validar o acesso real por e-mail e esconder provedores indisponíveis | Lançamento confiável | B | P0 assinatura | A estimar | 🟡 Código no main; sessão real pendente |
-| [T14](T14-assinatura-recorrente-e-limite-do-plano.md) | Concluir Asaas com pagamento acesso e cancelamento verificáveis | Lançamento confiável | B | P0 assinatura | A estimar | 🟡 Código no main; Asaas sandbox e R$ 1 pendentes |
-| [T15](T15-cadastro-minimo-da-empresa.md) | Validar empresa e isolamento entre contas reais de teste | Lançamento confiável | B | P0 assinatura | A estimar | 🟡 Código no main; isolamento com contas reais pendente |
+| [T13](T13-login-com-link-por-e-mail.md) | Validar o acesso real por e-mail e esconder provedores indisponíveis | Lançamento confiável | B | P0 assinatura | A estimar | 🟡 Login no ar e testado (01/12); falta testar apagar uma conta descartável (Mateus) |
+| [T14](T14-assinatura-recorrente-e-limite-do-plano.md) | Concluir Asaas com pagamento acesso e cancelamento verificáveis | Lançamento confiável | B | P0 assinatura | A estimar | 🟡 Código pronto; falta o teste no sandbox do Asaas (Mateus) |
+| [T15](T15-cadastro-minimo-da-empresa.md) | Validar empresa e isolamento entre contas reais de teste | Lançamento confiável | B | P0 assinatura | A estimar | ✅ Validado no banco de produção (01/12) |
 | [T16](T16-upload-e-leitura-de-xml-de.md) | Upload e leitura de XML de NF-e/NFC-e | E5 Importação de XML | S4 | P0 | 5 | ✅ Feito |
 | [T17](T17-calcular-o-lote-item-a-item.md) | Calcular o lote item a item | E5 Importação de XML | S5 | P0 | 5 | ✅ Feito |
-| [T18](T18-historico-de-calculos.md) | Integrar histórico com reabertura fiel e isolamento | Lançamento confiável | B | P0 assinatura | A estimar | 🟡 Código no main (PR 6); validação real pendente |
+| [T18](T18-historico-de-calculos.md) | Integrar histórico com reabertura fiel e isolamento | Lançamento confiável | B | P0 assinatura | A estimar | ✅ Validado no banco de produção (01/12) |
 | [T19](T19-5-artigos-base-e-glossario.md) | 5 artigos base e glossário | E6 Conteúdo e SEO | S3 | P1 | 3 | 🟡 Implementado; revisão contábil pendente |
-| [T20](T20-seo-tecnico-e-medicao.md) | Publicar o domínio oficial com indexação verificável | Lançamento confiável | A | P0 gratuito | A estimar | 🟡 Configuração parcial; produção a conferir |
-| [T21](T21-termos-privacidade-e-aviso-nao-oficial.md) | Publicar identidade contato e informações de uso verdadeiras | Lançamento confiável | A | P0 gratuito | A estimar | 🟡 Textos existentes; revisão pendente |
-| [T22](T22-funil-medido-e-checklist-de-lancamento.md) | Medir os primeiros usos e recolher feedback sem recrutar empresas | Lançamento confiável | A | P1 gratuito | A estimar | 🟡 Etapas de importação/relatório, leitura e canal de sugestões em PR; SQL pendente |
-| [T33](T33-site-claro-e-confiavel.md) | Apresentar um site claro e confiável com oferta verdadeira | Lançamento confiável | A | P0 gratuito | A estimar | 🟡 Visual substituído pelo redesign (PR 7); textos e critérios a revisar sobre o novo visual |
-| [T38](T38-jornada-acessivel-e-sem-falhas.md) | Validar navegação cálculo e importação no celular e computador | Lançamento confiável | A | P0 gratuito e assinatura | A estimar | 🟡 Jornada grátis verificada e corrigida em PR; produção e jornada paga pendentes |
-| [T37](T37-acesso-gratis-previa-e-assinatura.md) | Separar acesso gratuito prévia e assinatura no servidor | Lançamento confiável | B | P0 assinatura | A estimar | 🟡 Código no main (PR 30); validação real pendente |
-| [T34](T34-periodo-e-integridade-das-notas.md) | Preparar o período e mostrar a cobertura real das notas | Lançamento confiável | B | P0 assinatura | 5 | 🟡 Código na main (PR 32); validar em produção |
-| [T35](T35-premissas-e-classificacoes-confirmadas.md) | Registrar premissas e confirmação das classificações | Lançamento confiável | B | P0 assinatura | 5 | 🟡 Código na main (PR 32); validar em produção |
-| [T27](T27-relatorio-revisavel-do-periodo.md) | Entregar relatório revisável do período em PDF e planilha | Lançamento confiável | B | P0 assinatura | A estimar | 🟡 Código em PR (depende do PR #32); PDF e planilha no navegador |
-| [T36](T36-cenarios-versionados-e-comparacao.md) | Comparar cenários da mesma análise preservando premissas | Lançamento confiável | C | P1 após primeira entrega paga | 3 | 🟡 Em revisão (PR) |
+| [T20](T20-seo-tecnico-e-medicao.md) | Publicar o domínio oficial com indexação verificável | Lançamento confiável | A | P0 gratuito | A estimar | ✅ No ar: domínio, sitemap, canônicas e Search Console conferidos (01/12) |
+| [T21](T21-termos-privacidade-e-aviso-nao-oficial.md) | Publicar identidade contato e informações de uso verdadeiras | Lançamento confiável | A | P0 gratuito | A estimar | ✅ Publicado; revisão jurídica segue no T40 |
+| [T22](T22-funil-medido-e-checklist-de-lancamento.md) | Medir os primeiros usos e recolher feedback sem recrutar empresas | Lançamento confiável | A | P1 gratuito | A estimar | ✅ No ar; SQL aplicado e CONTATO_EMAIL criado |
+| [T33](T33-site-claro-e-confiavel.md) | Apresentar um site claro e confiável com oferta verdadeira | Lançamento confiável | A | P0 gratuito | A estimar | ✅ No ar (conferido em 01/12) |
+| [T38](T38-jornada-acessivel-e-sem-falhas.md) | Validar navegação cálculo e importação no celular e computador | Lançamento confiável | A | P0 gratuito e assinatura | A estimar | 🟡 Jornada grátis verificada; falta repetir com a cobrança ligada (depende do T14) |
+| [T37](T37-acesso-gratis-previa-e-assinatura.md) | Separar acesso gratuito prévia e assinatura no servidor | Lançamento confiável | B | P0 assinatura | A estimar | ✅ No ar: MODO_ACESSO=previa conferido em produção |
+| [T34](T34-periodo-e-integridade-das-notas.md) | Preparar o período e mostrar a cobertura real das notas | Lançamento confiável | B | P0 assinatura | 5 | ✅ No ar (PR 32) |
+| [T35](T35-premissas-e-classificacoes-confirmadas.md) | Registrar premissas e confirmação das classificações | Lançamento confiável | B | P0 assinatura | 5 | ✅ No ar (PR 32) |
+| [T27](T27-relatorio-revisavel-do-periodo.md) | Entregar relatório revisável do período em PDF e planilha | Lançamento confiável | B | P0 assinatura | A estimar | ✅ No ar (PR 37) |
+| [T36](T36-cenarios-versionados-e-comparacao.md) | Comparar cenários da mesma análise preservando premissas | Lançamento confiável | C | P1 após primeira entrega paga | 3 | ✅ Revisões e cálculos do histórico comparáveis |
 | [T43](T43-linha-do-tempo-do-historico.md) | Linha do tempo do histórico, planilha para o contador e anotações | Lançamento confiável | B | P1 assinatura | 3 | 🟡 Código em PR; SQL pendente |
-| [T30](T30-conteudo-util-e-divulgacao-organica.md) | Publicar conteúdo útil e preparar divulgação orgânica sustentável | Lançamento confiável | C | P1 gratuito | A estimar | 🟡 Páginas por setor no main (PR 7); 4 artigos e plano de divulgação em PR; revisão contábil pendente |
-| [T40](T40-lgpd-politica-e-registro.md) | Cumprir a LGPD: política completa, registro das operações e canal do titular | LGPD | A e B | P0 assinatura | 3 | 🟡 Código em PR; decisões do Mateus pendentes |
-| [T41](T41-direitos-do-titular-na-conta.md) | Direitos do titular em Minha conta: baixar meus dados e aceite de cada versão | LGPD | B | P0 assinatura | 3 | 🟡 Código em PR; SQL pendente |
-| [T42](T42-retencao-e-contas-inativas.md) | Retenção: apagar contas inativas automaticamente | LGPD | B | P1 | 1 | 🟡 SQL em PR; prazo a confirmar |
-| [T39](T39-criterios-de-lancamento-gratuito-e-pago.md) | Registrar os critérios e evidências dos dois lançamentos | Lançamento confiável | A | P0 por marco | 3 | 🟡 Lista feita; lançamentos pendentes |
+| [T30](T30-conteudo-util-e-divulgacao-organica.md) | Publicar conteúdo útil e preparar divulgação orgânica sustentável | Lançamento confiável | C | P1 gratuito | A estimar | 🟡 Páginas conferidas; esperando dados do Search Console e revisão contábil |
+| [T40](T40-lgpd-politica-e-registro.md) | Cumprir a LGPD: política completa, registro das operações e canal do titular | LGPD | A e B | P0 assinatura | 3 | 🟡 Controlador identificado; falta revisão de advogado (Mateus) |
+| [T41](T41-direitos-do-titular-na-conta.md) | Direitos do titular em Minha conta: baixar meus dados e aceite de cada versão | LGPD | B | P0 assinatura | 3 | 🟡 SQL aplicado; falta teste com conta real (Mateus) |
+| [T42](T42-retencao-e-contas-inativas.md) | Retenção: apagar contas inativas automaticamente | LGPD | B | P1 | 1 | 🟡 Limpeza mensal ativa no banco; falta confirmar 24 meses (Mateus) |
+| [T39](T39-criterios-de-lancamento-gratuito-e-pago.md) | Registrar os critérios e evidências dos dois lançamentos | Lançamento confiável | A | P0 por marco | 3 | ✅ Lista mantida em lancamento.md (reconferida em 01/12) |
 | [T44](T44-lancamento-custo-zero.md) | Lançar o MVP com custo zero | Lançamento confiável | A | P0 gratuito | 3 | 🟡 Plano e código em PR; passos de painel pendentes |
 | [T45](T45-area-da-conta.md) | Área da conta completa | Assinatura | B | P1 | 5 | 🟡 Na main; teste da troca de e-mail pendente |
 | [T46](T46-marca-mkautobots-e-imagens.md) | Marca "Calcula Reforma by mkautobots" e imagens do site | Lançamento confiável | A | P1 gratuito | 2 | 🟡 Na main; busca no INPI e modelos de e-mail pendentes (Mateus) |

@@ -46,6 +46,10 @@ Mesmo deploy (`6a77373`). Achados 1, 2 e 3 **continuam abertos**: `/api/acesso` 
 
 Novo deploy: `dpl_3vvTJDCCbcbtfTwGRX4EWMFMqGje`, commit `88a92b4`. **Achado 1 resolvido**: `/api/acesso` responde `previa` e `"vendeAssinatura": false`. Continuam abertos: achado 2 e os outros SQLs (no banco só existem `apagar_minha_conta`, `contar_evento`, `limitar_calculos_por_conta` e `rls_auto_enable`; faltam `20261127210000`, `20261128120000`, `20261128150000`), achado 3 (`CONTATO_EMAIL` ausente) e achado 4 (SMTP).
 
+### Reconferência de 01/12/2026, 17h (deploy `dpl_AxCnbzHgrdtLQuuE4ZLYCR1fgexZ`, commit `7bc7097`)
+
+Achados 2, 3 e 4 **resolvidos**: os 10 SQLs do repositório estão no banco (inclusive LGPD, funil e linha do tempo; as 3 limpezas agendadas estão ativas); `CONTATO_EMAIL` e `CONTROLADOR_NOME` existem e `/contato` mostra o e-mail; o login por senha, link ou código funciona (T13). Search Console verificado (meta no ar). Em produção: `/api/saude` ok em 60 ms; `/api/acesso` em prévia sem venda; as 68 páginas do sitemap respondem 200 com canônica certa (conferido com o build de produção). Isolamento entre contas testado por requisição direta no banco (outra conta e visitante não leem nem gravam nada). Diário: [`diario/2026-12-01-issues.md`](diario/2026-12-01-issues.md).
+
 Ordem do lançamento de hoje, com os serviços grátis: [`lancamento-custo-zero.md`](lancamento-custo-zero.md).
 
 ## Marco A · Divulgar a calculadora grátis

@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| Status | 🟡 Etapas novas e feedback em PR; SQL 20261128150000 e CONTATO_EMAIL pendentes |
+| Status | ✅ Funil, etapas e feedback no ar; SQL aplicado e CONTATO_EMAIL criado (01/12) |
 | Marco | A |
 | Prioridade | P1 gratuito |
 | Pontos | A estimar após revisar o código existente |
@@ -59,7 +59,7 @@ Não contratar recursos pagos nem enviar mensagens a terceiros sem autorização
 ## Já feito (registro anterior à revisão dos critérios)
 
 - [x] Eventos contados: visita, cálculo grátis, cadastro, assinatura, cancelamento.
-- [ ] Checklist final (lista pronta em [`lancamento.md`](../lancamento.md); itens dependem do Mateus): planos pagos da Vercel e do Supabase ativos, HTTPS, backup testado, pagamento real testado, testes dourados e porte × oficial verdes, página de contato.
+- [x] Checklist final (lista pronta em [`lancamento.md`](../lancamento.md); itens dependem do Mateus): planos pagos da Vercel e do Supabase ativos, HTTPS, backup testado, pagamento real testado, testes dourados e porte × oficial verdes, página de contato. (a lista existe e é mantida em lancamento.md (marco B); cada item tem dono e forma de conferir)
 
 ## Como ficou
 

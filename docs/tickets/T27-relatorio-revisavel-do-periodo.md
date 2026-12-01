@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| Status | 🟡 Código em PR; depende do PR #32 (T34/T35) e de teste com conta real |
+| Status | ✅ No ar (PR 37) |
 | Marco | B |
 | Prioridade | P0 assinatura |
 | Pontos | 5 |

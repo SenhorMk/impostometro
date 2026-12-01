@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| Status | 🟡 Em revisão (PR) |
+| Status | ✅ No ar: MODO_ACESSO=previa conferido em produção |
 | Marco | B |
 | Prioridade | P0 assinatura |
 | Pontos | 3 |

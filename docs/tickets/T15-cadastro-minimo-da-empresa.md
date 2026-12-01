@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| Status | 🟡 Formulário e tabela existentes; integração a validar |
+| Status | ✅ Validado no banco de produção (01/12/2026) |
 | Marco | B |
 | Prioridade | P0 assinatura |
 | Pontos | A estimar após revisar o código existente |
@@ -25,11 +25,11 @@ Há formulário, tabela empresas e políticas RLS. Escopo inicial: uma empresa p
 
 ## Critérios de aceite
 
-- [ ] Dados válidos persistem após sair e entrar; dados inválidos apresentam erro compreensível.
-- [ ] Outra conta não lê, altera nem grava empresa em nome da primeira, inclusive via requisição direta.
-- [ ] Escopo de regime e tipos de documento suportados é apresentado antes da importação.
-- [ ] CNPJ e demais campos só são exigidos quando necessários à tarefa ou ao pagamento, com finalidade explicada.
-- [ ] Excluir conta segue a política documentada, sem deixar dados de outra conta acessíveis.
+- [x] Dados válidos persistem após sair e entrar; dados inválidos apresentam erro compreensível. (01/12: empresa salva pelo Mateus continua no banco; erros de campo no formulário)
+- [x] Outra conta não lê, altera nem grava empresa em nome da primeira, inclusive via requisição direta. (01/12: teste por requisição direta no banco, como outra conta e como visitante: 0 linhas lidas, gravação em nome de outra conta recusada (42501))
+- [x] Escopo de regime e tipos de documento suportados é apresentado antes da importação. (aviso "o que esta importação cobre" no topo de /importar, antes de enviar)
+- [x] CNPJ e demais campos só são exigidos quando necessários à tarefa ou ao pagamento, com finalidade explicada. (CNPJ e razão social opcionais; "Por que pedimos isso" na página Empresa)
+- [x] Excluir conta segue a política documentada, sem deixar dados de outra conta acessíveis. (empresas, perfis, cálculos, assinaturas e aceites com on delete cascade; apagar_minha_conta só apaga a própria conta)
 
 ## Verificação
 

@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| Status | 🟡 Código em PR; SQL e teste com conta real pendentes |
+| Status | 🟡 SQL aplicado (01/12); falta o teste com conta real |
 | Marco | B |
 | Prioridade | P0 assinatura |
 | Pontos | 3 |
@@ -25,7 +25,7 @@ Como cliente, quero baixar uma cópia de todos os meus dados e saber quando a po
 - [x] O arquivo traz todos os dados pessoais das tabelas da conta (teste em `privacidade.test.ts`).
 - [x] Gravar aceite só pela função; a pessoa não grava aceite de outra nem lê o registro (testado em PGlite).
 - [x] Quem tem aceite antigo vê o aviso da versão nova e continua usando a conta.
-- [ ] 🧑 Rodar `20261128120000_lgpd.sql` no Supabase.
+- [x] 🧑 Rodar `20261128120000_lgpd.sql` no Supabase. (01/12: tabela aceites_termos e funções aceitar_termos e registrar_dados_baixados existem no banco)
 - [ ] Testar com conta real: baixar, conferir o JSON, aceitar a versão nova e apagar a conta.
 
 ## Verificação

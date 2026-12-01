@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| Status | 🟡 Código no main (PR 6); falta o Mateus criar contas (Sentry, alerta, backup) |
+| Status | 🟡 Saúde no ar; faltam Sentry, alerta e backup com restauração (Mateus) |
 | Marco | A |
 | Prioridade | P0 gratuito básico; P0 assinatura recuperação |
 | Pontos | A estimar após revisar o código existente |
@@ -25,12 +25,12 @@ O PR 6 propõe /api/saude, Sentry opcional e plano de backup. Conferir os objeto
 
 ## Critérios de aceite
 
-- [ ] Endpoint de saúde executa um cálculo de referência e diferencia sucesso de falha sem expor segredos ou dados de clientes.
-- [ ] Registrar como o dono será avisado e como consultar falhas; Sentry ou serviço pago não é obrigatório.
-- [ ] Não enviar XML, tokens, documentos ou corpos de pedidos para logs de erro.
-- [ ] Documentar o que pode ser recuperado, frequência e local protegido do backup; nunca usar artefato público de GitHub para dados reais.
+- [x] Endpoint de saúde executa um cálculo de referência e diferencia sucesso de falha sem expor segredos ou dados de clientes. (01/12 em produção: /api/saude calcula o caso 01 dos dourados e respondeu ok em 60 ms)
+- [x] Registrar como o dono será avisado e como consultar falhas; Sentry ou serviço pago não é obrigatório. (monitoramento.md: Sentry e UptimeRobot, ambos grátis)
+- [x] Não enviar XML, tokens, documentos ou corpos de pedidos para logs de erro. (src/lib/monitoramento.ts apaga corpo, cookies, cabeçalhos e parâmetros antes de enviar)
+- [x] Documentar o que pode ser recuperado, frequência e local protegido do backup; nunca usar artefato público de GitHub para dados reais. (monitoramento.md, parte 3)
 - [ ] Antes da abertura da assinatura, demonstrar restauração em ambiente separado e registrar o resultado sem tocar na produção.
-- [ ] Não modificar plano, conta de serviço ou custo recorrente sem autorização específica.
+- [x] Não modificar plano, conta de serviço ou custo recorrente sem autorização específica. (nenhum plano foi mudado)
 
 ## Verificação
 

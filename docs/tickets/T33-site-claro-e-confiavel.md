@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| Status | 🟡 Implementado e verificado localmente; revisão e publicação pendentes |
+| Status | ✅ No ar (conferido em 01/12) |
 | Marco | A |
 | Prioridade | P0 gratuito |
 | Pontos | A estimar após revisar o código existente |

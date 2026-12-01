@@ -25,6 +25,20 @@ export default function Importar() {
           quantidade, classificação, data e cidade de cada item. Nome, CPF e endereço do seu cliente são ignorados. Com
           login, o resultado fica no histórico da sua conta (com a descrição dos produtos) e você pode apagar quando quiser.
         </p>
+        <div className="mt-3 rounded-xl border border-borda bg-white p-3 text-sm">
+          <p className="font-medium">Antes de enviar: o que esta importação cobre</p>
+          <ul className="mt-1 list-disc space-y-0.5 pl-5 text-suave">
+            <li>
+              Empresas do <strong className="text-tinta">regime regular</strong> (lucro real ou presumido). Simples Nacional e MEI ainda não: a
+              calculadora oficial do Simples só cobre a primeira faixa.
+            </li>
+            <li>
+              Notas de <strong className="text-tinta">venda</strong>: NF-e (modelo 55) e NFC-e (modelo 65), em .xml ou num .zip.
+            </li>
+            <li>Ficam de fora, com o motivo na tela: notas de compra (entrada), devoluções, notas de serviço (NFS-e), canceladas e denegadas.</li>
+            <li>O resultado é uma simulação com a calculadora oficial, não a apuração do mês.</li>
+          </ul>
+        </div>
         <div className="mt-8">
           <PortaoAssinante />
         </div>
