@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| Status | ✅ Senha, link/código em qualquer aparelho e "esqueci minha senha" no ar e testados em produção (01/12) |
+| Status | 🟡 Login no ar e testado (01/12); falta testar apagar uma conta descartável (Mateus) |
 | Marco | B |
 | Prioridade | P0 assinatura |
 | Pontos | A estimar após revisar o código existente |

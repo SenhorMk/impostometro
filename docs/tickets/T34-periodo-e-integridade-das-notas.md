@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| Status | 🟡 Código na main (PR #32); falta validar em produção |
+| Status | ✅ No ar (PR 32) |
 | Marco | B |
 | Prioridade | P0 assinatura |
 | Pontos | 5 |

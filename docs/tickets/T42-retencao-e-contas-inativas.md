@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| Status | 🟡 SQL em PR; prazo a confirmar |
+| Status | 🟡 Limpeza mensal ativa no banco; falta confirmar 24 meses (Mateus) |
 | Marco | B |
 | Prioridade | P1 |
 | Pontos | 1 |

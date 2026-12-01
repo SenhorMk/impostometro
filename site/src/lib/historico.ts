@@ -6,6 +6,7 @@
  * resultado que a calculadora deu na hora, com as versões usadas.
  */
 import type { NotaCalculada } from "./lote.ts";
+import type { Cenario } from "./cenarios.ts";
 import type { NotaLida } from "./nfe.ts";
 import { celula } from "./planilha.ts";
 import type { Premissas } from "./premissas.ts";
@@ -271,4 +272,26 @@ export function planilhaDoHistorico(itens: CalculoSalvo[]): string {
       "Simulação: não é escrituração nem apuração oficial e não substitui as notas fiscais nem o trabalho do contador.",
   ]);
   return "\uFEFF" + linhas.map((l) => l.map(celula).join(";")).join("\r\n") + "\r\n";
+}
+
+/**
+ * T36: um cálculo salvo vira um "cenário" para comparar com outro do histórico.
+ * Usa só o que foi guardado na hora (números, versões, premissas): nada é recalculado.
+ * O nome leva a data em que foi calculado; o autor é sempre a própria conta (o histórico é por conta).
+ */
+export function cenarioDoHistorico(c: CalculoSalvo, d: DetalheXml): Cenario {
+  const dia = c.criado_em.slice(0, 10).split("-").reverse().join("/");
+  const revisao = d.premissas ? ` · revisão ${d.premissas.revisao}` : "";
+  return {
+    nome: `Cálculo de ${dia}${revisao}`,
+    calculadoEm: c.criado_em,
+    lote: {
+      notas: d.notas,
+      versaoMotor: c.versao_motor,
+      versaoTabelaMotor: c.versao_tabela_motor,
+      versaoTabelaAliquotas: c.versao_tabela_aliquotas,
+      ...(d.premissas ? { premissas: d.premissas } : {}),
+    },
+    notas: d.lidas,
+  };
 }

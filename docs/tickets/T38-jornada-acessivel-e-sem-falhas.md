@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| Status | 🟡 Jornada grátis verificada e corrigida (build local, PR); produção e jornada paga pendentes |
+| Status | 🟡 Jornada grátis verificada; falta repetir com a cobrança ligada (depende do T14) |
 | Marco | A |
 | Prioridade | P0 gratuito e assinatura |
 | Pontos | A estimar após revisar o código existente |

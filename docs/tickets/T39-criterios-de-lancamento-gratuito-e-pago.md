@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| Status | 🟡 Lista e primeira conferência feitas; lançamentos pendentes dos achados e merges |
+| Status | ✅ Lista mantida em lancamento.md (reconferida em 01/12) |
 | Marco | A |
 | Prioridade | P0 por marco |
 | Pontos | 3 |

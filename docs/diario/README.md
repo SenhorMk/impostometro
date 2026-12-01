@@ -36,3 +36,4 @@ Uma entrada por entrega, com escopo, pesquisa, decisões, arquivos relevantes, e
 | 01/12/2026 | T13: login com senha e link que funciona em qualquer aparelho | [Login com senha](2026-12-01-login-senha.md) |
 | 01/12/2026 | T45: área da conta com menu, cobranças, troca de e-mail, segurança e privacidade | [Entrega T45](2026-12-01-t45-conta.md) |
 | 01/12/2026 | T46: marca "Calcula Reforma by mkautobots", favicon, e-mails e ilustrações | [Entrega T46](2026-12-01-t46-marca.md) |
+| 01/12/2026 | Revisão das 22 issues: produção e banco conferidos, T36 no histórico, aviso do que a importação cobre | [Revisão das issues](2026-12-01-issues.md) |

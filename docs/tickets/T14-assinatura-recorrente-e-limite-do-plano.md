@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| Status | 🟡 Código existente; Asaas completo não validado |
+| Status | 🟡 Código pronto; falta o teste no sandbox do Asaas (Mateus) |
 | Marco | B |
 | Prioridade | P0 assinatura |
 | Pontos | A estimar após revisar o código existente |

@@ -14,6 +14,7 @@ import {
   LIMITE_ANOTACAO,
   linhaDoTempo,
   planilhaDoHistorico,
+  cenarioDoHistorico,
   type CalculoSalvo,
   type Detalhe,
   type MesDaLinha,
@@ -23,6 +24,8 @@ import { useSessao } from "@/lib/sessao";
 import { Resultado } from "./Resultado";
 import { PrazosDaReforma } from "./PrazosDaReforma";
 import { ResultadoLote } from "./ResultadoLote";
+import { ComparacaoCenarios } from "./ComparacaoCenarios";
+import { compararCenarios, type Cenario } from "@/lib/cenarios";
 
 const reais = (centavos: number) => emReais(centavos / 100);
 const quando = new Intl.DateTimeFormat("pt-BR", { dateStyle: "short", timeStyle: "short", timeZone: "America/Sao_Paulo" });
@@ -152,7 +155,9 @@ export function Historico() {
             <Versoes c={c} />
             {aberto.estado === "carregando" && <p className="text-sm text-suave">Abrindo…</p>}
             {aberto.estado === "erro" && <p className="text-sm text-red-800">Não conseguimos abrir este cálculo agora. Tente de novo.</p>}
-            {aberto.estado === "pronto" && <DetalheSalvo detalhe={aberto.detalhe} c={c} />}
+            {aberto.estado === "pronto" && (
+              <DetalheSalvo detalhe={aberto.detalhe} c={c} outros={(itens ?? []).filter((o) => o.origem === "xml" && o.id !== c.id)} />
+            )}
           </div>
         )}
       </li>
@@ -228,7 +233,7 @@ function Versoes({ c }: { c: CalculoSalvo }) {
   );
 }
 
-function DetalheSalvo({ detalhe, c }: { detalhe: Detalhe | null; c: CalculoSalvo }) {
+function DetalheSalvo({ detalhe, c, outros }: { detalhe: Detalhe | null; c: CalculoSalvo; outros: CalculoSalvo[] }) {
   if (!detalhe) {
     return (
       <p className="text-sm text-suave">
@@ -239,7 +244,7 @@ function DetalheSalvo({ detalhe, c }: { detalhe: Detalhe | null; c: CalculoSalvo
   if (detalhe.tipo === "manual") {
     return <Resultado resultado={detalhe.resultado} descricao={detalhe.descricao} cidade={detalhe.cidade} />;
   }
-  return (
+  const lote = (
     <ResultadoLote
       resultado={{
         notas: detalhe.notas,
@@ -251,6 +256,59 @@ function DetalheSalvo({ detalhe, c }: { detalhe: Detalhe | null; c: CalculoSalvo
       notas={detalhe.lidas}
       cobertura={detalhe.cobertura}
     />
+  );
+  return (
+    <div className="space-y-4">
+      {lote}
+      {outros.length > 0 && <CompararSalvos atual={cenarioDoHistorico(c, detalhe)} outros={outros} />}
+    </div>
+  );
+}
+
+/**
+ * T36: compara este cálculo com outro do histórico (por exemplo, o mesmo mês com outra versão
+ * da calculadora ou outras classificações). Só lê os dois resultados guardados: nada é recalculado.
+ */
+function CompararSalvos({ atual, outros }: { atual: Cenario; outros: CalculoSalvo[] }) {
+  const [escolhido, setEscolhido] = useState("");
+  const [estado, setEstado] = useState<{ id: string; cenario: Cenario | null; erro?: boolean } | null>(null);
+
+  async function escolher(id: string) {
+    setEscolhido(id);
+    if (!id) return setEstado(null);
+    const c = outros.find((o) => o.id === id)!;
+    setEstado({ id, cenario: null });
+    try {
+      const d = await abrirDoHistorico(id);
+      setEstado({ id, cenario: d && d.tipo === "xml" ? cenarioDoHistorico(c, d) : null, erro: !d || d.tipo !== "xml" });
+    } catch {
+      setEstado({ id, cenario: null, erro: true });
+    }
+  }
+
+  const comparacao = estado?.cenario ? compararCenarios(estado.cenario, atual) : null;
+  return (
+    <div className="rounded-2xl border border-borda bg-white p-4 text-sm">
+      <label className="font-medium" htmlFor={`comparar-${atual.calculadoEm}`}>
+        Comparar com outro cálculo do histórico
+      </label>
+      <select id={`comparar-${atual.calculadoEm}`} className="campo mt-2 w-full text-sm" value={escolhido} onChange={(e) => escolher(e.target.value)}>
+        <option value="">Escolha um cálculo</option>
+        {outros.map((o) => (
+          <option key={o.id} value={o.id}>
+            {quando.format(new Date(o.criado_em))} · {o.titulo}
+          </option>
+        ))}
+      </select>
+      <p className="mt-1 text-xs text-suave">O escolhido é o original; este é o atual. Diferença = atual − original. Os dois continuam guardados como estavam.</p>
+      {estado && !estado.cenario && !estado.erro && <p className="mt-2 text-suave">Abrindo…</p>}
+      {estado?.erro && <p className="mt-2 text-red-800">Esse cálculo não guardou os itens (lote grande demais), então não dá para comparar item a item.</p>}
+      {comparacao && (
+        <div className="mt-3">
+          <ComparacaoCenarios comparacao={comparacao} opcoes={[comparacao.original.nome]} escolhida={0} onEscolher={() => {}} />
+        </div>
+      )}
+    </div>
   );
 }
 

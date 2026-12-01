@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| Status | 🟡 Código no main (PR 6); tabela aplicada; validação com contas reais pendente |
+| Status | ✅ Validado no banco de produção (01/12/2026); falta só um uso real pela interface (opcional) |
 | Marco | B |
 | Prioridade | P0 assinatura |
 | Pontos | A estimar após revisar o código existente |
@@ -25,12 +25,12 @@ O PR 6 implementa histórico, reabertura e exclusão e descreve testes simulados
 
 ## Critérios de aceite
 
-- [ ] Histórico lista data, origem, período quando disponível, totais, cobertura e status da análise.
-- [ ] Reabrir preserva números, premissas e versões originais sem recalcular silenciosamente.
-- [ ] Recalcular cria uma versão identificada, mantendo comparação e origem.
-- [ ] Uma conta não lê, grava ou exclui o histórico de outra por interface ou requisição direta.
-- [ ] Exclusão de histórico e conta segue as confirmações e retenção publicadas.
-- [ ] Limites de volume e tamanho têm erro compreensível e não causam perda silenciosa de dados.
+- [x] Histórico lista data, origem, período quando disponível, totais, cobertura e status da análise. (linha do tempo do T43: data, origem, período, totais, revisão/rascunho e cobertura)
+- [x] Reabrir preserva números, premissas e versões originais sem recalcular silenciosamente. (reabre o detalhe guardado, com as versões da época; nada é recalculado (historico.test.ts))
+- [x] Recalcular cria uma versão identificada, mantendo comparação e origem. (cada revisão é um cálculo novo no histórico (T35) e dois cálculos podem ser comparados (T36))
+- [x] Uma conta não lê, grava ou exclui o histórico de outra por interface ou requisição direta. (01/12: políticas por auth.uid() em ler, gravar, anotar e apagar; teste por requisição direta no banco recusou outra conta e visitante)
+- [x] Exclusão de histórico e conta segue as confirmações e retenção publicadas. (apagar pede confirmação; conta apagada leva o histórico junto (cascade))
+- [x] Limites de volume e tamanho têm erro compreensível e não causam perda silenciosa de dados. (limite por conta no banco e detalhe até 4 MB; lote maior guarda só os totais e avisa)
 
 ## Verificação
 

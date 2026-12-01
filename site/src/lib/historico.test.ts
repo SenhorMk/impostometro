@@ -2,11 +2,12 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
   calculoLote, calculoManual, feitoComOutraTabela, LIMITE_DETALHE_BYTES, linhaDoTempo, mesDeReferencia, paraCentavos,
-  planilhaDoHistorico, tamanhoJson, type CalculoSalvo,
+  cenarioDoHistorico, planilhaDoHistorico, tamanhoJson, type CalculoSalvo, type DetalheXml,
 } from "./historico.ts";
 import type { NotaCalculada } from "./lote.ts";
 import type { NotaLida } from "./nfe.ts";
 import type { ResultadoCalculo } from "./tipos.ts";
+import { compararCenarios } from "./cenarios.ts";
 
 const parte = (valor: number) => ({ aliquota: 1, reducao: 0, aliquotaEfetiva: 1, valor });
 const ok: ResultadoCalculo = {
@@ -131,4 +132,20 @@ test("planilha do histórico: mesmos centavos, versões, anotação protegida e 
   assert.match(linhas[1], /Simulação manual;"Bar; centro";01\/02\/2027;28\/02\/2027;100,00;11,20;0,10;11,30;1;0;1\.2\.3;V1;2027-01;$/);
   assert.match(linhas[2], /;'=HYPERLINK\(1\)$/);
   assert.match(csv, /não é escrituração nem apuração oficial/);
+});
+
+test("T36: dois cálculos salvos viram cenários comparáveis, com a versão de cada um", () => {
+  const item = { numero: 1, descricao: "x", ncm: "61091000", cfop: "5102", quantidade: "1", unidade: "UN", baseCentavos: 10000, origemBase: "nota" as const, cst: null, cClassTrib: "000001" };
+  const detalhe = (cbs: number): DetalheXml => ({
+    tipo: "xml",
+    notas: [{ chave: "A", dataCalculo: "2027-02-10", itens: [{ numero: 1, estado: "CALCULADO", ok: true, baseCentavos: 10000, cbsCentavos: cbs, ibsCentavos: 10 }], totais: { baseCentavos: 10000, cbsCentavos: cbs, ibsCentavos: 10, itensCalculados: 1, itensComErro: 0 } }],
+    lidas: [{ chave: "A", modelo: "NF-e", numero: "1", serie: "1", data: "2027-02-10", municipio: 3550308, uf: "SP", itens: [item] }],
+  });
+  const antigo = cenarioDoHistorico(salvo("a", { criado_em: "2027-03-01T12:00:00Z" }), detalhe(1120));
+  const novo = cenarioDoHistorico(salvo("b", { versao_motor: "1.3.0" }), detalhe(1100));
+  assert.equal(antigo.nome, "Cálculo de 01/03/2027");
+  const c = compararCenarios(antigo, novo);
+  assert.equal(c.diferenca.totalCentavos, -20);
+  assert.deepEqual(c.grupos.map((g) => g.grupo), ["versao"]);
+  assert.match(c.mudancasGerais[0], /calculadora 1\.2\.3.*→.*calculadora 1\.3\.0/);
 });

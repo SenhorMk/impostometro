@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| Status | 🟡 Textos existentes; revisão pendente |
+| Status | ✅ Publicado; revisão jurídica externa continua pendente no T40 |
 | Marco | A |
 | Prioridade | P0 gratuito |
 | Pontos | A estimar após revisar o código existente |
@@ -25,12 +25,12 @@ Há termos e privacidade em rascunho, aviso não oficial e atribuição MIT. Em 
 
 ## Critérios de aceite
 
-- [ ] Termos e privacidade acessíveis no rodapé e no cadastro, sem datas ou fornecedores incompatíveis com a implementação.
-- [ ] Informação de contato real funciona; se faltar dado do dono, registrar o campo exato sem publicar placeholder.
-- [ ] Licença MIT e aviso de que a ferramenta não é do governo permanecem em todas as páginas aplicáveis.
-- [ ] Texto distingue resultado simulado, classificação confirmada pelo usuário e limites de uso; não promete economia fiscal ou substituição do contador.
-- [ ] A versão aceita dos documentos é registrada; alterações relevantes têm data e histórico.
-- [ ] Manter a pendência de revisão jurídica externa explicitamente registrada, sem marcar como concluída nem condicionar esta tarefa à contratação de um serviço não autorizado.
+- [x] Termos e privacidade acessíveis no rodapé e no cadastro, sem datas ou fornecedores incompatíveis com a implementação. (01/12: links no rodapé de todas as páginas e caixa de aceite no cadastro)
+- [x] Informação de contato real funciona; se faltar dado do dono, registrar o campo exato sem publicar placeholder. (01/12: /contato mostra o e-mail (CONTATO_EMAIL na Vercel))
+- [x] Licença MIT e aviso de que a ferramenta não é do governo permanecem em todas as páginas aplicáveis. (01/12: rodapé com "não é do governo" e a licença MIT nas 68 páginas)
+- [x] Texto distingue resultado simulado, classificação confirmada pelo usuário e limites de uso; não promete economia fiscal ou substituição do contador. (termos e política do PR #36; resultado sempre marcado como simulação)
+- [x] A versão aceita dos documentos é registrada; alterações relevantes têm data e histórico. (01/12: tabela aceites_termos grava versão e data (1 aceite, versão 2026-12-01))
+- [x] Manter a pendência de revisão jurídica externa explicitamente registrada, sem marcar como concluída nem condicionar esta tarefa à contratação de um serviço não autorizado. (registrada no T40 e no lancamento.md (B11), sem marcar como feita)
 
 ## Verificação
 

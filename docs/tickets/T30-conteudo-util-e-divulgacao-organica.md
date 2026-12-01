@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| Status | 🟡 4 artigos novos e plano de divulgação no PR do T30; revisão contábil pendente |
+| Status | 🟡 Páginas conferidas (01/12); esperando dados do Search Console e revisão contábil |
 | Marco | C |
 | Prioridade | P1 gratuito |
 | Pontos | A estimar após revisar o código existente |
@@ -26,9 +26,9 @@ O PR 7 propõe 52 páginas por atividade, exemplos calculados e melhorias de apr
 ## Critérios de aceite
 
 - [ ] Cada página responde a uma dúvida concreta, usa exemplo identificado como simulado, premissas, data, versões e fontes verificáveis.
-- [ ] Valores dos exemplos vêm do motor; falha do cálculo não vira número inventado.
-- [ ] Conteúdo apresenta limitações e uma chamada coerente para usar a ferramenta; não promete atender modelo ou regime não suportado.
-- [ ] Revisar duplicação, links, canônicas, compartilhamento e indexação das páginas efetivamente publicadas.
+- [x] Valores dos exemplos vêm do motor; falha do cálculo não vira número inventado. (páginas por setor usam calcularExemplo (porte); se não calcular, explicam o motivo)
+- [x] Conteúdo apresenta limitações e uma chamada coerente para usar a ferramenta; não promete atender modelo ou regime não suportado. (cada página por setor avisa Simples Nacional e créditos e leva à calculadora)
+- [x] Revisar duplicação, links, canônicas, compartilhamento e indexação das páginas efetivamente publicadas. (01/12: 68 páginas do sitemap respondem 200, canônica certa, sem título repetido, 73 links internos sem erro)
 - [x] Preparar um exemplo de publicação curta por semana como opção de ritmo, sem obrigação diária ou meta garantida de audiência. (30/11: 14 roteiros e 8 posts no [plano](../divulgacao-organica.md); o ritmo diário é opção pedida pelo Mateus, não obrigação.)
 - [x] Entregar rascunhos para o dono publicar; nenhuma postagem ou mensagem a terceiros é enviada automaticamente. (30/11: rascunhos no plano; nada foi publicado pelo agente.)
 - [ ] Registrar páginas e dúvidas observadas no Search Console quando houver dados, sem afirmar demanda ou volume de buscas não medido.

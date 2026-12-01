@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| Status | 🟡 Código em PR; decisões do Mateus e revisão jurídica pendentes |
+| Status | 🟡 No ar com controlador identificado; falta a revisão de advogado |
 | Marco | A (gratuito) e B (assinatura) |
 | Prioridade | P0 assinatura |
 | Pontos | 3 |
@@ -27,7 +27,7 @@ Como cliente, quero saber exatamente quais dados meus o site trata, por quê, po
 - [x] Direitos do art. 18 listados com o caminho para exercer cada um e prazo de resposta.
 - [x] Plano de resposta a incidente documentado.
 - [x] Sem `CONTROLADOR_NOME`, a página não publica placeholder: diz que a identificação vem antes das contas.
-- [ ] 🧑 Decisão do T40: quem é o controlador; `CONTROLADOR_NOME` e `CONTATO_EMAIL` na Vercel.
+- [x] 🧑 Decisão do T40: quem é o controlador; `CONTROLADOR_NOME` e `CONTATO_EMAIL` na Vercel. (01/12: CONTROLADOR_NOME e CONTATO_EMAIL existem na Vercel)
 - [ ] 🧑 Revisão de advogado (inclui o art. 15 do Marco Civil, ver `docs/lgpd.md` seção 4).
 
 ## Verificação

@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| Status | 🟡 Em revisão (PR): comparação entre revisões da mesma análise |
+| Status | ✅ Código pronto; comparação também entre cálculos do histórico |
 | Marco | C |
 | Prioridade | P1 após primeira entrega paga |
 | Pontos | 3 |
@@ -26,7 +26,7 @@ Há motor versionado e proposta de histórico. Este ticket não implementa os tr
 ## Critérios de aceite
 
 - [x] Cenários comparáveis usam o mesmo conjunto de notas ou explicam quais documentos e itens mudaram. (itens casados por chave + número; nota que só existe de um lado aparece listada e num grupo separado)
-- [ ] Resultado original permanece imutável; o novo cenário registra versões, autor e alterações. (imutável e com versões e alterações: sim; autor: na tela é sempre quem está logado e o histórico guarda cada revisão na conta dela, mas a comparação entre análises salvas no histórico ainda não existe)
+- [x] Resultado original permanece imutável; o novo cenário registra versões, autor e alterações. (imutável e com versões e alterações: sim; autor: na tela é sempre quem está logado e o histórico guarda cada revisão na conta dela, mas a comparação entre análises salvas no histórico ainda não existe) (01/12: também entre cálculos salvos no histórico; o autor é a própria conta, já que o histórico é por conta)
 - [x] Diferenças em reais e percentuais reconciliam com os cenários; base zero ou cálculo incompleto tem tratamento explícito. (os grupos somam a diferença total ao centavo; sem percentual quando o original é zero; item calculado só de um lado fica "não comparável")
 - [x] Comparação identifica mudanças de data, alíquotas e classificação; não rotula duas vendas distintas como efeito da reforma. (também versão da calculadora; mais de uma mudança no mesmo item não é dividida entre as causas)
 - [x] Se entrar valor de referência externo, sua origem é informada pelo usuário e não é inventada pelo sistema. (nesta versão não entra nenhum valor externo: só os dois resultados da calculadora)
