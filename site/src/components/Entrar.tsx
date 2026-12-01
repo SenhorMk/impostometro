@@ -25,6 +25,7 @@ import { VERSAO_TERMOS } from "@/lib/contas";
 import { limparCodigo, mensagemErroLogin, problemaDaSenha, SENHA_MINIMA } from "@/lib/link-acesso";
 import { useSessao } from "@/lib/sessao";
 import { supabase } from "@/lib/supabase-navegador";
+import { useCaptcha } from "./Captcha";
 
 export const CHAVE_ACEITE = "termos-aceitos";
 
@@ -74,6 +75,7 @@ export function Entrar() {
   const [ocupado, setOcupado] = useState(false);
   const [enviado, setEnviado] = useState<Enviado | null>(null);
   const [erro, setErro] = useState<string | null>(null);
+  const captcha = useCaptcha();
 
   if (!sessao.configurado) {
     return (
@@ -127,7 +129,8 @@ export function Entrar() {
     if (!em) return;
     if (!senha) return setErro("Digite a senha.");
     setOcupado(true);
-    const { error } = await sb.auth.signInWithPassword({ email: em, password: senha });
+    const { error } = await sb.auth.signInWithPassword({ email: em, password: senha, options: { captchaToken: captcha.token } });
+    captcha.resetar(); // cada token do CAPTCHA vale uma tentativa
     setOcupado(false);
     if (error) return setErro(mensagemErroLogin(error));
     router.push("/conta");
@@ -146,8 +149,9 @@ export function Entrar() {
     const { data, error } = await sb.auth.signUp({
       email: em,
       password: senha,
-      options: { emailRedirectTo: `${origem()}/conta`, data: { termos_versao: VERSAO_TERMOS } },
+      options: { emailRedirectTo: `${origem()}/conta`, data: { termos_versao: VERSAO_TERMOS }, captchaToken: captcha.token },
     });
+    captcha.resetar();
     setOcupado(false);
     if (error) return setErro(mensagemErroLogin(error));
     // Com "Confirm email" desligado no Supabase, já vem a sessão. Ligado (o recomendado), pede a confirmação.
@@ -165,8 +169,9 @@ export function Entrar() {
     lembrarAceite();
     const { error } = await sb.auth.signInWithOtp({
       email: em,
-      options: { emailRedirectTo: `${origem()}/conta`, data: { termos_versao: VERSAO_TERMOS } },
+      options: { emailRedirectTo: `${origem()}/conta`, data: { termos_versao: VERSAO_TERMOS }, captchaToken: captcha.token },
     });
+    captcha.resetar();
     setOcupado(false);
     if (error) return setErro(error.status === 429 ? mensagemErroLogin(error) : "Não conseguimos enviar o e-mail. Tente de novo.");
     setEnviado({ email: em, motivo: "link" });
@@ -178,7 +183,8 @@ export function Entrar() {
     const em = conferirEmail();
     if (!em) return;
     setOcupado(true);
-    const { error } = await sb.auth.resetPasswordForEmail(em, { redirectTo: `${origem()}/conta/senha` });
+    const { error } = await sb.auth.resetPasswordForEmail(em, { redirectTo: `${origem()}/conta/senha`, captchaToken: captcha.token });
+    captcha.resetar();
     setOcupado(false);
     if (error?.status === 429) return setErro(mensagemErroLogin(error));
     // Mesmo com erro, a mensagem é a mesma: não contamos se o e-mail tem conta.
@@ -195,7 +201,7 @@ export function Entrar() {
   if (enviado) return <ConfiraEmail enviado={enviado} voltar={() => (setEnviado(null), trocarModo("entrar"))} />;
 
   const precisaAceite = modo === "criar" || modo === "link";
-  const bloqueado = ocupado || (precisaAceite && !aceito);
+  const bloqueado = ocupado || (precisaAceite && !aceito) || !captcha.pronto;
   const titulos: Record<Modo, string> = {
     entrar: "Entrar",
     criar: "Criar conta",
@@ -308,6 +314,8 @@ export function Entrar() {
           </label>
         )}
 
+        {captcha.elemento}
+
         <button type="submit" disabled={bloqueado} className="botao-primario mt-5 w-full">
           {ocupado
             ? "Aguarde…"
@@ -367,6 +375,7 @@ function ConfiraEmail({ enviado, voltar }: { enviado: Enviado; voltar: () => voi
   const [codigo, setCodigo] = useState("");
   const [conferindo, setConferindo] = useState(false);
   const [erro, setErro] = useState<string | null>(null);
+  const captcha = useCaptcha();
 
   const textos = {
     link: "um link e um código de acesso. Clique no link ou digite o código aqui. Se for a primeira vez, a conta é criada nesse momento.",
@@ -386,7 +395,8 @@ function ConfiraEmail({ enviado, voltar }: { enviado: Enviado; voltar: () => voi
     setConferindo(true);
     // "email" vale para o código de cadastro e o de entrar; "recovery" para a senha nova.
     const tipo = enviado.motivo === "senha" ? "recovery" : "email";
-    const { error } = await supabase()!.auth.verifyOtp({ email: enviado.email, token, type: tipo });
+    const { error } = await supabase()!.auth.verifyOtp({ email: enviado.email, token, type: tipo, options: { captchaToken: captcha.token } });
+    captcha.resetar();
     setConferindo(false);
     if (error) return setErro(error.status === 429 ? mensagemErroLogin(error) : "Código errado ou vencido. Use o último e-mail que chegou.");
     router.push(enviado.motivo === "senha" ? "/conta/senha" : "/conta");
@@ -414,7 +424,8 @@ function ConfiraEmail({ enviado, voltar }: { enviado: Enviado; voltar: () => voi
           value={codigo}
           onChange={(e) => setCodigo(e.target.value)}
         />
-        <button type="submit" disabled={conferindo} className="botao-primario mt-3 w-full">
+        {captcha.elemento}
+        <button type="submit" disabled={conferindo || !captcha.pronto} className="botao-primario mt-3 w-full">
           {conferindo ? "Conferindo…" : "Continuar com o código"}
         </button>
       </form>
