@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| Status | 🟡 Código e SMTP existentes; sessão real pendente |
+| Status | 🟡 Senha, link/código em qualquer aparelho e "esqueci minha senha" em PR (01/12); modelos de e-mail no painel pendentes |
 | Marco | B |
 | Prioridade | P0 assinatura |
 | Pontos | A estimar após revisar o código existente |
@@ -57,3 +57,15 @@ Não contratar recursos pagos nem enviar mensagens a terceiros sem autorização
 
 ---
 [← Todos os tickets](README.md) · [Plano de implementação](../plano-implementacao.md)
+
+## Atualização de 01/12/2026
+
+Primeiro teste real (Mateus): o e-mail do Resend chegou, mas o link pedido no iPhone e aberto no computador voltou sem login (PKCE). Correção e pedido novo do Mateus (login com senha) em [`../login-email.md`](../login-email.md):
+
+- [x] Criar conta com e-mail e senha (confirmação do e-mail uma vez), entrar com senha, "esqueci minha senha", criar ou trocar a senha na conta
+- [x] Código de 6 números em toda tela de "confira o seu e-mail"; links com `token_hash` que funcionam em qualquer aparelho
+- [x] Mensagens que não revelam se o e-mail tem conta; regra de senha (8+, letras e números) testada
+- [x] Botão do Google só aparece se o provedor estiver ligado
+- [ ] Modelos de e-mail e regra de senha no painel do Supabase (Mateus)
+- [ ] Teste real: criar conta no celular e confirmar no computador; entrar com senha; trocar senha (Mateus)
+

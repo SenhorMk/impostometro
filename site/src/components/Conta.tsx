@@ -13,6 +13,7 @@ import { REGIMES, UFS, VERSAO_TERMOS, validarEmpresa, type Empresa } from "@/lib
 import { useAcesso, type EstadoAcesso } from "@/lib/acesso-cliente";
 import { contarEvento } from "@/lib/funil";
 import { gravarAceite } from "@/lib/lgpd-navegador";
+import { useLinkDaUrl } from "@/lib/link-acesso-cliente";
 import { cabecalhoLogin, useSessao } from "@/lib/sessao";
 import { supabase } from "@/lib/supabase-navegador";
 import { AssinaturaConta } from "./AssinaturaConta";
@@ -35,6 +36,27 @@ export function Conta() {
 
   const usuario = sessao.configurado ? sessao.usuario : null;
 
+  // O que o link do e-mail trouxe no endereço (null no servidor; lido no navegador).
+  const link = useLinkDaUrl();
+  const [linkFalhou, setLinkFalhou] = useState(false);
+  const [linkConfirmado, setLinkConfirmado] = useState(false);
+  useEffect(() => {
+    if (link?.tipo !== "token_hash") return;
+    // Link novo (token_hash): confirma aqui, em qualquer aparelho, e limpa o endereço.
+    let vivo = true;
+    (async () => {
+      const { error } = (await supabase()?.auth.verifyOtp({ token_hash: link.tokenHash, type: link.tipoOtp })) ?? { error: null };
+      if (!vivo) return;
+      window.history.replaceState(null, "", window.location.pathname);
+      setLinkFalhou(Boolean(error));
+      setLinkConfirmado(true);
+    })();
+    return () => {
+      vivo = false;
+    };
+  }, [link]);
+  const confirmando = link?.tipo === "token_hash" && !linkConfirmado;
+
   useEffect(() => {
     if (!usuario) return;
     const sb = supabase()!;
@@ -53,11 +75,17 @@ export function Conta() {
     })();
   }, [usuario]);
 
-  if (!sessao.configurado || (!sessao.carregando && !sessao.usuario)) {
-    // Link de e-mail vencido ou já usado: o Supabase volta com o erro no endereço.
-    // (Só chega aqui no navegador: no servidor a sessão ainda está "carregando".)
-    const p = sessao.configurado ? new URLSearchParams(window.location.search + "&" + window.location.hash.slice(1)) : null;
-    const erroLink = p?.get("error") ? "O link de acesso venceu ou já foi usado. Peça um novo." : null;
+  if (!sessao.configurado || (!sessao.carregando && !sessao.usuario && !confirmando)) {
+    // Sem login depois do link: vencido/já usado, ou link antigo (?code=) aberto em outro aparelho
+    // ou navegador (o PKCE só troca o código no navegador que pediu). Explica o que fazer.
+    const erroLink =
+      !link
+        ? null
+        : link.tipo === "erro" || linkFalhou
+          ? "O link de acesso venceu ou já foi usado. Toque em Entrar abaixo e peça um novo: o mais recente é o que vale."
+          : link.tipo === "codigo"
+            ? "Este link precisa ser aberto no mesmo aparelho e navegador em que você pediu o acesso. Toque em Entrar abaixo: entre com e-mail e senha, ou peça um link novo e use o código de 6 números do e-mail."
+            : null;
     return (
       <div className="rounded-3xl border border-borda p-7 text-center">
         <h1 className="text-2xl font-bold">Minha conta</h1>
@@ -160,6 +188,17 @@ export function Conta() {
         </>
       ) : null}
 
+      {perfil !== "falta" && (
+        <section className="rounded-2xl border border-borda bg-white p-5">
+          <h2 className="font-semibold">Senha</h2>
+          <p className="mt-1 text-sm text-suave">
+            Entrou por link ou pelo Google? Crie uma senha para entrar mais rápido da próxima vez. Também serve para trocar a atual.
+          </p>
+          <Link href="/conta/senha" className="botao-secundario mt-3">
+            Criar ou trocar a senha
+          </Link>
+        </section>
+      )}
       {perfil !== "falta" && <MeusDados usuario={usuario} />}
       <ApagarConta acesso={acesso} usuarioId={usuario.id} />
     </div>
