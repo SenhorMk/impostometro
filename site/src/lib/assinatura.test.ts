@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { aplicarEvento, cobrancasParaTela, hojeBrasil, precoCentavos, somarMes, temAcesso } from "./assinatura.ts";
+import { aplicarEvento, cobrancasParaTela, conferirPagamentos, hojeBrasil, precoCentavos, somarMes, temAcesso } from "./assinatura.ts";
 
 test("somarMes não pula o fim do mês", () => {
   assert.equal(somarMes("2027-01-31"), "2027-02-28");
@@ -74,4 +74,33 @@ test("cobranças para a conta: em português, mais recente primeiro, link só se
   assert.equal(lista[4].forma, "Pix");
   assert.equal(lista[3].pagaEm, null);
   assert.equal(cobrancasParaTela(lista.map(() => ({ dueDate: "2027-01-01", status: "PENDING" })), seguro, 2).length, 2);
+});
+
+// Plano B do webhook (01/12/2026): a conta confere as cobranças no Asaas.
+test("conferirPagamentos: pendente com cobrança paga da assinatura atual vira ativa", () => {
+  const lista = [{ subscription: "sub_1", status: "RECEIVED", dueDate: "2026-12-01" }];
+  assert.deepEqual(conferirPagamentos({ status: "pendente", valido_ate: null }, "sub_1", lista), { status: "ativa", valido_ate: "2027-01-04" });
+});
+
+test("conferirPagamentos: ignora cobrança de outra assinatura, não paga ou sem data", () => {
+  const lista = [
+    { subscription: "sub_antiga", status: "RECEIVED", dueDate: "2026-12-01" },
+    { subscription: "sub_1", status: "PENDING", dueDate: "2026-12-01" },
+    { subscription: "sub_1", status: "CONFIRMED", dueDate: "01/12/2026" },
+  ];
+  assert.equal(conferirPagamentos({ status: "pendente", valido_ate: null }, "sub_1", lista), null);
+});
+
+test("conferirPagamentos: não mexe em cancelada, suspensa nem ativa já em dia", () => {
+  const lista = [{ subscription: "sub_1", status: "RECEIVED", dueDate: "2026-12-01" }];
+  assert.equal(conferirPagamentos({ status: "cancelada", valido_ate: "2026-12-10" }, "sub_1", lista), null);
+  assert.equal(conferirPagamentos({ status: "suspensa", valido_ate: "2026-12-10" }, "sub_1", lista), null);
+  assert.equal(conferirPagamentos({ status: "ativa", valido_ate: "2027-01-04" }, "sub_1", lista), null);
+});
+
+test("conferirPagamentos: atrasada só volta a ativa quando a cobrança atrasada foi paga", () => {
+  const antiga = { subscription: "sub_1", status: "RECEIVED", dueDate: "2026-12-01" };
+  const atual = { status: "atrasada" as const, valido_ate: "2027-01-04" };
+  assert.equal(conferirPagamentos(atual, "sub_1", [antiga, { subscription: "sub_1", status: "OVERDUE", dueDate: "2027-01-01" }]), null);
+  assert.deepEqual(conferirPagamentos(atual, "sub_1", [antiga, { subscription: "sub_1", status: "RECEIVED", dueDate: "2027-01-01" }]), { status: "ativa", valido_ate: "2027-02-04" });
 });

@@ -1,7 +1,7 @@
 import { cancelarAssinatura, criarAssinatura, criarCliente, ErroAsaas, linkAsaasSeguro, linkDaPrimeiraCobranca, listarCobrancasDoCliente } from "@/lib/asaas";
 import { registrarBloqueio } from "@/lib/auditoria";
-import { assinaturaDe, assinaturaObrigatoria, cobrancaDisponivel } from "@/lib/acesso";
-import { cobrancasParaTela, hojeBrasil, precoCentavos, temAcesso } from "@/lib/assinatura";
+import { assinaturaDe, assinaturaObrigatoria, cobrancaDisponivel, type LinhaAssinatura } from "@/lib/acesso";
+import { cobrancasParaTela, conferirPagamentos, hojeBrasil, precoCentavos, temAcesso, type CobrancaAsaas } from "@/lib/assinatura";
 import { documentoPagador } from "@/lib/contas";
 import { CorpoInvalido, dentroDoLimite, ipDoPedido, lerJson, muitosPedidos } from "@/lib/limite";
 import { admin, usuarioDoPedido } from "@/lib/supabase-servidor";
@@ -15,6 +15,8 @@ import { SITE } from "@/lib/config";
  * GET /api/assinatura  →  { cobrancas: Cobranca[] }   (área da conta, 01/12/2026)
  * As cobranças da pessoa, lidas no Asaas na hora (nada é guardado no site): vencimento, valor,
  * situação e o link da fatura ou do comprovante. Funciona em qualquer modo, para quem já assinou.
+ * Plano B do webhook: se a assinatura está "pendente" ou "atrasada" e o Asaas mostra a cobrança
+ * paga, ativa a assinatura aqui mesmo (conferirPagamentos) e responde { atualizou: true }.
  *
  * DELETE /api/assinatura  →  { ok }
  * Cancela sozinho, sem falar com ninguém. O acesso vale até o fim do mês já pago.
@@ -136,10 +138,40 @@ export async function GET(request: Request) {
     const atual = await assinaturaDe(usuario.id);
     if (!atual?.asaas_cliente_id) return Response.json({ cobrancas: [] });
     const lista = await listarCobrancasDoCliente(atual.asaas_cliente_id);
-    return Response.json({ cobrancas: cobrancasParaTela(lista, linkAsaasSeguro) }, { headers: { "Cache-Control": "no-store" } });
+    const atualizou = atual.asaas_assinatura_id ? await ativarSeJaPago(usuario.id, atual, atual.asaas_assinatura_id, lista) : false;
+    return Response.json({ cobrancas: cobrancasParaTela(lista, linkAsaasSeguro), atualizou }, { headers: { "Cache-Control": "no-store" } });
   } catch (e) {
     return falha(e);
   }
+}
+
+/**
+ * Plano B do webhook (01/12/2026): o aviso do Asaas pode não chegar (token errado, fila pausada,
+ * site fora do ar). A lista veio agora do Asaas com a chave do site, então dá para confiar nela.
+ * A gravação só vale se a linha não mudou desde a leitura (o webhook pode ter chegado junto).
+ * Falha aqui não derruba a lista de cobranças: só fica para a próxima visita ou para o webhook.
+ */
+async function ativarSeJaPago(usuarioId: string, atual: LinhaAssinatura, assinaturaId: string, lista: CobrancaAsaas[]): Promise<boolean> {
+  const novo = conferirPagamentos(atual, assinaturaId, lista);
+  if (!novo) return false;
+  const sb = admin();
+  if (!sb) return false;
+  let q = sb
+    .from("assinaturas")
+    .update({ ...novo, link_pagamento: null, atualizado_em: new Date().toISOString() })
+    .eq("usuario_id", usuarioId)
+    .eq("asaas_assinatura_id", assinaturaId)
+    .eq("status", atual.status);
+  q = atual.valido_ate === null ? q.is("valido_ate", null) : q.eq("valido_ate", atual.valido_ate);
+  const { data, error } = await q.select("usuario_id");
+  if (error) {
+    console.error("[assinatura] plano B: falha ao gravar", error.message);
+    return false;
+  }
+  if (!data?.length) return false;
+  console.warn("[assinatura] plano B: assinatura ativada pela conferência no Asaas (o aviso do webhook não chegou)");
+  if (atual.status === "pendente") await sb.rpc("contar_evento", { evento: "assinatura" }).then(() => {}, () => {});
+  return true;
 }
 
 export async function DELETE(request: Request) {

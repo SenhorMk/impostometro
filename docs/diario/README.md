@@ -39,3 +39,4 @@ Uma entrada por entrega, com escopo, pesquisa, decisões, arquivos relevantes, e
 | 01/12/2026 | Revisão das 22 issues: produção e banco conferidos, T36 no histórico, aviso do que a importação cobre | [Revisão das issues](2026-12-01-issues.md) |
 | 01/12/2026 | T47: segunda revisão de segurança, com testes em produção; webhook confere todo aviso no Asaas | [Entrega T47](2026-12-01-t47-seguranca.md) |
 | 01/12/2026 | T48: registro de atividades (trilha de auditoria) com gatilhos no banco e tela "Atividade da conta" | [Entrega T48](2026-12-01-t48-registro-atividades.md) |
+| 01/12/2026 | T14: teste no sandbox e plano B do webhook | [Sandbox T14](2026-12-01-t14-sandbox.md) |
