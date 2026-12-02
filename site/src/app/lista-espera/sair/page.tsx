@@ -3,10 +3,10 @@ import { Cabecalho } from "@/components/Cabecalho";
 import { Rodape } from "@/components/Rodape";
 import { SairDaLista } from "@/components/SairDaLista";
 
-// O endereço traz o token de saída: fora do Google e sem mandar o endereço a outros sites.
+// O link do aviso traz o token no fragmento (#t=): fora do Google e sem mandar o endereço a outros sites.
 export const metadata: Metadata = { title: "Sair da lista de espera", robots: { index: false, follow: false }, referrer: "no-referrer" };
 
-/** T49: saída da lista de espera pelo link do e-mail. Abrir a página não apaga nada; só o botão. */
+/** T49: saída da lista de espera, pelo link do aviso (#t=) ou, antes dele, pelo e-mail + CAPTCHA. Abrir a página não apaga nada. */
 export default function PaginaSairDaLista() {
   return (
     <>

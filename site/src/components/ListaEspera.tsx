@@ -10,7 +10,7 @@
  * Mudou o texto do aceite? Suba VERSAO_ACEITE_LISTA em lib/lista-espera.ts.
  */
 import Link from "next/link";
-import { useId, useRef, useState, type FormEvent } from "react";
+import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { useCaptcha } from "@/components/Captcha";
 
 // Cópia das constantes de lib/lista-espera.ts (aquele arquivo usa node:crypto e é só do servidor).
@@ -33,6 +33,12 @@ export function ListaEspera({ origem = "site" }: { origem?: "site" | "planos" | 
   const captcha = useCaptcha();
   const campoEmail = useRef<HTMLInputElement>(null);
   const caixaAceite = useRef<HTMLInputElement>(null);
+  const aviso = useRef<HTMLDivElement>(null);
+
+  // O formulário some no sucesso: o foco vai para a confirmação (teclado e leitor de tela não se perdem).
+  useEffect(() => {
+    if (estado.tipo === "sucesso") aviso.current?.focus();
+  }, [estado.tipo]);
 
   if (!captcha.ligado) {
     // Sem a chave pública do Turnstile o servidor recusaria tudo: melhor dizer logo.
@@ -59,14 +65,14 @@ export function ListaEspera({ origem = "site" }: { origem?: "site" | "planos" | 
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email, aceite: true, versao: VERSAO_ACEITE_FORMULARIO, captcha: captcha.token, origem }),
       });
-      const json = (await r.json().catch(() => null)) as { ok?: boolean; mensagem?: string } | null;
+      const json = (await r.json().catch(() => null)) as { ok?: boolean; mensagem?: string; campo?: string } | null;
       const mensagem = typeof json?.mensagem === "string" ? json.mensagem : "Não deu certo agora. Tente de novo em instantes.";
       if (r.ok && json?.ok) {
         setEstado({ tipo: "sucesso", mensagem });
         return;
       }
       captcha.resetar(); // cada token vale uma tentativa
-      erro(mensagem, r.status === 400 && /e-mail/i.test(mensagem) ? "email" : undefined);
+      erro(mensagem, json?.campo === "email" || json?.campo === "aceite" ? json.campo : undefined);
     } catch {
       captcha.resetar();
       erro("Sem conexão com o site. Confira a internet e tente de novo.");
@@ -75,9 +81,15 @@ export function ListaEspera({ origem = "site" }: { origem?: "site" | "planos" | 
 
   if (estado.tipo === "sucesso") {
     return (
-      <p role="status" className="border-l-4 border-tinta bg-white px-4 py-3 text-sm">
-        {estado.mensagem}
-      </p>
+      <div ref={aviso} tabIndex={-1} role="status" className="border-l-4 border-tinta bg-white px-4 py-3 text-sm outline-none">
+        <p>{estado.mensagem}</p>
+        <p className="mt-2 text-suave">
+          Mudou de ideia?{" "}
+          <Link href="/lista-espera/sair" className="underline underline-offset-2">
+            Sair da lista
+          </Link>
+        </p>
+      </div>
     );
   }
 
@@ -86,7 +98,7 @@ export function ListaEspera({ origem = "site" }: { origem?: "site" | "planos" | 
   const comErro = estado.tipo === "erro" ? estado : null;
 
   return (
-    <form onSubmit={enviar} noValidate onFocus={() => setAtivo(true)} aria-describedby={comErro ? idErro : undefined}>
+    <form onSubmit={enviar} noValidate onFocus={() => setAtivo(true)}>
       <label htmlFor={idEmail} className="rotulo">
         Seu e-mail
       </label>
@@ -118,12 +130,15 @@ export function ListaEspera({ origem = "site" }: { origem?: "site" | "planos" | 
         />
         <span>
           Quero receber um único e-mail avisando quando a assinatura abrir. O e-mail fica guardado por até 6 meses e posso
-          sair da lista quando quiser.{" "}
-          <Link href="/privacidade#lista-espera" className="underline underline-offset-2">
-            Como usamos este e-mail
-          </Link>
+          sair da lista quando quiser.
         </span>
       </label>
+      {/* Fora do rótulo: link dentro de <label> é elemento interativo aninhado. */}
+      <p className="mt-1 pl-6.5 text-sm">
+        <Link href="/privacidade#lista-espera" className="underline underline-offset-2">
+          Como usamos este e-mail
+        </Link>
+      </p>
 
       {ativo && captcha.elemento}
 

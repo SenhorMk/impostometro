@@ -9,12 +9,16 @@ import {
   chaveDeLimite,
   conferirCaptcha,
   conferirTokenDesinscricao,
+  ipDoVisitante,
+  ipParaLimite,
   LIMITE_POR_HORA,
   linkDesinscricao,
   MENSAGENS_LISTA,
   normalizarEmail,
   processarInscricao,
   processarSaida,
+  processarSaidaPorEmail,
+  segredosDeConferencia,
   tokenDesinscricao,
   validarPedido,
   VERSAO_ACEITE_LISTA,
@@ -65,7 +69,31 @@ test("token de saída: aceita o autêntico, recusa adulterado ou de outro segred
   for (const ruim of ["", ID, `${ID}.`, `${t}.extra`, "x".repeat(200), 1, null]) assert.equal(conferirTokenDesinscricao(SEGREDO, ruim), null);
   const link = new URL(linkDesinscricao(SEGREDO, ID, new URL("https://calculareforma.mkautobots.site")));
   assert.equal(link.pathname, "/lista-espera/sair");
-  assert.equal(conferirTokenDesinscricao(SEGREDO, link.searchParams.get("t")), ID);
+  assert.equal(link.search, "", "token nunca na query string (vai para logs do servidor)");
+  assert.equal(conferirTokenDesinscricao(SEGREDO, new URLSearchParams(link.hash.slice(1)).get("t")), ID);
+});
+
+test("rotação do segredo: link antigo continua valendo enquanto o anterior estiver configurado", () => {
+  const NOVO = "n".repeat(40);
+  const antigo = tokenDesinscricao(SEGREDO, ID);
+  assert.equal(conferirTokenDesinscricao(segredosDeConferencia(NOVO, SEGREDO), antigo), ID);
+  assert.equal(conferirTokenDesinscricao(segredosDeConferencia(NOVO, SEGREDO), tokenDesinscricao(NOVO, ID)), ID);
+  assert.equal(conferirTokenDesinscricao(segredosDeConferencia(NOVO, undefined), antigo), null, "sem o anterior, o link antigo cai");
+  assert.deepEqual(segredosDeConferencia(NOVO, "curto"), [NOVO], "anterior fraco é ignorado");
+  assert.deepEqual(segredosDeConferencia(undefined, SEGREDO), [SEGREDO]);
+});
+
+test("IP do limite: IPv6 conta pelo /64 e só se confia nos cabeçalhos na Vercel", () => {
+  assert.equal(ipParaLimite("189.40.12.7"), "189.40.12.7");
+  assert.equal(ipParaLimite("2804:14c:1:2:aaaa:bbbb:cccc:dddd"), ipParaLimite("2804:14c:1:2::5"));
+  assert.notEqual(ipParaLimite("2804:14c:1:2::5"), ipParaLimite("2804:14c:1:3::5"));
+  assert.equal(ipParaLimite("::ffff:10.0.0.1"), "10.0.0.1");
+  assert.equal(ipParaLimite("[2001:DB8::1]"), "2001:db8:0:0::/64");
+  const dia = new Date("2026-12-02T10:00:00Z");
+  assert.equal(chaveDeLimite(SEGREDO, "2804:14c:1:2::1", dia), chaveDeLimite(SEGREDO, "2804:14c:1:2:ffff::9", dia));
+  const pedido = new Request("https://x/", { headers: { "x-real-ip": "1.2.3.4", "x-forwarded-for": "5.6.7.8" } });
+  assert.equal(ipDoVisitante(pedido, true), "1.2.3.4");
+  assert.equal(ipDoVisitante(pedido, false), "local", "fora da Vercel o cabeçalho é do visitante");
 });
 
 function siteverify(resposta: unknown, status = 200): typeof fetch {
@@ -155,7 +183,9 @@ test("inscrição: sem configuração, CAPTCHA recusado ou banco fora não grava
   const recusado = await processarInscricao(PEDIDO, deps({ conferir: async () => "recusado", inscrever }));
   assert.deepEqual([recusado.status, recusado.mensagem, recusado.bloqueio], [400, MENSAGENS_LISTA.captcha, "captcha_recusado"]);
   assert.equal((await processarInscricao(PEDIDO, deps({ conferir: async () => "indisponivel", inscrever }))).status, 503);
-  assert.equal((await processarInscricao({ ...PEDIDO, aceite: false }, deps({ inscrever }))).status, 400);
+  const semAceite = await processarInscricao({ ...PEDIDO, aceite: false }, deps({ inscrever }));
+  assert.deepEqual([semAceite.status, semAceite.campo], [400, "aceite"]);
+  assert.equal((await processarInscricao({ ...PEDIDO, email: "x@" }, deps({ inscrever }))).campo, "email");
   assert.equal(gravou, false);
   const fora = await processarInscricao(PEDIDO, deps({ inscrever: async () => ({ data: null, error: { code: "PGRST" } }) }));
   assert.equal(fora.status, 503);
@@ -180,4 +210,39 @@ test("formulário e servidor usam a mesma versão do aceite e o SQL usa o mesmo 
   const sql = readFileSync(new URL("../../../supabase/migrations/20261202120000_lista_espera.sql", import.meta.url), "utf8");
   assert.match(sql, new RegExp(`p_maximo integer default ${LIMITE_POR_HORA}`));
   assert.match(sql, /interval '6 months'/);
+});
+
+test("saída pelo formulário (antes do aviso): CAPTCHA, limite e resposta neutra", async () => {
+  const lista = new Set(["fulano@exemplo.com"]);
+  const chamadas: Record<string, unknown>[] = [];
+  const sairPorEmail = async (args: { p_email: string; p_chave: string; p_maximo: number }) => {
+    chamadas.push(args);
+    lista.delete(args.p_email);
+    return { data: chamadas.length > LIMITE_POR_HORA ? "limite" : "ok", error: null };
+  };
+  const d = { segredoCaptcha: "seg", segredo: SEGREDO, sairPorEmail, conferir: async () => "ok" as const, ip: "1.2.3.4" };
+  const naLista = await processarSaidaPorEmail({ email: " Fulano@Exemplo.com", captcha: "tok" }, d);
+  const foraDaLista = await processarSaidaPorEmail({ email: "ninguem@exemplo.com", captcha: "tok" }, d);
+  assert.deepEqual(naLista, { status: 200, ok: true, mensagem: MENSAGENS_LISTA.sairPorEmail });
+  assert.deepEqual(foraDaLista, naLista, "não revela quem estava na lista");
+  assert.equal(lista.size, 0);
+  assert.equal(chamadas[0].p_email, "fulano@exemplo.com");
+  assert.ok(!JSON.stringify(chamadas).includes("1.2.3.4"));
+  const recusado = await processarSaidaPorEmail({ email: "a@exemplo.com", captcha: "tok" }, { ...d, conferir: async () => "recusado" as const });
+  assert.equal(recusado.status, 400);
+  assert.equal(chamadas.length, 2, "CAPTCHA recusado não chega ao banco");
+  assert.equal((await processarSaidaPorEmail({ email: "ruim", captcha: "tok" }, d)).campo, "email");
+  assert.equal((await processarSaidaPorEmail({ email: "a@exemplo.com" }, d)).status, 400);
+  assert.equal((await processarSaidaPorEmail({ email: "a@exemplo.com", captcha: "tok" }, { ...d, segredoCaptcha: undefined })).status, 503);
+  for (let i = 0; i < 3; i++) await processarSaidaPorEmail({ email: `p${i}@exemplo.com`, captcha: "tok" }, d);
+  assert.equal((await processarSaidaPorEmail({ email: "p9@exemplo.com", captcha: "tok" }, d)).status, 429);
+});
+
+test("rotas e componentes: nada de e-mail, token ou corpo em console.*", () => {
+  for (const arquivo of ["../app/api/lista-espera/route.ts", "../app/api/lista-espera/sair/route.ts", "./lista-espera.ts", "../components/ListaEspera.tsx", "../components/SairDaLista.tsx"]) {
+    const codigo = readFileSync(new URL(arquivo, import.meta.url), "utf8");
+    for (const linha of codigo.split("\n").filter((l) => /console\.(log|warn|error|info)/.test(l))) {
+      assert.ok(!/email|token|corpo|captcha|args/.test(linha.replace(/\[lista-espera\][^`"]*/, "")), `${arquivo}: ${linha.trim()}`);
+    }
+  }
 });

@@ -127,7 +127,7 @@ export const TRATAMENTOS: Tratamento[] = [
     finalidade: "Mandar um único e-mail avisando quando a assinatura abrir. Nada de propaganda além desse aviso, e o e-mail não é passado a ninguém.",
     base: "consentimento",
     retencao:
-      "6 meses desde a inscrição, com limpeza diária automática (mandar o aviso não muda o prazo). Sair da lista apaga na hora. O código anti-robô dura no máximo 1 dia.",
+      "6 meses desde a inscrição, com limpeza diária automática (mandar o aviso não muda o prazo; inscrição vencida nunca recebe o aviso). Sair da lista apaga na hora, em /lista-espera/sair, sem precisar de conta. O código anti-robô dura no máximo 1 dia.",
     onde: "Supabase, em São Paulo. A verificação anti-robô passa pela Cloudflare (Turnstile).",
     conta: false,
   },
@@ -225,7 +225,7 @@ export const DIREITOS: { direito: string; como: string }[] = [
   { direito: "Levar seus dados para outro serviço (portabilidade)", como: "Minha conta → Privacidade e dados → Baixar meus dados (arquivo JSON, formato aberto)." },
   { direito: "Apagar seus dados", como: "Apague um cálculo no histórico, limpe o navegador ou apague a conta inteira em Minha conta → Privacidade e dados. Os dados somem na hora." },
   { direito: "Saber com quem compartilhamos", como: "Nesta página, na coluna “Onde fica”." },
-  { direito: "Retirar o consentimento (lista de espera)", como: "Pelo link “Sair da lista” do e-mail de aviso, ou escrevendo para o contato do mesmo e-mail que está na lista. O e-mail é apagado na hora." },
+  { direito: "Retirar o consentimento (lista de espera)", como: "Em “Sair da lista de espera” (/lista-espera/sair), digitando o e-mail, a qualquer momento; pelo link do e-mail de aviso; ou pelo contato. O e-mail é apagado na hora, sem precisar de conta." },
   { direito: "Se opor a um tratamento ou pedir revisão", como: "Escreva para o e-mail de contato explicando o pedido." },
   { direito: "Reclamar à ANPD", como: "Autoridade Nacional de Proteção de Dados, em gov.br/anpd." },
 ];
