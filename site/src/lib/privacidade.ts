@@ -10,9 +10,10 @@
  */
 
 /** Por que a LGPD permite tratar o dado (art. 7º da Lei 13.709/2018). */
-export type BaseLegal = "contrato" | "obrigacao-legal" | "legitimo-interesse" | "exercicio-direitos";
+export type BaseLegal = "consentimento" | "contrato" | "obrigacao-legal" | "legitimo-interesse" | "exercicio-direitos";
 
 export const BASES_LEGAIS: Record<BaseLegal, string> = {
+  consentimento: "Seu consentimento, que você pode retirar a qualquer momento (art. 7º, I e art. 8º, § 5º)",
   contrato: "Execução do contrato que você aceita ao criar a conta (art. 7º, V)",
   "obrigacao-legal": "Cumprimento de obrigação legal (art. 7º, II)",
   "legitimo-interesse": "Legítimo interesse, com o mínimo de dados (art. 7º, IX e art. 10)",
@@ -119,6 +120,18 @@ export const TRATAMENTOS: Tratamento[] = [
     conta: false,
   },
   {
+    id: "lista-espera",
+    nome: "Lista de espera da assinatura",
+    dados:
+      "Só o e-mail, a data da inscrição, a versão do texto que você aceitou e em que parte do site estava o formulário. Para barrar robôs, o IP vira um código embaralhado que muda todo dia (o IP em si não é guardado) e o CAPTCHA da Cloudflare confere a tentativa.",
+    finalidade: "Mandar um único e-mail avisando quando a assinatura abrir. Nada de propaganda além desse aviso, e o e-mail não é passado a ninguém.",
+    base: "consentimento",
+    retencao:
+      "6 meses desde a inscrição, com limpeza diária automática (mandar o aviso não muda o prazo; inscrição vencida nunca recebe o aviso). Sair da lista apaga na hora, em /lista-espera/sair, sem precisar de conta. O código anti-robô dura no máximo 1 dia.",
+    onde: "Supabase, em São Paulo. A verificação anti-robô passa pela Cloudflare (Turnstile).",
+    conta: false,
+  },
+  {
     id: "conta",
     nome: "Conta",
     dados: "E-mail (e o e-mail novo, enquanto uma troca espera confirmação), senha (se você criar uma; guardada só embaralhada, ninguém consegue ler), data de criação e do último acesso, forma de entrar (senha, link por e-mail ou Google).",
@@ -212,6 +225,7 @@ export const DIREITOS: { direito: string; como: string }[] = [
   { direito: "Levar seus dados para outro serviço (portabilidade)", como: "Minha conta → Privacidade e dados → Baixar meus dados (arquivo JSON, formato aberto)." },
   { direito: "Apagar seus dados", como: "Apague um cálculo no histórico, limpe o navegador ou apague a conta inteira em Minha conta → Privacidade e dados. Os dados somem na hora." },
   { direito: "Saber com quem compartilhamos", como: "Nesta página, na coluna “Onde fica”." },
+  { direito: "Retirar o consentimento (lista de espera)", como: "Em “Sair da lista de espera” (/lista-espera/sair), digitando o e-mail, a qualquer momento; pelo link do e-mail de aviso; ou pelo contato. O e-mail é apagado na hora, sem precisar de conta." },
   { direito: "Se opor a um tratamento ou pedir revisão", como: "Escreva para o e-mail de contato explicando o pedido." },
   { direito: "Reclamar à ANPD", como: "Autoridade Nacional de Proteção de Dados, em gov.br/anpd." },
 ];
