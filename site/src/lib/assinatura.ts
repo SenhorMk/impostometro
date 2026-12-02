@@ -116,6 +116,34 @@ export function oQueConferir(evento: string): "cobranca" | "assinatura" | null {
   return null;
 }
 
+/**
+ * Plano B do webhook (01/12/2026): se o aviso do Asaas não chegou (token errado, site fora do ar,
+ * fila pausada), a página da conta confere as cobranças direto no Asaas e ativa a assinatura.
+ *
+ * Recebe a assinatura guardada e a lista de cobranças lida agora no Asaas (com a chave do site,
+ * então ninguém consegue forjá-la). Só olha cobranças pagas da assinatura ATUAL e só mexe em
+ * assinatura "pendente" ou "atrasada": cancelamento, estorno e suspensão continuam só pelo webhook.
+ * Usa a mesma regra do aviso "pagamento confirmado" (aplicarEvento), com a cobrança paga de
+ * vencimento mais recente. Devolve a assinatura nova, ou null se não há nada a mudar.
+ */
+export function conferirPagamentos(atual: Assinatura, assinaturaId: string, lista: CobrancaAsaas[]): Assinatura | null {
+  if (atual.status !== "pendente" && atual.status !== "atrasada") return null;
+  const pagos = STATUS_QUE_CONFIRMAM.PAYMENT_CONFIRMED;
+  const vencimentos = lista
+    .filter((c) => c.subscription === assinaturaId && c.status && pagos.has(c.status))
+    .map((c) => data(c.dueDate))
+    .filter((d): d is string => d !== null)
+    .sort();
+  const ultimo = vencimentos.at(-1);
+  if (!ultimo) return null;
+  const novo = aplicarEvento(atual, "PAYMENT_CONFIRMED", { dueDate: ultimo });
+  if (!novo || (novo.status === atual.status && novo.valido_ate === atual.valido_ate)) return null;
+  // Atrasada só volta a ativa se apareceu um pagamento que estende o acesso (a cobrança atrasada
+  // foi paga). A paga de um mês antigo não apaga o atraso da mais nova.
+  if (atual.status === "atrasada" && (!novo.valido_ate || (atual.valido_ate !== null && novo.valido_ate <= atual.valido_ate))) return null;
+  return novo;
+}
+
 // ----------------------------------------------------------------------------------------
 // Cobranças na conta (área da conta, 01/12/2026): a lista vem do Asaas na hora, não fica guardada.
 
@@ -128,6 +156,7 @@ export type CobrancaAsaas = {
   paymentDate?: string | null;
   clientPaymentDate?: string | null;
   billingType?: string;
+  subscription?: string | null;
   invoiceUrl?: string | null;
   transactionReceiptUrl?: string | null;
 };

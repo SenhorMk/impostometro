@@ -11,6 +11,7 @@ import { PLANOS } from "@/lib/config";
 import { dataBR, emReais } from "@/lib/formato";
 import type { EstadoAcesso } from "@/lib/acesso-cliente";
 import { cabecalhoLogin } from "@/lib/sessao";
+import { ASSINATURA_ATUALIZADA } from "./Cobrancas";
 import { supabase } from "@/lib/supabase-navegador";
 
 type Linha = Assinatura & { link_pagamento: string | null; valor_centavos: number };
@@ -40,8 +41,19 @@ export function AssinaturaConta({ usuarioId, acesso }: { usuarioId: string; aces
       .eq("usuario_id", usuarioId)
       .maybeSingle()
       .then(({ data }) => vivo && setLinha((data as Linha | null) ?? null));
+    // A lista de cobranças pode ativar a assinatura conferindo no Asaas (plano B do webhook).
+    const recarregar = () => {
+      supabase()!
+        .from("assinaturas")
+        .select("status, valido_ate, link_pagamento, valor_centavos")
+        .eq("usuario_id", usuarioId)
+        .maybeSingle()
+        .then(({ data }) => vivo && setLinha((data as Linha | null) ?? null));
+    };
+    window.addEventListener(ASSINATURA_ATUALIZADA, recarregar);
     return () => {
       vivo = false;
+      window.removeEventListener(ASSINATURA_ATUALIZADA, recarregar);
     };
   }, [usuarioId]);
 
