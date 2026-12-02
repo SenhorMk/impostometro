@@ -164,7 +164,7 @@ function ListaTratamentos({ itens }: { itens: typeof TRATAMENTOS }) {
   return (
     <div className="mt-3 space-y-3">
       {itens.map((t) => (
-        <section key={t.id} className="rounded-2xl border border-borda bg-white p-4">
+        <section key={t.id} id={t.id} className="scroll-mt-20 rounded-2xl border border-borda bg-white p-4">
           <p className="font-semibold text-tinta">{t.nome}</p>
           <dl className="mt-2 grid gap-x-4 gap-y-1 sm:grid-cols-[8rem_1fr]">
             <dt className="font-medium text-tinta">Dados</dt>

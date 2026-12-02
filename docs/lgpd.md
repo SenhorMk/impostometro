@@ -35,6 +35,7 @@ Controlador: **Decisão do T40** (quem é: o Mateus como pessoa física ou uma e
 | Medição de visitas | visitantes | página sem parâmetros, origem, país, aparelho; sem cookie | saber o que traz visitantes | legítimo interesse (não identifica) | prazo do Vercel Web Analytics | Vercel (fora do Brasil) |
 | Registros de acesso | visitantes | IP, data, página, navegador | segurança e rate limit | legítimo interesse | memória: 1 min; logs: prazo do plano Vercel/Supabase | Vercel, Supabase |
 | Erros técnicos | visitantes | mensagem e página (sem PII) | corrigir falhas | legítimo interesse | prazo do plano Sentry | Sentry (fora do Brasil) |
+| Lista de espera (T49) | visitantes que se inscrevem | e-mail normalizado, data, versão do aceite, origem do formulário; chave HMAC diária do IP (sem o IP) para o limite | um único aviso de abertura da assinatura | **consentimento** (caixa não pré-marcada) | 6 meses desde a inscrição (cron diário); saída apaga na hora; chave de limite: 1 dia | Supabase (`lista_espera`, `lista_espera_limite`); Cloudflare Turnstile (verificação) |
 | Conta | clientes | e-mail, senha opcional (só o código embaralhado do Supabase), datas, provedor de login | entrar e separar dados | contrato | até apagar; 24 meses sem acesso | Supabase Auth; provedor SMTP; Google (opcional) |
 | Aceites | clientes | versão e data de cada aceite | provar o combinado | contrato | até apagar a conta | Supabase (`perfis`, `aceites_termos`) |
 | Empresa | clientes | UF, cidade, regime, CNPJ e razão social opcionais | preencher cálculos | contrato | até apagar | Supabase (`empresas`) |
@@ -56,7 +57,7 @@ Transferência internacional (art. 33): os dados das contas ficam no Brasil (Sup
 | Anonimização, bloqueio ou eliminação | Apagar cálculo ou conta (imediato) | Supabase → Authentication → Users → Delete user (cascata). Antes, cancelar a assinatura no Asaas |
 | Portabilidade | Baixar meus dados (JSON) | Mesmo arquivo |
 | Informação sobre compartilhamento | Política, seção "Com quem compartilhamos" | — |
-| Revogação de consentimento | Não usamos consentimento como base hoje | Se um dia usar (ex.: newsletter), criar opção de sair |
+| Revogação de consentimento | Lista de espera (T49): link "Sair da lista" no e-mail de aviso (`/lista-espera/sair`, com confirmação) | Pedido pelo contato: conferir que veio do mesmo e-mail e apagar com `delete from public.lista_espera where email = lower('pessoa@exemplo.com');` |
 | Oposição e revisão | Pelo contato | Avaliar e responder |
 
 Prazo de resposta: **até 15 dias** (art. 19, II). Registrar cada pedido atendido na caixa do contato.
@@ -64,6 +65,7 @@ Prazo de resposta: **até 15 dias** (art. 19, II). Registrar cada pedido atendid
 ## 4. Retenção (T42)
 
 - Contas sem nenhum acesso há **24 meses** e sem assinatura viva ou com acesso válido: apagadas no dia 1º de cada mês (função `apagar_contas_inativas()` no `pg_cron`). Tudo da conta some junto. **Decisão do T42:** o prazo de 24 meses é proposta; mudar exige mudar o SQL, `MESES_INATIVIDADE` e a política.
+- Lista de espera (T49): 6 meses desde a inscrição (decisão do Mateus em 02/12/2026), função `lista_espera_limpar()` às 04h20 UTC; chaves de limite: 1 dia.
 - Buscas sem resultado: 30 dias. Avisos do Asaas: 60 dias. Funil e `lgpd_registro`: só totais, sem prazo.
 - **Limitação:** a conta é apagada sem aviso prévio por e-mail (o site ainda não tem envio de e-mail transacional). Futuro: avisar 30 dias antes.
 - **Pendência (Decisão do T40):** o Marco Civil da Internet (Lei 12.965/2014, art. 15) obriga provedores de aplicação constituídos como **pessoa jurídica** com fins econômicos a guardar registros de acesso (IP, data e hora) por 6 meses. Hoje o site não guarda isso além do que a Vercel e o Supabase mantêm. Se o produto for operado por uma empresa, avaliar com advogado e, se preciso, ligar a retenção de logs (Vercel Log Drains ou similar) com acesso restrito.
@@ -129,3 +131,18 @@ Também em `PARA-FAZER-MATEUS.txt`:
 - Minimização: IP mascarado no próprio banco (`mascarar_ip`), navegador reduzido a "Chrome / Android" (`resumir_navegador`), campos alterados da empresa só pelo nome. Detalhe limitado a 2 KB.
 - Prazo de 6 meses (igual ao art. 15 do Marco Civil para registros de acesso). **Decisão do T40 (advogado):** o art. 15 pede o IP completo; guardamos mascarado por minimização. Se o advogado disser que precisa do IP completo, muda só a função `mascarar_ip`.
 - `VERSAO_TERMOS` subiu para `2026-12-03` (quem tem conta aceita de novo).
+
+## Lista de espera (T49, 02/12/2026)
+
+Quem não tem conta pode deixar o e-mail para receber **um único aviso** quando a assinatura abrir. Ticket: [`tickets/T49-lista-de-espera-sem-conta.md`](tickets/T49-lista-de-espera-sem-conta.md). SQL: `supabase/migrations/20261202120000_lista_espera.sql`.
+
+- **Base legal: consentimento** (art. 7º, I). A caixa nunca vem marcada; o texto aceito tem versão (`VERSAO_ACEITE_LISTA` em `site/src/lib/lista-espera.ts`, igual à constante do formulário `ListaEspera.tsx`; um teste confere). Mudou o texto? Suba a versão.
+- **Minimização:** só o e-mail normalizado (minúsculo, sem espaços), data, versão do aceite e origem (`site`, `planos`, `resultado`). Sem nome, sem IP. O limite anti-abuso usa `HMAC(LISTA_ESPERA_SEGREDO, dia + IP)`: o banco vê um código que muda todo dia e é apagado em 1 dia.
+- **Posse do endereço:** **não é comprovada na inscrição** (não há e-mail de confirmação). Por isso a resposta é sempre a mesma ("se este e-mail ainda não estava na lista, ele entrou") e o único uso é o aviso, que já leva o link de saída. **Decisão do T49 (Mateus):** se quiser confirmação dupla antes de contar alguém como inscrito, é um passo a mais (envio de e-mail pelo site).
+- **Segurança:** a rota `POST /api/lista-espera` confere o Turnstile no Siteverify da Cloudflare (sucesso + hostname do site em produção) antes de gravar, limita 10 pedidos/min por instância e 5 inscrições/hora por chave no banco (compartilhado entre instâncias, atômico). Tabelas com RLS sem policy e sem permissão para `anon`/`authenticated`; funções `security definer` só para `service_role`. Nada de e-mail, token ou corpo em log; os bloqueios entram no registro de atividades só com motivo e rota.
+- **Sem configuração = indisponível:** faltando `TURNSTILE_SECRET_KEY`, `LISTA_ESPERA_SEGREDO` (32+ caracteres) ou a chave secreta do Supabase, a rota responde 503 e o formulário mostra que está indisponível. A calculadora não é afetada.
+- **Saída sem login:** o link do aviso é `/lista-espera/sair?t=<id>.<HMAC(id)>` (o token não é guardado; o servidor recalcula com `linkDesinscricao()`). Abrir o link não apaga nada: só o botão "Confirmar saída" (POST), para a pré-visualização do programa de e-mail não tirar ninguém. A página não vai ao Google e não manda o endereço a outros sites (`referrer: no-referrer`).
+- **Consulta, correção e exclusão** para quem nunca criou conta: pelo contato, escrevendo do mesmo e-mail. Consultar: `select email, inscrito_em, apagar_em, aceite_versao from public.lista_espera where email = lower('pessoa@exemplo.com');`. Corrigir = apagar e a pessoa se inscreve de novo com o e-mail certo.
+- **Envio do aviso** (depois, operação do Mateus): só para quem está na tabela no dia do envio, um e-mail, com o link de saída de cada pessoa, e marcar `avisado_em`. Não usar a lista para outra coisa.
+- **Contagem de adesão:** entra com o contrato de eventos do T53 (só total por dia, sem e-mail). Até lá, `select count(*) from public.lista_espera;` no SQL Editor.
+- `VERSAO_TERMOS` subiu para `2026-12-04` (a política ganhou o tratamento "Lista de espera" e o direito de retirar o consentimento).
