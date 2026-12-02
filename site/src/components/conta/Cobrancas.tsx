@@ -11,6 +11,8 @@ import { dataBR, emReais } from "@/lib/formato";
 import { cabecalhoLogin } from "@/lib/sessao";
 import { Bloco } from "./PainelConta";
 
+export const ASSINATURA_ATUALIZADA = "assinatura-atualizada";
+
 const COR: Record<Cobranca["situacao"], string> = {
   paga: "bg-marca-50 text-marca-800",
   aberta: "bg-fundo text-tinta",
@@ -29,6 +31,8 @@ export function Cobrancas() {
         const r = await fetch("/api/assinatura", { headers: await cabecalhoLogin(), cache: "no-store" });
         const corpo = await r.json();
         if (vivo) setEstado(r.ok && Array.isArray(corpo.cobrancas) ? { lista: corpo.cobrancas } : "erro");
+        // O servidor ativou a assinatura conferindo no Asaas: avisa o quadro da assinatura para recarregar.
+        if (vivo && corpo.atualizou === true) window.dispatchEvent(new Event(ASSINATURA_ATUALIZADA));
       } catch {
         if (vivo) setEstado("erro");
       }
