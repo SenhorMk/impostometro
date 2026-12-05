@@ -4,7 +4,13 @@
  *
  * Desenho (docs/lgpd.md, seção "Lista de espera"):
  * - Só o e-mail, normalizado, para UM aviso: quando a assinatura abrir. Base legal: consentimento
- *   (caixa marcada pela pessoa, nunca pré-marcada). Guarda: 6 meses desde a inscrição (Mateus, 02/12/2026).
+ *   (caixa marcada pela pessoa, nunca pré-marcada) CONFIRMADO POR E-MAIL (T54, decisão do Mateus em
+ *   05/12/2026): a inscrição nasce pendente e só vale depois do clique no link do e-mail de confirmação.
+ *   Pendente some em 2 dias; confirmada fica 6 meses contados da confirmação.
+ * - Link de confirmação: token = id + validade (48 horas) + HMAC(segredo, id e validade), no FRAGMENTO
+ *   (#t=...) e só usado depois do clique em "Confirmar" na página (pré-visualização do e-mail não confirma).
+ * - O e-mail sai pelo Resend (lib/email-lista-espera.ts) DEPOIS da resposta (after() do Next), então o
+ *   tempo de resposta não revela se o e-mail já estava confirmado.
  * - Turnstile conferido no Siteverify da Cloudflare ANTES de gravar (sucesso + hostname esperado).
  * - Limite de abuso compartilhado entre instâncias: tabela lista_espera_limite no Supabase, com
  *   chave = HMAC(segredo, dia + IP). O IP nunca vai ao banco e a chave muda todo dia.
@@ -13,7 +19,7 @@
  *   + CAPTCHA, resposta neutra (não diz se o e-mail estava na lista).
  * - Rotação do segredo: LISTA_ESPERA_SEGREDO assina; LISTA_ESPERA_SEGREDO_ANTERIOR (opcional) ainda é
  *   aceito para conferir links já enviados. Procedimento em docs/lgpd.md.
- * - Faltou TURNSTILE_SECRET_KEY, LISTA_ESPERA_SEGREDO ou o Supabase do servidor? Formulário indisponível.
+ * - Faltou TURNSTILE_SECRET_KEY, LISTA_ESPERA_SEGREDO, RESEND_API_KEY ou o Supabase do servidor? Formulário indisponível.
  *
  * Nada daqui escreve log com e-mail, token ou corpo do pedido.
  */
@@ -21,7 +27,7 @@ import { createHmac, timingSafeEqual } from "node:crypto";
 import { ipDoPedido } from "./limite.ts";
 
 /** Versão do texto do aceite mostrado no formulário. Mudou o texto de ListaEspera.tsx? Suba aqui. */
-export const VERSAO_ACEITE_LISTA = "2026-12-02";
+export const VERSAO_ACEITE_LISTA = "2026-12-05";
 
 /** Onde o formulário apareceu (só para saber qual chamada converte; nada pessoal). */
 export const ORIGENS_LISTA = ["site", "planos", "resultado"] as const;
@@ -155,6 +161,48 @@ export function linkDesinscricao(segredo: string, id: string, site: URL): string
   return url.href;
 }
 
+/** Quanto tempo vale o link do e-mail de confirmação. A inscrição pendente some junto (2 dias no SQL). */
+export const VALIDADE_CONFIRMACAO_HORAS = 48;
+
+/**
+ * Token do link de confirmação: "<id>.<validade em segundos Unix>.<hmac>". A validade vai dentro da
+ * assinatura: mudar o número invalida o token. Propósito diferente do token de saída ("confirmar" x "sair"),
+ * então um não serve no lugar do outro.
+ */
+export function tokenConfirmacao(segredo: string, id: string, agora: Date = new Date()): string {
+  const expira = Math.floor(agora.getTime() / 1000) + VALIDADE_CONFIRMACAO_HORAS * 3600;
+  return `${id}.${expira}.${hmac(segredo, `lista-espera:confirmar:${id}:${expira}`)}`;
+}
+
+/** Confere o token de confirmação (tempo constante). `segredos`: use segredosDeConferencia(atual, anterior). */
+export function conferirTokenConfirmacao(
+  segredos: string | string[],
+  token: unknown,
+  agora: Date = new Date(),
+): { ok: true; id: string } | { ok: false; motivo: "invalido" | "vencido" } {
+  if (typeof token !== "string" || token.length > 140) return { ok: false, motivo: "invalido" };
+  const [id, expiraTexto, assinatura, ...resto] = token.split(".");
+  if (resto.length || !id || !FORMATO_UUID.test(id) || !/^\d{10,11}$/.test(expiraTexto ?? "") || !/^[0-9a-f]{64}$/.test(assinatura ?? "")) {
+    return { ok: false, motivo: "invalido" };
+  }
+  const recebido = Buffer.from(assinatura, "hex");
+  let valido = false;
+  for (const segredo of Array.isArray(segredos) ? segredos : [segredos]) {
+    const esperado = Buffer.from(hmac(segredo, `lista-espera:confirmar:${id}:${expiraTexto}`), "hex");
+    if (esperado.length === recebido.length && timingSafeEqual(esperado, recebido)) valido = true;
+  }
+  if (!valido) return { ok: false, motivo: "invalido" };
+  if (Number(expiraTexto) * 1000 <= agora.getTime()) return { ok: false, motivo: "vencido" };
+  return { ok: true, id };
+}
+
+/** Link do e-mail de confirmação. Token no fragmento, como no link de saída. */
+export function linkConfirmacao(segredo: string, id: string, site: URL, agora: Date = new Date()): string {
+  const url = new URL("/lista-espera/confirmar", site);
+  url.hash = `t=${tokenConfirmacao(segredo, id, agora)}`;
+  return url.href;
+}
+
 export const URL_SITEVERIFY = "https://challenges.cloudflare.com/turnstile/v0/siteverify";
 
 export type ResultadoCaptcha = "ok" | "recusado" | "indisponivel";
@@ -203,13 +251,19 @@ export async function conferirCaptcha(
 
 /** Textos das respostas (o formulário mostra o que vier em `mensagem`). */
 export const MENSAGENS_LISTA = {
-  sucesso: "Pronto. Se este e-mail ainda não estava na lista, ele entrou. Vamos mandar um único aviso quando a assinatura abrir.",
+  sucesso:
+    "Falta só um passo: abra o seu e-mail e clique em \"Confirmar meu e-mail\". O link vale 48 horas. Não chegou em alguns minutos? Olhe o spam ou a aba Promoções. Se este e-mail já estava confirmado, nada muda e nenhum e-mail novo é enviado.",
   email: "Confira o e-mail: ele parece incompleto.",
   aceite: "Marque a caixa dizendo que quer receber o aviso.",
   versao: "O texto do formulário mudou. Recarregue a página e tente de novo.",
   captcha: "A verificação de segurança falhou ou expirou. Tente de novo.",
   corpo: "Pedido inválido. Recarregue a página e tente de novo.",
   limite: "Muitas tentativas seguidas. Espere uma hora e tente de novo.",
+  limiteEnvio: "Muita gente se inscreveu hoje e o envio de e-mails de confirmação parou até amanhã. Tente de novo amanhã.",
+  confirmada: "Pronto, e-mail confirmado. Você está na lista e vai receber um único aviso quando a assinatura abrir.",
+  jaConfirmada: "Este e-mail já estava confirmado. Você está na lista e vai receber um único aviso quando a assinatura abrir.",
+  confirmacaoVencida: "Este link de confirmação venceu (ele vale 48 horas). Inscreva-se de novo para receber um link novo.",
+  confirmacaoInvalida: "Este link de confirmação não é válido, venceu ou o e-mail saiu da lista. Inscreva-se de novo para receber um link novo.",
   indisponivel: "A lista de espera está indisponível agora. A calculadora continua funcionando; tente mais tarde.",
   sairOk: "Pronto. Seu e-mail saiu da lista de espera e não vai receber o aviso.",
   sairInvalido: "Este link de saída não é válido ou o e-mail já saiu da lista.",
@@ -233,21 +287,44 @@ export type Resposta = {
 
 type Rpc<A> = ((args: A) => Promise<{ data: unknown; error: { code?: string } | null }>) | null;
 
+/** Resposta de public.lista_espera_inscrever (SQL 20261205120000). */
+type ResultadoInscricao = { resultado: "enviar"; id: string } | { resultado: "nada" | "limite" | "limite_envio" };
+
+function lerResultadoInscricao(data: unknown): ResultadoInscricao | null {
+  if (!data || typeof data !== "object") return null;
+  const r = data as { resultado?: unknown; id?: unknown };
+  if (r.resultado === "enviar") return typeof r.id === "string" && FORMATO_UUID.test(r.id) ? { resultado: "enviar", id: r.id } : null;
+  if (r.resultado === "nada" || r.resultado === "limite" || r.resultado === "limite_envio") return { resultado: r.resultado };
+  return null;
+}
+
 export type DependenciasInscricao = {
   segredoCaptcha: string | undefined;
   segredo: string | undefined;
+  /** RESEND_API_KEY: sem ela não dá para mandar o e-mail de confirmação */
+  chaveEmail: string | undefined;
   /** chama public.lista_espera_inscrever; null = banco não configurado */
   inscrever: Rpc<{ p_email: string; p_versao: string; p_origem: OrigemLista; p_chave: string; p_maximo: number }>;
+  /** chama public.lista_espera_envio_falhou (libera reenvio se o e-mail não saiu) */
+  envioFalhou: Rpc<{ p_id: string }>;
+  /** manda o e-mail de confirmação; true = o provedor aceitou */
+  enviarConfirmacao: (dados: { email: string; id: string; linkConfirmar: string; linkSair: string }) => Promise<boolean>;
   conferir: (segredo: string, token: string) => Promise<ResultadoCaptcha>;
+  site: URL;
   ip: string;
   agora?: Date;
 };
 
+export type RespostaInscricao = Resposta & {
+  /** envio do e-mail, para rodar DEPOIS da resposta (after() na rota; await nos testes) */
+  depois?: () => Promise<void>;
+};
+
 /** `corpo`: o JSON já lido (ou undefined se não deu para ler). */
-export async function processarInscricao(corpo: unknown, d: DependenciasInscricao): Promise<Resposta> {
+export async function processarInscricao(corpo: unknown, d: DependenciasInscricao): Promise<RespostaInscricao> {
   const segredoCaptcha = d.segredoCaptcha?.trim();
   const segredo = d.segredo?.trim();
-  if (!segredoCaptcha || !segredoValido(segredo) || !d.inscrever) {
+  if (!segredoCaptcha || !segredoValido(segredo) || !d.chaveEmail?.trim() || !d.inscrever || !d.envioFalhou) {
     return { status: 503, ok: false, mensagem: MENSAGENS_LISTA.indisponivel, aviso: "falta configuração no servidor" };
   }
   const validacao = validarPedido(corpo);
@@ -269,10 +346,59 @@ export async function processarInscricao(corpo: unknown, d: DependenciasInscrica
     p_maximo: LIMITE_POR_HORA,
   });
   if (error) return { status: 503, ok: false, mensagem: MENSAGENS_LISTA.indisponivel, aviso: `falha no banco (${error.code ?? "?"})` };
-  if (data === "limite") return { status: 429, ok: false, mensagem: MENSAGENS_LISTA.limite, bloqueio: "limite_lista_espera" };
-  if (data !== "nova" && data !== "existente") return { status: 503, ok: false, mensagem: MENSAGENS_LISTA.indisponivel, aviso: "resposta inesperada do banco" };
-  // 'nova' e 'existente' respondem igual: ninguém descobre quem já está na lista.
-  return { status: 200, ok: true, mensagem: MENSAGENS_LISTA.sucesso };
+  const r = lerResultadoInscricao(data);
+  if (!r) return { status: 503, ok: false, mensagem: MENSAGENS_LISTA.indisponivel, aviso: "resposta inesperada do banco" };
+  if (r.resultado === "limite") return { status: 429, ok: false, mensagem: MENSAGENS_LISTA.limite, bloqueio: "limite_lista_espera" };
+  if (r.resultado === "limite_envio") return { status: 503, ok: false, mensagem: MENSAGENS_LISTA.limiteEnvio, aviso: "teto diário de e-mails de confirmação" };
+
+  // 'enviar' e 'nada' respondem igual e na mesma hora: ninguém descobre quem já está na lista.
+  const sucesso: RespostaInscricao = { status: 200, ok: true, mensagem: MENSAGENS_LISTA.sucesso };
+  if (r.resultado !== "enviar") return sucesso;
+  const { id } = r;
+  const linkConfirmar = linkConfirmacao(segredo, id, d.site, d.agora);
+  const linkSair = linkDesinscricao(segredo, id, d.site);
+  const envioFalhou = d.envioFalhou;
+  return {
+    ...sucesso,
+    depois: async () => {
+      let enviado = false;
+      try {
+        enviado = await d.enviarConfirmacao({ email, id, linkConfirmar, linkSair });
+      } catch {
+        enviado = false;
+      }
+      if (!enviado) {
+        console.warn("[lista-espera] e-mail de confirmação não saiu; reenvio liberado");
+        await envioFalhou({ p_id: id }).catch(() => undefined);
+      }
+    },
+  };
+}
+
+export type DependenciasConfirmacao = {
+  segredo: string | undefined;
+  segredoAnterior?: string | undefined;
+  /** chama public.lista_espera_confirmar; null = banco não configurado */
+  confirmar: Rpc<{ p_id: string }>;
+  agora?: Date;
+};
+
+/** Clique em "Confirmar meu e-mail" na página /lista-espera/confirmar. */
+export async function processarConfirmacao(corpo: unknown, d: DependenciasConfirmacao): Promise<Resposta> {
+  if (!segredoValido(d.segredo?.trim()) || !d.confirmar) return { status: 503, ok: false, mensagem: MENSAGENS_LISTA.indisponivel, aviso: "falta configuração no servidor" };
+  const token = corpo && typeof corpo === "object" ? (corpo as { token?: unknown }).token : undefined;
+  const conferido = conferirTokenConfirmacao(segredosDeConferencia(d.segredo, d.segredoAnterior), token, d.agora);
+  if (!conferido.ok) {
+    return conferido.motivo === "vencido"
+      ? { status: 410, ok: false, mensagem: MENSAGENS_LISTA.confirmacaoVencida }
+      : { status: 400, ok: false, mensagem: MENSAGENS_LISTA.confirmacaoInvalida };
+  }
+  const { data, error } = await d.confirmar({ p_id: conferido.id });
+  if (error) return { status: 503, ok: false, mensagem: MENSAGENS_LISTA.indisponivel, aviso: `falha no banco (${error.code ?? "?"})` };
+  if (data === "confirmada") return { status: 200, ok: true, mensagem: MENSAGENS_LISTA.confirmada };
+  if (data === "ja_confirmada") return { status: 200, ok: true, mensagem: MENSAGENS_LISTA.jaConfirmada };
+  if (data === "nao_encontrada") return { status: 404, ok: false, mensagem: MENSAGENS_LISTA.confirmacaoInvalida };
+  return { status: 503, ok: false, mensagem: MENSAGENS_LISTA.indisponivel, aviso: "resposta inesperada do banco" };
 }
 
 export type DependenciasSaida = {

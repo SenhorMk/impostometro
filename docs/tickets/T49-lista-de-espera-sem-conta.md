@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| Status | 🟡 Código em PR (branch `claude/project-thread-om8roo`); falta o SQL, `TURNSTILE_SECRET_KEY` e `LISTA_ESPERA_SEGREDO` na Vercel e a prova em produção. Diário: [`../diario/2026-12-02-t49-lista-de-espera.md`](../diario/2026-12-02-t49-lista-de-espera.md) |
+| Status | 🟡 Na main (PR #58, 02/12). SQL aplicado em produção (conferido em 05/12). Confirmação por e-mail no [T54](T54-lista-de-espera-confirmacao-email.md). Falta `TURNSTILE_SECRET_KEY`, `LISTA_ESPERA_SEGREDO` e `RESEND_API_KEY` na Vercel e a prova em produção. Diário: [`../diario/2026-12-02-t49-lista-de-espera.md`](../diario/2026-12-02-t49-lista-de-espera.md) |
 | Marco e prioridade | A · P0 para captação |
 | Depende de | T21, T37 e T40. Prazo de guarda decidido (6 meses). Alinhar o texto e o canal com o proprietário antes de captar |
 | Responsável | Agente de integração e privacidade. Mateus decide finalidade, prazo e envio |
@@ -26,7 +26,7 @@ Como visitante, quero deixar somente meu e-mail para receber o aviso de abertura
 **Implementação (02/12/2026, PR #58).** SQL `supabase/migrations/20261202120000_lista_espera.sql`: tabelas `lista_espera` e `lista_espera_limite`; funções de uso (só `service_role`) `lista_espera_inscrever`, `lista_espera_sair`, `lista_espera_sair_email`, `lista_espera_para_aviso`, `lista_espera_marcar_avisado`, `lista_espera_limpar(p_agora)`; internas sem permissão `lista_espera_contar` e `lista_espera_chave_global`; cron diário 04h20 UTC. Teste local reproduzível: `supabase/testes/lista_espera_teste.sql` + `lista_espera_concorrencia.sh`. Regras em `site/src/lib/lista-espera.ts` (testes em `lista-espera.test.ts`); rotas `POST /api/lista-espera` e `POST /api/lista-espera/sair` (`{token}` ou `{email, captcha}`); componente `ListaEspera` (prop `origem`) e página `/lista-espera/sair`. Detalhes de dados e riscos: `docs/lgpd.md`, seção "Lista de espera".
 
 Notas por critério (revisão de executor de 02/12/2026):
-- Aceite: `VERSAO_ACEITE_LISTA` = `2026-12-02` no servidor e no formulário (teste confere). **Posse do endereço não comprovada**; riscos de inscrição e de saída por terceiros documentados em `docs/lgpd.md`. Confirmação dupla = **Decisão do T49** (exige envio de e-mail pelo site).
+- Aceite: `VERSAO_ACEITE_LISTA` = `2026-12-02` no servidor e no formulário (teste confere). **Posse do endereço não comprovada**; riscos de inscrição e de saída por terceiros documentados em `docs/lgpd.md`. Confirmação dupla: decidida pelo Mateus em 05/12/2026 e feita no T54.
 - Turnstile: Siteverify com `secret`, `response`, `remoteip`; exige `success` e, em produção, `hostname` = host de `SITE_URL`. Segredo recusado, erro interno ou rede = 503 sem gravar.
 - Limite: 10/min por instância (memória) + 5/hora por chave e teto global (300/h inscrição, 100/h saída) no banco, atômico entre instâncias. Chave `HMAC-SHA256(LISTA_ESPERA_SEGREDO, "lista-espera:limite:<AAAA-MM-DD UTC>:<ip>")`, IPv6 no /64, 1 dia. Cabeçalhos de IP só confiáveis na Vercel; fora dela, chave única `local`. Custo R$ 0.
 - Concorrência: 20 chamadas simultâneas do mesmo e-mail = 1 linha. Contagem de adesão: **pendente do contrato do T53** (a função devolve `nova`/`existente`; contar só `nova`).
