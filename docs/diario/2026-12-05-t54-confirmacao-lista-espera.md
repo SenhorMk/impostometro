@@ -42,4 +42,4 @@ Ver a seção "Implementação" do ticket e "Confirmação por e-mail (T54)" em 
 
 SQL 20261205120000 no SQL Editor; `TURNSTILE_SECRET_KEY`, `LISTA_ESPERA_SEGREDO`, `RESEND_API_KEY` na Vercel; merge; teste real. Lista em `PARA-FAZER-MATEUS.txt`.
 
-PR: (link no PR do GitHub, branch `claude/project-thread-sjputg`)
+PR: https://github.com/SenhorMk/impostometro/pull/60

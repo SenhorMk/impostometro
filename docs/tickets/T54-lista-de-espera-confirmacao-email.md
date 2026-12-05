@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| Status | 🟡 Código em PR (branch `claude/project-thread-sjputg`). Falta: SQL 20261205120000 no SQL Editor, `TURNSTILE_SECRET_KEY`, `LISTA_ESPERA_SEGREDO` e `RESEND_API_KEY` na Vercel e a prova em produção. Diário: [`../diario/2026-12-05-t54-confirmacao-lista-espera.md`](../diario/2026-12-05-t54-confirmacao-lista-espera.md) |
+| Status | 🟡 Código no [PR #60](https://github.com/SenhorMk/impostometro/pull/60). Falta: SQL 20261205120000 no SQL Editor, `TURNSTILE_SECRET_KEY`, `LISTA_ESPERA_SEGREDO` e `RESEND_API_KEY` na Vercel e a prova em produção. Diário: [`../diario/2026-12-05-t54-confirmacao-lista-espera.md`](../diario/2026-12-05-t54-confirmacao-lista-espera.md) |
 | Marco e prioridade | A · P0 para captação |
 | Depende de | T49 (lista de espera, na main), SMTP/domínio do Resend (T44, feito) |
 | Responsável | Agente de integração e privacidade. Mateus cria as variáveis e roda o SQL |
