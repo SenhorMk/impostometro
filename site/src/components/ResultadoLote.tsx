@@ -37,11 +37,14 @@ export function ResultadoLote({
   notas,
   cobertura,
   comparacao,
+  demonstracao = false,
 }: {
   resultado: LoteCalculado;
   notas: NotaParaMostrar[];
   cobertura?: Cobertura;
   comparacao?: Comparacao;
+  /** T50: notas fictícias. Não conta no funil e o relatório sai marcado como demonstração. */
+  demonstracao?: boolean;
 }) {
   const t = resultado.notas.reduce(
     (s, n) => ({
@@ -133,14 +136,16 @@ export function ResultadoLote({
         </p>
         <div className="mt-3 flex flex-wrap gap-3">
           <button type="button" className="botao-primario" onClick={() => {
-            contarEvento("relatorio"); // T22: só o total do dia
-            setRelatorio(montarRelatorio(resultado, notas, cobertura ?? null, new Date()));
+            if (!demonstracao) contarEvento("relatorio"); // T22: só o total do dia
+            const r = montarRelatorio(resultado, notas, cobertura ?? null, new Date());
+            if (demonstracao) r.avisos.unshift("DEMONSTRAÇÃO: empresa e notas fictícias, só para mostrar como o relatório fica.");
+            setRelatorio(r);
           }}>
             Relatório em PDF
           </button>
           <button type="button" className="botao-secundario" onClick={() => {
-            contarEvento("relatorio"); // T22: só o total do dia
-            baixarPlanilha(resultado, notas, cobertura);
+            if (!demonstracao) contarEvento("relatorio"); // T22: só o total do dia
+            baixarPlanilha(resultado, notas, cobertura, demonstracao);
           }}>
             Planilha (.csv para Excel)
           </button>
@@ -260,12 +265,12 @@ function textoClassificacao(item: ItemNota): string {
   }
 }
 
-function baixarPlanilha(resultado: LoteCalculado, notas: NotaParaMostrar[], cobertura?: Cobertura) {
+function baixarPlanilha(resultado: LoteCalculado, notas: NotaParaMostrar[], cobertura?: Cobertura, demonstracao = false) {
   const csv = planilhaDoLote(resultado.notas, notas, resultado, resultado.premissas, cobertura);
   const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
   const a = document.createElement("a");
   a.href = url;
-  a.download = nomeDaPlanilha(notas);
+  a.download = `${demonstracao ? "DEMONSTRACAO-empresa-ficticia-" : ""}${nomeDaPlanilha(notas)}`;
   document.body.appendChild(a);
   a.click();
   a.remove();

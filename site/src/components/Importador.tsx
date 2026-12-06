@@ -19,7 +19,7 @@
 import { unzipSync } from "fflate";
 import { useMemo, useState } from "react";
 import { dataBR } from "@/lib/formato";
-import type { ItemCalculado, NotaCalculada, NotaParaCalcular, RespostaLote } from "@/lib/lote";
+import type { NotaCalculada, NotaParaCalcular, RespostaLote } from "@/lib/lote";
 import { ErroZip, filtroXmlDoZip, lerNota, type EventoNota, type NotaLida } from "@/lib/nfe";
 import { documentoLegivel, mesLegivel, nomeDoMotivo, prepararAnalise, type Escopo, type MotivoFora } from "@/lib/preparo";
 import { calculoLote } from "@/lib/historico";
@@ -32,16 +32,15 @@ import {
   guardarMemoria,
   lerMemoria,
   mudancasEntre,
-  ncmValido,
   precisaClassificar,
   resumirPremissas,
-  SUGESTAO_PADRAO,
   valorDoContexto,
   type Premissas,
 } from "@/lib/premissas";
 import { salvarNoHistorico } from "@/lib/historico-navegador";
 import { contarEvento } from "@/lib/funil";
 import { cabecalhoLogin } from "@/lib/sessao";
+import { juntarResultado, pedidoDaNota } from "@/lib/lote-pedidos";
 import { ResultadoLote, type LoteCalculado } from "./ResultadoLote";
 import { ComparacaoCenarios } from "./ComparacaoCenarios";
 
@@ -189,23 +188,8 @@ export function Importador({ limiteNotas = LIMITE_NOTAS }: { limiteNotas?: numbe
     setErro(null);
     setResultado(null);
     const comClassificacao = aplicarClassificacoes(notas, (c) => valorDe(c).codigo, confirmar);
-    // Cada nota vira um pedido só com dados fiscais. Itens sem NCM válido não são enviados.
-    const pedidos: NotaParaCalcular[] = comClassificacao.map((n, idx) => ({
-      chave: (n.chave || `arquivo-${idx}`).slice(0, 60),
-      data: n.data,
-      municipio: n.municipio,
-      uf: n.uf,
-      itens: n.itens
-        .filter((i) => ncmValido(i.ncm))
-        .map((i) => ({
-          numero: i.numero,
-          ncm: i.ncm,
-          baseCentavos: Math.max(0, i.baseCentavos),
-          quantidade: i.quantidade,
-          unidade: i.unidade,
-          cClassTrib: i.classificacaoUsada ?? SUGESTAO_PADRAO,
-        })),
-    }));
+    // Cada nota vira um pedido só com dados fiscais (src/lib/lote-pedidos.ts, o mesmo da demonstração).
+    const pedidos: NotaParaCalcular[] = comClassificacao.map(pedidoDaNota);
 
     const calculadas: (NotaCalculada | null)[] = pedidos.map(() => null);
     const comItens = pedidos.map((p, idx) => ({ p, idx })).filter((x) => x.p.itens.length > 0);
@@ -233,27 +217,7 @@ export function Importador({ limiteNotas = LIMITE_NOTAS }: { limiteNotas?: numbe
     }
 
     // Junta o que voltou com os itens que nem foram enviados (sem NCM válido).
-    const final = notas.map((n, idx): NotaCalculada => {
-      const nc = calculadas[idx];
-      const porNumero = new Map((nc?.itens ?? []).map((i) => [i.numero, i]));
-      const itens = n.itens.map(
-        (i): ItemCalculado =>
-          porNumero.get(i.numero) ?? {
-            numero: i.numero,
-            estado: "SEM_NCM",
-            ok: false,
-            mensagem: i.ncm ? `O NCM "${i.ncm}" da nota não tem 8 números.` : "A nota não informa o NCM deste item.",
-          },
-      );
-      const totais = nc?.totais ?? { baseCentavos: 0, cbsCentavos: 0, ibsCentavos: 0, itensCalculados: 0, itensComErro: 0 };
-      return {
-        chave: n.chave,
-        dataCalculo: nc?.dataCalculo ?? n.data,
-        aliquotas: nc?.aliquotas,
-        itens,
-        totais: { ...totais, itensComErro: itens.filter((i) => !i.ok).length },
-      };
-    });
+    const final = notas.map((n, idx): NotaCalculada => juntarResultado(n, calculadas[idx]));
     const premissas = resumirPremissas(comClassificacao, anteriores.length + 1, confirmar ? new Date().toISOString() : null);
     setResultado({ notas: final, ...versoes, premissas });
     setNotasDoResultado(comClassificacao);

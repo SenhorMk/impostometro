@@ -149,13 +149,21 @@ export function prepararAnalise(entrada: {
     else pendencias.push({ arquivo: e.arquivo, explicacao: `${e.descricao}: este tipo de evento ainda não é tratado e não muda a soma. Confira com o seu contador.` });
   }
   const validas: NotaLida[] = [];
+  /** canceladas e denegadas: saem da soma, mas o número existe (não é buraco na sequência) */
+  const semValor: NotaLida[] = [];
   for (const n of unicas) {
     const a = n.autorizacao;
     const evento = canceladasPorEvento.get(n.chave);
-    if (evento) sair(n, "cancelada", `Cancelada (evento no arquivo ${evento.arquivo}).`);
-    else if (a.situacao === "cancelada") sair(n, "cancelada", `Cancelada segundo o protocolo da própria nota (código ${a.codigo}).`);
-    else if (a.situacao === "denegada") sair(n, "denegada", `Uso denegado pela SEFAZ (código ${a.codigo}): a nota não vale.`);
-    else {
+    if (evento) {
+      sair(n, "cancelada", `Cancelada (evento no arquivo ${evento.arquivo}).`);
+      semValor.push(n);
+    } else if (a.situacao === "cancelada") {
+      sair(n, "cancelada", `Cancelada segundo o protocolo da própria nota (código ${a.codigo}).`);
+      semValor.push(n);
+    } else if (a.situacao === "denegada") {
+      sair(n, "denegada", `Uso denegado pela SEFAZ (código ${a.codigo}): a nota não vale.`);
+      semValor.push(n);
+    } else {
       if (a.situacao === "sem_protocolo")
         pendencias.push({ arquivo: n.arquivo, explicacao: "Sem o protocolo de autorização da SEFAZ no arquivo: não dá para saber se a nota foi autorizada ou cancelada depois." });
       else if (a.situacao === "outra") pendencias.push({ arquivo: n.arquivo, explicacao: `Situação da nota não reconhecida (código ${a.codigo}: ${a.descricao}).` });
@@ -195,7 +203,10 @@ export function prepararAnalise(entrada: {
     }
   }
 
-  const lacunas = lacunasNaNumeracao(aceitas);
+  // Uma nota cancelada ou denegada enviada junto preenche o número dela: não é nota faltando.
+  const noEscopo = (n: NotaLida) =>
+    (empresa === "todas" || n.emitente === empresa) && (periodo === "todos" || n.data.startsWith(periodo!));
+  const lacunas = lacunasNaNumeracao([...aceitas, ...semValor.filter(noEscopo)]);
   const datas = aceitas.length === 0 ? null : { primeira: aceitas.map((n) => n.data).sort()[0], ultima: aceitas.map((n) => n.data).sort().at(-1)! };
 
   const motivosParcial: string[] = [];

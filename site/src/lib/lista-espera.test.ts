@@ -7,6 +7,11 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import {
   chaveDeLimite,
+  conferirTokenConfirmacao,
+  linkConfirmacao,
+  processarConfirmacao,
+  tokenConfirmacao,
+  VALIDADE_CONFIRMACAO_HORAS,
   conferirCaptcha,
   conferirTokenDesinscricao,
   ipDoVisitante,
@@ -124,41 +129,88 @@ test("Siteverify recebe o segredo, o token e o IP (nunca o e-mail)", async () =>
   assert.deepEqual(Object.fromEntries(new URLSearchParams(corpo)), { secret: "seg", response: "tok", remoteip: "1.2.3.4" });
 });
 
-/** Banco simulado com a mesma regra do SQL: limite por chave e e-mail único. */
+/** Banco simulado com a mesma regra do SQL 20261205120000: limite por chave, e-mail único, pendente x confirmada. */
 function bancoSimulado() {
-  const emails = new Set<string>();
+  const linhas = new Map<string, { id: string; confirmada: boolean }>();
   const limites = new Map<string, number>();
   const chamadas: Record<string, unknown>[] = [];
+  const falhas: string[] = [];
+  let n = 0;
   return {
-    emails,
+    linhas,
     chamadas,
+    falhas,
     inscrever: async (args: { p_email: string; p_chave: string; p_maximo: number }) => {
       chamadas.push(args);
       const total = (limites.get(args.p_chave) ?? 0) + 1;
       limites.set(args.p_chave, total);
-      if (total > args.p_maximo) return { data: "limite", error: null };
-      if (emails.has(args.p_email)) return { data: "existente", error: null };
-      emails.add(args.p_email);
-      return { data: "nova", error: null };
+      if (total > args.p_maximo) return { data: { resultado: "limite" }, error: null };
+      const atual = linhas.get(args.p_email);
+      if (atual?.confirmada) return { data: { resultado: "nada" }, error: null };
+      const id = atual?.id ?? `3f2c7a9e-1b4d-4c8e-9a0f-${String(++n).padStart(12, "0")}`;
+      linhas.set(args.p_email, { id, confirmada: false });
+      return { data: { resultado: "enviar", id }, error: null };
+    },
+    envioFalhou: async (args: { p_id: string }) => {
+      falhas.push(args.p_id);
+      return { data: null, error: null };
     },
   };
 }
 
-function deps(extra: Partial<DependenciasInscricao> = {}): DependenciasInscricao {
-  return { segredoCaptcha: "seg", segredo: SEGREDO, inscrever: bancoSimulado().inscrever, conferir: async () => "ok", ip: "1.2.3.4", ...extra };
+type Enviado = { email: string; id: string; linkConfirmar: string; linkSair: string };
+const SITE = new URL("https://calculareforma.mkautobots.site");
+
+function deps(extra: Partial<DependenciasInscricao> = {}, enviados: Enviado[] = []): DependenciasInscricao {
+  const banco = bancoSimulado();
+  return {
+    segredoCaptcha: "seg",
+    segredo: SEGREDO,
+    chaveEmail: "re_teste",
+    inscrever: banco.inscrever,
+    envioFalhou: banco.envioFalhou,
+    enviarConfirmacao: async (dados) => {
+      enviados.push(dados);
+      return true;
+    },
+    conferir: async () => "ok",
+    site: SITE,
+    ip: "1.2.3.4",
+    ...extra,
+  };
 }
 const PEDIDO = { email: " Fulano@Exemplo.com", aceite: true, versao: VERSAO_ACEITE_LISTA, captcha: "tok" };
 
-test("inscrição: e-mail novo e repetido têm a MESMA resposta; grava normalizado", async () => {
+test("inscrição: resposta igual e imediata; e-mail de confirmação só sai DEPOIS (after) e para pendente", async () => {
   const banco = bancoSimulado();
-  const a = await processarInscricao(PEDIDO, deps({ inscrever: banco.inscrever }));
-  const b = await processarInscricao({ ...PEDIDO, email: "fulano@exemplo.com" }, deps({ inscrever: banco.inscrever, ip: "5.6.7.8" }));
-  assert.deepEqual(a, { status: 200, ok: true, mensagem: MENSAGENS_LISTA.sucesso });
-  assert.deepEqual(b, a);
-  assert.deepEqual([...banco.emails], ["fulano@exemplo.com"]);
+  const enviados: Enviado[] = [];
+  const d = deps({ inscrever: banco.inscrever, envioFalhou: banco.envioFalhou }, enviados);
+  const a = await processarInscricao(PEDIDO, d);
+  assert.equal(enviados.length, 0, "nada é enviado antes da resposta");
+  assert.deepEqual([a.status, a.ok, a.mensagem], [200, true, MENSAGENS_LISTA.sucesso]);
+  await a.depois!();
+  assert.equal(enviados.length, 1);
+  assert.equal(enviados[0].email, "fulano@exemplo.com");
+  assert.match(enviados[0].linkConfirmar, /^https:\/\/calculareforma\.mkautobots\.site\/lista-espera\/confirmar#t=/);
+  assert.match(enviados[0].linkSair, /\/lista-espera\/sair#t=/);
+  // Já confirmada: mesma resposta, nenhum e-mail.
+  banco.linhas.get("fulano@exemplo.com")!.confirmada = true;
+  const b = await processarInscricao({ ...PEDIDO, email: "fulano@exemplo.com" }, { ...d, ip: "5.6.7.8" });
+  assert.deepEqual([b.status, b.ok, b.mensagem], [a.status, a.ok, a.mensagem]);
+  assert.equal(b.depois, undefined);
   assert.equal(banco.chamadas[0].p_versao, VERSAO_ACEITE_LISTA);
   assert.equal(banco.chamadas[0].p_maximo, LIMITE_POR_HORA);
   assert.ok(!JSON.stringify(banco.chamadas).includes("1.2.3.4"), "o IP não vai ao banco");
+});
+
+test("inscrição: e-mail que não saiu libera reenvio; exceção no envio também", async () => {
+  const banco = bancoSimulado();
+  const r = await processarInscricao(PEDIDO, deps({ inscrever: banco.inscrever, envioFalhou: banco.envioFalhou, enviarConfirmacao: async () => false }));
+  await r.depois!();
+  assert.equal(banco.falhas.length, 1);
+  const r2 = await processarInscricao({ ...PEDIDO, email: "outro@exemplo.com" }, deps({ inscrever: banco.inscrever, envioFalhou: banco.envioFalhou, enviarConfirmacao: async () => { throw new Error("rede"); } }));
+  await r2.depois!();
+  assert.equal(banco.falhas.length, 2);
 });
 
 test("inscrição: limite compartilhado responde 429 a partir da 6ª tentativa do mesmo IP no dia", async () => {
@@ -171,14 +223,20 @@ test("inscrição: limite compartilhado responde 429 a partir da 6ª tentativa d
   assert.equal(respostas.at(-1)!.bloqueio, "limite_lista_espera");
 });
 
+test("inscrição: teto diário de e-mails responde 503 com mensagem própria e não envia", async () => {
+  const r = await processarInscricao(PEDIDO, deps({ inscrever: async () => ({ data: { resultado: "limite_envio" }, error: null }) }));
+  assert.deepEqual([r.status, r.mensagem, r.depois], [503, MENSAGENS_LISTA.limiteEnvio, undefined]);
+});
+
 test("inscrição: sem configuração, CAPTCHA recusado ou banco fora não grava", async () => {
   let gravou = false;
   const inscrever = async () => {
     gravou = true;
-    return { data: "nova", error: null };
+    return { data: { resultado: "enviar", id: ID }, error: null };
   };
   assert.equal((await processarInscricao(PEDIDO, deps({ segredoCaptcha: undefined, inscrever }))).status, 503);
   assert.equal((await processarInscricao(PEDIDO, deps({ segredo: "curto", inscrever }))).status, 503);
+  assert.equal((await processarInscricao(PEDIDO, deps({ chaveEmail: undefined, inscrever }))).status, 503, "sem RESEND_API_KEY");
   assert.equal((await processarInscricao(PEDIDO, deps({ inscrever: null }))).status, 503);
   const recusado = await processarInscricao(PEDIDO, deps({ conferir: async () => "recusado", inscrever }));
   assert.deepEqual([recusado.status, recusado.mensagem, recusado.bloqueio], [400, MENSAGENS_LISTA.captcha, "captcha_recusado"]);
@@ -190,7 +248,54 @@ test("inscrição: sem configuração, CAPTCHA recusado ou banco fora não grava
   const fora = await processarInscricao(PEDIDO, deps({ inscrever: async () => ({ data: null, error: { code: "PGRST" } }) }));
   assert.equal(fora.status, 503);
   assert.ok(!JSON.stringify(fora).includes("fulano"), "o e-mail não aparece em aviso de log");
-  assert.equal((await processarInscricao(PEDIDO, deps({ inscrever: async () => ({ data: "???", error: null }) }))).status, 503);
+  assert.equal((await processarInscricao(PEDIDO, deps({ inscrever: async () => ({ data: "nova", error: null }) }))).status, 503, "formato antigo do SQL");
+  assert.equal((await processarInscricao(PEDIDO, deps({ inscrever: async () => ({ data: { resultado: "enviar", id: "x" }, error: null }) }))).status, 503);
+});
+
+test("token de confirmação: vale 48 horas, recusa adulterado, de outro segredo ou de saída", () => {
+  const agora = new Date("2026-12-05T12:00:00Z");
+  const token = tokenConfirmacao(SEGREDO, ID, agora);
+  assert.deepEqual(conferirTokenConfirmacao(SEGREDO, token, agora), { ok: true, id: ID });
+  const quaseVencendo = new Date(agora.getTime() + VALIDADE_CONFIRMACAO_HORAS * 3600_000 - 1000);
+  assert.deepEqual(conferirTokenConfirmacao(SEGREDO, token, quaseVencendo), { ok: true, id: ID });
+  const vencido = new Date(agora.getTime() + VALIDADE_CONFIRMACAO_HORAS * 3600_000);
+  assert.deepEqual(conferirTokenConfirmacao(SEGREDO, token, vencido), { ok: false, motivo: "vencido" });
+  const [id, expira, assinatura] = token.split(".");
+  assert.equal(conferirTokenConfirmacao(SEGREDO, `${id}.${Number(expira) + 86400}.${assinatura}`, agora).ok, false, "mudar a validade invalida");
+  assert.equal(conferirTokenConfirmacao("o".repeat(32), token, agora).ok, false);
+  assert.equal(conferirTokenConfirmacao(SEGREDO, tokenDesinscricao(SEGREDO, ID), agora).ok, false, "token de saída não confirma");
+  assert.equal(conferirTokenDesinscricao(SEGREDO, token), null, "token de confirmação não tira da lista");
+  for (const ruim of [undefined, 42, "", "a.b.c", `${ID}.1.${"0".repeat(64)}`, "x".repeat(200)]) {
+    assert.equal(conferirTokenConfirmacao(SEGREDO, ruim, agora).ok, false, String(ruim));
+  }
+  assert.deepEqual(conferirTokenConfirmacao(["o".repeat(32), SEGREDO], token, agora), { ok: true, id: ID }, "rotação: segredo anterior ainda confere");
+  const link = linkConfirmacao(SEGREDO, ID, SITE, agora);
+  assert.equal(link, `https://calculareforma.mkautobots.site/lista-espera/confirmar#t=${token}`);
+});
+
+test("confirmação: só com token autêntico e no prazo; segunda vez diz que já estava", async () => {
+  const estado = new Map([[ID, "pendente"]]);
+  const confirmar = async ({ p_id }: { p_id: string }) => {
+    const e = estado.get(p_id);
+    if (!e) return { data: "nao_encontrada", error: null };
+    if (e === "confirmada") return { data: "ja_confirmada", error: null };
+    estado.set(p_id, "confirmada");
+    return { data: "confirmada", error: null };
+  };
+  const agora = new Date("2026-12-05T12:00:00Z");
+  const token = tokenConfirmacao(SEGREDO, ID, agora);
+  const d = { segredo: SEGREDO, confirmar, agora };
+  assert.equal((await processarConfirmacao({ token: "falso" }, d)).status, 400);
+  assert.equal(estado.get(ID), "pendente");
+  assert.deepEqual(await processarConfirmacao({ token }, d), { status: 200, ok: true, mensagem: MENSAGENS_LISTA.confirmada });
+  assert.deepEqual(await processarConfirmacao({ token }, d), { status: 200, ok: true, mensagem: MENSAGENS_LISTA.jaConfirmada });
+  const depois = new Date(agora.getTime() + 49 * 3600_000);
+  assert.deepEqual((await processarConfirmacao({ token }, { ...d, agora: depois })).status, 410);
+  estado.delete(ID);
+  assert.equal((await processarConfirmacao({ token }, d)).status, 404, "saiu da lista: link não ressuscita");
+  assert.equal((await processarConfirmacao({ token }, { ...d, segredo: undefined })).status, 503);
+  assert.equal((await processarConfirmacao({ token }, { ...d, confirmar: null })).status, 503);
+  assert.equal((await processarConfirmacao({ token }, { ...d, confirmar: async () => ({ data: null, error: { code: "X" } }) })).status, 503);
 });
 
 test("saída: só com token autêntico; segunda vez diz que já saiu", async () => {
@@ -210,6 +315,10 @@ test("formulário e servidor usam a mesma versão do aceite e o SQL usa o mesmo 
   const sql = readFileSync(new URL("../../../supabase/migrations/20261202120000_lista_espera.sql", import.meta.url), "utf8");
   assert.match(sql, new RegExp(`p_maximo integer default ${LIMITE_POR_HORA}`));
   assert.match(sql, /interval '6 months'/);
+  const confirmacao = readFileSync(new URL("../../../supabase/migrations/20261205120000_lista_espera_confirmacao.sql", import.meta.url), "utf8");
+  assert.match(confirmacao, new RegExp(`p_maximo integer default ${LIMITE_POR_HORA}`));
+  assert.match(confirmacao, /interval '6 months'/);
+  assert.match(confirmacao, new RegExp(`interval '${VALIDADE_CONFIRMACAO_HORAS / 24} days'`), "pendente vence junto com o link");
 });
 
 test("saída pelo formulário (antes do aviso): CAPTCHA, limite e resposta neutra", async () => {
@@ -239,7 +348,7 @@ test("saída pelo formulário (antes do aviso): CAPTCHA, limite e resposta neutr
 });
 
 test("rotas e componentes: nada de e-mail, token ou corpo em console.*", () => {
-  for (const arquivo of ["../app/api/lista-espera/route.ts", "../app/api/lista-espera/sair/route.ts", "./lista-espera.ts", "../components/ListaEspera.tsx", "../components/SairDaLista.tsx"]) {
+  for (const arquivo of ["../app/api/lista-espera/route.ts", "../app/api/lista-espera/sair/route.ts", "../app/api/lista-espera/confirmar/route.ts", "./lista-espera.ts", "./email-lista-espera.ts", "../components/ConfirmarLista.tsx", "../components/ListaEspera.tsx", "../components/SairDaLista.tsx"]) {
     const codigo = readFileSync(new URL(arquivo, import.meta.url), "utf8");
     for (const linha of codigo.split("\n").filter((l) => /console\.(log|warn|error|info)/.test(l))) {
       assert.ok(!/email|token|corpo|captcha|args/.test(linha.replace(/\[lista-espera\][^`"]*/, "")), `${arquivo}: ${linha.trim()}`);

@@ -123,12 +123,13 @@ export const TRATAMENTOS: Tratamento[] = [
     id: "lista-espera",
     nome: "Lista de espera da assinatura",
     dados:
-      "Só o e-mail, a data da inscrição, a versão do texto que você aceitou e em que parte do site estava o formulário. Para barrar robôs, o IP vira um código embaralhado que muda todo dia (o IP em si não é guardado) e o CAPTCHA da Cloudflare confere a tentativa.",
-    finalidade: "Mandar um único e-mail avisando quando a assinatura abrir. Nada de propaganda além desse aviso, e o e-mail não é passado a ninguém.",
+      "Só o e-mail, a data da inscrição, a data da confirmação (o clique no link do e-mail), a hora do último e-mail de confirmação, a versão do texto que você aceitou e em que parte do site estava o formulário. Para barrar robôs, o IP vira um código embaralhado que muda todo dia (o IP em si não é guardado) e o CAPTCHA da Cloudflare confere a tentativa.",
+    finalidade:
+      "Confirmar que o e-mail é seu (um e-mail com link, antes de entrar na lista) e depois mandar um único e-mail avisando quando a assinatura abrir. Nada de propaganda além disso, e o e-mail não é passado a ninguém.",
     base: "consentimento",
     retencao:
-      "6 meses desde a inscrição, com limpeza diária automática (mandar o aviso não muda o prazo; inscrição vencida nunca recebe o aviso). Sair da lista apaga na hora, em /lista-espera/sair, sem precisar de conta. O código anti-robô dura no máximo 1 dia.",
-    onde: "Supabase, em São Paulo. A verificação anti-robô passa pela Cloudflare (Turnstile).",
+      "Sem confirmar o e-mail: apagado em 2 dias. Confirmado: 6 meses contados da confirmação, com limpeza diária automática (mandar o aviso não muda o prazo; inscrição vencida nunca recebe o aviso). Sair da lista apaga na hora, em /lista-espera/sair, sem precisar de conta. O código anti-robô dura no máximo 1 dia.",
+    onde: "Supabase, em São Paulo. A verificação anti-robô passa pela Cloudflare (Turnstile). Os e-mails (confirmação e aviso) saem pelo Resend, fora do Brasil, que só recebe o endereço e o texto do e-mail.",
     conta: false,
   },
   {
