@@ -9,6 +9,9 @@
  * Também roda no Node (testes em nfe.test.ts), por isso não usa DOMParser.
  */
 import { XMLParser } from "fast-xml-parser";
+import { UF_POR_CODIGO } from "./ufs.ts";
+
+export { UF_POR_CODIGO };
 
 export type ItemNota = {
   numero: number; // nItem (na NFS-e, sempre 1: a nota tem um serviço só)
@@ -59,13 +62,6 @@ export type EventoNota = { arquivo: string; chave: string; tipo: string; descric
 /** Um XML de evento (cancelamento etc.) não é nota: volta ok=false com o evento lido em `evento`. */
 export type ResultadoLeitura = { ok: true; nota: NotaLida } | { ok: false; arquivo: string; motivo: string; evento?: EventoNota };
 
-/** Código IBGE da UF (2 primeiros dígitos do município) → sigla. */
-export const UF_POR_CODIGO: Record<string, string> = {
-  "11": "RO", "12": "AC", "13": "AM", "14": "RR", "15": "PA", "16": "AP", "17": "TO",
-  "21": "MA", "22": "PI", "23": "CE", "24": "RN", "25": "PB", "26": "PE", "27": "AL", "28": "SE", "29": "BA",
-  "31": "MG", "32": "ES", "33": "RJ", "35": "SP", "41": "PR", "42": "SC", "43": "RS",
-  "50": "MS", "51": "MT", "52": "GO", "53": "DF",
-};
 
 const leitor = new XMLParser({
   ignoreAttributes: false,

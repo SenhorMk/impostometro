@@ -72,6 +72,17 @@ export const TRATAMENTOS: Tratamento[] = [
     conta: false,
   },
   {
+    id: "foto-nota",
+    nome: "Foto da nota para preencher a simulação",
+    dados:
+      "A foto do DANFE ou do cupom que você escolher. Ela pode mostrar CNPJ, CPF, nomes e endereços de quem vendeu e de quem comprou. A foto e o texto lido dela ficam só no seu aparelho: não são enviados para nós. Só o código NCM dos produtos achados vai ao servidor, para conferir na tabela oficial.",
+    finalidade: "Ler a chave de acesso, o valor e o NCM para preencher os campos da simulação, que você confere antes de calcular.",
+    base: "legitimo-interesse",
+    retencao: "Não é guardada. A imagem some da memória do navegador ao terminar a leitura ou fechar a página.",
+    onde: "Só no seu aparelho (leitura feita pelo navegador, com o programa de código aberto Tesseract servido pelo próprio site).",
+    conta: false,
+  },
+  {
     id: "buscas",
     nome: "Buscas sem resultado",
     dados: "O termo digitado na busca, a versão da tabela e a data. Sem IP, conta ou cookie.",

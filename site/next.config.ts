@@ -17,7 +17,9 @@ const supabase = process.env.SUPABASE_URL ? new URL(process.env.SUPABASE_URL).or
 const csp = [
   "default-src 'self'",
   // challenges.cloudflare.com: CAPTCHA do login (Turnstile), src/components/Captcha.tsx
-  `script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com${desenvolvimento ? " 'unsafe-eval'" : ""}${previa ? " https://vercel.live" : ""}`,
+  // 'wasm-unsafe-eval': deixa rodar WebAssembly (o OCR da foto da nota, T60, roda no aparelho).
+  // Não libera eval() de JavaScript; os arquivos .wasm continuam vindo só do próprio site.
+  `script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://challenges.cloudflare.com${desenvolvimento ? " 'unsafe-eval'" : ""}${previa ? " https://vercel.live" : ""}`,
   "style-src 'self' 'unsafe-inline'",
   `img-src 'self' blob: data:${previa ? " https://vercel.live https://vercel.com" : ""}`,
   "font-src 'self'",
