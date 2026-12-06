@@ -23,7 +23,7 @@ Pedido do Mateus (06/12): o contador precisa de várias empresas (clientes) na m
 - `supabase/testes/varias_empresas_concorrencia.sh`: teto 50, 20 cadastros simultâneos a 10 do teto → 50 empresas, 10 recusadas.
 - `npm test`: 201 testes passando (novos: `empresas.test.ts`, planilha com coluna Empresa, inventário/exportação com várias empresas).
 - `npm run lint`, `npx next typegen && npx tsc --noEmit`, `npm run build`: sem erros.
-- Navegador (Playwright, Chromium): build local com Supabase simulado (conta e empresas fictícias), 390 px e 1366 px: empresas, aviso de apagar, cadastrar, histórico de uma empresa e de todas, visão geral, importação com aviso de CNPJ diferente. Sem erro de página, sem rolagem lateral. Prints em `/mnt/project-files/telas-site/t62/`.
+- Navegador (Playwright, Chromium): build local com Supabase simulado (conta e empresas fictícias), 390 px e 1366 px: empresas, aviso de apagar, cadastrar, histórico de uma empresa e de todas, visão geral, importação com aviso de CNPJ diferente. Sem erro de página, sem rolagem lateral. Prints em `/mnt/project-files/telas-site/varias-empresas/`.
 
 ## Limitações
 
