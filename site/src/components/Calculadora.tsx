@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { buscarAtividades, SUGESTOES_INICIAIS, type Atividade } from "@/lib/busca";
 import type { CodigoOficial } from "@/lib/codigos";
@@ -69,6 +70,8 @@ export function Calculadora() {
   /** T38: qual campo tem o problema, para marcar (aria-invalid), ligar à mensagem e levar o foco até ele. */
   const [campoComErro, setCampoComErro] = useState<"atividade" | "codigo" | "valor" | null>(null);
   const [resultado, setResultado] = useState<ResultadoCalculo | null>(null);
+  /** T18/T62: onde o cálculo foi guardado (null = não guardou: sem login ou falha). */
+  const [guardado, setGuardado] = useState<{ empresa: string | null } | null>(null);
   const [oficiais, setOficiais] = useState<CodigoOficial[]>([]);
   const [classificacoes, setClassificacoes] = useState<ResultadoBuscaOficial[]>([]);
   const [buscandoOficiais, setBuscandoOficiais] = useState(false);
@@ -274,6 +277,7 @@ export function Calculadora() {
       const json = await lerResposta(r);
       setResultado(json);
       setAvisoFoto(null);
+      setGuardado(null);
       if (json.ok) {
         contarEvento("calculo_gratis");
         // T18: quem está logado ganha o cálculo no histórico. O módulo de login só carrega
@@ -283,9 +287,10 @@ export function Calculadora() {
           const descricao = descricaoDaEscolha(
             modoCodigo ? { modo: "codigo", ...pedidoBase } : escolha,
           );
-          void Promise.all([import("@/lib/historico"), import("@/lib/historico-navegador")]).then(([h, n]) =>
-            n.salvarNoHistorico(h.calculoManual(json, descricao, nome ? `${nome}/${uf}` : uf)),
-          );
+          // T62: vai para a empresa escolhida na troca rápida da conta (ou sem empresa).
+          void Promise.all([import("@/lib/historico"), import("@/lib/historico-navegador")])
+            .then(([h, n]) => n.salvarNoHistorico(h.calculoManual(json, descricao, nome ? `${nome}/${uf}` : uf)))
+            .then((r) => r.estado === "salvo" && setGuardado({ empresa: r.empresa }));
         }
       }
       requestAnimationFrame(() =>
@@ -554,6 +559,22 @@ export function Calculadora() {
               descricao={descricaoDaEscolha(escolha)}
               cidade={nomeCidade ? `${nomeCidade}/${uf}` : uf}
             />
+            {guardado && (
+              <p className="mt-3 text-sm text-suave" role="status">
+                Guardado no histórico{guardado.empresa ? <> de <strong className="text-tinta">{guardado.empresa}</strong></> : null}.{" "}
+                <Link href="/conta/historico" className="text-marca-700 underline">
+                  Ver histórico
+                </Link>
+                {guardado.empresa && (
+                  <>
+                    {" · "}
+                    <Link href="/conta" className="text-marca-700 underline">
+                      trocar de empresa
+                    </Link>
+                  </>
+                )}
+              </p>
+            )}
           </div>
         )}
       </div>

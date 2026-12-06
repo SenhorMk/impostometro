@@ -25,11 +25,13 @@ import { useLinkDaUrl } from "@/lib/link-acesso-cliente";
 import { useSessao } from "@/lib/sessao";
 import { supabase } from "@/lib/supabase-navegador";
 import { CHAVE_ACEITE } from "@/components/Entrar";
+import { TrocaEmpresa } from "./TrocaEmpresa";
 
 /** As seções da conta, na ordem do menu. Mudou aqui, muda no celular e no computador. */
 export const SECOES = [
   { href: "/conta", nome: "Visão geral", curto: "Início" },
-  { href: "/conta/empresa", nome: "Empresa", curto: "Empresa" },
+  { href: "/conta/painel", nome: "Painel do mês", curto: "Painel" },
+  { href: "/conta/empresa", nome: "Empresas", curto: "Empresas" },
   { href: "/conta/assinatura", nome: "Assinatura e cobranças", curto: "Assinatura" },
   { href: "/conta/historico", nome: "Histórico de cálculos", curto: "Histórico" },
   { href: "/conta/seguranca", nome: "Acesso e segurança", curto: "Segurança" },
@@ -145,7 +147,7 @@ export function PainelConta({ children }: { children: React.ReactNode }) {
         {erroLink && <p className="mt-4 bg-amber-50 p-3 text-left text-sm text-amber-900">{erroLink}</p>}
         {avisoEmail && <p className="mt-4 bg-marca-50 p-3 text-left text-sm text-marca-900">{avisoEmail}</p>}
         <p className="mt-3 text-sm text-suave">
-          Na conta ficam a sua empresa, a assinatura, o histórico de cálculos, a senha e os seus dados.
+          Na conta ficam as suas empresas, a assinatura, o histórico de cálculos, a senha e os seus dados.
         </p>
         <Link href="/entrar" className="botao-primario mt-6 w-full">
           Entrar
@@ -223,6 +225,8 @@ export function PainelConta({ children }: { children: React.ReactNode }) {
               Sair
             </button>
           </div>
+          {/* T62: troca rápida de empresa, em todas as seções da conta. */}
+          <TrocaEmpresa usuarioId={usuario.id} />
           {/* Celular: faixa que rola para o lado. Computador: lista na lateral. */}
           <nav ref={menu} aria-label="Seções da conta" className="-mx-4 overflow-x-auto px-4 lg:mx-0 lg:px-0">
             <ul className="flex gap-1 py-3 lg:flex-col lg:gap-0 lg:py-4">
