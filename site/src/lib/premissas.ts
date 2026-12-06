@@ -5,6 +5,7 @@
  *  - "000001" (tributação integral) é só uma SUGESTÃO até a pessoa confirmar. Nunca aparece como validado.
  *  - A escolha vale para um CONTEXTO: NCM + CFOP (o mesmo produto pode ter tratamento diferente
  *    numa venda normal e numa remessa, por exemplo). Não existe "este NCM é sempre X".
+ *    Serviço da NFS-e (T25): o contexto é o código NBS (a NFS-e não tem CFOP).
  *  - Escolhas confirmadas podem ser reaproveitadas na próxima vez, mas só para a MESMA empresa,
  *    e voltam como "usada antes": a pessoa confere e confirma de novo.
  *  - Itens com classificação não confirmada deixam o resultado como RASCUNHO.
@@ -12,18 +13,21 @@
  *
  * Só funções puras (testadas em premissas.test.ts). Nada aqui muda o motor.
  */
-import type { ItemNota, NotaLida } from "./nfe.ts";
+import { codigoDoItem, type ItemNota, type NotaLida } from "./nfe.ts";
 import { CHAVES_LOCAIS } from "./privacidade.ts";
 
 export type OrigemClassificacao = "nota" | "confirmada" | "sugerida";
 
 export const SUGESTAO_PADRAO = "000001";
 
-/** Contexto em que uma classificação vale: NCM + CFOP. */
-export const contextoDoItem = (i: Pick<ItemNota, "ncm" | "cfop">) => `${i.ncm}|${i.cfop || "sem CFOP"}`;
+/** Contexto em que uma classificação vale: NCM + CFOP (produto) ou NBS (serviço, sem CFOP). */
+export const contextoDoItem = (i: Pick<ItemNota, "ncm" | "nbs" | "cfop">) => `${codigoDoItem(i).codigo}|${i.cfop || "sem CFOP"}`;
 
 export const ncmValido = (ncm: string) => /^\d{8}$/.test(ncm);
-export const precisaClassificar = (i: ItemNota) => !i.cClassTrib && ncmValido(i.ncm);
+export const nbsValido = (nbs: string) => /^\d{9}$/.test(nbs);
+/** O item tem o código que a calculadora exige: NCM de 8 dígitos ou, no serviço, NBS de 9. */
+export const codigoValido = (i: Pick<ItemNota, "ncm" | "nbs">) => (i.nbs !== undefined ? nbsValido(i.nbs) : ncmValido(i.ncm));
+export const precisaClassificar = (i: ItemNota) => !i.cClassTrib && codigoValido(i);
 
 /** Origem de cada linha na tela de conferência, antes de calcular. */
 export type OrigemSugestao = "escolhida" | "usada_antes" | "sugestao";
@@ -51,7 +55,7 @@ export function aplicarClassificacoes(
     ...n,
     itens: n.itens.map((i) => {
       if (i.cClassTrib) return { ...i, classificacaoUsada: i.cClassTrib, origemClassificacao: "nota" as const };
-      if (!ncmValido(i.ncm)) return i; // não vai para o cálculo (sem NCM válido)
+      if (!codigoValido(i)) return i; // não vai para o cálculo (sem NCM/NBS válido)
       return { ...i, classificacaoUsada: codigoDe(contextoDoItem(i)), origemClassificacao: confirmado ? ("confirmada" as const) : ("sugerida" as const) };
     }),
   }));
@@ -100,10 +104,11 @@ export function mudancasEntre(antes: Premissas, depois: Premissas): { contexto: 
   return r;
 }
 
-/** "61091000|5102" → "NCM 61091000 · CFOP 5102" */
+/** "61091000|5102" → "NCM 61091000 · CFOP 5102"; "123012100|sem CFOP" → "NBS 123012100 (serviço)" */
 export function contextoLegivel(contexto: string): string {
-  const [ncm, cfop] = contexto.split("|");
-  return `NCM ${ncm} · ${cfop === "sem CFOP" ? "sem CFOP" : `CFOP ${cfop}`}`;
+  const [codigo, cfop] = contexto.split("|");
+  if (nbsValido(codigo)) return `NBS ${codigo} (serviço)`;
+  return `NCM ${codigo} · ${cfop === "sem CFOP" ? "sem CFOP" : `CFOP ${cfop}`}`;
 }
 
 // ---------- Memória de escolhas confirmadas, por empresa (no navegador) ----------
@@ -118,7 +123,7 @@ export function lerMemoria(empresa: string, armazenamento?: Armazenamento | null
   try {
     const bruto = JSON.parse(armazenamento.getItem(chaveMemoria(empresa)) ?? "{}");
     if (!bruto || typeof bruto !== "object") return {};
-    return Object.fromEntries(Object.entries(bruto).filter(([k, v]) => /^\d{8}\|/.test(k) && typeof v === "string" && CODIGO.test(v))) as Record<string, string>;
+    return Object.fromEntries(Object.entries(bruto).filter(([k, v]) => /^\d{8,9}\|/.test(k) && typeof v === "string" && CODIGO.test(v))) as Record<string, string>;
   } catch {
     return {};
   }

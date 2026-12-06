@@ -8,7 +8,7 @@ import { useState } from "react";
 import { dataBR, emPercentual, emReais } from "@/lib/formato";
 import { contarEvento } from "@/lib/funil";
 import type { ItemCalculado, NotaCalculada } from "@/lib/lote";
-import type { ItemNota, NotaLida } from "@/lib/nfe";
+import { codigoDoItem, type ItemNota, type NotaLida } from "@/lib/nfe";
 import { nomeDaPlanilha, planilhaDoLote } from "@/lib/planilha";
 import { motivosNaoCalculados } from "@/lib/preparo";
 import { ehRascunho, type Premissas } from "@/lib/premissas";
@@ -171,7 +171,7 @@ function NotaResultado({ calculada, lida }: { calculada: NotaCalculada; lida: No
         <summary className="flex cursor-pointer flex-wrap items-baseline justify-between gap-x-4 gap-y-1 p-4">
           <span className="font-medium">
             {lida.modelo} {lida.numero}
-            {lida.serie && `/${lida.serie}`} · emitida em {dataBR(lida.data)} · {lida.uf}
+            {lida.serie && `/${lida.serie}`} · {lida.modelo === "NFS-e" ? "competência" : "emitida em"} {dataBR(lida.data)} · {lida.uf}
             {calculada.dataCalculo && calculada.dataCalculo !== lida.data && (
               <span className="block text-xs font-normal text-suave">Cenário calculado com a data de {dataBR(calculada.dataCalculo)}</span>
             )}
@@ -198,7 +198,7 @@ function ItemResultado({ item, calc }: { item: ItemNota; calc: ItemCalculado }) 
     return (
       <li className="bg-red-50/60 px-4 py-3 text-sm">
         <p className="font-medium">
-          {item.numero}. {item.descricao || "Item sem descrição"} <span className="text-xs font-normal text-suave">NCM {item.ncm || "—"}</span>
+          {item.numero}. {item.descricao || "Item sem descrição"} <span className="text-xs font-normal text-suave">{codigoDoItem(item).tipo} {codigoDoItem(item).codigo || "—"}</span>
         </p>
         <p className="mt-0.5 text-red-800">Não calculado: {calc.mensagem}</p>
       </li>
@@ -212,7 +212,7 @@ function ItemResultado({ item, calc }: { item: ItemNota; calc: ItemCalculado }) 
             {item.numero}. {item.descricao || "Item sem descrição"}
           </span>
           <span className="text-xs text-suave">
-            NCM {item.ncm} · base {reais(calc.baseCentavos ?? 0)}
+            {codigoDoItem(item).tipo} {codigoDoItem(item).codigo} · base {reais(calc.baseCentavos ?? 0)}
           </span>
         </span>
         <span className="shrink-0 text-right">
@@ -226,7 +226,9 @@ function ItemResultado({ item, calc }: { item: ItemNota; calc: ItemCalculado }) 
             <strong className="text-tinta">Base:</strong> {reais(calc.baseCentavos ?? 0)}{" "}
             {item.origemBase === "nota"
               ? "(base da CBS/IBS informada na própria nota)"
-              : "(estimada: valor do produto − desconto + frete + seguro + outras despesas da nota)"}
+              : item.nbs !== undefined
+                ? "(estimada: valor do serviço − desconto incondicionado − ISS da nota, a mesma regra da NFS-e nacional)"
+                : "(estimada: valor do produto − desconto + frete + seguro + outras despesas da nota)"}
           </p>
           <p>
             <strong className="text-tinta">Classificação:</strong> {textoClassificacao(item)}

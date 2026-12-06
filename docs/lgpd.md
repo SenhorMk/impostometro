@@ -39,8 +39,8 @@ Controlador: **Decisão do T40** (quem é: o Mateus como pessoa física ou uma e
 | Conta | clientes | e-mail, senha opcional (só o código embaralhado do Supabase), datas, provedor de login | entrar e separar dados | contrato | até apagar; 24 meses sem acesso | Supabase Auth; provedor SMTP; Google (opcional) |
 | Aceites | clientes | versão e data de cada aceite | provar o combinado | contrato | até apagar a conta | Supabase (`perfis`, `aceites_termos`) |
 | Empresa | clientes | UF, cidade, regime, CNPJ e razão social opcionais | preencher cálculos | contrato | até apagar | Supabase (`empresas`) |
-| Histórico | clientes | resultados; nas notas: data, número, cidade, itens (sem cliente final) | reabrir e comparar | contrato | até apagar o cálculo ou a conta | Supabase (`calculos`) |
-| Classificações confirmadas | clientes | CNPJ/CPF da empresa + NCM\|CFOP → cClassTrib confirmado | não perguntar de novo na próxima importação | contrato | até limpar o navegador; apagar a conta limpa neste navegador | só no navegador (`calcula-reforma:classificacoes:<empresa>`), nunca enviado |
+| Histórico | clientes | resultados; nas notas: data, número, cidade, itens (sem cliente final; na NFS-e, a descrição oficial do serviço e não o texto livre) | reabrir e comparar | contrato | até apagar o cálculo ou a conta | Supabase (`calculos`) |
+| Classificações confirmadas | clientes | CNPJ/CPF da empresa + NCM\|CFOP (ou NBS do serviço) → cClassTrib confirmado | não perguntar de novo na próxima importação | contrato | até limpar o navegador; apagar a conta limpa neste navegador | só no navegador (`calcula-reforma:classificacoes:<empresa>`), nunca enviado |
 | Assinatura | clientes | ids do Asaas, situação, valor, validade; no Asaas: nome, CPF/CNPJ, e-mail | cobrar e liberar acesso | contrato; no Asaas também obrigação legal | site: até apagar; Asaas: prazo legal (em geral 5 anos) | Supabase (`assinaturas`), Asaas |
 | Registro de atividades (T48) | clientes e visitantes barrados | tipo de ação, data, aparelho/navegador resumidos, IP mascarado (/24 ou /48); nunca e-mail, CPF, CNPJ, valores ou senha | segurança e auditoria (quem fez o quê e quando) | legítimo interesse | 6 meses, limpeza diária; apagar a conta apaga os da conta | Supabase (`registro_atividades`) |
 | Atendimento | quem escreve | conteúdo do e-mail | responder e provar atendimento | exercício regular de direitos | até 5 anos do último contato | caixa do `CONTATO_EMAIL` |
@@ -168,3 +168,12 @@ Decisão do Mateus: a inscrição só vale depois de a pessoa clicar no link de 
 - **Operador novo:** Resend (envio). Recebe o endereço, o assunto e o texto do e-mail; os links levam o token no fragmento. Mesmo serviço que já manda os e-mails de login (SMTP do Supabase). Chave só de envio, `RESEND_API_KEY`, só na Vercel.
 - **Logs:** a rota só escreve "e-mail de confirmação não saiu" ou o status do Resend, nunca o endereço ou o link (teste confere os arquivos).
 - `VERSAO_ACEITE_LISTA` subiu para `2026-12-05` (o texto da caixa agora avisa que chega um e-mail de confirmação) e `VERSAO_TERMOS` para `2026-12-05` (política: confirmação, prazos novos e o Resend).
+
+## Nota de serviço na importação (T25, 06/12/2026)
+
+Ticket: [`tickets/T25-importar-nfs-e-nacional.md`](tickets/T25-importar-nfs-e-nacional.md).
+
+- **O que muda:** a importação passa a ler a NFS-e do padrão nacional (XML do Emissor Nacional). Continua tudo no navegador: o arquivo não sai do computador.
+- **Minimização:** da NFS-e só saem para o cálculo e o histórico o código NBS, o valor, a classificação, a data de competência, a cidade e o CNPJ/CPF do prestador (a própria empresa). Do tomador (cliente) nada é lido. A descrição livre do serviço (`xDescServ`) é **ignorada**, porque costuma ter nome do cliente, número de contrato ou processo; no lugar dela vai a descrição oficial do código (`xNBS` ou `xTribNac`), que é texto de tabela pública.
+- **Logs:** nada novo é registrado. A chave da NFS-e tem o CNPJ/CPF do prestador, por isso segue a mesma regra da chave da NF-e (não vai para log).
+- `VERSAO_TERMOS` subiu para `2026-12-06` (o tratamento "Histórico de cálculos" e "Classificações confirmadas" passaram a citar serviços).

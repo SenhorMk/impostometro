@@ -34,6 +34,7 @@ A prioridade é tornar o site confiável e utilizável, depois abrir a entrega p
 | [T54](tickets/T54-lista-de-espera-confirmacao-email.md) · Confirmação por e-mail da lista de espera (double opt-in), e-mail com a marca, página /lista-espera | A | 🟡 No ar (PR #60): SQL 20261205120000 e as 3 variáveis conferidos em 06/12; falta um teste real com e-mail | T49 |
 | [T50](tickets/T50-demonstracao-publica.md) · Demonstração pública: um mês fictício de notas calculado, sem conta (`/demonstracao`) | A | 🟡 Em PR (06/12) | — |
 | [T51](tickets/T51-hero-resultado-e-oferta.md) · Da primeira simulação à experiência mensal: links para lista de espera e demonstração, aviso do Simples | A | 🟡 Parte em PR (06/12); falta a oferta vinda de `/api/acesso` | — |
+| [T25](tickets/T25-importar-nfs-e-nacional.md) · Importar a NFS-e do padrão nacional (Emissor Nacional): serviço calculado por NBS, cancelamento por evento | C | 🟡 Em PR (06/12); falta prova com XML real | T16, T17 |
 | [T39](tickets/T39-criterios-de-lancamento-gratuito-e-pago.md) · Registrar os critérios e evidências dos dois lançamentos | A | ✅ Lista mantida em lancamento.md (reconferida em 01/12) | https://github.com/SenhorMk/impostometro/issues/26 |
 
 Os quadros originais abaixo registram o planejamento anterior e serão reconciliados conforme cada entrega; a ordem desta revisão prevalece. Nenhum critério novo foi marcado como concluído nesta decomposição.
@@ -101,7 +102,7 @@ Lançamento 1 (calculadora grátis pública): meta 23/12/2026. Lançamento 2 (as
 
 ## Depois do MVP (P2)
 
-T23 aviso automático de versão nova da Receita (abre tarefa para um agente atualizar o porte) · T24 Simples Nacional · T25 NFS-e · T26 créditos das compras · T28 alertas · T29 painel de alíquotas · T31 comparar com o imposto atual · T32 painel do contador.
+T23 aviso automático de versão nova da Receita (abre tarefa para um agente atualizar o porte) · T24 Simples Nacional · T25 NFS-e (nacional em PR; municipal fica para depois) · T26 créditos das compras · T28 alertas · T29 painel de alíquotas · T31 comparar com o imposto atual · T32 painel do contador.
 
 ## Próximo passo recomendado
 

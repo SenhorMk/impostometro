@@ -72,7 +72,7 @@ A ordem, dependências e evidências dos marcos A, B e C estão no [plano de imp
 |---|---|---|
 | T23 | Aviso automático de versão nova da Receita (abre tarefa para um agente atualizar o porte) | a troca é guiada por `manutencao.md`; a Receita muda quase toda semana, então é o primeiro da fila |
 | T24 | Motor do Simples Nacional | a calculadora oficial ainda usa só a primeira faixa do Simples |
-| T25 | Importar NFS-e | o padrão varia por município; NF-e e NFC-e cobrem comércio primeiro |
+| [T25](T25-importar-nfs-e-nacional.md) | Importar NFS-e do padrão nacional | 🟡 em PR (06/12): o padrão nacional virou obrigatório e é a nota do autônomo em 2027; NFS-e municipal continua fora |
 | T26 | Estimativa mensal com créditos das compras | exige XMLs de compra e a soma débito menos crédito, que a calculadora não faz |
 | T28 | Alertas por e-mail quando a lei ou a alíquota muda | precisa do T23 e de assinantes |
 | T29 | Painel de administração de alíquotas | no MVP basta o arquivo versionado do T03 |

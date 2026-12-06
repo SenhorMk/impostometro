@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- NFS-e FICTÍCIA no padrão nacional, ainda SEM o grupo IBSCBS (como as notas de hoje), prestador pessoa física do Simples. Só para testes. -->
+<NFSe xmlns="http://www.sped.fazenda.gov.br/nfse" versao="1.00">
+  <infNFSe Id="NFS33045570000012345678900000000000000727020000000007">
+    <xLocEmi>Rio de Janeiro</xLocEmi>
+    <xLocPrestacao>Rio de Janeiro</xLocPrestacao>
+    <nNFSe>7</nNFSe>
+    <cLocIncid>3304557</cLocIncid>
+    <xLocIncid>Rio de Janeiro</xLocIncid>
+    <xTribNac>Fisioterapia.</xTribNac>
+    <verAplic>EmissorWeb_1.5.0</verAplic>
+    <ambGer>2</ambGer>
+    <tpEmis>1</tpEmis>
+    <cStat>100</cStat>
+    <dhProc>2027-04-02T09:00:00-03:00</dhProc>
+    <nDFSe>7</nDFSe>
+    <emit><CPF>12345678900</CPF><xNome>Profissional Exemplo</xNome></emit>
+    <valores>
+      <vBC>450.00</vBC>
+      <pAliqAplic>5.00</pAliqAplic>
+      <vISSQN>22.50</vISSQN>
+      <vLiq>427.50</vLiq>
+    </valores>
+    <DPS versao="1.00">
+      <infDPS Id="DPS330455720123456789000009000000000000000007">
+        <tpAmb>2</tpAmb>
+        <dhEmi>2027-04-02T09:00:00-03:00</dhEmi>
+        <verAplic>EmissorWeb_1.5.0</verAplic>
+        <serie>900</serie>
+        <nDPS>7</nDPS>
+        <dCompet>2027-03-31</dCompet>
+        <tpEmit>1</tpEmit>
+        <cLocEmi>3304557</cLocEmi>
+        <prest>
+          <CPF>12345678900</CPF>
+          <regTrib><opSimpNac>3</opSimpNac><regApTribSN>1</regApTribSN><regEspTrib>0</regEspTrib></regTrib>
+        </prest>
+        <serv>
+          <locPrest><cLocPrestacao>3304557</cLocPrestacao></locPrest>
+          <cServ><cTribNac>040800</cTribNac><xDescServ>Sessões de fisioterapia</xDescServ><cNBS>123019900</cNBS></cServ>
+        </serv>
+        <valores>
+          <vServPrest><vServ>500.00</vServ></vServPrest>
+          <vDescCondIncond><vDescIncond>50.00</vDescIncond></vDescCondIncond>
+          <trib>
+            <tribMun><tribISSQN>1</tribISSQN><tpRetISSQN>1</tpRetISSQN></tribMun>
+            <totTrib><pTotTribSN>6.00</pTotTribSN></totTrib>
+          </trib>
+        </valores>
+      </infDPS>
+    </DPS>
+  </infNFSe>
+</NFSe>
