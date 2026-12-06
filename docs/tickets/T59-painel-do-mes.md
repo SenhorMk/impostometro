@@ -7,7 +7,7 @@
 | Prioridade | P1 (pedido do Mateus em 06/12/2026: "dashboard para organizar os números e as notas") |
 | Pontos | 3 |
 | Depende de | T17 (lote), T18/T43 (histórico com período), T27 (cobertura no detalhe), T35 (premissas), T45 (área da conta) |
-| GitHub | PR deste ticket (ver diário) |
+| GitHub | https://github.com/SenhorMk/impostometro/pull/64 |
 
 ## História
 

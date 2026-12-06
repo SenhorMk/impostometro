@@ -31,7 +31,7 @@ A prioridade é tornar o site confiável e utilizável, depois abrir a entrega p
 | [T47](tickets/T47-segunda-revisao-de-seguranca.md) · Segunda revisão de segurança (banco, rotas, webhook, login, segredos), com testes em produção | A | 🟡 Código em PR; SQL 20261201200000 e tarefas de conta com o Mateus ([`seguranca.md`](seguranca.md)) | (PR do T47) |
 | [T48](tickets/T48-registro-de-atividades.md) · Registro de atividades: quem fez o quê e quando, só leitura, 6 meses ([`auditoria.md`](auditoria.md)) | A | 🟡 Código em PR; SQL 20261201220000 com o Mateus | (PR do T47/T48) |
 | [T49](tickets/T49-lista-de-espera-sem-conta.md) · Lista de espera sem conta: só o e-mail, Turnstile no servidor, guarda de 6 meses, desinscrição sem login | A | 🟡 Código em PR; SQL 20261202120000 e 2 variáveis na Vercel com o Mateus; botão da home no T51 | — |
-| [T59](tickets/T59-painel-do-mes.md) · Painel do mês na conta: CBS e IBS por mês, comparação, por produto e o que ficou de fora (lê o histórico, sem SQL) | B | 🟡 Em PR; falta conferir com conta real | (PR do T59) |
+| [T59](tickets/T59-painel-do-mes.md) · Painel do mês na conta: CBS e IBS por mês, comparação, por produto e o que ficou de fora (lê o histórico, sem SQL) | B | 🟡 Em PR; falta conferir com conta real | https://github.com/SenhorMk/impostometro/pull/64 |
 | [T39](tickets/T39-criterios-de-lancamento-gratuito-e-pago.md) · Registrar os critérios e evidências dos dois lançamentos | A | ✅ Lista mantida em lancamento.md (reconferida em 01/12) | https://github.com/SenhorMk/impostometro/issues/26 |
 
 Os quadros originais abaixo registram o planejamento anterior e serão reconciliados conforme cada entrega; a ordem desta revisão prevalece. Nenhum critério novo foi marcado como concluído nesta decomposição.

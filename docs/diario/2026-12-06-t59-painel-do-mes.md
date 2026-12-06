@@ -1,6 +1,6 @@
 # 06/12/2026: painel do mês na conta (T59)
 
-Pedido do Mateus (06/12): "se já tem uma dashboard para fazer a organização dos dados? dos números e notas". Ticket: [`../tickets/T59-painel-do-mes.md`](../tickets/T59-painel-do-mes.md).
+Pedido do Mateus (06/12): "se já tem uma dashboard para fazer a organização dos dados? dos números e notas". Ticket: [`../tickets/T59-painel-do-mes.md`](../tickets/T59-painel-do-mes.md). PR: https://github.com/SenhorMk/impostometro/pull/64.
 
 ## Escopo e fronteira
 
