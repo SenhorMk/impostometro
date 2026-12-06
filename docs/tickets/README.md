@@ -61,6 +61,7 @@ A divulgação gratuita e a abertura da assinatura têm critérios separados no 
 | [T54](T54-lista-de-espera-confirmacao-email.md) | Confirmar o e-mail da lista de espera (confirmação dupla, e-mail com a marca) | Conversão | A | P0 | T49 | 🟡 Na main e no ar (variáveis e SQL conferidos em 06/12); falta um teste real com e-mail |
 | [T50](T50-demonstracao-publica.md) | Mostrar um mês fictício de notas, calculado, sem conta (`/demonstracao`) | Conversão | A | P1 | T16, T17, T27 | 🟡 Em PR |
 | [T51](T51-hero-resultado-e-oferta.md) | Levar da primeira simulação à experiência mensal (links, oferta coerente) | Conversão | A | P0 | T49, T50 | 🟡 Parte em PR |
+| [T55](T55-preciso-de-cnpj-em-2027.md) | Saber se preciso de CNPJ em 2027 (guia e teste para pessoa física) | Conteúdo | C | P1 | T19 | 🟡 Em PR |
 
 ## Marcos de implementação
 
