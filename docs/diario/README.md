@@ -42,4 +42,5 @@ Uma entrada por entrega, com escopo, pesquisa, decisões, arquivos relevantes, e
 | 01/12/2026 | T14: teste no sandbox e plano B do webhook | [Sandbox T14](2026-12-01-t14-sandbox.md) |
 | 02/12/2026 | T49: lista de espera sem conta (inscrição, limite, saída e LGPD) | [Entrega T49](2026-12-02-t49-lista-de-espera.md) |
 | 05/12/2026 | T54: confirmação por e-mail da lista de espera | [Entrega T54](2026-12-05-t54-confirmacao-lista-espera.md) |
+| 06/12/2026 | T59: painel do mês na conta (somas por mês, por produto e cobertura, só lendo o histórico) | [Entrega T59](2026-12-06-t59-painel-do-mes.md) |
 | 06/12/2026 | T60: preencher a simulação pela foto da nota (OCR no aparelho, com conferência) | [Entrega T60](2026-12-06-t60-foto-da-nota.md) |

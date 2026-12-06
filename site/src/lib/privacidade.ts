@@ -189,7 +189,7 @@ export const TRATAMENTOS: Tratamento[] = [
     nome: "Histórico de cálculos",
     dados:
       "Resultado de cada cálculo feito com a conta aberta. Nas notas: data, número, cidade e produtos (NCM, descrição e valores). Nome, CPF/CNPJ e endereço do cliente final são descartados no seu navegador antes de qualquer envio.",
-    finalidade: "Você reabrir e comparar cálculos depois.",
+    finalidade: "Você reabrir e comparar cálculos depois e ver o painel do mês (somas por mês e por produto, feitas no seu navegador com o que já está guardado).",
     base: "contrato",
     retencao: "Até você apagar o cálculo (a qualquer momento) ou a conta.",
     onde: "Supabase, em São Paulo. Os arquivos XML nunca saem do seu computador.",

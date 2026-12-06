@@ -35,6 +35,7 @@ A prioridade é tornar o site confiável e utilizável, depois abrir a entrega p
 | [T60](tickets/T60-preencher-simulacao-pela-foto-da-nota.md) · Preencher a simulação pela foto da nota: leitura no aparelho, chave conferida pelo dígito verificador, a pessoa confere antes de calcular | C | 🟡 Em PR (06/12); falta teste com fotos reais no celular | — |
 | [T50](tickets/T50-demonstracao-publica.md) · Demonstração pública: um mês fictício de notas calculado, sem conta (`/demonstracao`) | A | 🟡 Em PR (06/12) | — |
 | [T51](tickets/T51-hero-resultado-e-oferta.md) · Da primeira simulação à experiência mensal: links para lista de espera e demonstração, aviso do Simples | A | 🟡 Parte em PR (06/12); falta a oferta vinda de `/api/acesso` | — |
+| [T59](tickets/T59-painel-do-mes.md) · Painel do mês na conta: CBS e IBS por mês, comparação, por produto e o que ficou de fora (lê o histórico, sem SQL) | B | 🟡 Em PR; falta conferir com conta real | https://github.com/SenhorMk/impostometro/pull/64 |
 | [T39](tickets/T39-criterios-de-lancamento-gratuito-e-pago.md) · Registrar os critérios e evidências dos dois lançamentos | A | ✅ Lista mantida em lancamento.md (reconferida em 01/12) | https://github.com/SenhorMk/impostometro/issues/26 |
 
 Os quadros originais abaixo registram o planejamento anterior e serão reconciliados conforme cada entrega; a ordem desta revisão prevalece. Nenhum critério novo foi marcado como concluído nesta decomposição.
