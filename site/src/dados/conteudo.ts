@@ -7,6 +7,9 @@ export const FONTES = {
   informe: { titulo: "Portal NF-e: Informe Técnico 2025.002", url: "https://www.nfe.fazenda.gov.br/portal/exibirArquivo.aspx?AspxAutoDetectCookieSupport=1&conteudo=RkY7TWxNDgU%3D" },
   glossario: { titulo: "Receita Federal: glossário da reforma (maio de 2026)", url: "https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/publicacoes/manuais/reforma-tributaria-do-consumo/glossario-rtc-versao-iii-maio-de-2026.pdf/@@download/file" },
   motor: { titulo: "Receita Federal: código da calculadora de regime regular", url: "https://github.com/ReceitaFederal/calculadora-rtc-regime-regular" },
+  cnpjPf: { titulo: "Receita Federal: CNPJ da pessoa física", url: "https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/acoes-e-programas/programas-e-atividades/cnpj-da-pessoa-fisica" },
+  guiaCnpjPf: { titulo: "Receita Federal: CNPJ para pessoas físicas, guia em perguntas e respostas", url: "https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/acoes-e-programas/programas-e-atividades/cnpj-da-pessoa-fisica/cnpj_para_pessoas_fisicas_guia_perguntas_respostas_1.0.pdf/@@download/file" },
+  nanoempreendedor: { titulo: "Conselho Federal de Contabilidade: dispensa do nanoempreendedor (Ato Conjunto RFB/CGIBS nº 6/2026)", url: "https://cfc.org.br/noticias/receita-federal-e-cgibs-dispensam-nanoempreendedores-de-obrigacoes-do-ibs-e-da-cbs/" },
 } as const;
 
 export type Fonte = keyof typeof FONTES;
@@ -17,9 +20,51 @@ export type Artigo = {
   descricao: string;
   atualizadoEm: string;
   secoes: Secao[];
+  /** Ferramenta mostrada no topo do artigo (ex.: o teste "Preciso de CNPJ em 2027?"). */
+  ferramenta?: "teste-cnpj";
 };
 
 export const ARTIGOS: Artigo[] = [
+  {
+    slug: "preciso-de-cnpj-em-2027",
+    titulo: "Preciso de CNPJ em 2027? Quem passa a ser obrigado com a reforma",
+    descricao: "Autônomo, motorista de aplicativo, quem aluga ou vende imóveis e produtor rural: veja quem precisa de CNPJ e nota a partir de 1º de janeiro de 2027, quem fica de fora e o que diz a lei. Faça o teste.",
+    atualizadoEm: "2026-12-06",
+    ferramenta: "teste-cnpj",
+    secoes: [
+      { titulo: "A resposta curta", paragrafos: [
+        "Nem todo mundo. A partir de 1º de janeiro de 2027, precisa se inscrever no CNPJ e emitir nota fiscal eletrônica a pessoa física que passa a ser contribuinte da CBS e do IBS. Contribuinte é quem vende ou presta serviço com frequência ou em volume que caracterize atividade econômica, acima dos limites da lei.",
+        "A data era julho de 2026 e foi adiada para 2027 pelo Decreto nº 13.075/2026 (CBS) e pela Resolução CGIBS nº 13/2026 (IBS). O adiamento mudou só a data: a obrigação continua.",
+      ], fontes: ["cnpjPf", "lei"] },
+      { titulo: "CNPJ de pessoa física não é abrir empresa", paragrafos: [
+        "Segundo a Receita Federal, a inscrição tem finalidade só cadastral: não muda a natureza jurídica da pessoa nem a equipara a uma empresa. Você continua pessoa física, mas passa a ter um número no CNPJ para emitir as notas e recolher a CBS e o IBS.",
+      ], fontes: ["cnpjPf"] },
+      { titulo: "Autônomo, profissional liberal e aplicativo", paragrafos: [
+        "Quem presta serviço ou vende por conta própria passa a ser contribuinte quando recebe R$ 40,5 mil ou mais por ano. Esse valor é metade do limite do MEI (R$ 81 mil). Abaixo dele, a pessoa é nanoempreendedor (LC 214, art. 26).",
+        "Para motorista e entregador de aplicativo, conta só 25% do valor bruto recebido. Na prática, o limite é atingido com R$ 162 mil brutos por ano.",
+        "O nanoempreendedor não é contribuinte e está dispensado de se inscrever no CNPJ e de emitir a nota da reforma até 31/12/2028 (Ato Conjunto RFB/CGIBS nº 6/2026), a menos que escolha o regime regular.",
+      ], fontes: ["lei", "nanoempreendedor"] },
+      { titulo: "Quem aluga ou vende imóveis", paragrafos: [
+        "Aluguel: entra quem, no ano anterior, alugou mais de 3 imóveis diferentes e recebeu mais de R$ 240 mil. Também entra, no próprio ano, quem recebe mais de R$ 288 mil (o limite mais 20%), com qualquer número de imóveis (LC 214, art. 251, § 2º). Os valores são corrigidos mês a mês pelo IPCA (§ 5º), então o limite que vale em 2027 é um pouco maior. Quem tinha 5 imóveis e recebeu R$ 200 mil no ano passado não entra por esse ano, mas entra se passar do limite do próprio ano.",
+        "Venda: entra quem vende mais de 3 imóveis que tinha comprado havia menos de 5 anos, ou mais de 1 imóvel construído pela própria pessoa, no ano anterior ou no próprio ano. Nesse caso o valor não importa.",
+        "Aluguel tem redução de 70% na alíquota e, no residencial, um redutor social de R$ 600 por imóvel por mês. A calculadora deste site aplica a redução de 70%, mas ainda não desconta o redutor social.",
+        "Perto de algum desses limites, o teste acima não conclui: ele pede para você confirmar com um contador o valor corrigido do mês.",
+      ], fontes: ["lei", "guiaCnpjPf"] },
+      { titulo: "Produtor rural", paragrafos: [
+        "O produtor rural pessoa física é contribuinte quando a receita chega a R$ 3,6 milhões por ano (valor corrigido pelo IPCA) ou quando escolhe o regime regular. Quem não é contribuinte está dispensado de se inscrever no CNPJ até 31/12/2028 e usa o CPF nesse período (Ato Conjunto RFB/CGIBS nº 8/2026).",
+      ], fontes: ["guiaCnpjPf"] },
+      { titulo: "Quem fica de fora", paragrafos: [
+        "Quem só tem salário com carteira assinada, aposentadoria, pensão ou investimentos não vira contribuinte por isso. Quem já é MEI já tem CNPJ e continua no Simples Nacional. Empresas já têm CNPJ e seguem as regras do seu regime.",
+      ], fontes: ["cnpjPf"] },
+      { titulo: "Como fazer a inscrição", paragrafos: [
+        "A inscrição é grátis e está aberta desde 30/11/2026 no Portal de Serviços da Receita Federal, com conta gov.br nível prata ou ouro. Autônomos e demais pessoas físicas usam o aplicativo \"CNPJ Pessoa Física com Atividade Econômica\"; o produtor rural usa o Coletor Nacional do CNPJ. Profissões com conselho de classe pedem a declaração de regularidade.",
+      ], fontes: ["cnpjPf", "guiaCnpjPf"] },
+      { titulo: "E quanto de imposto?", paragrafos: [
+        "Quem entra passa a ter CBS e IBS sobre o que vende, no regime regular. Profissões regulamentadas, como advocacia, contabilidade e saúde, têm redução na alíquota. Simule uma venda na calculadora deste site para ver a conta com o artigo da lei.",
+        "Converse com um contador antes de decidir: para alguns autônomos, abrir um MEI ou entrar no Simples Nacional pode sair mais barato. Este site ainda não calcula esses dois regimes.",
+      ], fontes: ["motor"] },
+    ],
+  },
   {
     slug: "como-calcular-cbs-e-ibs",
     titulo: "Como calcular CBS e IBS de uma venda",
