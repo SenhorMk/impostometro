@@ -84,6 +84,8 @@ export function Resultado({ resultado, descricao, cidade }: Props) {
               <strong>Alíquota provisória:</strong> a CBS de 2027 ainda pode mudar até 15/12/2026.{" "}
             </>
           )}
+          <strong>Para quem é:</strong> empresas do regime regular (lucro presumido ou lucro real). No Simples Nacional e no MEI a conta é outra e
+          ainda não está aqui.{" "}
           Simulação feita com as regras e tabelas da calculadora oficial da Receita Federal (versão {r.versaoMotor}). Não substitui o seu
           contador. Este site não é do governo.{" "}
           <Link href="/contato#sugestao" className="underline hover:text-tinta">
@@ -96,9 +98,14 @@ export function Resultado({ resultado, descricao, cidade }: Props) {
           <p className="mt-1 text-sm text-suave">
             Assinantes enviam os XMLs das notas e veem a CBS e o IBS de todas as vendas de uma vez.
           </p>
-          <Link href="/#planos" className="mt-3 inline-block text-sm font-semibold text-marca-700 underline">
-            Ver como funciona a assinatura
-          </Link>
+          <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold">
+            <Link href="/demonstracao" className="text-marca-700 underline">
+              Ver um mês de exemplo calculado
+            </Link>
+            <Link href="/#planos" className="text-marca-700 underline">
+              Como funciona a assinatura
+            </Link>
+          </div>
         </div>
       </div>
     </div>

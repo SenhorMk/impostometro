@@ -57,8 +57,10 @@ A divulgação gratuita e a abertura da assinatura têm critérios separados no 
 | [T46](T46-marca-mkautobots-e-imagens.md) | Marca "Calcula Reforma by mkautobots" e imagens do site | Lançamento confiável | A | P1 gratuito | 2 | 🟡 Na main; busca no INPI e modelos de e-mail pendentes (Mateus) |
 | [T47](T47-segunda-revisao-de-seguranca.md) | Segunda revisão de segurança | Lançamento confiável | A | P0 | 3 | 🟡 Código em PR; SQL e tarefas de conta com o Mateus |
 | [T48](T48-registro-de-atividades.md) | Registro de atividades (trilha de auditoria) | Lançamento confiável | A | P0 | 3 | 🟡 Código em PR; SQL com o Mateus |
-| [T49](T49-lista-de-espera-sem-conta.md) | Receber o aviso de abertura sem criar conta (lista de espera) | Conversão | A | P0 | — | 🟡 Na main; falta ligar (variáveis) e provar em produção |
-| [T54](T54-lista-de-espera-confirmacao-email.md) | Confirmar o e-mail da lista de espera (confirmação dupla, e-mail com a marca) | Conversão | A | P0 | T49 | 🟡 Em PR |
+| [T49](T49-lista-de-espera-sem-conta.md) | Receber o aviso de abertura sem criar conta (lista de espera) | Conversão | A | P0 | — | 🟡 No ar (SQL e variáveis conferidos em 06/12); botão da home aponta para ela a partir do PR do T50/T51 |
+| [T54](T54-lista-de-espera-confirmacao-email.md) | Confirmar o e-mail da lista de espera (confirmação dupla, e-mail com a marca) | Conversão | A | P0 | T49 | 🟡 Na main e no ar (variáveis e SQL conferidos em 06/12); falta um teste real com e-mail |
+| [T50](T50-demonstracao-publica.md) | Mostrar um mês fictício de notas, calculado, sem conta (`/demonstracao`) | Conversão | A | P1 | T16, T17, T27 | 🟡 Em PR |
+| [T51](T51-hero-resultado-e-oferta.md) | Levar da primeira simulação à experiência mensal (links, oferta coerente) | Conversão | A | P0 | T49, T50 | 🟡 Parte em PR |
 
 ## Marcos de implementação
 

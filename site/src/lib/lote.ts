@@ -160,14 +160,14 @@ export function calcularNota(nota: NotaParaCalcular): NotaCalculada {
   };
 }
 
-export function calcularLote(notas: NotaParaCalcular[]): RespostaLote {
+/** Versões que acompanham todo resultado de lote (transparência). */
+export function versaoDoLote(): Omit<RespostaLote, "notas"> {
   const v = versaoCalculadora();
-  return {
-    notas: notas.map(calcularNota),
-    versaoMotor: v.versaoApp,
-    versaoTabelaMotor: v.versaoDb,
-    versaoTabelaAliquotas: VERSAO_TABELA,
-  };
+  return { versaoMotor: v.versaoApp, versaoTabelaMotor: v.versaoDb, versaoTabelaAliquotas: VERSAO_TABELA };
+}
+
+export function calcularLote(notas: NotaParaCalcular[]): RespostaLote {
+  return { notas: notas.map(calcularNota), ...versaoDoLote() };
 }
 
 /** Confere o formato do pedido antes de calcular. Devolve a mensagem de erro, ou null. */
