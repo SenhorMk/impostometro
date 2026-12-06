@@ -134,6 +134,16 @@ test("planilha do histórico: mesmos centavos, versões, anotação protegida e 
   assert.match(csv, /não é escrituração nem apuração oficial/);
 });
 
+test("T55: planilha com a coluna Empresa (nome protegido contra fórmula) só quando pedida", () => {
+  const nomes: Record<string, string> = { e1: "Padaria · 11.222.333/0001-81", e2: "=Mercado" };
+  const csv = planilhaDoHistorico([salvo("a", { empresa_id: "e1" }), salvo("b", { empresa_id: "e2", criado_em: "2027-01-01T12:00:00Z" })], (c) => nomes[c.empresa_id ?? ""] ?? "Sem empresa");
+  const linhas = csv.split("\r\n");
+  assert.match(linhas[0], /^\uFEFFEmpresa;Mês de referência;/);
+  assert.match(linhas[1], /^'=Mercado;/);
+  assert.match(linhas[2], /^Padaria · 11\.222\.333\/0001-81;/);
+  assert.doesNotMatch(planilhaDoHistorico([salvo("a", { empresa_id: "e1" })]), /Empresa;/);
+});
+
 test("T36: dois cálculos salvos viram cenários comparáveis, com a versão de cada um", () => {
   const item = { numero: 1, descricao: "x", ncm: "61091000", cfop: "5102", quantidade: "1", unidade: "UN", baseCentavos: 10000, origemBase: "nota" as const, cst: null, cClassTrib: "000001" };
   const detalhe = (cbs: number): DetalheXml => ({

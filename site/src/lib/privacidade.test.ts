@@ -20,7 +20,10 @@ const dados: DadosDaConta = {
   usuario: { id: "u1", email: "a@b.com", criado_em: "2026-11-01T00:00:00Z", ultimo_acesso_em: null, formas_de_entrar: ["email"] },
   perfil: { termos_versao: "2026-11", termos_aceitos_em: "2026-11-01T00:00:00Z" },
   aceites: [],
-  empresa: { uf: "SP", municipio: 3550308, regime: "regular", cnpj: null, razao_social: null },
+  empresas: [
+    { id: "e1", apelido: "Padaria", uf: "SP", municipio: 3550308, regime: "regular", cnpj: null, razao_social: null },
+    { id: "e2", apelido: "Cliente 2", uf: "RJ", municipio: 3304557, regime: "simples", cnpj: null, razao_social: null },
+  ],
   assinatura: null,
   calculos: [{ id: "c1", titulo: "Teste" }],
   navegador: { "termos-aceitos": "2026-11" },
@@ -33,7 +36,8 @@ test("exportação: leva todos os dados da conta, explica cada parte e diz o que
   assert.match(e.sobre.fora_deste_arquivo, /Asaas/);
   assert.equal(e.conta.email, "a@b.com");
   assert.deepEqual(e.historico_de_calculos, [{ id: "c1", titulo: "Teste" }]);
-  assert.equal(e.empresa?.uf, "SP");
+  assert.equal(e.empresas.length, 2, "todas as empresas da conta entram");
+  assert.equal(e.empresas[0].uf, "SP");
   // sem a tabela de aceites (SQL ainda não rodado), usa o aceite guardado no perfil
   assert.deepEqual(e.aceites_dos_termos, [dados.perfil]);
   assert.ok(e.tratamentos.length >= 5);
@@ -52,9 +56,9 @@ test("nome do arquivo leva a data", () => {
 });
 
 test("navegador: exporta aceite, cidade e classificações; ao apagar a conta, limpa só o que é da conta", () => {
-  const existentes = ["termos-aceitos", "calc:local", "calcula-reforma:classificacoes:12345678000199", "outra-coisa"];
-  assert.deepEqual(chavesParaExportar(existentes), existentes.slice(0, 3));
-  assert.deepEqual(chavesParaApagar(existentes), ["termos-aceitos", "calcula-reforma:classificacoes:12345678000199"]);
+  const existentes = ["termos-aceitos", "calc:local", "calcula-reforma:classificacoes:12345678000199", "calcula-reforma:empresa-ativa", "outra-coisa"];
+  assert.deepEqual(chavesParaExportar(existentes), existentes.slice(0, 4));
+  assert.deepEqual(chavesParaApagar(existentes), ["termos-aceitos", "calcula-reforma:classificacoes:12345678000199", "calcula-reforma:empresa-ativa"]);
 });
 
 test("a memória de classificações está no inventário", () => {

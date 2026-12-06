@@ -44,18 +44,20 @@ export const CHAVES_LOCAIS = {
   local: "calc:local",
   /** + CNPJ/CPF da empresa: classificações confirmadas por ela (T35) */
   classificacoes: "calcula-reforma:classificacoes:",
+  /** T55: empresa escolhida na troca rápida ({ conta, id e apelido da empresa }) */
+  empresaAtiva: "calcula-reforma:empresa-ativa",
 } as const;
 
 /** Das chaves que existem no navegador, quais entram no "Baixar meus dados". */
 export function chavesParaExportar(existentes: string[]): string[] {
   return existentes.filter(
-    (c) => c === CHAVES_LOCAIS.aceite || c === CHAVES_LOCAIS.local || c.startsWith(CHAVES_LOCAIS.classificacoes),
+    (c) => c === CHAVES_LOCAIS.aceite || c === CHAVES_LOCAIS.local || c === CHAVES_LOCAIS.empresaAtiva || c.startsWith(CHAVES_LOCAIS.classificacoes),
   );
 }
 
-/** Ao apagar a conta: o aceite e as classificações da empresa saem também do navegador. Estado e cidade ficam (não são da conta). */
+/** Ao apagar a conta: o aceite, a empresa ativa e as classificações saem também do navegador. Estado e cidade ficam (não são da conta). */
 export function chavesParaApagar(existentes: string[]): string[] {
-  return existentes.filter((c) => c === CHAVES_LOCAIS.aceite || c.startsWith(CHAVES_LOCAIS.classificacoes));
+  return existentes.filter((c) => c === CHAVES_LOCAIS.aceite || c === CHAVES_LOCAIS.empresaAtiva || c.startsWith(CHAVES_LOCAIS.classificacoes));
 }
 
 export const TRATAMENTOS: Tratamento[] = [
@@ -165,9 +167,10 @@ export const TRATAMENTOS: Tratamento[] = [
   },
   {
     id: "empresa",
-    nome: "Dados da empresa",
-    dados: "Estado, cidade e regime. CNPJ e razão social só se você quiser informar.",
-    finalidade: "Preencher a cidade e o regime nos cálculos.",
+    nome: "Dados das empresas",
+    dados:
+      "De cada empresa cadastrada na conta (uma ou várias, por exemplo os clientes de um contador): um nome curto que você escolhe, estado, cidade e regime. CNPJ e razão social só se você quiser informar.",
+    finalidade: "Preencher a cidade e o regime nos cálculos e separar o histórico e os relatórios de cada empresa.",
     base: "contrato",
     retencao: "Até você apagar ou mudar os dados ou a conta.",
     onde: "Supabase, em São Paulo.",
@@ -243,6 +246,7 @@ export const CHAVES_NAVEGADOR: { chave: string; descricao: string }[] = [
   { chave: CHAVES_LOCAIS.local, descricao: "Estado e cidade da última simulação" },
   { chave: CHAVES_LOCAIS.aceite, descricao: "Aceite dos termos feito antes de confirmar o e-mail" },
   { chave: CHAVES_LOCAIS.classificacoes, descricao: "Classificações que você confirmou nas notas, por empresa" },
+  { chave: CHAVES_LOCAIS.empresaAtiva, descricao: "Qual empresa da conta está escolhida na troca rápida (só o nome curto e um código)" },
 ];
 
 /** A chave guardada `existente` pertence ao item `chave` da lista? (Chave terminada em ":" é prefixo.) */
@@ -263,7 +267,8 @@ export type DadosDaConta = {
   };
   perfil: Record<string, unknown> | null;
   aceites: Record<string, unknown>[];
-  empresa: Record<string, unknown> | null;
+  /** T55: todas as empresas da conta (antes era uma só) */
+  empresas: Record<string, unknown>[];
   assinatura: Record<string, unknown> | null;
   calculos: Record<string, unknown>[];
   /** registro de atividades da conta (T48); vazio enquanto o SQL não roda */
@@ -295,7 +300,7 @@ export function montarExportacao(d: DadosDaConta, geradoEm: Date, versaoTermos: 
     })),
     conta: d.usuario,
     aceites_dos_termos: d.aceites.length ? d.aceites : d.perfil ? [d.perfil] : [],
-    empresa: d.empresa,
+    empresas: d.empresas,
     assinatura: d.assinatura,
     historico_de_calculos: d.calculos,
     registro_de_atividades: d.atividades ?? [],

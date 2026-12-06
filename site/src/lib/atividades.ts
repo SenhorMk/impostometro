@@ -23,11 +23,12 @@ const TITULOS: Record<string, string> = {
   troca_email_pedida: "Troca de e-mail pedida",
   email_trocado: "E-mail da conta trocado",
   termos_aceitos: "Termos e privacidade aceitos",
-  empresa_salva: "Dados da empresa salvos",
+  empresa_salva: "Empresa cadastrada",
   empresa_alterada: "Dados da empresa alterados",
-  empresa_apagada: "Dados da empresa apagados",
+  empresa_apagada: "Empresa apagada",
   calculo_salvo: "Cálculo guardado no histórico",
   calculo_anotado: "Anotação de cálculo editada",
+  calculo_movido: "Cálculo mudado de empresa",
   calculo_apagado: "Cálculo apagado do histórico",
   assinatura_mudou: "Assinatura mudou",
   dados_baixados: "Cópia dos dados baixada",
@@ -53,7 +54,7 @@ const MOTIVOS: Record<string, string> = {
   webhook_sem_token_valido: "aviso de pagamento sem a senha certa",
 };
 
-const CAMPOS: Record<string, string> = { uf: "estado", municipio: "cidade", regime: "regime", cnpj: "CNPJ", razao_social: "razão social" };
+const CAMPOS: Record<string, string> = { uf: "estado", municipio: "cidade", regime: "regime", cnpj: "CNPJ", razao_social: "razão social", apelido: "nome" };
 
 const texto = (v: unknown) => (typeof v === "string" ? v : typeof v === "number" ? String(v) : "");
 

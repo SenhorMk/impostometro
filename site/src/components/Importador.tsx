@@ -39,7 +39,9 @@ import {
 } from "@/lib/premissas";
 import { salvarNoHistorico } from "@/lib/historico-navegador";
 import { contarEvento } from "@/lib/funil";
-import { cabecalhoLogin } from "@/lib/sessao";
+import { cabecalhoLogin, useSessao } from "@/lib/sessao";
+import { avisoEmitenteDiferente, empresaDasNotas, rotuloEmpresa } from "@/lib/empresas";
+import { useEmpresas } from "@/lib/empresas-navegador";
 import { juntarResultado, pedidoDaNota } from "@/lib/lote-pedidos";
 import { ResultadoLote, type LoteCalculado } from "./ResultadoLote";
 import { ComparacaoCenarios } from "./ComparacaoCenarios";
@@ -107,6 +109,10 @@ export function Importador({ limiteNotas = LIMITE_NOTAS }: { limiteNotas?: numbe
   const [calculadoEm, setCalculadoEm] = useState("");
   const [comparandoCom, setComparandoCom] = useState<number | null>(null);
   const [erro, setErro] = useState<string | null>(null);
+  // T55: em qual empresa da conta o resultado fica guardado. null = escolha automática.
+  const sessao = useSessao();
+  const contas = useEmpresas(sessao.configurado ? (sessao.usuario?.id ?? null) : null);
+  const [empresaEscolhida, setEmpresaEscolhida] = useState<string | null>(null);
 
   const preparo = useMemo(
     () => prepararAnalise({ lidas, eventos, escopo, limiteNotas, arquivosNaoLidos: rejeitadas.length }),
@@ -130,6 +136,15 @@ export function Importador({ limiteNotas = LIMITE_NOTAS }: { limiteNotas?: numbe
 
   // Escolhas confirmadas antes, só desta empresa (voltam como "usada antes" e precisam de nova confirmação).
   const empresa = preparo.escopo.empresa;
+  // T55: as notas vão para a empresa da conta com o mesmo CNPJ do emitente; senão, a empresa em uso.
+  const escolhePorEmpresa = contas.modo === "varias" && contas.empresas.length > 0;
+  const emitente = empresa && empresa !== "todas" ? empresa : null;
+  const destino = !escolhePorEmpresa
+    ? undefined
+    : empresaEscolhida && contas.empresas.some((e) => e.id === empresaEscolhida)
+      ? empresaEscolhida
+      : empresaDasNotas(contas.empresas, emitente, contas.ativa);
+  const avisoDestino = escolhePorEmpresa ? avisoEmitenteDiferente(contas.empresas.find((e) => e.id === destino) ?? null, emitente) : null;
   const memoria = useMemo(() => (empresa === "todas" ? {} : lerMemoria(empresa, armazenamento())), [empresa]);
   const valorDe = (contexto: string) => valorDoContexto(contexto, escolhas, memoria);
 
@@ -227,7 +242,7 @@ export function Importador({ limiteNotas = LIMITE_NOTAS }: { limiteNotas?: numbe
     setProgresso(null);
     if (confirmar && empresa !== "todas") guardarMemoria(empresa, premissas, armazenamento());
     // T18: guarda no histórico da conta (só os dados fiscais; sem esperar, sem travar a tela).
-    void salvarNoHistorico(calculoLote({ notas: final, lidas: comClassificacao, ...versoes, premissas, cobertura: resumirCobertura(preparo) }));
+    void salvarNoHistorico(calculoLote({ notas: final, lidas: comClassificacao, ...versoes, premissas, cobertura: resumirCobertura(preparo) }), destino);
   }
 
   /** T35: volta para as classificações sem apagar o resultado atual (que vira uma revisão anterior). */
@@ -260,6 +275,7 @@ export function Importador({ limiteNotas = LIMITE_NOTAS }: { limiteNotas?: numbe
     setLidas([]);
     setEventos([]);
     setEscopo({ empresa: null, periodo: null });
+    setEmpresaEscolhida(null);
     setRejeitadas([]);
     setResultado(null);
     setAnteriores([]);
@@ -373,6 +389,25 @@ export function Importador({ limiteNotas = LIMITE_NOTAS }: { limiteNotas?: numbe
             </>
           ) : (
             <p className="text-sm text-suave">Todos os itens já trazem a classificação da reforma (cClassTrib) na nota. Vamos usar a da nota.</p>
+          )}
+          {escolhePorEmpresa && (
+            <div className="mt-4 max-w-md">
+              <label htmlFor="importar-empresa" className="rotulo">
+                Guardar no histórico de
+              </label>
+              <select id="importar-empresa" className="campo" value={destino ?? ""} onChange={(e) => setEmpresaEscolhida(e.target.value)}>
+                {contas.empresas.map((e) => (
+                  <option key={e.id} value={e.id}>
+                    {rotuloEmpresa(e)}
+                  </option>
+                ))}
+              </select>
+              {avisoDestino && (
+                <p className="mt-1.5 bg-amber-50 p-2 text-xs text-amber-900" role="status">
+                  {avisoDestino}
+                </p>
+              )}
+            </div>
           )}
           <div className="mt-4 flex flex-wrap items-center gap-3">
             <button

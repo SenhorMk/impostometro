@@ -4,6 +4,9 @@
  * Histórico de cálculos da conta (T18) organizado em linha do tempo por mês (T43).
  * Reabrir mostra o resultado exatamente como saiu na hora, com a versão da calculadora e das
  * alíquotas usadas: nada é recalculado. A soma de cada mês é só a soma dos cálculos guardados.
+ * T55: separado por empresa da conta. Abre na empresa em uso; dá para ver todas, mudar um cálculo
+ * de empresa e baixar a planilha de uma empresa só. Quem garante que cada conta só vê os próprios
+ * cálculos é o banco (RLS); o filtro por empresa é só organização na tela.
  */
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -19,7 +22,9 @@ import {
   type Detalhe,
   type MesDaLinha,
 } from "@/lib/historico";
-import { abrirDoHistorico, anotarNoHistorico, apagarDoHistorico, listarHistorico } from "@/lib/historico-navegador";
+import { abrirDoHistorico, anotarNoHistorico, apagarDoHistorico, listarHistorico, moverNoHistorico } from "@/lib/historico-navegador";
+import { filtrarPorEmpresa, rotuloEmpresa, trechoDeArquivo, type EmpresaSalva, type FiltroEmpresa } from "@/lib/empresas";
+import { trocarEmpresa, useEmpresas } from "@/lib/empresas-navegador";
 import { useSessao } from "@/lib/sessao";
 import { Resultado } from "./Resultado";
 import { PrazosDaReforma } from "./PrazosDaReforma";
@@ -35,7 +40,10 @@ type Aberto = { id: string; estado: "carregando" | "erro" } | { id: string; esta
 export function Historico() {
   const sessao = useSessao();
   const usuario = sessao.configurado ? sessao.usuario : null;
-  const [lista, setLista] = useState<{ dono: string; itens: CalculoSalvo[]; anotacoes: boolean } | { dono: string; erro: true } | null>(null);
+  const [lista, setLista] = useState<{ dono: string; itens: CalculoSalvo[]; anotacoes: boolean; porEmpresa: boolean } | { dono: string; erro: true } | null>(null);
+  const empresas = useEmpresas(usuario?.id ?? null);
+  /** null = acompanha a empresa em uso (troca rápida). */
+  const [filtro, setFiltro] = useState<"todas" | "sem-empresa" | null>(null);
   const [aberto, setAberto] = useState<Aberto | null>(null);
   const [apagando, setApagando] = useState<string | null>(null);
   const [erroApagar, setErroApagar] = useState(false);
@@ -44,7 +52,7 @@ export function Historico() {
     if (!usuario) return;
     let vivo = true;
     listarHistorico().then(
-      ({ itens, anotacoes }) => vivo && setLista({ dono: usuario.id, itens, anotacoes }),
+      ({ itens, anotacoes, porEmpresa }) => vivo && setLista({ dono: usuario.id, itens, anotacoes, porEmpresa }),
       () => vivo && setLista({ dono: usuario.id, erro: true }),
     );
     return () => {
@@ -98,7 +106,25 @@ export function Historico() {
     setLista((l) => (l && "itens" in l ? { ...l, itens: l.itens.map((c) => (c.id === id ? { ...c, anotacao } : c)) } : l));
   }
 
-  const meses = itens ? linhaDoTempo(itens) : [];
+  // T55: só separa por empresa quando o banco já guarda a empresa de cada cálculo e a conta tem empresas.
+  const porEmpresa = Boolean(carregada && "porEmpresa" in carregada && carregada.porEmpresa && empresas.modo === "varias" && !empresas.carregando);
+  const efetivo: FiltroEmpresa = !porEmpresa ? "todas" : (filtro ?? empresas.ativa ?? "todas");
+  const visiveis = itens ? filtrarPorEmpresa(itens, efetivo) : null;
+  const semEmpresa = itens?.some((c) => !c.empresa_id) ?? false;
+  const nomeDe = (id: string | null | undefined) => empresas.empresas.find((e) => e.id === id);
+  const empresaFiltrada = efetivo !== "todas" && efetivo !== "sem-empresa" ? nomeDe(efetivo) : undefined;
+
+  function escolherFiltro(valor: string) {
+    if (valor === "todas" || valor === "sem-empresa") return setFiltro(valor);
+    trocarEmpresa(valor); // escolher uma empresa aqui também troca a empresa em uso
+    setFiltro(null);
+  }
+
+  function movido(id: string, empresaId: string | null) {
+    setLista((l) => (l && "itens" in l ? { ...l, itens: l.itens.map((c) => (c.id === id ? { ...c, empresa_id: empresaId } : c)) } : l));
+  }
+
+  const meses = visiveis ? linhaDoTempo(visiveis) : [];
 
   function cartao(c: CalculoSalvo, repetido: boolean) {
     const total = c.cbs_centavos + c.ibs_centavos;
@@ -118,6 +144,9 @@ export function Historico() {
                 </span>
               )}
               {repetido && <span className="ml-1 rounded-full bg-red-50 px-2 py-0.5 font-medium text-red-800">parece repetido</span>}
+              {porEmpresa && efetivo === "todas" && (
+                <span className="ml-1 rounded-full bg-fundo px-2 py-0.5 font-medium text-tinta">{nomeDe(c.empresa_id)?.apelido ?? "sem empresa"}</span>
+              )}
             </p>
             <p className="mt-1 font-medium">{c.titulo}</p>
             <p className="mt-0.5 text-sm text-suave">
@@ -149,6 +178,9 @@ export function Historico() {
             {apagando === c.id ? "Apagando…" : "Apagar"}
           </button>
           {carregada && "anotacoes" in carregada && carregada.anotacoes && <Anotar c={c} aoSalvar={anotado} />}
+          {porEmpresa && (empresas.empresas.length > 1 || (!c.empresa_id && empresas.empresas.length > 0)) && (
+            <MoverEmpresa c={c} empresas={empresas.empresas} aoMover={movido} />
+          )}
         </div>
         {estaAberto && aberto && (
           <div className="space-y-4 border-t border-borda bg-fundo p-4">
@@ -156,7 +188,7 @@ export function Historico() {
             {aberto.estado === "carregando" && <p className="text-sm text-suave">Abrindo…</p>}
             {aberto.estado === "erro" && <p className="text-sm text-red-800">Não conseguimos abrir este cálculo agora. Tente de novo.</p>}
             {aberto.estado === "pronto" && (
-              <DetalheSalvo detalhe={aberto.detalhe} c={c} outros={(itens ?? []).filter((o) => o.origem === "xml" && o.id !== c.id)} />
+              <DetalheSalvo detalhe={aberto.detalhe} c={c} outros={(visiveis ?? []).filter((o) => o.origem === "xml" && o.id !== c.id)} />
             )}
           </div>
         )}
@@ -172,9 +204,35 @@ export function Historico() {
           Cada simulação e cada lote de XML que você calcula logado fica guardado aqui, separado pelo mês das vendas, com a
           versão da calculadora e das alíquotas usadas. Assim dá para comparar meses mesmo depois que as regras mudarem.
         </p>
-        {itens && itens.length > 0 && (
-          <button type="button" className="botao-secundario mt-4" onClick={() => baixarHistorico(itens)}>
-            Baixar o histórico em planilha (para o contador)
+        {porEmpresa && itens && (
+          <div className="mt-4 max-w-md">
+            <label htmlFor="historico-empresa" className="rotulo">
+              Empresa
+            </label>
+            <select id="historico-empresa" className="campo" value={efetivo} onChange={(e) => escolherFiltro(e.target.value)}>
+              {empresas.empresas.map((e) => (
+                <option key={e.id} value={e.id}>
+                  {rotuloEmpresa(e)}
+                </option>
+              ))}
+              {semEmpresa && <option value="sem-empresa">Cálculos sem empresa</option>}
+              <option value="todas">Todas as empresas</option>
+            </select>
+          </div>
+        )}
+        {visiveis && visiveis.length > 0 && (
+          <button
+            type="button"
+            className="botao-secundario mt-4"
+            onClick={() =>
+              baixarHistorico(
+                visiveis,
+                porEmpresa ? (c) => (nomeDe(c.empresa_id) ? rotuloEmpresa(nomeDe(c.empresa_id)!) : "Sem empresa") : undefined,
+                empresaFiltrada ? trechoDeArquivo(empresaFiltrada.apelido) : efetivo === "sem-empresa" ? "sem-empresa" : null,
+              )
+            }
+          >
+            {empresaFiltrada ? `Baixar a planilha de ${empresaFiltrada.apelido} (para o contador)` : "Baixar o histórico em planilha (para o contador)"}
           </button>
         )}
       </div>
@@ -187,6 +245,23 @@ export function Historico() {
         <p className="rounded-2xl border border-borda p-5 text-center text-suave">Carregando o histórico…</p>
       ) : "erro" in carregada ? (
         <p className="rounded-xl bg-red-50 p-4 text-sm text-red-800">Não conseguimos carregar o histórico agora. Recarregue a página.</p>
+      ) : carregada.itens.length > 0 && visiveis && visiveis.length === 0 ? (
+        <div className="rounded-2xl border border-borda bg-white p-6 text-center">
+          <p className="font-medium">
+            {empresaFiltrada ? `Nenhum cálculo de ${empresaFiltrada.apelido} ainda` : "Nenhum cálculo aqui"}
+          </p>
+          <p className="mt-1 text-sm text-suave">
+            Os próximos cálculos feitos com esta empresa em uso aparecem aqui. Cálculos de outras empresas continuam em &quot;Todas as empresas&quot;.
+          </p>
+          <div className="mt-4 flex flex-wrap justify-center gap-3">
+            <Link href="/#calculadora" className="botao-secundario">
+              Fazer uma simulação
+            </Link>
+            <Link href="/importar" className="botao-primario">
+              Importar notas
+            </Link>
+          </div>
+        </div>
       ) : carregada.itens.length === 0 ? (
         <div className="rounded-2xl border border-borda bg-white p-6 text-center">
           <p className="font-medium">Nenhum cálculo guardado ainda</p>
@@ -397,11 +472,55 @@ function Anotar({ c, aoSalvar }: { c: CalculoSalvo; aoSalvar: (id: string, anota
   );
 }
 
-function baixarHistorico(itens: CalculoSalvo[]) {
-  const url = URL.createObjectURL(new Blob([planilhaDoHistorico(itens)], { type: "text/csv;charset=utf-8" }));
+/**
+ * T55: muda o cálculo de empresa (por exemplo, os antigos que ficaram sem empresa).
+ * O banco só aceita empresa da mesma conta e só deixa mudar esta coluna (e a anotação).
+ */
+function MoverEmpresa({ c, empresas, aoMover }: { c: CalculoSalvo; empresas: EmpresaSalva[]; aoMover: (id: string, empresaId: string | null) => void }) {
+  const [estado, setEstado] = useState<"parado" | "movendo" | "erro">("parado");
+  const campo = `mover-${c.id}`;
+
+  async function mover(valor: string) {
+    if (valor === (c.empresa_id ?? "")) return;
+    setEstado("movendo");
+    try {
+      await moverNoHistorico(c.id, valor || null);
+      aoMover(c.id, valor || null);
+      setEstado("parado");
+    } catch {
+      setEstado("erro");
+    }
+  }
+
+  return (
+    <span className="inline-flex items-center gap-2">
+      <label htmlFor={campo} className="text-suave">
+        Empresa:
+      </label>
+      <select
+        id={campo}
+        className="max-w-[12rem] rounded border border-borda bg-white px-1 py-0.5 text-sm"
+        value={c.empresa_id ?? ""}
+        disabled={estado === "movendo"}
+        onChange={(e) => mover(e.target.value)}
+      >
+        {!c.empresa_id && <option value="">Sem empresa</option>}
+        {empresas.map((e) => (
+          <option key={e.id} value={e.id}>
+            {e.apelido}
+          </option>
+        ))}
+      </select>
+      {estado === "erro" && <span className="text-xs text-red-800">Não deu para mudar. Tente de novo.</span>}
+    </span>
+  );
+}
+
+function baixarHistorico(itens: CalculoSalvo[], empresaDe?: (c: CalculoSalvo) => string, trecho?: string | null) {
+  const url = URL.createObjectURL(new Blob([planilhaDoHistorico(itens, empresaDe)], { type: "text/csv;charset=utf-8" }));
   const a = document.createElement("a");
   a.href = url;
-  a.download = `historico-calculos-${new Date().toISOString().slice(0, 10)}.csv`;
+  a.download = `historico-calculos-${trecho ? `${trecho}-` : ""}${new Date().toISOString().slice(0, 10)}.csv`;
   document.body.appendChild(a);
   a.click();
   a.remove();
