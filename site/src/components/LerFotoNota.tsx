@@ -139,6 +139,10 @@ export function LerFotoNota({ aoPreencher }: { aoPreencher: (p: Preenchimento) =
         Tire uma foto do DANFE (NF-e) ou do cupom da NFC-e, reta e com boa luz. A foto é lida <strong>aqui no seu aparelho</strong> e
         não é enviada nem guardada. Depois você confere o que lemos antes de calcular.
       </p>
+      <p className="mt-1 text-xs text-suave">
+        Dica: no DANFE (folha A4), para achar o produto (NCM), fotografe de perto o quadro &quot;Dados do produto&quot;. Cupom de mercado
+        não traz NCM: dele lemos o valor e o estado.
+      </p>
 
       <input ref={entrada} type="file" accept="image/*" className="sr-only" onChange={aoEscolherArquivo} aria-describedby={idAviso} tabIndex={-1} />
       {!progresso && (
@@ -165,7 +169,7 @@ export function LerFotoNota({ aoPreencher }: { aoPreencher: (p: Preenchimento) =
 
       {nadaAchado && (
         <div role="alert" className="mt-3 rounded-lg bg-amber-50 px-3 py-2 text-amber-900">
-          <p>Não conseguimos ler nada útil nesta foto. Dicas: nota inteira no quadro, sem dobra, sem sombra e sem tremer. Você também pode preencher os campos à mão.</p>
+          <p>Não conseguimos ler nada útil nesta foto. Dicas: sem dobra, sem sombra e sem tremer; no DANFE, chegue perto do quadro dos produtos. Você também pode preencher os campos à mão.</p>
           <TextoLido texto={leitura.textoLido} />
         </div>
       )}
@@ -251,6 +255,10 @@ export function LerFotoNota({ aoPreencher }: { aoPreencher: (p: Preenchimento) =
                 : leitura.valorTotalCentavos !== null
                   ? `Valor total da nota lido ${leitura.origemValor === "qrcode" ? "do QR code" : "da foto"}: ${emReais(leitura.valorTotalCentavos / 100)}.`
                   : "Não achamos o valor: digite o valor do produto."}
+              {leitura.origemValor === "texto" && leitura.vezesValor === 1 && (
+                <strong className="font-semibold text-tinta"> Lido em um só lugar da nota: confira número por número, a foto pode trocar um dígito.</strong>
+              )}
+              {leitura.origemValor === "texto" && leitura.vezesValor >= 2 && ` O mesmo valor aparece em ${leitura.vezesValor} lugares da nota.`}
               {leitura.itens.length > 1 && " A nota tem mais de um produto: a simulação é de um produto por vez."}
             </p>
           </div>

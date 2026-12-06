@@ -3,7 +3,8 @@
 /**
  * Leitura da foto da nota no NAVEGADOR (T60). A imagem nunca sai do aparelho da pessoa:
  * - o código de barras / QR code é lido pela API BarcodeDetector do próprio navegador (Chrome
- *   no Android e no Mac; quem não tem segue só com o texto);
+ *   no Android e no Mac); onde ela não existe ou não acha a chave (iPhone, Firefox, Windows), pelo
+ *   zxing-wasm (MIT), também em WebAssembly e com o arquivo servido pelo próprio site;
  * - o texto é lido pelo Tesseract (OCR de código aberto) rodando em WebAssembly, com os
  *   arquivos servidos pelo próprio site (public/ocr/, ver scripts/leitura-nota/copiar-ocr.mjs).
  * Nada é enviado, guardado em banco, em log ou no Sentry. Só o NCM achado vai, depois, para
@@ -12,7 +13,7 @@
  * Este módulo só é carregado quando a pessoa escolhe uma foto (import dinâmico), para não
  * pesar a página inicial.
  */
-import { interpretarNota, type LeituraNota } from "./leitura-nota.ts";
+import { interpretarNota, lerCodigo, type LeituraNota } from "./leitura-nota.ts";
 
 export type Progresso = { etapa: "preparando" | "codigos" | "carregando" | "lendo"; percentual: number };
 
@@ -39,15 +40,69 @@ async function prepararImagem(arquivo: Blob): Promise<{ canvas: HTMLCanvasElemen
   return { canvas, bitmap };
 }
 
-async function lerCodigos(bitmap: ImageBitmap): Promise<string[]> {
+/** Chrome no Android/Mac: API do próprio navegador, sem baixar nada. */
+async function lerCodigosNativo(bitmap: ImageBitmap): Promise<string[]> {
   const Detector = (globalThis as { BarcodeDetector?: ConstrutorDetector }).BarcodeDetector;
   if (!Detector) return [];
   try {
     const detector = new Detector({ formats: ["qr_code", "code_128"] });
     return (await detector.detect(bitmap)).map((c) => c.rawValue).filter(Boolean);
   } catch {
-    return []; // formato não suportado neste aparelho: segue só com o texto
+    return []; // formato não suportado neste aparelho
   }
+}
+
+/** Lado maior até onde vale ampliar a foto para o QR (nos testes, foto pequena só deu QR ampliada 2×). */
+const LADO_MAXIMO_QR = 3000;
+
+/**
+ * Plano B do QR (iPhone, Firefox, computador): zxing-wasm. Tenta na foto do tamanho do canvas e,
+ * se não achar a chave, ampliada 2× (até LADO_MAXIMO_QR): em 84 fotos reais de cupom, a ampliação
+ * achou QR que a leitura normal não achou.
+ */
+async function lerCodigosZxing(bitmap: ImageBitmap, origem: string): Promise<string[]> {
+  try {
+    const { readBarcodes, prepareZXingModule } = await import("zxing-wasm/reader");
+    prepareZXingModule({
+      overrides: {
+        locateFile: (caminho: string, prefixo: string) =>
+          caminho.endsWith(".wasm") ? `${origem}/ocr/zxing_reader.wasm` : prefixo + caminho,
+      },
+    });
+    const lado = Math.max(bitmap.width, bitmap.height);
+    const escalas = [Math.min(1, LADO_MAXIMO / lado)];
+    if (lado * 2 <= LADO_MAXIMO_QR * 1.05) escalas.push(2);
+    else if (lado < LADO_MAXIMO_QR) escalas.push(LADO_MAXIMO_QR / lado);
+    for (const escala of escalas) {
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.round(bitmap.width * escala);
+      canvas.height = Math.round(bitmap.height * escala);
+      const ctx = canvas.getContext("2d", { willReadFrequently: true });
+      if (!ctx) return [];
+      ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+      const imagem = ctx.getImageData(0, 0, canvas.width, canvas.height);
+      canvas.width = 0;
+      const achados = await readBarcodes(imagem, {
+        formats: ["QRCode", "Code128"],
+        tryHarder: true,
+        tryRotate: true,
+        tryInvert: false,
+        tryDownscale: true,
+        maxNumberOfSymbols: 4,
+      });
+      const textos = achados.filter((r) => r.isValid).map((r) => r.text);
+      if (textos.some((t) => lerCodigo(t).chave)) return textos;
+    }
+  } catch {
+    // sem WebAssembly ou arquivo indisponível: segue só com o texto
+  }
+  return [];
+}
+
+async function lerCodigos(bitmap: ImageBitmap, origem: string): Promise<string[]> {
+  const nativos = await lerCodigosNativo(bitmap);
+  if (nativos.some((t) => lerCodigo(t).chave)) return nativos;
+  return [...nativos, ...(await lerCodigosZxing(bitmap, origem))];
 }
 
 export async function lerFotoDaNota(
@@ -57,12 +112,12 @@ export async function lerFotoDaNota(
   aoProgredir({ etapa: "preparando", percentual: 0 });
   const { canvas, bitmap } = await prepararImagem(arquivo);
   try {
+    const origem = window.location.origin;
     aoProgredir({ etapa: "codigos", percentual: 5 });
-    const codigos = await lerCodigos(bitmap);
+    const codigos = await lerCodigos(bitmap, origem);
 
     aoProgredir({ etapa: "carregando", percentual: 10 });
     const { createWorker, OEM, PSM } = await import("tesseract.js");
-    const origem = window.location.origin;
     const worker = await createWorker("por", OEM.LSTM_ONLY, {
       workerPath: `${origem}/ocr/worker.min.js`,
       corePath: `${origem}/ocr`,

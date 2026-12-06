@@ -13,6 +13,7 @@ import {
   chaveValida,
   digitoChave,
   interpretarNota,
+  lerValorTotal,
   lerChave,
   lerCodigo,
   reaisParaCampo,
@@ -121,7 +122,7 @@ test("junta tudo: o QR code manda no valor; sem QR, vale o texto", () => {
   assert.equal(comQr.origemValor, "qrcode");
   assert.equal(comQr.chave?.modelo, "NFC-e");
   const vazio = interpretarNota("foto borrada");
-  assert.deepEqual(vazio, { chave: null, valorTotalCentavos: null, origemValor: null, itens: [] });
+  assert.deepEqual(vazio, { chave: null, valorTotalCentavos: null, origemValor: null, vezesValor: 0, itens: [] });
 });
 
 test("linhas de produto como o OCR lê de verdade: bordas da tabela e letras no lugar de números", () => {
@@ -147,4 +148,55 @@ test("valor do item só quando quantidade × unitário fecha", () => {
   assert.equal(acharItens("X 61091000 000 5102 UN 2,0000 50,00 90,00")[0].valorCentavos, null);
   assert.equal(acharItens("X 22030000 000 5405 UN 3,0000 3,3333 10,00")[0].valorCentavos, 1000);
   assert.equal(acharItens("X 22030000 000 5405 KG 0,5000 39,90 19,95")[0].valorCentavos, 1995);
+});
+
+test("chave: só vale com 44 números em grupos inteiros (ou 45 com um sinal grudado na ponta)", () => {
+  const blocos = CHAVE_NFE.match(/.{4}/g)!;
+  // número a mais NO MEIO (OCR leu "66831" no lugar de "6831"): recusa, não escorrega a janela
+  const meio = [...blocos.slice(0, 5), "1" + blocos[5], ...blocos.slice(6)].join(" ");
+  assert.deepEqual(acharChaves(meio), []);
+  // sinal grudado na ponta ("6" antes do primeiro bloco): aceita a chave certa
+  assert.equal(acharChaves(`6${blocos.join(" ")}`)[0]?.chave, CHAVE_NFE);
+});
+
+test("NFC-e: não procura NCM (o cupom não imprime); pedaço da chave não vira produto", () => {
+  const texto = "DOCUMENTO AUXILIAR DA NOTA FISCAL DE CONSUMIDOR ELETRONICA\n5224 0617 3502.2500 0332 6530 TOTAL\nVALOR A PAGAR R$ 21,96";
+  const r = interpretarNota(texto);
+  assert.deepEqual(r.itens, []);
+  assert.equal(r.valorTotalCentavos, 2196);
+});
+
+test("valor total: rótulos do cupom e linha de pagamento não confundem", () => {
+  assert.equal(acharValorTotal("VALOR TOTAL (R$)                  66,62 EE"), 6662);
+  assert.equal(acharValorTotal("TOTAL R$                                70,00"), 7000);
+  // rótulo sem valor legível na linha: NÃO pega o valor pago em dinheiro da linha de baixo
+  assert.equal(acharValorTotal("VALOR A PAGAR R$          e   ,\nDinheiro 500,09\nTROCO R$ 28,00"), null);
+  // NFC-e com desconto: "a pagar" vem antes de "valor total"
+  assert.equal(acharValorTotal("VALOR TOTAL R$ 50,00\nDESCONTO R$ 5,00\nVALOR A PAGAR R$ 45,00"), 4500);
+});
+
+test("leiaute novo do DANFE (reforma): NCM dentro da descrição, valor na linha de cima", () => {
+  const texto = [
+    "TIJOLO CERAMICO 6 FUROS CST 000 1.000,00 1,20 1.200,00 ICMS 1.200,00 ICMS 17,00% CBS 0,90%",
+    "Lote 2026-11 CFOP 5101 [UN] IBS / CBS 1.200,00 IBS UF 0,10% IPI 5,00%",
+    "[CÓD TIJ-001] [NCM 69041000] IPI 1.200,00 IBS MUN 0,00%",
+    "ARGAMASSA COLANTE AC-II 20KG CST 000 50,00 28,50 1.425,00 ICMS 1.425,00",
+    "[CÓD ARG-020] [NCM 32149000] CFOP 5102 [SC] IBS / CBS 1.425,00",
+  ].join("\n");
+  assert.deepEqual(
+    acharItens(texto).map((i) => [i.ncm, i.valorCentavos]),
+    [
+      ["69041000", 120000],
+      ["32149000", 142500],
+    ],
+  );
+});
+
+test("valor: lido em dois rótulos ou confirmado pela forma de pagamento conta como 2 vezes", () => {
+  assert.deepEqual(lerValorTotal("VALOR TOTAL R$ 34,96\nVALOR A PAGAR R$ 34,96"), { centavos: 3496, vezes: 2 });
+  assert.deepEqual(lerValorTotal("VALOR TOTAL (R$) 34,49\nCARTAO POS 34,49"), { centavos: 3449, vezes: 2 });
+  // forma de pagamento sozinha não vira valor
+  assert.equal(lerValorTotal("Cartao Debito 129,67"), null);
+  // dois rótulos discordam: fica o que se repete
+  assert.deepEqual(lerValorTotal("VALOR TOTAL R$ 556,18\nVALOR A PAGAR R$ 556,78\nTEF 556,78"), { centavos: 55678, vezes: 2 });
 });

@@ -44,5 +44,6 @@ Uma entrada por entrega, com escopo, pesquisa, decisões, arquivos relevantes, e
 | 02/12/2026 | T49: lista de espera sem conta (inscrição, limite, saída e LGPD) | [Entrega T49](2026-12-02-t49-lista-de-espera.md) |
 | 05/12/2026 | T54: confirmação por e-mail da lista de espera | [Entrega T54](2026-12-05-t54-confirmacao-lista-espera.md) |
 | 06/12/2026 | T60: preencher a simulação pela foto da nota (OCR no aparelho, com conferência) | [Entrega T60](2026-12-06-t60-foto-da-nota.md) |
+| 06/12/2026 | T60 fase 2: teste com 85 fotos reais de cupom e DANFEs, QR no iPhone, aviso de valor lido num lugar só | [Entrega T60 fase 2](2026-12-06-t60-fotos-reais.md) |
 | 06/12/2026 | T62: várias empresas por conta, troca rápida e isolamento testado no banco | [Entrega T62](2026-12-06-t62-varias-empresas.md) |
 | 06/12/2026 | T59: painel do mês na conta (somas por mês, por produto e cobertura, só lendo o histórico) | [Entrega T59](2026-12-06-t59-painel-do-mes.md) |
