@@ -41,3 +41,6 @@ yarn-error.log*
 next-env.d.ts
 
 !.env.example
+
+# OCR da leitura da foto da nota (T60): copiado de node_modules no predev/prebuild
+/public/ocr/

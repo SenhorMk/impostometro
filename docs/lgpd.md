@@ -30,6 +30,7 @@ Controlador: **Decisão do T40** (quem é: o Mateus como pessoa física ou uma e
 | Tratamento | Titulares | Dados | Finalidade | Base legal | Retenção | Onde / operador |
 |---|---|---|---|---|---|---|
 | Simulação grátis | visitantes | atividade, valor, cidade (nenhum dado pessoal) | calcular | não é dado pessoal | não guarda; UF/cidade no navegador | Vercel `gru1` |
+| Foto da nota (T60) | visitantes que escolhem uma foto | imagem do DANFE/cupom (pode ter CNPJ, CPF, nomes, endereços) e o texto lido dela | preencher a simulação, com conferência da pessoa | legítimo interesse; **não chega ao controlador** | não guarda: processada e descartada no aparelho | só no aparelho (Tesseract servido pelo site); só os NCMs vão a `/api/codigos` |
 | Buscas sem resultado | visitantes | termo buscado, versão, data | melhorar dicionário | legítimo interesse | 30 dias (cron diário) | Supabase `sa-east-1` |
 | Funil | visitantes | total por dia e etapa | medir desistência | legítimo interesse (anônimo) | sem prazo (não identifica) | Supabase |
 | Medição de visitas | visitantes | página sem parâmetros, origem, país, aparelho; sem cookie | saber o que traz visitantes | legítimo interesse (não identifica) | prazo do Vercel Web Analytics | Vercel (fora do Brasil) |
@@ -168,3 +169,14 @@ Decisão do Mateus: a inscrição só vale depois de a pessoa clicar no link de 
 - **Operador novo:** Resend (envio). Recebe o endereço, o assunto e o texto do e-mail; os links levam o token no fragmento. Mesmo serviço que já manda os e-mails de login (SMTP do Supabase). Chave só de envio, `RESEND_API_KEY`, só na Vercel.
 - **Logs:** a rota só escreve "e-mail de confirmação não saiu" ou o status do Resend, nunca o endereço ou o link (teste confere os arquivos).
 - `VERSAO_ACEITE_LISTA` subiu para `2026-12-05` (o texto da caixa agora avisa que chega um e-mail de confirmação) e `VERSAO_TERMOS` para `2026-12-05` (política: confirmação, prazos novos e o Resend).
+
+## Foto da nota para preencher a simulação (T60, 06/12/2026)
+
+Ticket: [`tickets/T60-preencher-simulacao-pela-foto-da-nota.md`](tickets/T60-preencher-simulacao-pela-foto-da-nota.md).
+
+- **A imagem nunca sai do aparelho.** A leitura (OCR) roda no navegador, em WebAssembly, com o Tesseract (código aberto, Apache-2.0). Os arquivos do OCR são servidos pelo próprio site (`/ocr/`), sem CDN de terceiros: nem a imagem nem o IP da pessoa vão para outro serviço por causa da foto. Código de barras e QR code: API `BarcodeDetector` do próprio navegador, quando existe.
+- **O que vai para o servidor:** só os códigos NCM achados (`GET /api/codigos?codigos=...`), para conferir se existem na tabela oficial. NCM é código de produto, não identifica ninguém. Valor, chave de acesso, CNPJ e o texto lido não são enviados.
+- **Nada é guardado:** sem banco, sem `localStorage`, sem log, sem Sentry, sem Analytics/funil. O modelo do português do Tesseract (arquivo público) fica em cache no navegador (IndexedDB) para a próxima leitura ser rápida; não tem dado da pessoa.
+- **Minimização na tela:** da chave de acesso a tela mostra número, série, mês, estado e o CNPJ/CPF de quem emitiu (o que já está impresso na nota que a pessoa tem na mão). Dados do destinatário não são extraídos. O "texto lido" fica num quadro recolhido, só na tela.
+- **Finalidade e transparência:** só preencher campos. A pessoa marca "Conferi" antes de usar e o cálculo continua no botão de sempre (regra 3 do AGENTS.md: nunca inventar número).
+- `VERSAO_TERMOS` subiu para `2026-12-06` (a política ganhou o tratamento "Foto da nota para preencher a simulação").

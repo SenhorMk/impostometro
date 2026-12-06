@@ -8,6 +8,7 @@ import type { ResultadoCalculo } from "@/lib/tipos";
 import type { RespostaBuscaOficial, ResultadoBuscaOficial } from "@/lib/busca-oficial-tipos";
 import { contarEvento } from "@/lib/funil";
 import { Resultado } from "./Resultado";
+import { LerFotoNota, type Preenchimento } from "./LerFotoNota";
 
 const UFS = [
   "AC", "AL", "AM", "AP", "BA", "CE", "DF", "ES", "GO", "MA", "MG", "MS", "MT", "PA",
@@ -71,6 +72,8 @@ export function Calculadora() {
   const [oficiais, setOficiais] = useState<CodigoOficial[]>([]);
   const [classificacoes, setClassificacoes] = useState<ResultadoBuscaOficial[]>([]);
   const [buscandoOficiais, setBuscandoOficiais] = useState(false);
+  /** T60: aviso depois de preencher pela foto da nota */
+  const [avisoFoto, setAvisoFoto] = useState<string | null>(null);
   const codigoRef = useRef<HTMLInputElement>(null);
   const resultadoRef = useRef<HTMLDivElement>(null);
   const listaId = useId();
@@ -184,6 +187,21 @@ export function Calculadora() {
     requestAnimationFrame(() => codigoRef.current?.focus());
   }
 
+  /** T60: a pessoa conferiu a leitura da foto; só preenche os campos, o cálculo continua no botão. */
+  function preencherPelaFoto(p: Preenchimento) {
+    setResultado(null);
+    if (p.oficial) {
+      setModoCodigo(false);
+      escolherOficial(p.oficial);
+    }
+    if (p.valor) setValor(p.valor);
+    if (p.uf && UFS.includes(p.uf) && p.uf !== uf) setUf(p.uf);
+    const faltando = [!p.oficial && "o que você vende", !p.valor && "o valor"].filter(Boolean).join(" e ");
+    setAvisoFoto(
+      `Preenchido pela foto${faltando ? `; falta ${faltando}` : ""}. Confira os campos${p.uf ? ", escolha a cidade" : ""} e clique em calcular.`,
+    );
+  }
+
   function escolherOpcao(o: Opcao) {
     if (o.tipo === "atividade") escolherAtividade(o.atividade);
     else if (o.tipo === "oficial") escolherOficial(o.oficial);
@@ -255,6 +273,7 @@ export function Calculadora() {
       });
       const json = await lerResposta(r);
       setResultado(json);
+      setAvisoFoto(null);
       if (json.ok) {
         contarEvento("calculo_gratis");
         // T18: quem está logado ganha o cálculo no histórico. O módulo de login só carrega
@@ -283,6 +302,12 @@ export function Calculadora() {
 
   return (
     <div className="w-full">
+      <LerFotoNota aoPreencher={preencherPelaFoto} />
+      {avisoFoto && (
+        <p role="status" className="mb-3 rounded-lg bg-marca-50 px-3 py-2 text-sm text-marca-900">
+          {avisoFoto}
+        </p>
+      )}
       <form onSubmit={enviar} className="space-y-4" noValidate>
         {/* 1. O que você vende? */}
         {!modoCodigo ? (

@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // OCR da foto da nota (T60): copiado de node_modules, não é nosso código
+    "public/ocr/**",
   ]),
 ]);
 
