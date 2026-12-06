@@ -61,7 +61,7 @@ A divulgação gratuita e a abertura da assinatura têm critérios separados no 
 | [T54](T54-lista-de-espera-confirmacao-email.md) | Confirmar o e-mail da lista de espera (confirmação dupla, e-mail com a marca) | Conversão | A | P0 | T49 | 🟡 Na main e no ar (variáveis e SQL conferidos em 06/12); falta um teste real com e-mail |
 | [T50](T50-demonstracao-publica.md) | Mostrar um mês fictício de notas, calculado, sem conta (`/demonstracao`) | Conversão | A | P1 | T16, T17, T27 | 🟡 Em PR |
 | [T51](T51-hero-resultado-e-oferta.md) | Levar da primeira simulação à experiência mensal (links, oferta coerente) | Conversão | A | P0 | T49, T50 | 🟡 Parte em PR |
-| [T60](T60-varias-empresas-por-conta.md) | Várias empresas na mesma conta, com troca rápida e histórico por empresa (base do T32) | Contador | B | P0 | T15, T18, T48 | 🟡 Em PR; SQL depois do merge (Mateus); limite por plano é decisão do Mateus |
+| [T60](T60-varias-empresas-por-conta.md) | Várias empresas na mesma conta, com troca rápida e histórico por empresa (base do T32) | Contador | B | P0 | T15, T18, T48 | 🟡 Em PR #66; SQL depois do merge (Mateus); limite por plano é decisão do Mateus |
 
 ## Marcos de implementação
 

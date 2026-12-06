@@ -31,3 +31,4 @@ Pedido do Mateus (06/12): o contador precisa de várias empresas (clientes) na m
 - Teste local em Postgres 16; produção é 17 (nada usado aqui muda entre as versões).
 - Limite por plano não ligado (Decisão do T60).
 - O painel do mês (T59, PR #64) ainda soma a conta inteira; depois dos dois merges, filtrar pela empresa em uso (combinado com a thread do T59).
+- PR: [#66](https://github.com/SenhorMk/impostometro/pull/66).

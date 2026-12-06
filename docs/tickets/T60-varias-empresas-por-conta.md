@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| Status | 🟡 Código em PR. Falta: merge (o site novo funciona com o banco antigo) e **depois** o SQL `20261206150000_varias_empresas.sql` no SQL Editor; conferir em produção com duas contas de teste. Diário: [`../diario/2026-12-06-t60-varias-empresas.md`](../diario/2026-12-06-t60-varias-empresas.md) |
+| Status | 🟡 Código no [PR #66](https://github.com/SenhorMk/impostometro/pull/66). Falta: merge (o site novo funciona com o banco antigo) e **depois** o SQL `20261206150000_varias_empresas.sql` no SQL Editor; conferir em produção com duas contas de teste. Diário: [`../diario/2026-12-06-t60-varias-empresas.md`](../diario/2026-12-06-t60-varias-empresas.md) |
 | Marco e prioridade | B · P0 para o público contador (direção de marketing de 06/12/2026: contadores são um dos dois públicos) |
 | Depende de | T15 (empresa), T18/T43 (histórico), T48 (registro de atividades), T41 (baixar meus dados) |
 | Relacionado | É a base do T32 ("painel do contador com várias empresas"); T59 (painel do mês) deve filtrar pela empresa em uso |
