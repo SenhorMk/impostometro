@@ -21,9 +21,9 @@ Pedido do Mateus (06/12): o contador precisa de várias empresas (clientes) na m
 - `psql -v ON_ERROR_STOP=1 -d empresas_teste -f supabase/testes/varias_empresas_teste.sql` (Postgres 16 local, migrações das contas + dados no formato antigo + T60 duas vezes): **tudo ok** (11 blocos: migração dos dados, privilégios, anon, id/dono/data forjados, A contra B sabendo os ids, mesmo CNPJ em contas diferentes, teto, apelido, apagar empresa, registro sem dado da empresa, apagar conta).
 - Teste de mutação: trocando a FK composta por simples, o teste falha em "cálculo de A gravado na empresa de B"; tirando a troca do dono no gatilho, falha por RLS. As proteções são as que seguram.
 - `supabase/testes/varias_empresas_concorrencia.sh`: teto 50, 20 cadastros simultâneos a 10 do teto → 50 empresas, 10 recusadas.
-- `npm test`: 202 testes passando (novos: `empresas.test.ts`, planilha com coluna Empresa, inventário/exportação com várias empresas).
+- `npm test`: 201 testes passando (novos: `empresas.test.ts`, planilha com coluna Empresa, inventário/exportação com várias empresas).
 - `npm run lint`, `npx next typegen && npx tsc --noEmit`, `npm run build`: sem erros.
-- Navegador (Playwright, Chromium): build local com Supabase simulado (conta e empresas fictícias), 390 px e 1366 px: empresas, aviso de apagar, cadastrar, histórico de uma empresa e de todas, visão geral, importação com aviso de CNPJ diferente. Sem erro de página, sem rolagem lateral. Prints em `/mnt/project-files/telas-site/t55/` (pasta criada antes da troca de número do ticket).
+- Navegador (Playwright, Chromium): build local com Supabase simulado (conta e empresas fictícias), 390 px e 1366 px: empresas, aviso de apagar, cadastrar, histórico de uma empresa e de todas, visão geral, importação com aviso de CNPJ diferente. Sem erro de página, sem rolagem lateral. Prints em `/mnt/project-files/telas-site/t60/`.
 
 ## Limitações
 
