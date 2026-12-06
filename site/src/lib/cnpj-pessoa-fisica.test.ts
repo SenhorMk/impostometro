@@ -24,29 +24,55 @@ test("aplicativo: conta 25% do bruto (R$ 162 mil brutos = R$ 40,5 mil)", () => {
   assert.match(r.explicacao[0], /25%/);
 });
 
-test("aluguel: precisa das duas condições juntas", () => {
-  assert.equal(precisoDeCnpj({ atividade: "aluguel", imoveis: 5, receitaAno: 200_000 }).situacao, "nao-entra");
-  assert.equal(precisoDeCnpj({ atividade: "aluguel", imoveis: 1, receitaAno: 300_000 }).situacao, "nao-entra");
-  assert.equal(precisoDeCnpj({ atividade: "aluguel", imoveis: 3, receitaAno: 500_000 }).situacao, "nao-entra");
-  assert.equal(precisoDeCnpj({ atividade: "aluguel", imoveis: 4, receitaAno: 240_000 }).situacao, "nao-entra");
-  assert.equal(precisoDeCnpj({ atividade: "aluguel", imoveis: 4, receitaAno: 240_001 }).situacao, "entra");
+test("aluguel, ano anterior: mais de 3 imóveis E receita acima de R$ 240 mil", () => {
+  const al = (imoveis: number, receitaAno: number, receitaAnoCorrente = 0) => precisoDeCnpj({ atividade: "aluguel", imoveis, receitaAno, receitaAnoCorrente }).situacao;
+  assert.equal(al(5, 200_000), "nao-entra");
+  assert.equal(al(1, 280_000), "nao-entra");
+  assert.equal(al(3, 500_000), "nao-entra");
+  assert.equal(al(4, 240_000), "nao-entra");
+  assert.equal(al(4, 300_000), "entra");
 });
 
-test("aluguel: no próprio ano, acima de R$ 288 mil com mais de 3 imóveis", () => {
-  assert.equal(precisoDeCnpj({ atividade: "aluguel", imoveis: 4, receitaAno: 100_000, receitaAnoCorrente: 288_001 }).situacao, "entra");
-  assert.equal(precisoDeCnpj({ atividade: "aluguel", imoveis: 2, receitaAno: 100_000, receitaAnoCorrente: 400_000 }).situacao, "nao-entra");
+test("aluguel, próprio ano: acima de R$ 288 mil entra com qualquer número de imóveis (revisão do PR #63)", () => {
+  const r = precisoDeCnpj({ atividade: "aluguel", imoveis: 1, receitaAno: 0, receitaAnoCorrente: 400_000 });
+  assert.equal(r.situacao, "entra");
+  assert.match(r.explicacao[0], /seja qual for o número de imóveis/);
+  assert.equal(precisoDeCnpj({ atividade: "aluguel", imoveis: 0, receitaAno: 0, receitaAnoCorrente: 288_000 }).situacao, "nao-entra");
 });
 
-test("venda de imóveis: mais de 3 comprados há menos de 5 anos, ou mais de 1 construído", () => {
-  assert.equal(precisoDeCnpj({ atividade: "venda-imoveis", imoveis: 3 }).situacao, "nao-entra");
-  assert.equal(precisoDeCnpj({ atividade: "venda-imoveis", imoveis: 4 }).situacao, "entra");
-  assert.equal(precisoDeCnpj({ atividade: "venda-imoveis", imoveis: 0, imoveisConstruidos: 1 }).situacao, "nao-entra");
-  assert.equal(precisoDeCnpj({ atividade: "venda-imoveis", imoveis: 0, imoveisConstruidos: 2 }).situacao, "entra");
+test("aluguel: sem a receita deste ano não conclui dispensa", () => {
+  assert.equal(precisoDeCnpj({ atividade: "aluguel", imoveis: 1, receitaAno: 10_000 }).situacao, "falta-resposta");
+});
+
+test("IPCA: até 10% acima do valor da lei não conclui (o limite corrigido é maior)", () => {
+  const al = (imoveis: number, receitaAno: number, receitaAnoCorrente: number) => precisoDeCnpj({ atividade: "aluguel", imoveis, receitaAno, receitaAnoCorrente }).situacao;
+  assert.equal(al(4, 240_001, 0), "perto-do-limite");
+  assert.equal(al(4, 264_000, 0), "perto-do-limite");
+  assert.equal(al(4, 264_001, 0), "entra");
+  assert.equal(al(1, 0, 300_000), "perto-do-limite");
+  assert.equal(al(1, 0, 316_801), "entra");
+  assert.equal(precisoDeCnpj({ atividade: "produtor-rural", receitaAno: 3_700_000 }).situacao, "perto-do-limite");
+});
+
+test("venda: mais de 3 comprados há menos de 5 anos, ou mais de 1 construído, no ano anterior", () => {
+  const v = (imoveis: number, imoveisConstruidos = 0) => precisoDeCnpj({ atividade: "venda-imoveis", imoveis, imoveisConstruidos, imoveisAnoCorrente: 0 }).situacao;
+  assert.equal(v(3), "nao-entra");
+  assert.equal(v(4), "entra");
+  assert.equal(v(0, 1), "nao-entra");
+  assert.equal(v(0, 2), "entra");
+});
+
+test("venda: os mesmos limites no próprio ano também fazem entrar (revisão do PR #63)", () => {
+  assert.equal(precisoDeCnpj({ atividade: "venda-imoveis", imoveis: 0, imoveisAnoCorrente: 4 }).situacao, "entra");
+  assert.equal(precisoDeCnpj({ atividade: "venda-imoveis", imoveis: 0, imoveisAnoCorrente: 0, imoveisConstruidosAnoCorrente: 2 }).situacao, "entra");
+  assert.equal(precisoDeCnpj({ atividade: "venda-imoveis", imoveis: 0, imoveisAnoCorrente: 3 }).situacao, "nao-entra");
+  assert.equal(precisoDeCnpj({ atividade: "venda-imoveis", imoveis: 0 }).situacao, "falta-resposta");
 });
 
 test("produtor rural: a partir de R$ 3,6 milhões, ou por opção", () => {
   assert.equal(precisoDeCnpj({ atividade: "produtor-rural", receitaAno: 3_599_999 }).situacao, "nao-entra");
-  assert.equal(precisoDeCnpj({ atividade: "produtor-rural", receitaAno: 3_600_000 }).situacao, "entra");
+  assert.equal(precisoDeCnpj({ atividade: "produtor-rural", receitaAno: 3_600_000 }).situacao, "perto-do-limite");
+  assert.equal(precisoDeCnpj({ atividade: "produtor-rural", receitaAno: 4_000_000 }).situacao, "entra");
   assert.equal(precisoDeCnpj({ atividade: "produtor-rural", receitaAno: 500_000, optouRegimeRegular: true }).situacao, "entra");
 });
 
@@ -67,8 +93,8 @@ test("sem a resposta necessária não chuta: pede o dado", () => {
 test("toda resposta de quem entra diz que o CNPJ não vira empresa e tem base legal", () => {
   for (const r of [
     precisoDeCnpj({ atividade: "autonomo", receitaAno: 90_000 }),
-    precisoDeCnpj({ atividade: "aluguel", imoveis: 6, receitaAno: 400_000 }),
-    precisoDeCnpj({ atividade: "venda-imoveis", imoveis: 5 }),
+    precisoDeCnpj({ atividade: "aluguel", imoveis: 6, receitaAno: 400_000, receitaAnoCorrente: 0 }),
+    precisoDeCnpj({ atividade: "venda-imoveis", imoveis: 5, imoveisAnoCorrente: 0 }),
     precisoDeCnpj({ atividade: "produtor-rural", receitaAno: 5_000_000 }),
   ]) {
     assert.equal(r.situacao, "entra");

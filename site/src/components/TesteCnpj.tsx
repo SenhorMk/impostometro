@@ -23,6 +23,7 @@ const OPCOES: { valor: Atividade; rotulo: string; detalhe: string }[] = [
 const ESTILO: Record<Resposta["situacao"], string> = {
   entra: "border-tinta bg-marcatexto/40",
   "nao-entra": "border-marca-700 bg-white",
+  "perto-do-limite": "border-tinta bg-white",
   "ja-tem-cnpj": "border-marca-700 bg-white",
   "falta-resposta": "border-red-800 bg-white",
 };
@@ -42,6 +43,8 @@ export function TesteCnpj() {
   const [receitaCorrente, setReceitaCorrente] = useState("");
   const [imoveis, setImoveis] = useState("");
   const [construidos, setConstruidos] = useState("");
+  const [imoveisAno, setImoveisAno] = useState("");
+  const [construidosAno, setConstruidosAno] = useState("");
   const [optou, setOptou] = useState(false);
   const [resposta, setResposta] = useState<Resposta | null>(null);
   const caixa = useRef<HTMLDivElement>(null);
@@ -60,6 +63,8 @@ export function TesteCnpj() {
       receitaAnoCorrente: numero(receitaCorrente),
       imoveis: numero(imoveis),
       imoveisConstruidos: numero(construidos),
+      imoveisAnoCorrente: numero(imoveisAno),
+      imoveisConstruidosAnoCorrente: numero(construidosAno),
       optouRegimeRegular: optou,
     });
     setResposta(r);
@@ -112,7 +117,7 @@ export function TesteCnpj() {
         {atividade && (atividade === "aluguel" || atividade === "venda-imoveis") && (
           <div className="mt-5">
             <label htmlFor={`${id}-imoveis`} className="rotulo">
-              2. {atividade === "aluguel" ? "Quantos imóveis diferentes você aluga?" : "Quantos imóveis você vendeu no ano passado que tinha comprado havia menos de 5 anos?"}
+              2. {atividade === "aluguel" ? "Quantos imóveis diferentes você alugou no ano passado?" : "No ano passado, quantos imóveis você vendeu que tinha comprado havia menos de 5 anos?"}
             </label>
             <input id={`${id}-imoveis`} inputMode="numeric" className="campo max-w-40" value={imoveis} onChange={(e) => setImoveis(e.target.value)} placeholder="0" />
           </div>
@@ -120,9 +125,22 @@ export function TesteCnpj() {
 
         {atividade === "venda-imoveis" && (
           <div className="mt-4">
-            <label htmlFor={`${id}-construidos`} className="rotulo">E quantos dos imóveis vendidos foram construídos por você nos últimos 5 anos?</label>
+            <label htmlFor={`${id}-construidos`} className="rotulo">E no ano passado, quantos imóveis construídos por você nos 5 anos anteriores você vendeu?</label>
             <input id={`${id}-construidos`} inputMode="numeric" className="campo max-w-40" value={construidos} onChange={(e) => setConstruidos(e.target.value)} placeholder="0" />
           </div>
+        )}
+
+        {atividade === "venda-imoveis" && (
+          <>
+            <div className="mt-4">
+              <label htmlFor={`${id}-imoveis-ano`} className="rotulo">3. Neste ano, quantos imóveis comprados havia menos de 5 anos você já vendeu?</label>
+              <input id={`${id}-imoveis-ano`} inputMode="numeric" className="campo max-w-40" value={imoveisAno} onChange={(e) => setImoveisAno(e.target.value)} placeholder="0" />
+            </div>
+            <div className="mt-4">
+              <label htmlFor={`${id}-construidos-ano`} className="rotulo">E neste ano, quantos imóveis construídos por você já vendeu?</label>
+              <input id={`${id}-construidos-ano`} inputMode="numeric" className="campo max-w-40" value={construidosAno} onChange={(e) => setConstruidosAno(e.target.value)} placeholder="0" />
+            </div>
+          </>
         )}
 
         {pedeReceita && (
@@ -140,7 +158,7 @@ export function TesteCnpj() {
 
         {atividade === "aluguel" && (
           <div className="mt-4">
-            <label htmlFor={`${id}-receita-ano`} className="rotulo">E neste ano, quanto já recebeu de aluguel? (opcional)</label>
+            <label htmlFor={`${id}-receita-ano`} className="rotulo">4. E neste ano, quanto já recebeu de aluguel? (se nada, escreva 0)</label>
             <div className="flex max-w-xs items-center gap-2">
               <span className="text-suave">R$</span>
               <input id={`${id}-receita-ano`} inputMode="decimal" className="campo" value={receitaCorrente} onChange={(e) => setReceitaCorrente(e.target.value)} placeholder="0" />

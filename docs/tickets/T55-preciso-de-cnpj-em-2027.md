@@ -27,14 +27,22 @@ Como pessoa física que vende ou presta serviço, quero saber em 1 minuto se pre
 |---|---|---|
 | Autônomo, liberal | receita de R$ 40.500 ou mais por ano | LC 214, art. 21 e 26 |
 | Aplicativo | 25% do bruto chega a R$ 40.500 (R$ 162 mil brutos) | LC 214, art. 26 |
-| Aluguel | mais de 3 imóveis e mais de R$ 240 mil no ano anterior, ou mais de R$ 288 mil no ano | LC 214, art. 251 |
-| Venda de imóveis | mais de 3 comprados há menos de 5 anos, ou mais de 1 construído | LC 214, art. 251 |
+| Aluguel | ano anterior: mais de 3 imóveis E mais de R$ 240 mil; próprio ano: mais de R$ 288 mil, com qualquer número de imóveis | LC 214, art. 251, § 2º |
+| Venda de imóveis | mais de 3 comprados há menos de 5 anos, ou mais de 1 construído, no ano anterior OU no próprio ano | LC 214, art. 251, § 2º |
 | Produtor rural | R$ 3,6 milhões ou mais, ou opção | LC 214; Ato Conjunto 8/2026 |
 | Abaixo do limite | nanoempreendedor: dispensa de CNPJ e nota até 31/12/2028 | Ato Conjunto 6/2026 |
 
 Data da obrigação (01/01/2027): Decreto 13.075/2026 e Resolução CGIBS 13/2026.
 
-**Suposição:** a borda do nanoempreendedor é "receita inferior a 50% do limite do MEI", então R$ 40.500 exatos já entram. Conferir no texto da LC 214 no Planalto (a rede do agente não abre).
+A borda do nanoempreendedor é "receita inferior a 50% do limite do MEI": R$ 40.500 exatos já entram (confirmado pelo Mateus em 06/12).
+
+**Limites corrigidos pelo IPCA** (aluguel, art. 251, § 5º; produtor rural): o código guarda o valor da lei. Como o valor corrigido é maior, quem fica até 10% acima do valor da lei recebe "perto do limite" e o teste não conclui. **Suposição:** margem de 10%; trocar pelo valor atualizado quando a Receita publicar.
+
+## Revisão do Mateus no PR #63 (06/12/2026)
+
+- [x] P1 aluguel: os gatilhos ficaram separados. No próprio ano basta a receita acima de R$ 288 mil, com qualquer número de imóveis.
+- [x] P1 venda: o teste pergunta também as vendas do próprio ano e não dá dispensa sem essa resposta.
+- [x] P2 IPCA: faixa "perto do limite" sem conclusão (ver acima).
 
 ## Manutenção
 

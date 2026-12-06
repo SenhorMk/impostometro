@@ -31,3 +31,11 @@ Primeira das sugestões do documento "05 - Concorrência e direcionamento de mar
 - O redutor social do aluguel (R$ 600 por imóvel) é citado, mas a calculadora do site ainda não desconta.
 - Cartórios aparecem só no texto do guia, não no teste.
 - PR: https://github.com/SenhorMk/impostometro/pull/63
+
+## Correções da revisão do Mateus (06/12/2026, à noite)
+
+- Aluguel: dois gatilhos separados (art. 251, § 2º). 1 imóvel, R$ 0 no ano passado e R$ 400 mil neste ano agora dá "entra". A receita deste ano virou pergunta obrigatória (pode ser 0).
+- Venda de imóveis: perguntas do próprio ano; sem elas o teste pede o dado em vez de dispensar.
+- IPCA: nova situação "perto do limite" até 10% acima do valor da lei, sem conclusão.
+- O texto do guia foi corrigido nos mesmos pontos. O Planalto continua sem abrir pela rede do agente; as regras seguem a leitura do art. 251 feita pelo Mateus na revisão.
+

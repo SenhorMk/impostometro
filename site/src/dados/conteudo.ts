@@ -45,12 +45,13 @@ export const ARTIGOS: Artigo[] = [
         "O nanoempreendedor não é contribuinte e está dispensado de se inscrever no CNPJ e de emitir a nota da reforma até 31/12/2028 (Ato Conjunto RFB/CGIBS nº 6/2026), a menos que escolha o regime regular.",
       ], fontes: ["lei", "nanoempreendedor"] },
       { titulo: "Quem aluga ou vende imóveis", paragrafos: [
-        "Aluguel: entra quem, no ano anterior, alugou mais de 3 imóveis diferentes e recebeu mais de R$ 240 mil. Também entra no próprio ano quem passa de R$ 288 mil com mais de 3 imóveis. Os valores são corrigidos pelo IPCA. Quem tem 5 imóveis e recebe R$ 200 mil, ou 1 imóvel e recebe R$ 300 mil, não entra.",
-        "Venda: entra quem vendeu mais de 3 imóveis no ano anterior que tinha comprado havia menos de 5 anos, ou mais de 1 imóvel construído pela própria pessoa nos 5 anos anteriores. Nesse caso o valor não importa.",
+        "Aluguel: entra quem, no ano anterior, alugou mais de 3 imóveis diferentes e recebeu mais de R$ 240 mil. Também entra, no próprio ano, quem recebe mais de R$ 288 mil (o limite mais 20%), com qualquer número de imóveis (LC 214, art. 251, § 2º). Os valores são corrigidos mês a mês pelo IPCA (§ 5º), então o limite que vale em 2027 é um pouco maior. Quem tinha 5 imóveis e recebeu R$ 200 mil no ano passado não entra por esse ano, mas entra se passar do limite do próprio ano.",
+        "Venda: entra quem vende mais de 3 imóveis que tinha comprado havia menos de 5 anos, ou mais de 1 imóvel construído pela própria pessoa, no ano anterior ou no próprio ano. Nesse caso o valor não importa.",
         "Aluguel tem redução de 70% na alíquota e, no residencial, um redutor social de R$ 600 por imóvel por mês. A calculadora deste site aplica a redução de 70%, mas ainda não desconta o redutor social.",
+        "Perto de algum desses limites, o teste acima não conclui: ele pede para você confirmar com um contador o valor corrigido do mês.",
       ], fontes: ["lei", "guiaCnpjPf"] },
       { titulo: "Produtor rural", paragrafos: [
-        "O produtor rural pessoa física é contribuinte quando a receita chega a R$ 3,6 milhões por ano (corrigidos pelo IPCA) ou quando escolhe o regime regular. Quem não é contribuinte está dispensado de se inscrever no CNPJ até 31/12/2028 e usa o CPF nesse período (Ato Conjunto RFB/CGIBS nº 8/2026).",
+        "O produtor rural pessoa física é contribuinte quando a receita chega a R$ 3,6 milhões por ano (valor corrigido pelo IPCA) ou quando escolhe o regime regular. Quem não é contribuinte está dispensado de se inscrever no CNPJ até 31/12/2028 e usa o CPF nesse período (Ato Conjunto RFB/CGIBS nº 8/2026).",
       ], fontes: ["guiaCnpjPf"] },
       { titulo: "Quem fica de fora", paragrafos: [
         "Quem só tem salário com carteira assinada, aposentadoria, pensão ou investimentos não vira contribuinte por isso. Quem já é MEI já tem CNPJ e continua no Simples Nacional. Empresas já têm CNPJ e seguem as regras do seu regime.",
