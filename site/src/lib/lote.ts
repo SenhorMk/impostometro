@@ -16,7 +16,10 @@ export const LIMITE_ITENS_POR_NOTA = 990; // a NF-e aceita até 990 itens
 
 export type ItemParaCalcular = {
   numero: number;
+  /** produto: NCM de 8 dígitos. Serviço: "" e o código vai em `nbs` (a calculadora recusa os dois juntos). */
   ncm: string;
+  /** T25: serviço da NFS-e, NBS de 9 dígitos. */
+  nbs?: string;
   baseCentavos: number;
   quantidade: string;
   unidade: string;
@@ -91,7 +94,7 @@ export function calcularNota(nota: NotaParaCalcular): NotaCalculada {
     uf: nota.uf,
     itens: nota.itens.map((i) => ({
       numero: i.numero,
-      ncm: i.ncm,
+      ...(i.nbs ? { nbs: i.nbs } : { ncm: i.ncm }),
       cst: i.cClassTrib.slice(0, 3), // o CST são os 3 primeiros dígitos do cClassTrib
       cClassTrib: i.cClassTrib,
       baseCalculo: i.baseCentavos / 100,
@@ -183,7 +186,10 @@ export function validarLote(corpo: unknown): string | null {
     if (!Array.isArray(n.itens) || n.itens.length === 0 || n.itens.length > LIMITE_ITENS_POR_NOTA) return "Itens da nota inválidos.";
     for (const i of n.itens) {
       if (!Number.isInteger(i?.numero) || i.numero < 1 || i.numero > 9999) return "Item sem número.";
-      if (typeof i.ncm !== "string" || !/^\d{8}$/.test(i.ncm)) return `Item ${i.numero}: NCM precisa ter 8 números.`;
+      if (i.nbs !== undefined) {
+        if (typeof i.nbs !== "string" || !/^\d{9}$/.test(i.nbs)) return `Item ${i.numero}: NBS precisa ter 9 números.`;
+        if (i.ncm !== "") return `Item ${i.numero}: informe NCM ou NBS, não os dois.`;
+      } else if (typeof i.ncm !== "string" || !/^\d{8}$/.test(i.ncm)) return `Item ${i.numero}: NCM precisa ter 8 números.`;
       if (typeof i.cClassTrib !== "string" || !/^\d{6}$/.test(i.cClassTrib)) return `Item ${i.numero}: classificação tributária inválida.`;
       if (!Number.isInteger(i.baseCentavos) || i.baseCentavos < 0 || i.baseCentavos > 1e13) return `Item ${i.numero}: valor inválido.`;
       if (typeof i.quantidade !== "string" || i.quantidade.length > 30 || typeof i.unidade !== "string" || i.unidade.length > 10)

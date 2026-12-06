@@ -5,7 +5,7 @@ import { calcularLote, LIMITE_NOTAS_POR_PEDIDO, validarLote, type NotaParaCalcul
 
 /**
  * POST /api/calcular-lote  (T17)
- * Recebe { notas: [{ chave, data, municipio, uf, itens: [{ numero, ncm, baseCentavos, quantidade, unidade, cClassTrib }] }] }
+ * Recebe { notas: [{ chave, data, municipio, uf, itens: [{ numero, ncm (ou nbs, no serviço), baseCentavos, quantidade, unidade, cClassTrib }] }] }
  * — só os dados fiscais que o navegador tirou dos XMLs; o arquivo da nota não vem para cá.
  * Devolve cada item calculado (ou o motivo de não ter calculado) e os totais por nota.
  */

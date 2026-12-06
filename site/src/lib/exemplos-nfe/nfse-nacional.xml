@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- NFS-e FICTÍCIA no padrão nacional (leiaute v1.01, com o grupo IBSCBS da reforma). Só para testes. -->
+<NFSe xmlns="http://www.sped.fazenda.gov.br/nfse" versao="1.01">
+  <infNFSe Id="NFS35503081234567800019000000000000012271200000000001">
+    <xLocEmi>São Paulo</xLocEmi>
+    <xLocPrestacao>São Paulo</xLocPrestacao>
+    <nNFSe>12</nNFSe>
+    <cLocIncid>3550308</cLocIncid>
+    <xLocIncid>São Paulo</xLocIncid>
+    <xTribNac>Elaboração de programas de computadores, inclusive de jogos eletrônicos.</xTribNac>
+    <xNBS>Serviços de desenvolvimento de software sob encomenda</xNBS>
+    <verAplic>EmissorWeb_1.5.0</verAplic>
+    <ambGer>2</ambGer>
+    <tpEmis>1</tpEmis>
+    <procEmi>2</procEmi>
+    <cStat>100</cStat>
+    <dhProc>2027-03-10T10:00:01-03:00</dhProc>
+    <nDFSe>99</nDFSe>
+    <emit>
+      <CNPJ>12345678000190</CNPJ>
+      <xNome>Empresa Exemplo de Software Ltda</xNome>
+      <enderNac><xLgr>Rua Exemplo</xLgr><nro>1</nro><xBairro>Centro</xBairro><cMun>3550308</cMun><UF>SP</UF><CEP>01001000</CEP></enderNac>
+    </emit>
+    <valores>
+      <vBC>1000.00</vBC>
+      <pAliqAplic>2.00</pAliqAplic>
+      <vISSQN>20.00</vISSQN>
+      <vLiq>980.00</vLiq>
+    </valores>
+    <IBSCBS>
+      <cLocalidadeIncid>3550308</cLocalidadeIncid>
+      <xLocalidadeIncid>São Paulo</xLocalidadeIncid>
+      <valores>
+        <vBC>980.00</vBC>
+        <uf><pIBSUF>0.10</pIBSUF><pAliqEfetUF>0.10</pAliqEfetUF></uf>
+        <mun><pIBSMun>0.00</pIBSMun><pAliqEfetMun>0.00</pAliqEfetMun></mun>
+        <fed><pCBS>8.80</pCBS><pAliqEfetCBS>8.80</pAliqEfetCBS></fed>
+      </valores>
+      <totCIBS><vTotNF>980.00</vTotNF></totCIBS>
+    </IBSCBS>
+    <DPS versao="1.01">
+      <infDPS Id="DPS355030811234567800019000001000000000000012">
+        <tpAmb>1</tpAmb>
+        <dhEmi>2027-03-10T10:00:00-03:00</dhEmi>
+        <verAplic>EmissorWeb_1.5.0</verAplic>
+        <serie>00001</serie>
+        <nDPS>12</nDPS>
+        <dCompet>2027-03-10</dCompet>
+        <tpEmit>1</tpEmit>
+        <finNFSe>0</finNFSe>
+        <cLocEmi>3550308</cLocEmi>
+        <prest>
+          <CNPJ>12345678000190</CNPJ>
+          <regTrib><opSimpNac>1</opSimpNac><regEspTrib>0</regEspTrib></regTrib>
+        </prest>
+        <toma>
+          <CPF>11111111111</CPF>
+          <xNome>Cliente que deve ser ignorado</xNome>
+          <email>cliente@exemplo.invalid</email>
+        </toma>
+        <indDest>0</indDest>
+        <serv>
+          <locPrest><cLocPrestacao>3550308</cLocPrestacao></locPrest>
+          <cServ>
+            <cTribNac>010101</cTribNac>
+            <xDescServ>Sistema sob medida para Cliente que deve ser ignorado, contrato 42</xDescServ>
+            <cNBS>115021000</cNBS>
+          </cServ>
+        </serv>
+        <valores>
+          <vServPrest><vServ>1000.00</vServ></vServPrest>
+          <trib>
+            <tribMun><tribISSQN>1</tribISSQN><tpRetISSQN>1</tpRetISSQN><pAliq>2.00</pAliq></tribMun>
+            <totTrib><indTotTrib>0</indTotTrib></totTrib>
+          </trib>
+        </valores>
+        <IBSCBS>
+          <finNFSe>0</finNFSe>
+          <indFinal>0</indFinal>
+          <cIndOp>100301</cIndOp>
+          <indDest>0</indDest>
+          <valores>
+            <trib>
+              <CST>000</CST>
+              <cClassTrib>000001</cClassTrib>
+            </trib>
+          </valores>
+        </IBSCBS>
+      </infDPS>
+    </DPS>
+  </infNFSe>
+</NFSe>

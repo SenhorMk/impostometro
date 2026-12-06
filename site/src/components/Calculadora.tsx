@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { buscarAtividades, SUGESTOES_INICIAIS, type Atividade } from "@/lib/busca";
 import type { CodigoOficial } from "@/lib/codigos";
@@ -8,6 +9,7 @@ import type { ResultadoCalculo } from "@/lib/tipos";
 import type { RespostaBuscaOficial, ResultadoBuscaOficial } from "@/lib/busca-oficial-tipos";
 import { contarEvento } from "@/lib/funil";
 import { Resultado } from "./Resultado";
+import { LerFotoNota, type Preenchimento } from "./LerFotoNota";
 
 const UFS = [
   "AC", "AL", "AM", "AP", "BA", "CE", "DF", "ES", "GO", "MA", "MG", "MS", "MT", "PA",
@@ -68,9 +70,13 @@ export function Calculadora() {
   /** T38: qual campo tem o problema, para marcar (aria-invalid), ligar à mensagem e levar o foco até ele. */
   const [campoComErro, setCampoComErro] = useState<"atividade" | "codigo" | "valor" | null>(null);
   const [resultado, setResultado] = useState<ResultadoCalculo | null>(null);
+  /** T18/T62: onde o cálculo foi guardado (null = não guardou: sem login ou falha). */
+  const [guardado, setGuardado] = useState<{ empresa: string | null } | null>(null);
   const [oficiais, setOficiais] = useState<CodigoOficial[]>([]);
   const [classificacoes, setClassificacoes] = useState<ResultadoBuscaOficial[]>([]);
   const [buscandoOficiais, setBuscandoOficiais] = useState(false);
+  /** T60: aviso depois de preencher pela foto da nota */
+  const [avisoFoto, setAvisoFoto] = useState<string | null>(null);
   const codigoRef = useRef<HTMLInputElement>(null);
   const resultadoRef = useRef<HTMLDivElement>(null);
   const listaId = useId();
@@ -184,6 +190,21 @@ export function Calculadora() {
     requestAnimationFrame(() => codigoRef.current?.focus());
   }
 
+  /** T60: a pessoa conferiu a leitura da foto; só preenche os campos, o cálculo continua no botão. */
+  function preencherPelaFoto(p: Preenchimento) {
+    setResultado(null);
+    if (p.oficial) {
+      setModoCodigo(false);
+      escolherOficial(p.oficial);
+    }
+    if (p.valor) setValor(p.valor);
+    if (p.uf && UFS.includes(p.uf) && p.uf !== uf) setUf(p.uf);
+    const faltando = [!p.oficial && "o que você vende", !p.valor && "o valor"].filter(Boolean).join(" e ");
+    setAvisoFoto(
+      `Preenchido pela foto${faltando ? `; falta ${faltando}` : ""}. Confira os campos${p.uf ? ", escolha a cidade" : ""} e clique em calcular.`,
+    );
+  }
+
   function escolherOpcao(o: Opcao) {
     if (o.tipo === "atividade") escolherAtividade(o.atividade);
     else if (o.tipo === "oficial") escolherOficial(o.oficial);
@@ -255,6 +276,8 @@ export function Calculadora() {
       });
       const json = await lerResposta(r);
       setResultado(json);
+      setAvisoFoto(null);
+      setGuardado(null);
       if (json.ok) {
         contarEvento("calculo_gratis");
         // T18: quem está logado ganha o cálculo no histórico. O módulo de login só carrega
@@ -264,9 +287,10 @@ export function Calculadora() {
           const descricao = descricaoDaEscolha(
             modoCodigo ? { modo: "codigo", ...pedidoBase } : escolha,
           );
-          void Promise.all([import("@/lib/historico"), import("@/lib/historico-navegador")]).then(([h, n]) =>
-            n.salvarNoHistorico(h.calculoManual(json, descricao, nome ? `${nome}/${uf}` : uf)),
-          );
+          // T62: vai para a empresa escolhida na troca rápida da conta (ou sem empresa).
+          void Promise.all([import("@/lib/historico"), import("@/lib/historico-navegador")])
+            .then(([h, n]) => n.salvarNoHistorico(h.calculoManual(json, descricao, nome ? `${nome}/${uf}` : uf)))
+            .then((r) => r.estado === "salvo" && setGuardado({ empresa: r.empresa }));
         }
       }
       requestAnimationFrame(() =>
@@ -283,6 +307,12 @@ export function Calculadora() {
 
   return (
     <div className="w-full">
+      <LerFotoNota aoPreencher={preencherPelaFoto} />
+      {avisoFoto && (
+        <p role="status" className="mb-3 rounded-lg bg-marca-50 px-3 py-2 text-sm text-marca-900">
+          {avisoFoto}
+        </p>
+      )}
       <form onSubmit={enviar} className="space-y-4" noValidate>
         {/* 1. O que você vende? */}
         {!modoCodigo ? (
@@ -529,6 +559,22 @@ export function Calculadora() {
               descricao={descricaoDaEscolha(escolha)}
               cidade={nomeCidade ? `${nomeCidade}/${uf}` : uf}
             />
+            {guardado && (
+              <p className="mt-3 text-sm text-suave" role="status">
+                Guardado no histórico{guardado.empresa ? <> de <strong className="text-tinta">{guardado.empresa}</strong></> : null}.{" "}
+                <Link href="/conta/historico" className="text-marca-700 underline">
+                  Ver histórico
+                </Link>
+                {guardado.empresa && (
+                  <>
+                    {" · "}
+                    <Link href="/conta" className="text-marca-700 underline">
+                      trocar de empresa
+                    </Link>
+                  </>
+                )}
+              </p>
+            )}
           </div>
         )}
       </div>

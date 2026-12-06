@@ -5,7 +5,7 @@
  *
  * Tudo que envolve o ARQUIVO acontece aqui no navegador: abrir o .zip, ler o XML
  * e jogar fora o que é do cliente final (nome, CPF, endereço). Para o servidor só
- * vão os dados fiscais de cada item (NCM, valor, quantidade, classificação, data e
+ * vão os dados fiscais de cada item (NCM ou NBS, valor, quantidade, classificação, data e
  * município), em pedidos de até 50 notas.
  *
  * T34: antes de calcular, a análise é "preparada" (src/lib/preparo.ts): empresa, mês,
@@ -20,7 +20,7 @@ import { unzipSync } from "fflate";
 import { useMemo, useState } from "react";
 import { dataBR } from "@/lib/formato";
 import type { NotaCalculada, NotaParaCalcular, RespostaLote } from "@/lib/lote";
-import { ErroZip, filtroXmlDoZip, lerNota, type EventoNota, type NotaLida } from "@/lib/nfe";
+import { codigoDoItem, ErroZip, filtroXmlDoZip, lerNota, type EventoNota, type NotaLida } from "@/lib/nfe";
 import { documentoLegivel, mesLegivel, nomeDoMotivo, prepararAnalise, type Escopo, type MotivoFora } from "@/lib/preparo";
 import { calculoLote } from "@/lib/historico";
 import { resumirCobertura } from "@/lib/relatorio";
@@ -39,7 +39,9 @@ import {
 } from "@/lib/premissas";
 import { salvarNoHistorico } from "@/lib/historico-navegador";
 import { contarEvento } from "@/lib/funil";
-import { cabecalhoLogin } from "@/lib/sessao";
+import { cabecalhoLogin, useSessao } from "@/lib/sessao";
+import { avisoEmitenteDiferente, empresaDasNotas, rotuloEmpresa } from "@/lib/empresas";
+import { useEmpresas } from "@/lib/empresas-navegador";
 import { juntarResultado, pedidoDaNota } from "@/lib/lote-pedidos";
 import { ResultadoLote, type LoteCalculado } from "./ResultadoLote";
 import { ComparacaoCenarios } from "./ComparacaoCenarios";
@@ -107,6 +109,10 @@ export function Importador({ limiteNotas = LIMITE_NOTAS }: { limiteNotas?: numbe
   const [calculadoEm, setCalculadoEm] = useState("");
   const [comparandoCom, setComparandoCom] = useState<number | null>(null);
   const [erro, setErro] = useState<string | null>(null);
+  // T62: em qual empresa da conta o resultado fica guardado. null = escolha automática.
+  const sessao = useSessao();
+  const contas = useEmpresas(sessao.configurado ? (sessao.usuario?.id ?? null) : null);
+  const [empresaEscolhida, setEmpresaEscolhida] = useState<string | null>(null);
 
   const preparo = useMemo(
     () => prepararAnalise({ lidas, eventos, escopo, limiteNotas, arquivosNaoLidos: rejeitadas.length }),
@@ -114,14 +120,14 @@ export function Importador({ limiteNotas = LIMITE_NOTAS }: { limiteNotas?: numbe
   );
   const notas = preparo.aceitas;
 
-  /** Itens sem cClassTrib na nota, agrupados por contexto (NCM + CFOP). */
+  /** Itens sem cClassTrib na nota, agrupados por contexto (NCM + CFOP, ou NBS no serviço). */
   const aClassificar = useMemo(() => {
-    const m = new Map<string, { contexto: string; ncm: string; cfop: string; itens: number; exemplo: string }>();
+    const m = new Map<string, { contexto: string; tipo: "NCM" | "NBS"; codigo: string; cfop: string; itens: number; exemplo: string }>();
     for (const n of notas)
       for (const i of n.itens)
         if (precisaClassificar(i)) {
           const contexto = contextoDoItem(i);
-          const g = m.get(contexto) ?? { contexto, ncm: i.ncm, cfop: i.cfop, itens: 0, exemplo: i.descricao };
+          const g = m.get(contexto) ?? { contexto, ...codigoDoItem(i), cfop: i.cfop, itens: 0, exemplo: i.descricao };
           g.itens++;
           m.set(contexto, g);
         }
@@ -130,6 +136,15 @@ export function Importador({ limiteNotas = LIMITE_NOTAS }: { limiteNotas?: numbe
 
   // Escolhas confirmadas antes, só desta empresa (voltam como "usada antes" e precisam de nova confirmação).
   const empresa = preparo.escopo.empresa;
+  // T62: as notas vão para a empresa da conta com o mesmo CNPJ do emitente; senão, a empresa em uso.
+  const escolhePorEmpresa = contas.modo === "varias" && contas.empresas.length > 0;
+  const emitente = empresa && empresa !== "todas" ? empresa : null;
+  const destino = !escolhePorEmpresa
+    ? undefined
+    : empresaEscolhida && contas.empresas.some((e) => e.id === empresaEscolhida)
+      ? empresaEscolhida
+      : empresaDasNotas(contas.empresas, emitente, contas.ativa);
+  const avisoDestino = escolhePorEmpresa ? avisoEmitenteDiferente(contas.empresas.find((e) => e.id === destino) ?? null, emitente) : null;
   const memoria = useMemo(() => (empresa === "todas" ? {} : lerMemoria(empresa, armazenamento())), [empresa]);
   const valorDe = (contexto: string) => valorDoContexto(contexto, escolhas, memoria);
 
@@ -162,7 +177,7 @@ export function Importador({ limiteNotas = LIMITE_NOTAS }: { limiteNotas?: numbe
       setRejeitadas(somar ? [...rejeitadas, ...rej] : rej);
       if (!somar) setEscopo({ empresa: null, periodo: null });
 
-      const ncms = [...new Set(todas.flatMap((n) => n.itens.filter(precisaClassificar).map((i) => i.ncm)))];
+      const ncms = [...new Set(todas.flatMap((n) => n.itens.filter(precisaClassificar).map((i) => codigoDoItem(i).codigo)))];
       const novosNcms = ncms.filter((c) => !(c in infoCodigos) || !somar);
       if (!somar) {
         setEscolhas({});
@@ -216,7 +231,7 @@ export function Importador({ limiteNotas = LIMITE_NOTAS }: { limiteNotas?: numbe
       return;
     }
 
-    // Junta o que voltou com os itens que nem foram enviados (sem NCM válido).
+    // Junta o que voltou com os itens que nem foram enviados (sem NCM/NBS válido).
     const final = notas.map((n, idx): NotaCalculada => juntarResultado(n, calculadas[idx]));
     const premissas = resumirPremissas(comClassificacao, anteriores.length + 1, confirmar ? new Date().toISOString() : null);
     setResultado({ notas: final, ...versoes, premissas });
@@ -227,7 +242,7 @@ export function Importador({ limiteNotas = LIMITE_NOTAS }: { limiteNotas?: numbe
     setProgresso(null);
     if (confirmar && empresa !== "todas") guardarMemoria(empresa, premissas, armazenamento());
     // T18: guarda no histórico da conta (só os dados fiscais; sem esperar, sem travar a tela).
-    void salvarNoHistorico(calculoLote({ notas: final, lidas: comClassificacao, ...versoes, premissas, cobertura: resumirCobertura(preparo) }));
+    void salvarNoHistorico(calculoLote({ notas: final, lidas: comClassificacao, ...versoes, premissas, cobertura: resumirCobertura(preparo) }), destino);
   }
 
   /** T35: volta para as classificações sem apagar o resultado atual (que vira uma revisão anterior). */
@@ -260,6 +275,7 @@ export function Importador({ limiteNotas = LIMITE_NOTAS }: { limiteNotas?: numbe
     setLidas([]);
     setEventos([]);
     setEscopo({ empresa: null, periodo: null });
+    setEmpresaEscolhida(null);
     setRejeitadas([]);
     setResultado(null);
     setAnteriores([]);
@@ -276,7 +292,7 @@ export function Importador({ limiteNotas = LIMITE_NOTAS }: { limiteNotas?: numbe
           className="flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-borda bg-white px-6 py-12 text-center hover:border-marca-500"
         >
           <span className="text-lg font-semibold text-tinta">Escolha os XMLs das suas notas</span>
-          <span className="mt-1 text-sm text-suave">Vários arquivos .xml ou um .zip, até {limiteNotas} notas (NF-e e NFC-e de venda)</span>
+          <span className="mt-1 text-sm text-suave">Vários arquivos .xml ou um .zip, até {limiteNotas} notas (NF-e e NFC-e de venda, NFS-e nacional)</span>
           <span className="botao-primario mt-5 px-5 py-2.5 text-sm">Escolher arquivos</span>
           <input
             id="arquivos"
@@ -322,15 +338,15 @@ export function Importador({ limiteNotas = LIMITE_NOTAS }: { limiteNotas?: numbe
           )}
           {aClassificar.length > 0 ? (
             <>
-              <h2 className="text-lg font-semibold">Confira a classificação dos produtos</h2>
+              <h2 className="text-lg font-semibold">Confira a classificação dos produtos e serviços</h2>
               <p className="mt-1 text-sm text-suave">
                 Estas notas ainda não trazem a classificação da reforma (cClassTrib). Deixamos uma <strong>sugestão</strong>: tributação integral (000001), que é o
-                caso da maioria dos produtos. Sugestão não é confirmação: se algum produto tem redução ou isenção prevista em lei, escolha abaixo. A escolha vale para
-                aquele NCM naquele tipo de operação (CFOP).
+                caso da maioria dos produtos e serviços. Sugestão não é confirmação: se algum produto ou serviço tem redução ou isenção prevista em lei, escolha abaixo. A
+                escolha vale para aquele NCM naquele tipo de operação (CFOP) ou, na nota de serviço, para aquele código de serviço (NBS).
               </p>
               <ul className="mt-4 divide-y divide-borda">
                 {aClassificar.map((g) => {
-                  const info = infoCodigos[g.ncm];
+                  const info = infoCodigos[g.codigo];
                   const v = valorDe(g.contexto);
                   return (
                     <li key={g.contexto} className="grid gap-2 py-3 sm:grid-cols-[1fr_minmax(0,18rem)] sm:items-center">
@@ -340,7 +356,7 @@ export function Importador({ limiteNotas = LIMITE_NOTAS }: { limiteNotas?: numbe
                         </p>
                         <p className="truncate text-xs text-suave">Ex.: {g.exemplo || "sem descrição"}</p>
                         {info && <p className="line-clamp-2 text-xs text-suave">Tabela oficial: {info.descricao}</p>}
-                        {info === null && <p className="text-xs text-amber-800">Este NCM não está na tabela oficial de 2027: a calculadora deve recusar.</p>}
+                        {info === null && <p className="text-xs text-amber-800">Este {g.tipo} não está na tabela oficial de 2027: a calculadora deve recusar.</p>}
                         <p className={`text-xs ${v.origem === "escolhida" ? "text-marca-700" : "text-amber-800"}`}>
                           {v.origem === "escolhida" ? "Escolhida por você" : v.origem === "usada_antes" ? "Você usou esta antes nesta empresa: confira" : "Sugestão, ainda não confirmada"}
                         </p>
@@ -373,6 +389,25 @@ export function Importador({ limiteNotas = LIMITE_NOTAS }: { limiteNotas?: numbe
             </>
           ) : (
             <p className="text-sm text-suave">Todos os itens já trazem a classificação da reforma (cClassTrib) na nota. Vamos usar a da nota.</p>
+          )}
+          {escolhePorEmpresa && (
+            <div className="mt-4 max-w-md">
+              <label htmlFor="importar-empresa" className="rotulo">
+                Guardar no histórico de
+              </label>
+              <select id="importar-empresa" className="campo" value={destino ?? ""} onChange={(e) => setEmpresaEscolhida(e.target.value)}>
+                {contas.empresas.map((e) => (
+                  <option key={e.id} value={e.id}>
+                    {rotuloEmpresa(e)}
+                  </option>
+                ))}
+              </select>
+              {avisoDestino && (
+                <p className="mt-1.5 bg-amber-50 p-2 text-xs text-amber-900" role="status">
+                  {avisoDestino}
+                </p>
+              )}
+            </div>
           )}
           <div className="mt-4 flex flex-wrap items-center gap-3">
             <button

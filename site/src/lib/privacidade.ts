@@ -44,18 +44,20 @@ export const CHAVES_LOCAIS = {
   local: "calc:local",
   /** + CNPJ/CPF da empresa: classificações confirmadas por ela (T35) */
   classificacoes: "calcula-reforma:classificacoes:",
+  /** T62: empresa escolhida na troca rápida ({ conta, id e apelido da empresa }) */
+  empresaAtiva: "calcula-reforma:empresa-ativa",
 } as const;
 
 /** Das chaves que existem no navegador, quais entram no "Baixar meus dados". */
 export function chavesParaExportar(existentes: string[]): string[] {
   return existentes.filter(
-    (c) => c === CHAVES_LOCAIS.aceite || c === CHAVES_LOCAIS.local || c.startsWith(CHAVES_LOCAIS.classificacoes),
+    (c) => c === CHAVES_LOCAIS.aceite || c === CHAVES_LOCAIS.local || c === CHAVES_LOCAIS.empresaAtiva || c.startsWith(CHAVES_LOCAIS.classificacoes),
   );
 }
 
-/** Ao apagar a conta: o aceite e as classificações da empresa saem também do navegador. Estado e cidade ficam (não são da conta). */
+/** Ao apagar a conta: o aceite, a empresa ativa e as classificações saem também do navegador. Estado e cidade ficam (não são da conta). */
 export function chavesParaApagar(existentes: string[]): string[] {
-  return existentes.filter((c) => c === CHAVES_LOCAIS.aceite || c.startsWith(CHAVES_LOCAIS.classificacoes));
+  return existentes.filter((c) => c === CHAVES_LOCAIS.aceite || c === CHAVES_LOCAIS.empresaAtiva || c.startsWith(CHAVES_LOCAIS.classificacoes));
 }
 
 export const TRATAMENTOS: Tratamento[] = [
@@ -67,6 +69,17 @@ export const TRATAMENTOS: Tratamento[] = [
     base: "legitimo-interesse",
     retencao: "Não é guardada. Estado e cidade ficam só no seu navegador, para a próxima simulação.",
     onde: "Servidor do site na Vercel, em São Paulo.",
+    conta: false,
+  },
+  {
+    id: "foto-nota",
+    nome: "Foto da nota para preencher a simulação",
+    dados:
+      "A foto do DANFE ou do cupom que você escolher. Ela pode mostrar CNPJ, CPF, nomes e endereços de quem vendeu e de quem comprou. A foto e o texto lido dela ficam só no seu aparelho: não são enviados para nós. Só o código NCM dos produtos achados vai ao servidor, para conferir na tabela oficial.",
+    finalidade: "Ler a chave de acesso, o valor e o NCM para preencher os campos da simulação, que você confere antes de calcular.",
+    base: "legitimo-interesse",
+    retencao: "Não é guardada. A imagem some da memória do navegador ao terminar a leitura ou fechar a página.",
+    onde: "Só no seu aparelho (leitura feita pelo navegador, com o programa de código aberto Tesseract servido pelo próprio site).",
     conta: false,
   },
   {
@@ -165,9 +178,10 @@ export const TRATAMENTOS: Tratamento[] = [
   },
   {
     id: "empresa",
-    nome: "Dados da empresa",
-    dados: "Estado, cidade e regime. CNPJ e razão social só se você quiser informar.",
-    finalidade: "Preencher a cidade e o regime nos cálculos.",
+    nome: "Dados das empresas",
+    dados:
+      "De cada empresa cadastrada na conta (uma ou várias, por exemplo os clientes de um contador): um nome curto que você escolhe, estado, cidade e regime. CNPJ e razão social só se você quiser informar.",
+    finalidade: "Preencher a cidade e o regime nos cálculos e separar o histórico e os relatórios de cada empresa.",
     base: "contrato",
     retencao: "Até você apagar ou mudar os dados ou a conta.",
     onde: "Supabase, em São Paulo.",
@@ -177,8 +191,8 @@ export const TRATAMENTOS: Tratamento[] = [
     id: "historico",
     nome: "Histórico de cálculos",
     dados:
-      "Resultado de cada cálculo feito com a conta aberta. Nas notas: data, número, cidade e produtos (NCM, descrição e valores). Nome, CPF/CNPJ e endereço do cliente final são descartados no seu navegador antes de qualquer envio.",
-    finalidade: "Você reabrir e comparar cálculos depois.",
+      "Resultado de cada cálculo feito com a conta aberta. Nas notas: data, número, cidade e produtos ou serviços (NCM ou NBS, descrição e valores). Nome, CPF/CNPJ e endereço do cliente final são descartados no seu navegador antes de qualquer envio. Na nota de serviço (NFS-e), a descrição guardada é a oficial do código do serviço, não o texto livre da nota, que pode ter dados do cliente.",
+    finalidade: "Você reabrir e comparar cálculos depois e ver o painel do mês (somas por mês e por produto, feitas no seu navegador com o que já está guardado).",
     base: "contrato",
     retencao: "Até você apagar o cálculo (a qualquer momento) ou a conta.",
     onde: "Supabase, em São Paulo. Os arquivos XML nunca saem do seu computador.",
@@ -188,7 +202,7 @@ export const TRATAMENTOS: Tratamento[] = [
     id: "classificacoes",
     nome: "Classificações confirmadas (só no navegador)",
     dados:
-      "CNPJ ou CPF da empresa das notas e, para cada produto (NCM e CFOP), a classificação (cClassTrib) que você confirmou. Fica só neste navegador: não é enviado para nós.",
+      "CNPJ ou CPF da empresa das notas e, para cada produto (NCM e CFOP) ou serviço (NBS), a classificação (cClassTrib) que você confirmou. Fica só neste navegador: não é enviado para nós.",
     finalidade: "Não pedir de novo a mesma confirmação na próxima importação da mesma empresa.",
     base: "contrato",
     retencao: "Até você limpar os dados do navegador ou apagar a conta neste navegador.",
@@ -243,6 +257,7 @@ export const CHAVES_NAVEGADOR: { chave: string; descricao: string }[] = [
   { chave: CHAVES_LOCAIS.local, descricao: "Estado e cidade da última simulação" },
   { chave: CHAVES_LOCAIS.aceite, descricao: "Aceite dos termos feito antes de confirmar o e-mail" },
   { chave: CHAVES_LOCAIS.classificacoes, descricao: "Classificações que você confirmou nas notas, por empresa" },
+  { chave: CHAVES_LOCAIS.empresaAtiva, descricao: "Qual empresa da conta está escolhida na troca rápida (só o nome curto e um código)" },
 ];
 
 /** A chave guardada `existente` pertence ao item `chave` da lista? (Chave terminada em ":" é prefixo.) */
@@ -263,7 +278,8 @@ export type DadosDaConta = {
   };
   perfil: Record<string, unknown> | null;
   aceites: Record<string, unknown>[];
-  empresa: Record<string, unknown> | null;
+  /** T62: todas as empresas da conta (antes era uma só) */
+  empresas: Record<string, unknown>[];
   assinatura: Record<string, unknown> | null;
   calculos: Record<string, unknown>[];
   /** registro de atividades da conta (T48); vazio enquanto o SQL não roda */
@@ -295,7 +311,7 @@ export function montarExportacao(d: DadosDaConta, geradoEm: Date, versaoTermos: 
     })),
     conta: d.usuario,
     aceites_dos_termos: d.aceites.length ? d.aceites : d.perfil ? [d.perfil] : [],
-    empresa: d.empresa,
+    empresas: d.empresas,
     assinatura: d.assinatura,
     historico_de_calculos: d.calculos,
     registro_de_atividades: d.atividades ?? [],

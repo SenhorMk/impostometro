@@ -37,9 +37,13 @@ Uma entrada por entrega, com escopo, pesquisa, decisões, arquivos relevantes, e
 | 01/12/2026 | T45: área da conta com menu, cobranças, troca de e-mail, segurança e privacidade | [Entrega T45](2026-12-01-t45-conta.md) |
 | 01/12/2026 | T46: marca "Calcula Reforma by mkautobots", favicon, e-mails e ilustrações | [Entrega T46](2026-12-01-t46-marca.md) |
 | 01/12/2026 | Revisão das 22 issues: produção e banco conferidos, T36 no histórico, aviso do que a importação cobre | [Revisão das issues](2026-12-01-issues.md) |
+| 06/12/2026 | T25: NFS-e do padrão nacional na importação | [Entrega T25](2026-12-06-t25-nfse-nacional.md) |
 | 01/12/2026 | T47: segunda revisão de segurança, com testes em produção; webhook confere todo aviso no Asaas | [Entrega T47](2026-12-01-t47-seguranca.md) |
 | 01/12/2026 | T48: registro de atividades (trilha de auditoria) com gatilhos no banco e tela "Atividade da conta" | [Entrega T48](2026-12-01-t48-registro-atividades.md) |
 | 01/12/2026 | T14: teste no sandbox e plano B do webhook | [Sandbox T14](2026-12-01-t14-sandbox.md) |
 | 02/12/2026 | T49: lista de espera sem conta (inscrição, limite, saída e LGPD) | [Entrega T49](2026-12-02-t49-lista-de-espera.md) |
 | 05/12/2026 | T54: confirmação por e-mail da lista de espera | [Entrega T54](2026-12-05-t54-confirmacao-lista-espera.md) |
 | 06/12/2026 | T55: guia e teste "Preciso de CNPJ em 2027?" | [Entrega T55](2026-12-06-t55-preciso-de-cnpj.md) |
+| 06/12/2026 | T60: preencher a simulação pela foto da nota (OCR no aparelho, com conferência) | [Entrega T60](2026-12-06-t60-foto-da-nota.md) |
+| 06/12/2026 | T62: várias empresas por conta, troca rápida e isolamento testado no banco | [Entrega T62](2026-12-06-t62-varias-empresas.md) |
+| 06/12/2026 | T59: painel do mês na conta (somas por mês, por produto e cobertura, só lendo o histórico) | [Entrega T59](2026-12-06-t59-painel-do-mes.md) |

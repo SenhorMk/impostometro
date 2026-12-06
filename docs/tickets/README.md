@@ -59,9 +59,12 @@ A divulgação gratuita e a abertura da assinatura têm critérios separados no 
 | [T48](T48-registro-de-atividades.md) | Registro de atividades (trilha de auditoria) | Lançamento confiável | A | P0 | 3 | 🟡 Código em PR; SQL com o Mateus |
 | [T49](T49-lista-de-espera-sem-conta.md) | Receber o aviso de abertura sem criar conta (lista de espera) | Conversão | A | P0 | — | 🟡 No ar (SQL e variáveis conferidos em 06/12); botão da home aponta para ela a partir do PR do T50/T51 |
 | [T54](T54-lista-de-espera-confirmacao-email.md) | Confirmar o e-mail da lista de espera (confirmação dupla, e-mail com a marca) | Conversão | A | P0 | T49 | 🟡 Na main e no ar (variáveis e SQL conferidos em 06/12); falta um teste real com e-mail |
+| [T60](T60-preencher-simulacao-pela-foto-da-nota.md) | Preencher a simulação pela foto da nota (OCR no aparelho, com conferência) | Calculadora grátis | C | P1 | T10, T11 | 🟡 Código em PR (06/12); falta teste com fotos reais no celular |
 | [T50](T50-demonstracao-publica.md) | Mostrar um mês fictício de notas, calculado, sem conta (`/demonstracao`) | Conversão | A | P1 | T16, T17, T27 | 🟡 Em PR |
 | [T51](T51-hero-resultado-e-oferta.md) | Levar da primeira simulação à experiência mensal (links, oferta coerente) | Conversão | A | P0 | T49, T50 | 🟡 Parte em PR |
 | [T55](T55-preciso-de-cnpj-em-2027.md) | Saber se preciso de CNPJ em 2027 (guia e teste para pessoa física) | Conteúdo | C | P1 | T19 | 🟡 Em PR |
+| [T62](T62-varias-empresas-por-conta.md) | Várias empresas na mesma conta, com troca rápida e histórico por empresa (base do T32) | Contador | B | P0 | T15, T18, T48 | 🟡 Em PR #66; SQL depois do merge (Mateus); limite por plano é decisão do Mateus |
+| [T59](T59-painel-do-mes.md) | Painel do mês: CBS e IBS por mês, por produto e o que ficou de fora | Assinatura | B | P1 | 3 | 🟡 Em PR; falta conferir com conta real |
 
 ## Marcos de implementação
 
@@ -73,9 +76,9 @@ A ordem, dependências e evidências dos marcos A, B e C estão no [plano de imp
 |---|---|---|
 | T23 | Aviso automático de versão nova da Receita (abre tarefa para um agente atualizar o porte) | a troca é guiada por `manutencao.md`; a Receita muda quase toda semana, então é o primeiro da fila |
 | T24 | Motor do Simples Nacional | a calculadora oficial ainda usa só a primeira faixa do Simples |
-| T25 | Importar NFS-e | o padrão varia por município; NF-e e NFC-e cobrem comércio primeiro |
+| [T25](T25-importar-nfs-e-nacional.md) | Importar NFS-e do padrão nacional | 🟡 em PR (06/12): o padrão nacional virou obrigatório e é a nota do autônomo em 2027; NFS-e municipal continua fora |
 | T26 | Estimativa mensal com créditos das compras | exige XMLs de compra e a soma débito menos crédito, que a calculadora não faz |
 | T28 | Alertas por e-mail quando a lei ou a alíquota muda | precisa do T23 e de assinantes |
 | T29 | Painel de administração de alíquotas | no MVP basta o arquivo versionado do T03 |
 | T31 | Comparar com o imposto atual (PIS, Cofins, ICMS, ISS) | lógica toda nossa; a calculadora oficial não faz |
-| T32 | Painel do contador com várias empresas | segundo público; quando houver contadores interessados |
+| T32 | Painel do contador com várias empresas | a base (várias empresas por conta) entrou no T62; falta o painel que junta todos os clientes |
