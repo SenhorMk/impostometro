@@ -43,6 +43,8 @@ export type NovoCalculo = {
   /** T43: datas das vendas (AAAA-MM-DD). Manual: a data da venda simulada. XML: a primeira e a última nota. */
   periodo_inicio?: string | null;
   periodo_fim?: string | null;
+  /** T62: empresa da conta a que o cálculo pertence (null = sem empresa). */
+  empresa_id?: string | null;
   detalhe: Detalhe | null;
 };
 
@@ -251,14 +253,18 @@ const COLUNAS_HISTORICO = [
   "Versão da calculadora", "Tabelas da calculadora", "Tabela de alíquotas", "Anotação",
 ];
 
+/** T62: coluna da empresa, quando a conta tem empresas. */
+const COLUNA_EMPRESA = "Empresa";
+
 /**
  * CSV no jeito do Excel brasileiro (";", vírgula decimal, marca UTF-8), como a planilha do lote.
  * Os valores são os mesmos centavos guardados; nada é recalculado.
  */
-export function planilhaDoHistorico(itens: CalculoSalvo[]): string {
-  const linhas: string[][] = [COLUNAS_HISTORICO];
+export function planilhaDoHistorico(itens: CalculoSalvo[], empresaDe?: (c: CalculoSalvo) => string): string {
+  const linhas: string[][] = [empresaDe ? [COLUNA_EMPRESA, ...COLUNAS_HISTORICO] : COLUNAS_HISTORICO];
   for (const c of [...itens].sort((a, b) => a.criado_em.localeCompare(b.criado_em))) {
     linhas.push([
+      ...(empresaDe ? [empresaDe(c)] : []),
       nomeDoMes(mesDeReferencia(c).mes), quandoCsv.format(new Date(c.criado_em)), c.origem === "xml" ? "XML de notas" : "Simulação manual",
       c.titulo, dataCsv(c.periodo_inicio), dataCsv(c.periodo_fim),
       reaisCsv(c.base_centavos), reaisCsv(c.cbs_centavos), reaisCsv(c.ibs_centavos), reaisCsv(c.cbs_centavos + c.ibs_centavos),

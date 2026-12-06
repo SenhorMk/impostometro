@@ -38,7 +38,7 @@ Controlador: **Decisão do T40** (quem é: o Mateus como pessoa física ou uma e
 | Lista de espera (T49, confirmação no T54) | visitantes que se inscrevem | e-mail normalizado, data, data da confirmação, hora do último e-mail de confirmação, versão do aceite, origem do formulário; chave HMAC diária do IP (sem o IP) para o limite | confirmar a posse do e-mail e mandar um único aviso de abertura da assinatura | **consentimento** (caixa não pré-marcada + clique no link do e-mail) | pendente: 2 dias; confirmada: 6 meses da confirmação (cron diário; vencida nunca é elegível ao aviso); saída apaga na hora; chave de limite: 1 dia | Supabase (`lista_espera`, `lista_espera_limite`); Cloudflare Turnstile (verificação); Resend (envio dos e-mails) |
 | Conta | clientes | e-mail, senha opcional (só o código embaralhado do Supabase), datas, provedor de login | entrar e separar dados | contrato | até apagar; 24 meses sem acesso | Supabase Auth; provedor SMTP; Google (opcional) |
 | Aceites | clientes | versão e data de cada aceite | provar o combinado | contrato | até apagar a conta | Supabase (`perfis`, `aceites_termos`) |
-| Empresa | clientes | UF, cidade, regime, CNPJ e razão social opcionais | preencher cálculos | contrato | até apagar | Supabase (`empresas`) |
+| Empresas (uma ou várias, T62) | clientes | apelido escolhido pela pessoa, UF, cidade, regime, CNPJ e razão social opcionais | preencher cálculos e separar histórico e relatórios por empresa | contrato | até apagar a empresa (apaga os cálculos dela) ou a conta | Supabase (`empresas`); empresa em uso só no navegador (`calcula-reforma:empresa-ativa`) |
 | Histórico | clientes | resultados; nas notas: data, número, cidade, itens (sem cliente final) | reabrir, comparar e painel do mês (T59: só lê e soma no navegador, nada novo é guardado) | contrato | até apagar o cálculo ou a conta | Supabase (`calculos`) |
 | Classificações confirmadas | clientes | CNPJ/CPF da empresa + NCM\|CFOP → cClassTrib confirmado | não perguntar de novo na próxima importação | contrato | até limpar o navegador; apagar a conta limpa neste navegador | só no navegador (`calcula-reforma:classificacoes:<empresa>`), nunca enviado |
 | Assinatura | clientes | ids do Asaas, situação, valor, validade; no Asaas: nome, CPF/CNPJ, e-mail | cobrar e liberar acesso | contrato; no Asaas também obrigação legal | site: até apagar; Asaas: prazo legal (em geral 5 anos) | Supabase (`assinaturas`), Asaas |
@@ -53,7 +53,7 @@ Transferência internacional (art. 33): os dados das contas ficam no Brasil (Sup
 | Direito | Como a pessoa exerce | Como atender pelo contato |
 |---|---|---|
 | Confirmação e acesso | Minha conta → Privacidade e dados → Baixar meus dados | Pedir que escreva do e-mail da conta; rodar a consulta da seção 5 |
-| Correção | Minha conta → Empresa; e-mail em Minha conta → Acesso e segurança | Se a pessoa não consegue: Supabase → Authentication → Users → trocar e-mail |
+| Correção | Minha conta → Empresas; e-mail em Minha conta → Acesso e segurança | Se a pessoa não consegue: Supabase → Authentication → Users → trocar e-mail |
 | Anonimização, bloqueio ou eliminação | Apagar cálculo ou conta (imediato) | Supabase → Authentication → Users → Delete user (cascata). Antes, cancelar a assinatura no Asaas |
 | Portabilidade | Baixar meus dados (JSON) | Mesmo arquivo |
 | Informação sobre compartilhamento | Política, seção "Com quem compartilhamos" | — |
@@ -168,3 +168,15 @@ Decisão do Mateus: a inscrição só vale depois de a pessoa clicar no link de 
 - **Operador novo:** Resend (envio). Recebe o endereço, o assunto e o texto do e-mail; os links levam o token no fragmento. Mesmo serviço que já manda os e-mails de login (SMTP do Supabase). Chave só de envio, `RESEND_API_KEY`, só na Vercel.
 - **Logs:** a rota só escreve "e-mail de confirmação não saiu" ou o status do Resend, nunca o endereço ou o link (teste confere os arquivos).
 - `VERSAO_ACEITE_LISTA` subiu para `2026-12-05` (o texto da caixa agora avisa que chega um e-mail de confirmação) e `VERSAO_TERMOS` para `2026-12-05` (política: confirmação, prazos novos e o Resend).
+
+### Várias empresas por conta (T62, 06/12/2026)
+
+Ticket: [`tickets/T62-varias-empresas-por-conta.md`](tickets/T62-varias-empresas-por-conta.md). SQL: `supabase/migrations/20261206150000_varias_empresas.sql` (teste local: `supabase/testes/varias_empresas_teste.sql` e `varias_empresas_concorrencia.sh`).
+
+- **Dado novo:** só o apelido da empresa (texto curto que a própria pessoa escolhe). As empresas de um contador são dados de terceiros (os clientes dele): o contador é o controlador desses dados e nós somos operador; por isso CNPJ e razão social continuam **opcionais** e nada de dado da empresa vai para registros ou logs.
+- **Isolamento:** RLS por conta como antes, mais a chave estrangeira composta `(empresa_id, usuario_id)` no histórico: o banco recusa guardar ou mover um cálculo para empresa de outra conta, mesmo que o id vaze. Teste local com duas contas e teste de mutação.
+- **Apagar:** apagar a empresa apaga os cálculos dela (`on delete cascade`), com aviso e contagem antes; apagar a conta apaga todas as empresas.
+- **Navegador:** chave `calcula-reforma:empresa-ativa` (conta, id e apelido da empresa em uso). Entra no "Baixar meus dados" e sai ao apagar a conta.
+- **Baixar meus dados:** passa a levar `empresas` (lista com todas), no lugar de `empresa`.
+- **Registro de atividades:** eventos de empresa levam só o id da empresa; `calculo_movido` registra de qual para qual empresa (ids). Nunca CNPJ, nome ou apelido.
+- `VERSAO_TERMOS` subiu para `2026-12-06` (o tratamento "Dados das empresas" mudou).
