@@ -46,6 +46,8 @@ export type LeituraNota = {
   valorTotalCentavos: number | null;
   /** de onde veio o valor total: rótulo do DANFE, QR code (contingência) ou nada */
   origemValor: "texto" | "qrcode" | null;
+  /** em quantos rótulos da nota o mesmo valor foi lido (só para origem "texto"); 1 = atenção */
+  vezesValor: number;
   itens: ItemSugerido[];
 };
 
@@ -99,14 +101,28 @@ export function acharChaves(texto: string): ChaveLida[] {
   const testar = (trecho: string) => {
     // troca letras parecidas só dentro de "palavras" feitas apenas de números e dessas letras
     // ("OOOl" vira "0001", "ACESSO" fica como está). O dígito verificador barra o que sobrar.
-    const corrigido = trecho
+    const grupos = trecho
       .split(/\s+/)
-      .map((p) => (/^[\dOoDQIl|!iZzSsBGbTgq]+$/.test(p) ? p.replace(/[^\d]/g, (c) => TROCAS[c] ?? c) : p))
-      .join(" ");
-    const numeros = corrigido.replace(/[^\d]/g, "");
-    for (let i = 0; i + 44 <= numeros.length; i++) {
-      const lida = lerChave(numeros.slice(i, i + 44));
-      if (lida) achadas.set(lida.chave, lida);
+      .map((p) => (/^[\dOoDQIl|!iZzSsBGbTgq.,]+$/.test(p) ? p.replace(/[^\d.,]/g, (c) => TROCAS[c] ?? c) : p))
+      .map((p) => p.replace(/[.,]/g, ""))
+      .filter((p) => /^\d+$/.test(p));
+    // A chave só vale se os grupos lidos somarem EXATAMENTE 44 números, começando e terminando
+    // em um grupo inteiro. Sem isso, um número a mais lido pelo OCR (45 no total) deixaria
+    // "escorregar" uma janela de 44 que, por azar (1 em 11), passa no dígito verificador.
+    for (let a = 0; a < grupos.length; a++) {
+      let junto = "";
+      for (let b = a; b < grupos.length && junto.length < 45; b++) {
+        junto += grupos[b];
+        // 45: o OCR grudou um sinal na ponta ("65225 0756 ..."); tenta sem o primeiro e sem o
+        // último número. Mesmo se uma dessas passar no DV por azar, o erro fica no fim da chave
+        // (código numérico), e o que a tela mostra (estado, mês, CNPJ, modelo, série e número)
+        // vem dos 34 primeiros números.
+        const tentativas = junto.length === 44 ? [junto] : junto.length === 45 ? [junto.slice(1), junto.slice(0, 44)] : [];
+        for (const t of tentativas) {
+          const lida = lerChave(t);
+          if (lida) achadas.set(lida.chave, lida);
+        }
+      }
     }
   };
   for (let i = 0; i < linhas.length; i++) {
@@ -160,39 +176,75 @@ function numerosDaLinha(linha: string): string[] {
   return linha.match(/\d{1,3}(?:\.\d{3})+,\d{2,4}|\d+,\d{2,4}/g) ?? [];
 }
 
-/** Rótulos do valor total no DANFE da NF-e e no da NFC-e. */
-const ROTULOS_TOTAL = [
-  /valor\s*total\s*da\s*nota/i,
-  /v\.?\s*total\s*da\s*nota/i,
-  /valor\s*a\s*pagar/i,
-  /valor\s*total\s*r\$/i,
-  /total\s*da\s*nota/i,
+/**
+ * Rótulos do valor total, em ordem de preferência. `embaixo`: no DANFE da NF-e o valor fica no
+ * quadro, embaixo do rótulo. No cupom da NFC-e o valor fica na MESMA linha, à direita; lá não
+ * se olha a linha de baixo, porque ela costuma ser a forma de pagamento (valor pago em dinheiro,
+ * com troco), que não é o valor da venda.
+ */
+const ROTULOS_TOTAL: { rotulo: RegExp; embaixo: boolean }[] = [
+  { rotulo: /valor\s*total\s*da\s*nota/i, embaixo: true },
+  { rotulo: /v\.?\s*total\s*da\s*nota/i, embaixo: true },
+  // NFC-e: "VALOR A PAGAR" já desconta os descontos; é o valor da nota (vNF)
+  { rotulo: /valor\s*[aà]\s*pagar\s*\(?\s*(r\$)?\s*\)?/i, embaixo: false },
+  { rotulo: /valor\s*total\s*\(?\s*r\$\s*\)?/i, embaixo: false },
+  { rotulo: /^\W{0,3}total\s*\(?\s*r\$\s*\)?/i, embaixo: false },
 ];
 
 /**
- * Valor total da nota: procura o rótulo e pega o primeiro valor em reais na mesma linha ou nas
- * duas seguintes (no DANFE, o valor fica embaixo do rótulo, às vezes com outros quadros no meio).
+ * Valor total da nota. Junta o valor de TODOS os rótulos achados (no cupom: "valor total" e
+ * "valor a pagar"; no DANFE: o quadro e o canhoto "VALOR TOTAL DA NOTA: R$ ...") e fica com o
+ * que mais se repete; no empate, o do rótulo preferido. `vezes` diz em quantos rótulos o mesmo
+ * valor apareceu: com 1, a tela pede atenção redobrada (foi lido num lugar só).
  */
-export function acharValorTotal(texto: string): number | null {
+export function lerValorTotal(texto: string): { centavos: number; vezes: number } | null {
   const linhas = texto.split(/\r?\n/);
-  for (const rotulo of ROTULOS_TOTAL) {
+  const achados: { centavos: number; prioridade: number }[] = [];
+  ROTULOS_TOTAL.forEach(({ rotulo, embaixo }, prioridade) => {
     for (let i = 0; i < linhas.length; i++) {
       const m = rotulo.exec(linhas[i]);
       if (!m) continue;
       // na mesma linha, só o que vem DEPOIS do rótulo
       const depois = linhas[i].slice(m.index + m[0].length);
-      const candidatos = [depois, linhas[i + 1] ?? "", linhas[i + 2] ?? ""];
-      for (const c of candidatos) {
+      const naLinha = numerosDaLinha(depois).map(centavosDeReais).filter((v): v is number => v !== null);
+      if (naLinha.length > 0) {
+        achados.push({ centavos: naLinha[0], prioridade });
+        continue;
+      }
+      if (!embaixo) continue;
+      for (const c of [linhas[i + 1] ?? "", linhas[i + 2] ?? ""]) {
         const numeros = numerosDaLinha(c).map(centavosDeReais).filter((v): v is number => v !== null);
-        if (numeros.length === 0) continue;
-        if (c === depois) return numeros[0];
         // embaixo do rótulo, a linha tem os valores de vários quadros: o rótulo do total costuma
         // ser o último da linha de rótulos, então o total é o último valor da linha de baixo
-        return numeros[numeros.length - 1];
+        if (numeros.length > 0) {
+          achados.push({ centavos: numeros[numeros.length - 1], prioridade });
+          break;
+        }
       }
     }
+  });
+  if (achados.length === 0) return null;
+  const contagem = new Map<number, { vezes: number; prioridade: number }>();
+  for (const a of achados) {
+    const atual = contagem.get(a.centavos) ?? { vezes: 0, prioridade: a.prioridade };
+    contagem.set(a.centavos, { vezes: atual.vezes + 1, prioridade: Math.min(atual.prioridade, a.prioridade) });
   }
-  return null;
+  // A linha da forma de pagamento (cartão, débito, crédito, Pix, TEF) só CONFIRMA um valor já
+  // achado num rótulo de total; sozinha não vira valor. Dinheiro fica de fora: pode ter troco.
+  for (const linha of linhas) {
+    if (!/^\W{0,3}(cart[aã]o|d[eé]bito|cr[eé]dito|pix|tef)\b/i.test(linha)) continue;
+    const numeros = numerosDaLinha(linha).map(centavosDeReais).filter((v): v is number => v !== null);
+    const pago = numeros[numeros.length - 1];
+    const atual = pago !== undefined ? contagem.get(pago) : undefined;
+    if (atual) atual.vezes += 1;
+  }
+  const [centavos, { vezes }] = [...contagem.entries()].sort((x, y) => y[1].vezes - x[1].vezes || x[1].prioridade - y[1].prioridade)[0];
+  return { centavos, vezes };
+}
+
+/** Só o valor (compatibilidade com quem não precisa saber quantas vezes apareceu). */
+export function acharValorTotal(texto: string): number | null {
+  return lerValorTotal(texto)?.centavos ?? null;
 }
 
 /** Troca letras parecidas com números só em "palavras" feitas apenas de números e dessas letras. */
@@ -217,27 +269,49 @@ function trocarLetrasParecidas(texto: string): string {
 export function acharItens(texto: string): ItemSugerido[] {
   const itens: ItemSugerido[] = [];
   const vistos = new Set<string>();
-  for (const bruta of texto.split(/\r?\n/)) {
+  const linhas = texto.split(/\r?\n/).map((bruta) => {
     const linha = bruta.replace(/\s+/g, " ").trim();
-    const limpa = trocarLetrasParecidas(linha.replace(/[[\]|{}()\\/—–_]/g, " ").replace(/\s+/g, " "));
-    const m = /(?:^|[^\d.,])(\d{4}\.?\d{2}\.?\d{2}) (\d{3,4}) ([1-7]\d{3})(?![\d,])/.exec(limpa);
-    if (!m) continue;
-    const ncm = m[1].replace(/\./g, "");
-    const resto = limpa.slice(m.index + m[0].length);
-    const numeros = numerosDaLinha(resto);
-    let valorTotal: number | null = null;
-    if (numeros.length >= 3) {
-      const qtd = decimalBr(numeros[0]);
-      const unitario = decimalBr(numeros[1]);
-      const total = centavosDeReais(numeros[2]);
-      if (total !== null && Math.abs(Math.round(qtd * unitario * 100) - total) <= 1) valorTotal = total;
-    }
+    return { linha, limpa: trocarLetrasParecidas(linha.replace(/[[\]|{}()\\/—–_]/g, " ").replace(/\s+/g, " ")) };
+  });
+  const guardar = (ncm: string, valorTotal: number | null, linha: string) => {
     const chave = `${ncm}|${valorTotal}|${linha}`;
-    if (vistos.has(chave)) continue;
+    if (vistos.has(chave)) return;
     vistos.add(chave);
     itens.push({ ncm, valorCentavos: valorTotal, linha: linha.slice(0, 160) });
-  }
+  };
+  linhas.forEach(({ linha, limpa }, i) => {
+    // linha da chave de acesso (blocos de 4 números): nada de NCM aqui ("3502 2500 0251 6525")
+    if ((limpa.match(/(?:^| )\d{4}(?= |$)/g) ?? []).length >= 7) return;
+    // leiaute clássico: "... NCM CST CFOP UN QUANT V.UNIT V.TOTAL ..." na mesma linha
+    const m = /(?:^|[^\d.,])(\d{4}\.?\d{2}\.?\d{2}) (\d{3,4}) ([1-7]\d{3})(?![\d,])/.exec(limpa);
+    if (m) {
+      guardar(m[1].replace(/\./g, ""), valorQueFecha(numerosDaLinha(limpa.slice(m.index + m[0].length))), linha);
+      return;
+    }
+    // leiaute novo da reforma (NT 2026.010) e alguns emissores: "[NCM 69041000]" ou "NCM: 6904.10.00"
+    // dentro da descrição, numa linha abaixo da que tem quantidade, valor unitário e total
+    const n = /\bNCM\s*:?\s*(\d{4}\.?\d{2}\.?\d{2})(?![\d,])/i.exec(limpa);
+    if (n) {
+      let valor: number | null = null;
+      for (let j = i; j >= Math.max(0, i - 3) && valor === null; j--) valor = valorQueFecha(numerosDaLinha(linhas[j].limpa));
+      guardar(n[1].replace(/\./g, ""), valor, linha);
+    }
+  });
   return itens.slice(0, 30);
+}
+
+/**
+ * Procura, nos números com vírgula de uma linha, três seguidos em que quantidade × valor unitário
+ * dá o valor total (diferença de até 1 centavo). Devolve esse total, ou null se nenhum trio fecha.
+ */
+function valorQueFecha(numeros: string[]): number | null {
+  for (let k = 0; k + 2 < numeros.length && k < 3; k++) {
+    const qtd = decimalBr(numeros[k]);
+    const unitario = decimalBr(numeros[k + 1]);
+    const total = centavosDeReais(numeros[k + 2]);
+    if (total !== null && total > 0 && Math.abs(Math.round(qtd * unitario * 100) - total) <= 1) return total;
+  }
+  return null;
 }
 
 /** "1.234,5678" → 1234.5678 (só para a conferência quantidade × valor unitário). */
@@ -255,15 +329,25 @@ export function interpretarNota(textoOcr: string, codigos: string[] = []): Leitu
     if (lido.valorCentavos !== null && valorQr === null) valorQr = lido.valorCentavos;
   }
   if (!chave) chave = acharChaves(textoOcr)[0] ?? null;
-  const valorTexto = acharValorTotal(textoOcr);
+  const lido = lerValorTotal(textoOcr);
+  const valorTexto = lido?.centavos ?? null;
   // o QR code é mais confiável que o OCR: quando existe, ele manda
   const valorTotalCentavos = valorQr ?? valorTexto;
   return {
     chave,
     valorTotalCentavos,
     origemValor: valorQr !== null ? "qrcode" : valorTexto !== null ? "texto" : null,
-    itens: acharItens(textoOcr),
+    vezesValor: valorQr !== null ? 0 : (lido?.vezes ?? 0),
+    // O cupom da NFC-e não imprime NCM: o que parecer NCM ali é pedaço da chave, do CNPJ ou do
+    // código de barras do produto. Só procura produtos fora da NFC-e.
+    itens: ehNfce(chave, textoOcr) ? [] : acharItens(textoOcr),
   };
+}
+
+/** É cupom de NFC-e? Pela chave (modelo 65) ou pelo título impresso no cupom. */
+function ehNfce(chave: ChaveLida | null, texto: string): boolean {
+  if (chave) return chave.modelo === "NFC-e";
+  return /consumidor\s*eletr|nfc-?e\b/i.test(texto);
 }
 
 /** Centavos → "1.234,56" (para preencher o campo de valor da simulação). */

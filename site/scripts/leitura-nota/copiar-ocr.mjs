@@ -9,6 +9,8 @@
  * - tesseract-core-*.wasm.js: o Tesseract compilado para WebAssembly; o tesseract.js escolhe
  *   a versão certa para o aparelho (com ou sem SIMD)
  * - por.traineddata.gz: o modelo do português (tessdata 4.0.0_best_int, Apache-2.0)
+ * - zxing_reader.wasm: leitor de QR code (zxing-wasm, MIT, ~1 MB), usado só onde o navegador
+ *   não tem leitor próprio (iPhone, Firefox, computador)
  */
 import { copyFileSync, mkdirSync, readdirSync, existsSync } from "node:fs";
 import path from "node:path";
@@ -32,4 +34,6 @@ copiar(path.join(nm, "@tesseract.js-data", "por", "4.0.0_best_int", "por.trained
 copiar(path.join(nm, "tesseract.js", "dist", "worker.min.js.LICENSE.txt"));
 copiar(path.join(nm, "tesseract.js", "LICENSE.md"), "LICENCA-tesseract.js.md");
 copiar(path.join(nm, "tesseract.js-core", "LICENSE"), "LICENCA-tesseract.js-core.txt");
+copiar(path.join(nm, "zxing-wasm", "dist", "reader", "zxing_reader.wasm"));
+copiar(path.join(nm, "zxing-wasm", "LICENSE"), "LICENCA-zxing-wasm.txt");
 console.log(`OCR copiado para ${path.relative(site, destino)}/`);
