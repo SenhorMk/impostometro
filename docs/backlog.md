@@ -34,6 +34,7 @@ A prioridade é tornar o site confiável e utilizável, depois abrir a entrega p
 | [T54](tickets/T54-lista-de-espera-confirmacao-email.md) · Confirmação por e-mail da lista de espera (double opt-in), e-mail com a marca, página /lista-espera | A | 🟡 No ar (PR #60): SQL 20261205120000 e as 3 variáveis conferidos em 06/12; falta um teste real com e-mail | T49 |
 | [T50](tickets/T50-demonstracao-publica.md) · Demonstração pública: um mês fictício de notas calculado, sem conta (`/demonstracao`) | A | 🟡 Em PR (06/12) | — |
 | [T51](tickets/T51-hero-resultado-e-oferta.md) · Da primeira simulação à experiência mensal: links para lista de espera e demonstração, aviso do Simples | A | 🟡 Parte em PR (06/12); falta a oferta vinda de `/api/acesso` | — |
+| [T59](tickets/T59-painel-do-mes.md) · Painel do mês na conta: CBS e IBS por mês, comparação, por produto e o que ficou de fora (lê o histórico, sem SQL) | B | 🟡 Em PR; falta conferir com conta real | https://github.com/SenhorMk/impostometro/pull/64 |
 | [T39](tickets/T39-criterios-de-lancamento-gratuito-e-pago.md) · Registrar os critérios e evidências dos dois lançamentos | A | ✅ Lista mantida em lancamento.md (reconferida em 01/12) | https://github.com/SenhorMk/impostometro/issues/26 |
 
 Os quadros originais abaixo registram o planejamento anterior e serão reconciliados conforme cada entrega; a ordem desta revisão prevalece. Nenhum critério novo foi marcado como concluído nesta decomposição.

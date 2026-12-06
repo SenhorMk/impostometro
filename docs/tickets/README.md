@@ -61,6 +61,7 @@ A divulgação gratuita e a abertura da assinatura têm critérios separados no 
 | [T54](T54-lista-de-espera-confirmacao-email.md) | Confirmar o e-mail da lista de espera (confirmação dupla, e-mail com a marca) | Conversão | A | P0 | T49 | 🟡 Na main e no ar (variáveis e SQL conferidos em 06/12); falta um teste real com e-mail |
 | [T50](T50-demonstracao-publica.md) | Mostrar um mês fictício de notas, calculado, sem conta (`/demonstracao`) | Conversão | A | P1 | T16, T17, T27 | 🟡 Em PR |
 | [T51](T51-hero-resultado-e-oferta.md) | Levar da primeira simulação à experiência mensal (links, oferta coerente) | Conversão | A | P0 | T49, T50 | 🟡 Parte em PR |
+| [T59](T59-painel-do-mes.md) | Painel do mês: CBS e IBS por mês, por produto e o que ficou de fora | Assinatura | B | P1 | 3 | 🟡 Em PR; falta conferir com conta real |
 
 ## Marcos de implementação
 
