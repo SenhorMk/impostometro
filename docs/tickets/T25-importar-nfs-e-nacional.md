@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| Status | 🟡 Código em PR (06/12/2026). Diário: [`../diario/2026-12-06-t25-nfse-nacional.md`](../diario/2026-12-06-t25-nfse-nacional.md) |
+| Status | 🟡 Código no [PR #67](https://github.com/SenhorMk/impostometro/pull/67) (06/12/2026). Diário: [`../diario/2026-12-06-t25-nfse-nacional.md`](../diario/2026-12-06-t25-nfse-nacional.md) |
 | Marco e prioridade | C · P1 (era P2: "o padrão varia por município"; desde 01/2026 o padrão nacional é obrigatório para todos os municípios e é o que o autônomo vai emitir em 2027) |
 | Depende de | T16 (leitor de XML), T17 (cálculo do lote), T34 (preparo), T35 (classificações). Nada no banco, nenhuma variável nova |
 | Responsável | Agente executor. Mateus revisa e aprova o PR |

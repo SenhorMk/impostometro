@@ -35,4 +35,4 @@ Pedido do Mateus (pelo coordenador): a importação, que lia só NF-e e NFC-e, p
 
 ## PR
 
-(link no PR)
+[PR #67](https://github.com/SenhorMk/impostometro/pull/67)
