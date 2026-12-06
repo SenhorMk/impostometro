@@ -2,7 +2,8 @@
 
 /**
  * T49 · Formulário da lista de espera (sem conta). Reutilizável: a ligação ao card de preço
- * da página inicial é do T51. Manda para POST /api/lista-espera.
+ * da página inicial é do T51 (por enquanto aparece em /lista-espera). Manda para POST /api/lista-espera.
+ * T54: a inscrição só vale depois do clique no link do e-mail de confirmação.
  *
  * - Só o e-mail e um aceite afirmativo (caixa nunca vem marcada), com link para a política.
  * - O CAPTCHA (Turnstile) só carrega quando a pessoa começa a preencher, para não pesar a página.
@@ -15,7 +16,7 @@ import { useCaptcha } from "@/components/Captcha";
 
 // Cópia das constantes de lib/lista-espera.ts (aquele arquivo usa node:crypto e é só do servidor).
 // lista-espera.test.ts confere que as duas continuam iguais.
-export const VERSAO_ACEITE_FORMULARIO = "2026-12-02";
+export const VERSAO_ACEITE_FORMULARIO = "2026-12-05";
 const EMAIL_PARECE_VALIDO = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 
 type Estado =
@@ -82,7 +83,8 @@ export function ListaEspera({ origem = "site" }: { origem?: "site" | "planos" | 
   if (estado.tipo === "sucesso") {
     return (
       <div ref={aviso} tabIndex={-1} role="status" className="border-l-4 border-tinta bg-white px-4 py-3 text-sm outline-none">
-        <p>{estado.mensagem}</p>
+        <p className="font-semibold">Confira o seu e-mail</p>
+        <p className="mt-1">{estado.mensagem}</p>
         <p className="mt-2 text-suave">
           Mudou de ideia?{" "}
           <Link href="/lista-espera/sair" className="underline underline-offset-2">
@@ -129,8 +131,8 @@ export function ListaEspera({ origem = "site" }: { origem?: "site" | "planos" | 
           onChange={(e) => setAceito(e.target.checked)}
         />
         <span>
-          Quero receber um único e-mail avisando quando a assinatura abrir. O e-mail fica guardado por até 6 meses e posso
-          sair da lista quando quiser.
+          Quero receber um único e-mail avisando quando a assinatura abrir (antes, chega um e-mail para eu confirmar o
+          endereço). O e-mail fica guardado por até 6 meses e posso sair da lista quando quiser.
         </span>
       </label>
       {/* Fora do rótulo: link dentro de <label> é elemento interativo aninhado. */}

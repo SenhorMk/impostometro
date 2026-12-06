@@ -41,3 +41,4 @@ Uma entrada por entrega, com escopo, pesquisa, decisões, arquivos relevantes, e
 | 01/12/2026 | T48: registro de atividades (trilha de auditoria) com gatilhos no banco e tela "Atividade da conta" | [Entrega T48](2026-12-01-t48-registro-atividades.md) |
 | 01/12/2026 | T14: teste no sandbox e plano B do webhook | [Sandbox T14](2026-12-01-t14-sandbox.md) |
 | 02/12/2026 | T49: lista de espera sem conta (inscrição, limite, saída e LGPD) | [Entrega T49](2026-12-02-t49-lista-de-espera.md) |
+| 05/12/2026 | T54: confirmação por e-mail da lista de espera | [Entrega T54](2026-12-05-t54-confirmacao-lista-espera.md) |
