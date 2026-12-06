@@ -29,6 +29,7 @@ import { CHAVE_ACEITE } from "@/components/Entrar";
 /** As seções da conta, na ordem do menu. Mudou aqui, muda no celular e no computador. */
 export const SECOES = [
   { href: "/conta", nome: "Visão geral", curto: "Início" },
+  { href: "/conta/painel", nome: "Painel do mês", curto: "Painel" },
   { href: "/conta/empresa", nome: "Empresa", curto: "Empresa" },
   { href: "/conta/assinatura", nome: "Assinatura e cobranças", curto: "Assinatura" },
   { href: "/conta/historico", nome: "Histórico de cálculos", curto: "Histórico" },

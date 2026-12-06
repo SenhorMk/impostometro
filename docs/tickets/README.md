@@ -58,6 +58,7 @@ A divulgação gratuita e a abertura da assinatura têm critérios separados no 
 | [T47](T47-segunda-revisao-de-seguranca.md) | Segunda revisão de segurança | Lançamento confiável | A | P0 | 3 | 🟡 Código em PR; SQL e tarefas de conta com o Mateus |
 | [T48](T48-registro-de-atividades.md) | Registro de atividades (trilha de auditoria) | Lançamento confiável | A | P0 | 3 | 🟡 Código em PR; SQL com o Mateus |
 | [T49](T49-lista-de-espera-sem-conta.md) | Receber o aviso de abertura sem criar conta (lista de espera) | Conversão | A | P0 | — | 🟡 Em PR |
+| [T59](T59-painel-do-mes.md) | Painel do mês: CBS e IBS por mês, por produto e o que ficou de fora | Assinatura | B | P1 | 3 | 🟡 Em PR; falta conferir com conta real |
 
 ## Marcos de implementação
 
