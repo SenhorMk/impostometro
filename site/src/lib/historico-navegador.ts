@@ -99,3 +99,23 @@ export async function apagarDoHistorico(id: string): Promise<void> {
   const { error } = await supabase()!.from("calculos").delete().eq("id", id);
   if (error) throw new Error(error.message);
 }
+
+/**
+ * T59 (painel do mês): lê o resultado completo de vários cálculos, poucos por vez (cada um pode ter
+ * alguns MB). Só lê: nada é gravado nem recalculado. `aoAvancar` recebe quantos já foram lidos.
+ */
+export async function abrirVariosDoHistorico(
+  ids: string[],
+  aoAvancar?: (lidos: number) => void,
+): Promise<Map<string, Detalhe | null>> {
+  const lidos = new Map<string, Detalhe | null>();
+  const POR_VEZ = 5;
+  for (let i = 0; i < ids.length; i += POR_VEZ) {
+    const parte = ids.slice(i, i + POR_VEZ);
+    const { data, error } = await supabase()!.from("calculos").select("id, detalhe").in("id", parte);
+    if (error) throw new Error(error.message);
+    for (const linha of (data ?? []) as { id: string; detalhe: Detalhe | null }[]) lidos.set(linha.id, linha.detalhe ?? null);
+    aoAvancar?.(Math.min(i + POR_VEZ, ids.length));
+  }
+  return lidos;
+}

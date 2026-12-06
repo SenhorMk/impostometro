@@ -156,6 +156,9 @@ export function VisaoGeral() {
           <Link href="/importar" className="botao-secundario">
             Importar notas (XML)
           </Link>
+          <Link href="/conta/painel" className="botao-secundario">
+            Painel do mês
+          </Link>
         </div>
       </section>
 
