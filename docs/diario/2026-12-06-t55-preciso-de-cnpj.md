@@ -30,3 +30,4 @@ Primeira das sugestões do documento "05 - Concorrência e direcionamento de mar
 - Revisão contábil pendente.
 - O redutor social do aluguel (R$ 600 por imóvel) é citado, mas a calculadora do site ainda não desconta.
 - Cartórios aparecem só no texto do guia, não no teste.
+- PR: https://github.com/SenhorMk/impostometro/pull/63

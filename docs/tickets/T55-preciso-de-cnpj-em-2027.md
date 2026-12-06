@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| Status | 🟡 Código em PR (este ticket). Diário: [`../diario/2026-12-06-t55-preciso-de-cnpj.md`](../diario/2026-12-06-t55-preciso-de-cnpj.md) |
+| Status | 🟡 Código no [PR #63](https://github.com/SenhorMk/impostometro/pull/63). Diário: [`../diario/2026-12-06-t55-preciso-de-cnpj.md`](../diario/2026-12-06-t55-preciso-de-cnpj.md) |
 | Marco e prioridade | C · P1 (conteúdo e aquisição orgânica) |
 | Depende de | T19/T30 (estrutura dos guias) |
 | Responsável | Agente de conteúdo |
