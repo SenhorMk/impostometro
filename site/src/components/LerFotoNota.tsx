@@ -95,7 +95,7 @@ export function LerFotoNota({ aoPreencher }: { aoPreencher: (p: Preenchimento) =
     setItemEscolhido(i);
     setConferi(false);
     const c = leitura?.itens[i]?.valorCentavos;
-    if (c !== null && c !== undefined) setValor(centavosParaCampo(c));
+    setValor(c !== null && c !== undefined ? centavosParaCampo(c) : "");
   }
 
   function usar() {

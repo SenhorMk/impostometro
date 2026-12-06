@@ -46,3 +46,8 @@ Achados no caminho: `PSM.AUTO` perdia a chave e as linhas de produto; filtro de 
 ## PR
 
 [PR #65](https://github.com/SenhorMk/impostometro/pull/65)
+
+## Revisão antes do merge (Codex)
+
+Corrigida a troca de produto: ao escolher uma linha cujo valor não foi reconhecido, o campo é limpo. Antes, ele mantinha o valor da linha anterior. Conferência local: 202 testes, lint e tipos passaram. Build local limitado pelo ambiente Windows/Turbopack; o build da PR será conferido na CI Linux.
+
