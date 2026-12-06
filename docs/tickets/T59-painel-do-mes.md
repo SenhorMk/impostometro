@@ -55,7 +55,7 @@ O histórico (`public.calculos.detalhe`, tipo `DetalheXml`) já guarda, para cad
 
 - Comparar com o imposto de hoje (PIS, Cofins, ICMS, ISS): T31.
 - Créditos das compras (débito menos crédito): T26.
-- Várias empresas por conta e filtro por empresa: ticket próprio em andamento. Quando existir, o painel deve filtrar por empresa (o `cobertura.empresa` de cada lote já existe).
+- Várias empresas por conta e filtro por empresa: T62 (PR #66). Quando os dois estiverem na main, filtrar o painel com `useEmpresas(usuario.id)` (`src/lib/empresas-navegador.ts`) e `filtrarPorEmpresa(itens, ativa)` (`src/lib/empresas.ts`), só quando `listarHistorico().porEmpresa` for verdadeiro e o modo for "varias".
 - NFS-e: entra no painel automaticamente quando a importação de NFS-e gravar o mesmo `DetalheXml`.
 - Gráfico por produto ao longo dos meses: só quando houver pedido.
 
