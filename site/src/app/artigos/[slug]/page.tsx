@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { FontesConteudo, PaginaConteudo } from "@/components/Conteudo";
 import { DadosEstruturados } from "@/components/DadosEstruturados";
+import { TesteCnpj } from "@/components/TesteCnpj";
 import { ARTIGOS, artigoPorSlug } from "@/dados/conteudo";
 import { SITE } from "@/lib/config";
 import { ORGANIZACAO, URL_SITE } from "@/lib/seo";
@@ -29,6 +30,7 @@ export default async function Artigo({ params }: PageProps<"/artigos/[slug]">) {
     <PaginaConteudo titulo={artigo.titulo} descricao={artigo.descricao}>
       <article className="mt-8">
         <p className="text-sm text-suave">Revisão editorial: <time dateTime={artigo.atualizadoEm}>{artigo.atualizadoEm.split("-").reverse().join("/")}</time></p>
+        {artigo.ferramenta === "teste-cnpj" && <TesteCnpj />}
         {artigo.secoes.map((secao) => (
           <section key={secao.titulo} className="mt-10">
             <h2 className="font-serif text-3xl font-semibold tracking-tight">{secao.titulo}</h2>
