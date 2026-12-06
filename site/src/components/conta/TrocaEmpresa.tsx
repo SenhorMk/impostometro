@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Troca rápida de empresa (T55): fica no menu da conta, em todas as seções.
+ * Troca rápida de empresa (T60): fica no menu da conta, em todas as seções.
  * A empresa escolhida é a que recebe os próximos cálculos e a que o histórico mostra primeiro.
  * Some no modo antigo (banco com uma empresa por conta) e enquanto carrega.
  */

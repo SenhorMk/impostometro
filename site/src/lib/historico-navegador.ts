@@ -13,15 +13,15 @@ const COLUNAS_LISTA =
   "id, criado_em, origem, titulo, base_centavos, cbs_centavos, ibs_centavos, itens_calculados, itens_com_erro, versao_motor, versao_tabela_motor, versao_tabela_aliquotas";
 /** Colunas do T43 (migração 20261130120000). Enquanto o SQL não roda no Supabase, o site segue sem elas. */
 const COLUNAS_T43 = "periodo_inicio, periodo_fim, anotacao";
-/** Coluna do T55 (migração 20261206120000). Sem ela, o histórico continua sem separar por empresa. */
-const COLUNAS_T55 = "empresa_id";
+/** Coluna do T60 (migração 20261206150000). Sem ela, o histórico continua sem separar por empresa. */
+const COLUNAS_T60 = "empresa_id";
 
 /** O banco ainda não tem as colunas do T43? (Postgres 42703 = coluna não existe; PGRST204 = PostgREST não achou a coluna) */
 const semColunasT43 = (e: { code?: string } | null) => e?.code === "42703" || e?.code === "PGRST204";
 
 /**
  * Grava no histórico se houver alguém logado. Nunca atrapalha o cálculo: falhas só vão para o console.
- * T55: `empresaId` diz de qual empresa da conta é o cálculo; sem ele, vai para a empresa ativa deste
+ * T60: `empresaId` diz de qual empresa da conta é o cálculo; sem ele, vai para a empresa ativa deste
  * navegador. O banco confere que a empresa é da mesma conta; se ela não existir mais (apagada em
  * outra aba) ou o banco ainda não separar por empresa, o cálculo fica guardado sem empresa.
  */
@@ -38,7 +38,7 @@ export async function salvarNoHistorico(
   let apelido = empresa && guardada?.id === empresa ? guardada.apelido : null;
   let { error } = await sb.from("calculos").insert(empresa ? { ...calculo, empresa_id: empresa } : calculo);
   if (empresa && (error?.code === "23503" || (semColunasT43(error) && /empresa_id/.test(error?.message ?? "")))) {
-    // empresa apagada ou banco sem o T55: guarda sem empresa (melhor do que perder o cálculo)
+    // empresa apagada ou banco sem o T60: guarda sem empresa (melhor do que perder o cálculo)
     apelido = null;
     ({ error } = await sb.from("calculos").insert(calculo));
   }
@@ -58,13 +58,13 @@ export async function salvarNoHistorico(
 
 /**
  * Lista o histórico. `anotacoes` diz se o banco já aceita anotar (migração do T43 aplicada) e
- * `porEmpresa` se já separa por empresa (T55). A lista traz a conta inteira (a RLS garante que é
+ * `porEmpresa` se já separa por empresa (T60). A lista traz a conta inteira (a RLS garante que é
  * só a da pessoa); o filtro por empresa é feito na tela.
  */
 export async function listarHistorico(limite = 2000): Promise<{ itens: CalculoSalvo[]; anotacoes: boolean; porEmpresa: boolean }> {
   const consulta = (colunas: string) =>
     supabase()!.from("calculos").select(colunas).order("criado_em", { ascending: false }).limit(limite);
-  const t55 = await consulta(`${COLUNAS_LISTA}, ${COLUNAS_T43}, ${COLUNAS_T55}`);
+  const t55 = await consulta(`${COLUNAS_LISTA}, ${COLUNAS_T43}, ${COLUNAS_T60}`);
   if (!t55.error) return { itens: (t55.data ?? []) as unknown as CalculoSalvo[], anotacoes: true, porEmpresa: true };
   if (!semColunasT43(t55.error)) throw new Error(t55.error.message);
   const novo = await consulta(`${COLUNAS_LISTA}, ${COLUNAS_T43}`);
@@ -75,7 +75,7 @@ export async function listarHistorico(limite = 2000): Promise<{ itens: CalculoSa
   return { itens: (antigo.data ?? []) as unknown as CalculoSalvo[], anotacoes: false, porEmpresa: false };
 }
 
-/** T55: muda o cálculo de empresa (null = sem empresa). O banco recusa empresa de outra conta. */
+/** T60: muda o cálculo de empresa (null = sem empresa). O banco recusa empresa de outra conta. */
 export async function moverNoHistorico(id: string, empresaId: string | null): Promise<void> {
   const { error } = await supabase()!.from("calculos").update({ empresa_id: empresaId }).eq("id", id);
   if (error) throw new Error(error.message);

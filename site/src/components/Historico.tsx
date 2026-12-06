@@ -4,7 +4,7 @@
  * Histórico de cálculos da conta (T18) organizado em linha do tempo por mês (T43).
  * Reabrir mostra o resultado exatamente como saiu na hora, com a versão da calculadora e das
  * alíquotas usadas: nada é recalculado. A soma de cada mês é só a soma dos cálculos guardados.
- * T55: separado por empresa da conta. Abre na empresa em uso; dá para ver todas, mudar um cálculo
+ * T60: separado por empresa da conta. Abre na empresa em uso; dá para ver todas, mudar um cálculo
  * de empresa e baixar a planilha de uma empresa só. Quem garante que cada conta só vê os próprios
  * cálculos é o banco (RLS); o filtro por empresa é só organização na tela.
  */
@@ -106,7 +106,7 @@ export function Historico() {
     setLista((l) => (l && "itens" in l ? { ...l, itens: l.itens.map((c) => (c.id === id ? { ...c, anotacao } : c)) } : l));
   }
 
-  // T55: só separa por empresa quando o banco já guarda a empresa de cada cálculo e a conta tem empresas.
+  // T60: só separa por empresa quando o banco já guarda a empresa de cada cálculo e a conta tem empresas.
   const porEmpresa = Boolean(carregada && "porEmpresa" in carregada && carregada.porEmpresa && empresas.modo === "varias" && !empresas.carregando);
   const efetivo: FiltroEmpresa = !porEmpresa ? "todas" : (filtro ?? empresas.ativa ?? "todas");
   const visiveis = itens ? filtrarPorEmpresa(itens, efetivo) : null;
@@ -473,7 +473,7 @@ function Anotar({ c, aoSalvar }: { c: CalculoSalvo; aoSalvar: (id: string, anota
 }
 
 /**
- * T55: muda o cálculo de empresa (por exemplo, os antigos que ficaram sem empresa).
+ * T60: muda o cálculo de empresa (por exemplo, os antigos que ficaram sem empresa).
  * O banco só aceita empresa da mesma conta e só deixa mudar esta coluna (e a anotação).
  */
 function MoverEmpresa({ c, empresas, aoMover }: { c: CalculoSalvo; empresas: EmpresaSalva[]; aoMover: (id: string, empresaId: string | null) => void }) {

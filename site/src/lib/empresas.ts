@@ -1,13 +1,13 @@
 /**
- * Várias empresas por conta (T55): regras puras, sem banco (testadas em empresas.test.ts).
+ * Várias empresas por conta (T60): regras puras, sem banco (testadas em empresas.test.ts).
  *
  * Quem lê e grava no banco é empresas-navegador.ts. O isolamento entre contas é do banco
- * (RLS + chave estrangeira (empresa_id, usuario_id) em supabase/migrations/20261206120000_varias_empresas.sql);
+ * (RLS + chave estrangeira (empresa_id, usuario_id) em supabase/migrations/20261206150000_varias_empresas.sql);
  * aqui só organizamos o que a própria conta já pode ver.
  */
 import type { Empresa } from "./contas.ts";
 
-/** Teto técnico do banco (anti-abuso). O limite por plano é Decisão do T55 e ainda não existe. */
+/** Teto técnico do banco (anti-abuso). O limite por plano é Decisão do T60 e ainda não existe. */
 export const TETO_EMPRESAS = 50;
 
 /** Tamanho máximo do apelido (o banco confere o mesmo). */
@@ -56,7 +56,7 @@ export function escolherAtiva(lista: Pick<EmpresaSalva, "id">[], guardada: strin
 }
 
 /**
- * Importação de XML (T55): para qual empresa da conta vão as notas.
+ * Importação de XML (T60): para qual empresa da conta vão as notas.
  * Se o CNPJ do emitente das notas é de uma empresa cadastrada, é ela (evita guardar as notas do
  * cliente A no histórico do cliente B). Senão, a ativa.
  */

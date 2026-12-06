@@ -69,7 +69,7 @@ export function Calculadora() {
   /** T38: qual campo tem o problema, para marcar (aria-invalid), ligar à mensagem e levar o foco até ele. */
   const [campoComErro, setCampoComErro] = useState<"atividade" | "codigo" | "valor" | null>(null);
   const [resultado, setResultado] = useState<ResultadoCalculo | null>(null);
-  /** T18/T55: onde o cálculo foi guardado (null = não guardou: sem login ou falha). */
+  /** T18/T60: onde o cálculo foi guardado (null = não guardou: sem login ou falha). */
   const [guardado, setGuardado] = useState<{ empresa: string | null } | null>(null);
   const [oficiais, setOficiais] = useState<CodigoOficial[]>([]);
   const [classificacoes, setClassificacoes] = useState<ResultadoBuscaOficial[]>([]);
@@ -268,7 +268,7 @@ export function Calculadora() {
           const descricao = descricaoDaEscolha(
             modoCodigo ? { modo: "codigo", ...pedidoBase } : escolha,
           );
-          // T55: vai para a empresa escolhida na troca rápida da conta (ou sem empresa).
+          // T60: vai para a empresa escolhida na troca rápida da conta (ou sem empresa).
           void Promise.all([import("@/lib/historico"), import("@/lib/historico-navegador")])
             .then(([h, n]) => n.salvarNoHistorico(h.calculoManual(json, descricao, nome ? `${nome}/${uf}` : uf)))
             .then((r) => r.estado === "salvo" && setGuardado({ empresa: r.empresa }));

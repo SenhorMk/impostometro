@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Teste local (T55): 20 cadastros SIMULTÂNEOS de empresa na mesma conta não furam o teto.
+# Teste local (T60): 20 cadastros SIMULTÂNEOS de empresa na mesma conta não furam o teto.
 # Uso: PGDATABASE=empresas_teste supabase/testes/varias_empresas_concorrencia.sh  (depois de varias_empresas_teste.sql)
 set -euo pipefail
 conta='dddddddd-0000-0000-0000-000000000000'

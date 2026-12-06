@@ -224,7 +224,7 @@ export function PainelConta({ children }: { children: React.ReactNode }) {
               Sair
             </button>
           </div>
-          {/* T55: troca rápida de empresa, em todas as seções da conta. */}
+          {/* T60: troca rápida de empresa, em todas as seções da conta. */}
           <TrocaEmpresa usuarioId={usuario.id} />
           {/* Celular: faixa que rola para o lado. Computador: lista na lateral. */}
           <nav ref={menu} aria-label="Seções da conta" className="-mx-4 overflow-x-auto px-4 lg:mx-0 lg:px-0">

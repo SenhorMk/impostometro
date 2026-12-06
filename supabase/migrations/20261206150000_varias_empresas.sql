@@ -1,13 +1,13 @@
--- T55: várias empresas na mesma conta (06/12/2026). Rodar UMA vez no SQL Editor do Supabase,
--- DEPOIS que o site novo (PR do T55) estiver no ar. Pode rodar de novo sem estragar nada.
--- Explicação completa em docs/tickets/T55-varias-empresas-por-conta.md e docs/banco.md.
+-- T60: várias empresas na mesma conta (06/12/2026). Rodar UMA vez no SQL Editor do Supabase,
+-- DEPOIS que o site novo (PR do T60) estiver no ar. Pode rodar de novo sem estragar nada.
+-- Explicação completa em docs/tickets/T60-varias-empresas-por-conta.md e docs/banco.md.
 --
 -- O que muda:
 --  1. empresas: cada empresa ganha um "id" próprio (antes a chave era a conta, então só cabia uma)
 --     e um "apelido" curto para a troca rápida ("Padaria do João"). A empresa que já existe vira
 --     a primeira da lista, com o apelido = razão social (ou "Minha empresa").
 --  2. Teto técnico de empresas por conta (anti-abuso, 50). O limite por PLANO é decisão do Mateus
---     (Decisão do T55) e muda só a função limite_empresas_por_conta().
+--     (Decisão do T60) e muda só a função limite_empresas_por_conta().
 --  3. O mesmo CNPJ não entra duas vezes na mesma conta.
 --  4. calculos: cada cálculo guardado aponta para a empresa a que pertence (empresa_id).
 --     A chave estrangeira é (empresa_id, usuario_id): o banco recusa apontar para empresa de
@@ -86,7 +86,7 @@ create trigger empresas_valores_do_servidor
   for each row execute function public.empresas_valores_do_servidor();
 
 -- 2. Teto de empresas por conta ------------------------------------------------------------
--- Decisão do T55: o limite por plano é do Mateus. Hoje vale só o teto técnico (anti-abuso).
+-- Decisão do T60: o limite por plano é do Mateus. Hoje vale só o teto técnico (anti-abuso).
 create or replace function public.limite_empresas_por_conta()
 returns integer
 language sql
@@ -205,7 +205,7 @@ end;
 $$;
 revoke all on function public.auditar_tabelas() from public, anon, authenticated;
 
-comment on table public.empresas is 'Empresas de cada conta (T15; várias por conta desde o T55). CNPJ e razão social opcionais. RLS por conta.';
-comment on column public.empresas.apelido is 'T55: nome curto que a própria pessoa escolhe para trocar de empresa rápido. Até 60 caracteres.';
-comment on column public.calculos.empresa_id is 'T55: empresa do cálculo. FK (empresa_id, usuario_id): nunca aponta para empresa de outra conta. Null = sem empresa.';
-comment on function public.limite_empresas_por_conta() is 'T55: teto de empresas por conta. Hoje 50 (anti-abuso). Limite por plano: Decisão do T55.';
+comment on table public.empresas is 'Empresas de cada conta (T15; várias por conta desde o T60). CNPJ e razão social opcionais. RLS por conta.';
+comment on column public.empresas.apelido is 'T60: nome curto que a própria pessoa escolhe para trocar de empresa rápido. Até 60 caracteres.';
+comment on column public.calculos.empresa_id is 'T60: empresa do cálculo. FK (empresa_id, usuario_id): nunca aponta para empresa de outra conta. Null = sem empresa.';
+comment on function public.limite_empresas_por_conta() is 'T60: teto de empresas por conta. Hoje 50 (anti-abuso). Limite por plano: Decisão do T60.';

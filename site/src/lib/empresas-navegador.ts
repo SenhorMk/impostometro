@@ -1,13 +1,13 @@
 "use client";
 
 /**
- * Empresas da conta no NAVEGADOR (T55): lista, cria, altera, apaga e a troca rápida.
+ * Empresas da conta no NAVEGADOR (T60): lista, cria, altera, apaga e a troca rápida.
  *
  * Usa o login da pessoa (chave publicável + RLS): o banco só devolve e só aceita as empresas da
  * própria conta. A empresa ATIVA é só uma preferência deste navegador (localStorage); ela nunca
  * dá acesso a nada: se o id guardado não estiver na lista que o banco devolveu, vale a primeira.
  *
- * Enquanto o SQL do T55 (20261206120000_varias_empresas.sql) não roda no Supabase, o banco ainda
+ * Enquanto o SQL do T60 (20261206150000_varias_empresas.sql) não roda no Supabase, o banco ainda
  * tem uma empresa por conta (sem a coluna id). Nesse caso o site funciona no "modo antigo":
  * uma empresa, salva como antes, e a troca rápida fica escondida.
  */
@@ -30,7 +30,7 @@ export type EstadoEmpresas = {
   usuario: string | null;
   carregando: boolean;
   erro: boolean;
-  /** "varias": SQL do T55 aplicado. "antigo": uma empresa por conta, como antes. */
+  /** "varias": SQL do T60 aplicado. "antigo": uma empresa por conta, como antes. */
   modo: "varias" | "antigo";
   empresas: EmpresaSalva[];
   ativa: string | null;

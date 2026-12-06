@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Página Empresas da conta (T15; várias por conta desde o T55).
+ * Página Empresas da conta (T15; várias por conta desde o T60).
  * Lista as empresas (por exemplo, os clientes de um contador), com a troca rápida, cadastrar,
  * alterar e apagar. Apagar uma empresa apaga os cálculos guardados dela: avisamos antes, com a contagem.
  */
@@ -52,7 +52,7 @@ export function EmpresaConta() {
           Não conseguimos carregar as empresas agora. Recarregue a página.
         </p>
       ) : !varias ? (
-        // Banco ainda com uma empresa por conta (SQL do T55 pendente): o formulário de antes.
+        // Banco ainda com uma empresa por conta (SQL do T60 pendente): o formulário de antes.
         <FormEmpresa key={lista.empresas[0]?.id ?? "nova"} usuarioId={usuario.id} empresa={lista.empresas[0] ?? null} pedeApelido={false} />
       ) : (
         <>

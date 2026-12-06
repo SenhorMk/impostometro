@@ -43,7 +43,7 @@ export type NovoCalculo = {
   /** T43: datas das vendas (AAAA-MM-DD). Manual: a data da venda simulada. XML: a primeira e a última nota. */
   periodo_inicio?: string | null;
   periodo_fim?: string | null;
-  /** T55: empresa da conta a que o cálculo pertence (null = sem empresa). */
+  /** T60: empresa da conta a que o cálculo pertence (null = sem empresa). */
   empresa_id?: string | null;
   detalhe: Detalhe | null;
 };
@@ -253,7 +253,7 @@ const COLUNAS_HISTORICO = [
   "Versão da calculadora", "Tabelas da calculadora", "Tabela de alíquotas", "Anotação",
 ];
 
-/** T55: coluna da empresa, quando a conta tem empresas. */
+/** T60: coluna da empresa, quando a conta tem empresas. */
 const COLUNA_EMPRESA = "Empresa";
 
 /**

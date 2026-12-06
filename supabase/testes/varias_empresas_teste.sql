@@ -1,8 +1,8 @@
--- Teste local do T55 (várias empresas por conta) e do ISOLAMENTO entre contas e empresas (RLS).
+-- Teste local do T60 (várias empresas por conta) e do ISOLAMENTO entre contas e empresas (RLS).
 -- NÃO rodar no Supabase de produção. Roda num Postgres 16/17 vazio, sem Supabase: cria os papéis,
 -- um "auth" de mentira (auth.users e auth.uid() lido de request.jwt.claim.sub, como no Supabase),
 -- aplica as migrações das contas, cria dados no formato ANTIGO (uma empresa por conta), aplica a
--- migração do T55 DUAS vezes e confere as regras. Qualquer falha para o script com erro.
+-- migração do T60 DUAS vezes e confere as regras. Qualquer falha para o script com erro.
 --
 --   createdb empresas_teste
 --   psql -v ON_ERROR_STOP=1 -d empresas_teste -f supabase/testes/varias_empresas_teste.sql
@@ -69,8 +69,8 @@ select pg_temp.novo_calculo('aaaaaaaa-0000-0000-0000-000000000000', 'A antigo 2'
 select pg_temp.novo_calculo('bbbbbbbb-0000-0000-0000-000000000000', 'B antigo');
 select pg_temp.novo_calculo('cccccccc-0000-0000-0000-000000000000', 'C antigo sem empresa');
 
-\ir ../migrations/20261206120000_varias_empresas.sql
-\ir ../migrations/20261206120000_varias_empresas.sql
+\ir ../migrations/20261206150000_varias_empresas.sql
+\ir ../migrations/20261206150000_varias_empresas.sql
 
 -- "Entrar" como uma conta: set_config('request.jwt.claim.sub', id) + set role authenticated.
 

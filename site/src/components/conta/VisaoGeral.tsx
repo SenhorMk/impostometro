@@ -26,7 +26,7 @@ export function VisaoGeral() {
   const { usuario, acesso } = useConta();
   const temSenha = useTemSenha(usuario.id);
   const [resumo, setResumo] = useState<Resumo | null | "erro">(null);
-  // T55: a conta pode ter várias empresas; o quadro mostra a que está em uso.
+  // T60: a conta pode ter várias empresas; o quadro mostra a que está em uso.
   const lista = useEmpresas(usuario.id);
   const empresa = lista.empresas.find((e) => e.id === lista.ativa) ?? null;
 

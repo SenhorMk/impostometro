@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Formulário de UMA empresa da conta (T15; várias por conta desde o T55): nome curto, estado,
+ * Formulário de UMA empresa da conta (T15; várias por conta desde o T60): nome curto, estado,
  * cidade e regime, com CNPJ e razão social opcionais. Serve para cadastrar (empresa = null) e
  * para alterar. RLS: cada conta só lê e grava as próprias empresas.
  */
