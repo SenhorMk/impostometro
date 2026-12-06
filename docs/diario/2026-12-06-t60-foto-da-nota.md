@@ -45,4 +45,4 @@ Achados no caminho: `PSM.AUTO` perdia a chave e as linhas de produto; filtro de 
 
 ## PR
 
-(link adicionado depois de aberto)
+[PR #65](https://github.com/SenhorMk/impostometro/pull/65)

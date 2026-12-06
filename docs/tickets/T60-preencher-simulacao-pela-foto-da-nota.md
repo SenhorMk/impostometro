@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| Status | 🟡 Código em PR (06/12/2026). Diário: [`../diario/2026-12-06-t60-foto-da-nota.md`](../diario/2026-12-06-t60-foto-da-nota.md) |
+| Status | 🟡 Código no [PR #65](https://github.com/SenhorMk/impostometro/pull/65) (06/12/2026). Diário: [`../diario/2026-12-06-t60-foto-da-nota.md`](../diario/2026-12-06-t60-foto-da-nota.md) |
 | Marco e prioridade | C · P1 (conveniência na calculadora grátis; não bloqueia lançamento) |
 | Depende de | T11 (simulação), T10 (`/api/codigos?codigos=` confere o NCM), T16 (mapa UF da chave) |
 | Responsável | Agente de front-end. Nada manual para o Mateus: sem chave, sem variável, sem SQL |
