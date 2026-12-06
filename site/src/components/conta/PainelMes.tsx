@@ -10,6 +10,8 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { VERSAO_TABELA } from "@/lib/aliquotas";
 import { dataBR, emPercentual, emReais } from "@/lib/formato";
+import { filtrarPorEmpresa } from "@/lib/empresas";
+import { useEmpresas } from "@/lib/empresas-navegador";
 import type { DetalheXml } from "@/lib/historico";
 import { abrirVariosDoHistorico, listarHistorico } from "@/lib/historico-navegador";
 import {
@@ -32,23 +34,34 @@ const COR_IBS = "#b8860b";
 type Estado =
   | { fase: "lista" }
   | { fase: "lendo"; lidos: number; total: number }
-  | { fase: "pronto"; lista: CalculoComDetalhe[]; manuais: number }
+  | { fase: "pronto"; lista: CalculoComDetalhe[]; manuais: number; escopo: string }
   | { fase: "erro" };
 
 const PRODUTOS_NA_TELA = 10;
 
 export function PainelMes() {
   const { usuario } = useConta();
-  const [estado, setEstado] = useState<Estado>({ fase: "lista" });
+  const empresas = useEmpresas(usuario.id);
+  const [carregado, setEstado] = useState<Estado>({ fase: "lista" });
+  const escopo = `${usuario.id}:${empresas.modo}:${empresas.ativa ?? ""}`;
+  const estado: Estado = empresas.erro
+    ? { fase: "erro" }
+    : empresas.carregando || (carregado.fase === "pronto" && carregado.escopo !== escopo)
+      ? { fase: "lista" }
+      : carregado;
   const [escolhido, setEscolhido] = useState<string | null>(null);
 
   useEffect(() => {
+    if (empresas.carregando || empresas.erro) return;
     let vivo = true;
     (async () => {
       try {
-        const { itens } = await listarHistorico();
-        const xml = calculosParaOPainel(itens);
-        const manuais = itens.filter((c) => c.origem === "manual").length;
+        const { itens, porEmpresa } = await listarHistorico();
+        const visiveis = porEmpresa && empresas.modo === "varias"
+          ? filtrarPorEmpresa(itens, empresas.ativa ?? "sem-empresa")
+          : itens;
+        const xml = calculosParaOPainel(visiveis);
+        const manuais = visiveis.filter((c) => c.origem === "manual").length;
         if (!vivo) return;
         setEstado({ fase: "lendo", lidos: 0, total: xml.length });
         const detalhes = await abrirVariosDoHistorico(
@@ -60,7 +73,7 @@ export function PainelMes() {
           const d = detalhes.get(calculo.id);
           return { calculo, detalhe: d && d.tipo === "xml" ? (d as DetalheXml) : null };
         });
-        setEstado({ fase: "pronto", lista, manuais });
+        setEstado({ fase: "pronto", lista, manuais, escopo });
       } catch {
         if (vivo) setEstado({ fase: "erro" });
       }
@@ -68,7 +81,7 @@ export function PainelMes() {
     return () => {
       vivo = false;
     };
-  }, [usuario.id]);
+  }, [usuario.id, empresas.carregando, empresas.erro, empresas.modo, empresas.ativa, escopo]);
 
   const lista = estado.fase === "pronto" ? estado.lista : null;
   const painel = useMemo(() => (lista ? notasDoPainel(lista) : null), [lista]);

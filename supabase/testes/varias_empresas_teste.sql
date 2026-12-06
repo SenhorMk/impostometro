@@ -286,6 +286,17 @@ do $$ begin
   assert not exists (select 1 from public.registro_atividades where detalhe::text ~ '(11222333000181|11444777000161|Padaria|Mercado|Cliente)'), 'dado da empresa no registro';
 end $$;
 
+-- 10b. Reexecutar não desfaz escolhas feitas depois da migração -----------------------------
+update public.empresas set apelido = 'Minha empresa'
+ where usuario_id = 'aaaaaaaa-0000-0000-0000-000000000000';
+update public.calculos set empresa_id = null
+ where usuario_id = 'aaaaaaaa-0000-0000-0000-000000000000';
+\ir ../migrations/20261206150000_varias_empresas.sql
+do $$ begin
+  assert (select apelido from public.empresas where usuario_id = 'aaaaaaaa-0000-0000-0000-000000000000') = 'Minha empresa', 'reexecução trocou apelido escolhido';
+  assert not exists (select 1 from public.calculos where usuario_id = 'aaaaaaaa-0000-0000-0000-000000000000' and empresa_id is not null), 'reexecução reatribuiu cálculo sem empresa';
+end $$;
+
 -- 11. Apagar a conta apaga tudo dela, e só dela --------------------------------------------
 delete from auth.users where id = 'aaaaaaaa-0000-0000-0000-000000000000';
 do $$ begin

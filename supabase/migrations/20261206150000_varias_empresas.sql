@@ -21,11 +21,23 @@
 -- LGPD: nenhum dado novo além do apelido (texto que a própria pessoa escolhe). Tudo continua com
 -- RLS por conta, apaga junto com a conta (on delete cascade) e entra no "Baixar meus dados".
 
+begin;
+
 -- 1. Empresas com id próprio ---------------------------------------------------------------
-alter table public.empresas
-  add column if not exists id uuid not null default gen_random_uuid(),
-  add column if not exists apelido text not null default 'Minha empresa',
-  add column if not exists criado_em timestamptz not null default now();
+do $$
+declare primeira_vez boolean;
+begin
+  select not exists (select 1 from information_schema.columns
+    where table_schema = 'public' and table_name = 'empresas' and column_name = 'id') into primeira_vez;
+  alter table public.empresas
+    add column if not exists id uuid not null default gen_random_uuid(),
+    add column if not exists apelido text not null default 'Minha empresa',
+    add column if not exists criado_em timestamptz not null default now();
+  if primeira_vez then
+    update public.empresas set apelido = left(btrim(razao_social), 60)
+      where razao_social is not null and btrim(razao_social) <> '';
+  end if;
+end $$;
 
 alter table public.empresas alter column usuario_id set default auth.uid();
 
@@ -52,11 +64,6 @@ end $$;
 
 create index if not exists empresas_usuario_idx on public.empresas (usuario_id, criado_em);
 create unique index if not exists empresas_cnpj_por_conta on public.empresas (usuario_id, cnpj) where cnpj is not null;
-
--- Apelido das empresas que já existiam (só na primeira vez: depois a pessoa escolhe).
-update public.empresas
-   set apelido = left(btrim(razao_social), 60)
- where apelido = 'Minha empresa' and razao_social is not null and btrim(razao_social) <> '';
 
 -- Quem está logado escolhe só os dados da empresa. id, dono e data de criação são do banco.
 revoke update on public.empresas from authenticated;
@@ -121,7 +128,18 @@ create trigger limitar_empresas_por_conta
   for each row execute function public.limitar_empresas_por_conta();
 
 -- 4. Histórico separado por empresa --------------------------------------------------------
-alter table public.calculos add column if not exists empresa_id uuid;
+-- O preenchimento dos dados antigos ocorre só ao criar a coluna. Reexecutar a migração
+-- nunca deve reatribuir cálculos que a pessoa moveu explicitamente para "sem empresa".
+do $$
+begin
+  if not exists (select 1 from information_schema.columns
+    where table_schema = 'public' and table_name = 'calculos' and column_name = 'empresa_id') then
+    alter table public.calculos add column empresa_id uuid;
+    update public.calculos c set empresa_id = e.id from public.empresas e
+      where e.usuario_id = c.usuario_id
+        and (select count(*) from public.empresas x where x.usuario_id = c.usuario_id) = 1;
+  end if;
+end $$;
 
 do $$
 begin
@@ -132,14 +150,6 @@ begin
 end $$;
 
 create index if not exists calculos_usuario_empresa_idx on public.calculos (usuario_id, empresa_id, criado_em desc);
-
--- Cálculos antigos: vão para a empresa da conta, quando a conta tem exatamente uma.
-update public.calculos c
-   set empresa_id = e.id
-  from public.empresas e
- where c.empresa_id is null
-   and e.usuario_id = c.usuario_id
-   and (select count(*) from public.empresas x where x.usuario_id = c.usuario_id) = 1;
 
 -- 5. Mudar um cálculo de empresa (e anotar, que já existia). A política de update continua
 -- "só as próprias linhas"; a chave estrangeira garante que a empresa de destino é da mesma conta.
@@ -209,3 +219,5 @@ comment on table public.empresas is 'Empresas de cada conta (T15; várias por co
 comment on column public.empresas.apelido is 'T62: nome curto que a própria pessoa escolhe para trocar de empresa rápido. Até 60 caracteres.';
 comment on column public.calculos.empresa_id is 'T62: empresa do cálculo. FK (empresa_id, usuario_id): nunca aponta para empresa de outra conta. Null = sem empresa.';
 comment on function public.limite_empresas_por_conta() is 'T62: teto de empresas por conta. Hoje 50 (anti-abuso). Limite por plano: Decisão do T62.';
+
+commit;

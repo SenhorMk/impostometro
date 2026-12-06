@@ -32,3 +32,8 @@ Pedido do Mateus (06/12): o contador precisa de várias empresas (clientes) na m
 - Limite por plano não ligado (Decisão do T62).
 - O painel do mês (T59, PR #64) ainda soma a conta inteira; depois dos dois merges, filtrar pela empresa em uso (combinado com a thread do T59).
 - PR: [#66](https://github.com/SenhorMk/impostometro/pull/66).
+
+## Revisão e integração (Codex)
+
+Integrado com o painel T59: filtra pela empresa ativa antes de ler e somar detalhes e oculta o resultado antigo durante a troca. Corrigida a reexecução da migração: não reatribui cálculos movidos para sem empresa nem troca apelidos escolhidos. Migração agora é atômica. PostgreSQL 16 descartável: suíte de isolamento e nova regressão passaram; concorrência com 20 cadastros e 10 vagas resultou em 50 empresas e 10 recusas. Nenhum SQL executado na produção.
+
