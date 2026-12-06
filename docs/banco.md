@@ -94,7 +94,7 @@ Migração: `supabase/migrations/20261126120000_contas_perfis_e_empresas.sql`. *
 | Tabela | O que guarda | Quem acessa |
 |---|---|---|
 | `perfis` | versão dos termos aceita e quando | só o dono da conta (ler e criar) |
-| `empresas` | UF, município (IBGE), regime, CNPJ e razão social opcionais. Uma por conta até o T60; depois, várias (id próprio, apelido) | só o dono da conta (ler, criar, alterar, apagar) |
+| `empresas` | UF, município (IBGE), regime, CNPJ e razão social opcionais. Uma por conta até o T62; depois, várias (id próprio, apelido) | só o dono da conta (ler, criar, alterar, apagar) |
 
 - As duas tabelas apontam para `auth.users` com `on delete cascade`: apagar a conta apaga tudo.
 - `apagar_minha_conta()` roda como dono da função (`security definer`), mas só apaga a linha de quem chamou (`auth.uid()`). `anon` não pode chamar.
@@ -156,7 +156,7 @@ Migração: `supabase/migrations/20261126160000_historico_calculos.sql`. **Ainda
 - Segurança 2 (`20261201200000_revisao_seguranca_2.sql`, **aplicada em 01/12/2026**, gatilhos conferidos pelo conector): gatilhos que fazem o banco definir sempre `id` e `criado_em` do histórico e as datas do perfil/aceite. Ver [`seguranca.md`](seguranca.md).
 - Registro de atividades (`20261201220000_registro_atividades.sql`, **ainda não aplicada**): tabela `registro_atividades` (só leitura para a pessoa), gatilhos em `auth.users`, `auth.sessions`, `empresas`, `calculos`, `aceites_termos` e `assinaturas`, limpeza de 6 meses. Ver [`auditoria.md`](auditoria.md).
 - Registro de atividades (`20261201220000_registro_atividades.sql`, **ainda não aplicada**): tabela `registro_atividades` (só leitura para a pessoa), gatilhos em `auth.users`, `auth.sessions`, `empresas`, `calculos`, `aceites_termos` e `assinaturas`, limpeza de 6 meses. Ver [`auditoria.md`](auditoria.md).
-- Várias empresas (`20261206150000_varias_empresas.sql`, T60, **ainda não aplicada; rodar depois do merge do PR**): `empresas.id` vira a chave, `apelido`, teto de 50 por conta, CNPJ único por conta; `calculos.empresa_id` com FK composta `(empresa_id, usuario_id)` (nunca aponta para empresa de outra conta) e `on delete cascade`; a pessoa pode mudar a empresa de um cálculo. Teste local: `supabase/testes/varias_empresas_teste.sql` + `varias_empresas_concorrencia.sh`. Ver [`tickets/T60-varias-empresas-por-conta.md`](tickets/T60-varias-empresas-por-conta.md).
+- Várias empresas (`20261206150000_varias_empresas.sql`, T62, **ainda não aplicada; rodar depois do merge do PR**): `empresas.id` vira a chave, `apelido`, teto de 50 por conta, CNPJ único por conta; `calculos.empresa_id` com FK composta `(empresa_id, usuario_id)` (nunca aponta para empresa de outra conta) e `on delete cascade`; a pessoa pode mudar a empresa de um cálculo. Teste local: `supabase/testes/varias_empresas_teste.sql` + `varias_empresas_concorrencia.sh`. Ver [`tickets/T62-varias-empresas-por-conta.md`](tickets/T62-varias-empresas-por-conta.md).
 - Gatilho `limitar_calculos_por_conta`: no máximo 2.000 cálculos por conta. (Primeiro tentei pôr o limite na própria regra de RLS e o Postgres recusou com "infinite recursion": regra não pode consultar a própria tabela. Por isso o gatilho.)
 - Apagar a conta apaga o histórico (`on delete cascade`).
 

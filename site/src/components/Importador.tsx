@@ -109,7 +109,7 @@ export function Importador({ limiteNotas = LIMITE_NOTAS }: { limiteNotas?: numbe
   const [calculadoEm, setCalculadoEm] = useState("");
   const [comparandoCom, setComparandoCom] = useState<number | null>(null);
   const [erro, setErro] = useState<string | null>(null);
-  // T60: em qual empresa da conta o resultado fica guardado. null = escolha automática.
+  // T62: em qual empresa da conta o resultado fica guardado. null = escolha automática.
   const sessao = useSessao();
   const contas = useEmpresas(sessao.configurado ? (sessao.usuario?.id ?? null) : null);
   const [empresaEscolhida, setEmpresaEscolhida] = useState<string | null>(null);
@@ -136,7 +136,7 @@ export function Importador({ limiteNotas = LIMITE_NOTAS }: { limiteNotas?: numbe
 
   // Escolhas confirmadas antes, só desta empresa (voltam como "usada antes" e precisam de nova confirmação).
   const empresa = preparo.escopo.empresa;
-  // T60: as notas vão para a empresa da conta com o mesmo CNPJ do emitente; senão, a empresa em uso.
+  // T62: as notas vão para a empresa da conta com o mesmo CNPJ do emitente; senão, a empresa em uso.
   const escolhePorEmpresa = contas.modo === "varias" && contas.empresas.length > 0;
   const emitente = empresa && empresa !== "todas" ? empresa : null;
   const destino = !escolhePorEmpresa

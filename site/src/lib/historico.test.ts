@@ -134,7 +134,7 @@ test("planilha do histórico: mesmos centavos, versões, anotação protegida e 
   assert.match(csv, /não é escrituração nem apuração oficial/);
 });
 
-test("T60: planilha com a coluna Empresa (nome protegido contra fórmula) só quando pedida", () => {
+test("T62: planilha com a coluna Empresa (nome protegido contra fórmula) só quando pedida", () => {
   const nomes: Record<string, string> = { e1: "Padaria · 11.222.333/0001-81", e2: "=Mercado" };
   const csv = planilhaDoHistorico([salvo("a", { empresa_id: "e1" }), salvo("b", { empresa_id: "e2", criado_em: "2027-01-01T12:00:00Z" })], (c) => nomes[c.empresa_id ?? ""] ?? "Sem empresa");
   const linhas = csv.split("\r\n");

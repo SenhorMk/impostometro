@@ -1,8 +1,8 @@
-# T60 · Várias empresas na mesma conta, com troca rápida
+# T62 · Várias empresas na mesma conta, com troca rápida
 
 | Campo | Valor |
 |---|---|
-| Status | 🟡 Código no [PR #66](https://github.com/SenhorMk/impostometro/pull/66). Falta: merge (o site novo funciona com o banco antigo) e **depois** o SQL `20261206150000_varias_empresas.sql` no SQL Editor; conferir em produção com duas contas de teste. Diário: [`../diario/2026-12-06-t60-varias-empresas.md`](../diario/2026-12-06-t60-varias-empresas.md) |
+| Status | 🟡 Código no [PR #66](https://github.com/SenhorMk/impostometro/pull/66). Falta: merge (o site novo funciona com o banco antigo) e **depois** o SQL `20261206150000_varias_empresas.sql` no SQL Editor; conferir em produção com duas contas de teste. Diário: [`../diario/2026-12-06-t62-varias-empresas.md`](../diario/2026-12-06-t62-varias-empresas.md) |
 | Marco e prioridade | B · P0 para o público contador (direção de marketing de 06/12/2026: contadores são um dos dois públicos) |
 | Depende de | T15 (empresa), T18/T43 (histórico), T48 (registro de atividades), T41 (baixar meus dados) |
 | Relacionado | É a base do T32 ("painel do contador com várias empresas"); T59 (painel do mês) deve filtrar pela empresa em uso |
@@ -27,7 +27,7 @@ Como contador, quero cadastrar as empresas dos meus clientes na mesma conta e tr
 - [x] LGPD: inventário (`privacidade.ts`), `docs/lgpd.md`, "Baixar meus dados" com **todas** as empresas, chave nova do navegador listada e limpa ao apagar a conta, `VERSAO_TERMOS` = `2026-12-06`.
 - [x] Funciona antes do SQL ("modo antigo": uma empresa, troca escondida) e depois.
 - [ ] SQL aplicado em produção e conferido com duas contas de teste (Mateus).
-- [ ] **Decisão do T60:** limite de empresas por plano (proposta abaixo).
+- [ ] **Decisão do T62:** limite de empresas por plano (proposta abaixo).
 
 ## Implementação
 
@@ -44,7 +44,7 @@ Como contador, quero cadastrar as empresas dos meus clientes na mesma conta e tr
   - `components/conta/EmpresaPagina.tsx` (lista + aviso de apagar), `EmpresaConta.tsx` (formulário de uma empresa), `TrocaEmpresa.tsx` (menu), `PainelConta.tsx`, `VisaoGeral.tsx`.
   - `historico-navegador.ts`: `salvarNoHistorico(calculo, empresaId?)` (sem `empresaId` usa a ativa; se a empresa sumiu ou o banco não tem a coluna, guarda sem empresa) e `moverNoHistorico`. `Historico.tsx`: filtro, mudar de empresa, planilha por empresa. `Importador.tsx`: "Guardar no histórico de". `Calculadora.tsx`: aviso de onde guardou.
 
-## Proposta de limite por plano (Decisão do T60, do Mateus)
+## Proposta de limite por plano (Decisão do T62, do Mateus)
 
 Nada disso está ligado no código: hoje vale só o teto técnico de 50.
 

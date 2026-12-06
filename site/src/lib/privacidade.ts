@@ -44,7 +44,7 @@ export const CHAVES_LOCAIS = {
   local: "calc:local",
   /** + CNPJ/CPF da empresa: classificações confirmadas por ela (T35) */
   classificacoes: "calcula-reforma:classificacoes:",
-  /** T60: empresa escolhida na troca rápida ({ conta, id e apelido da empresa }) */
+  /** T62: empresa escolhida na troca rápida ({ conta, id e apelido da empresa }) */
   empresaAtiva: "calcula-reforma:empresa-ativa",
 } as const;
 
@@ -267,7 +267,7 @@ export type DadosDaConta = {
   };
   perfil: Record<string, unknown> | null;
   aceites: Record<string, unknown>[];
-  /** T60: todas as empresas da conta (antes era uma só) */
+  /** T62: todas as empresas da conta (antes era uma só) */
   empresas: Record<string, unknown>[];
   assinatura: Record<string, unknown> | null;
   calculos: Record<string, unknown>[];

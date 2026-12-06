@@ -32,7 +32,7 @@ export async function juntarDados(sb: SupabaseClient, usuario: User): Promise<Da
     return (data as Record<string, unknown> | null) ?? null;
   };
 
-  // T60: a conta pode ter várias empresas.
+  // T62: a conta pode ter várias empresas.
   const todas = async (tabela: string) => {
     const { data, error } = await sb.from(tabela).select("*").eq("usuario_id", usuario.id);
     if (error) throw new Error(`${tabela}: ${error.message}`);
