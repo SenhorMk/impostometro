@@ -36,3 +36,8 @@ Pedido do Mateus (pelo coordenador): a importação, que lia só NF-e e NFC-e, p
 ## PR
 
 [PR #67](https://github.com/SenhorMk/impostometro/pull/67)
+
+## Revisão e integração (Codex)
+
+Integrado com T59, T60 e T62 preservando os tratamentos LGPD e a leitura por foto. O painel mensal passa a preservar o NBS do serviço e exportar a coluna NCM/NBS; teste de regressão confere código, competência e soma em centavos. Conjunto integrado: 230 testes, lint e tipos passaram. Auditoria npm das dependências de produção: zero avisos conhecidos. Nenhuma alteração no motor. XML real do Emissor Nacional continua pendente.
+

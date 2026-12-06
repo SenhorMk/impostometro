@@ -115,7 +115,7 @@ export function notasDoPainel(lista: CalculoComDetalhe[]): NotasDoPainel {
         return {
           numero: it.numero,
           descricao: l?.descricao?.trim() || "Item sem descrição",
-          ncm: l?.ncm ?? "",
+          ncm: l?.nbs ?? l?.ncm ?? "",
           classificacao: l?.classificacaoUsada ?? l?.cClassTrib ?? "",
           ok: it.ok,
           baseCentavos: it.ok ? (it.baseCentavos ?? 0) : 0,
@@ -345,7 +345,7 @@ export function planilhaDoMes(notas: NotaDoPainel[], mes: string): string {
     linhas.push(["Notas", String(r.notas), "Base (R$)", reaisCsv(r.baseCentavos), "CBS (R$)", reaisCsv(r.cbsCentavos), "IBS (R$)", reaisCsv(r.ibsCentavos), "CBS + IBS (R$)", reaisCsv(r.totalCentavos)]);
   }
   linhas.push([]);
-  linhas.push(["Produto ou serviço", "NCM", "Classificação (cClassTrib)", "Itens", "Itens não calculados", "Base (R$)", "CBS (R$)", "IBS (R$)", "CBS + IBS (R$)", "Parte do mês (%)"]);
+  linhas.push(["Produto ou serviço", "NCM/NBS", "Classificação (cClassTrib)", "Itens", "Itens não calculados", "Base (R$)", "CBS (R$)", "IBS (R$)", "CBS + IBS (R$)", "Parte do mês (%)"]);
   for (const p of produtosDoMes(doMes, mes)) {
     linhas.push([
       p.descricao, codigo(p.ncm), codigo(p.classificacoes.join(" / ")), String(p.itens), String(p.itensNaoCalculados),
