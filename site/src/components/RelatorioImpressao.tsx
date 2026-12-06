@@ -158,7 +158,7 @@ export function RelatorioImpressao({ relatorio, comparacao, aoTerminar }: { rela
             <tr>
               <th>Nota</th>
               <th>Item</th>
-              <th>NCM · CFOP</th>
+              <th>NCM/NBS · CFOP</th>
               <th>cClassTrib</th>
               <th className="num">Base</th>
               <th className="num">CBS</th>

@@ -191,7 +191,7 @@ export const TRATAMENTOS: Tratamento[] = [
     id: "historico",
     nome: "Histórico de cálculos",
     dados:
-      "Resultado de cada cálculo feito com a conta aberta. Nas notas: data, número, cidade e produtos (NCM, descrição e valores). Nome, CPF/CNPJ e endereço do cliente final são descartados no seu navegador antes de qualquer envio.",
+      "Resultado de cada cálculo feito com a conta aberta. Nas notas: data, número, cidade e produtos ou serviços (NCM ou NBS, descrição e valores). Nome, CPF/CNPJ e endereço do cliente final são descartados no seu navegador antes de qualquer envio. Na nota de serviço (NFS-e), a descrição guardada é a oficial do código do serviço, não o texto livre da nota, que pode ter dados do cliente.",
     finalidade: "Você reabrir e comparar cálculos depois e ver o painel do mês (somas por mês e por produto, feitas no seu navegador com o que já está guardado).",
     base: "contrato",
     retencao: "Até você apagar o cálculo (a qualquer momento) ou a conta.",
@@ -202,7 +202,7 @@ export const TRATAMENTOS: Tratamento[] = [
     id: "classificacoes",
     nome: "Classificações confirmadas (só no navegador)",
     dados:
-      "CNPJ ou CPF da empresa das notas e, para cada produto (NCM e CFOP), a classificação (cClassTrib) que você confirmou. Fica só neste navegador: não é enviado para nós.",
+      "CNPJ ou CPF da empresa das notas e, para cada produto (NCM e CFOP) ou serviço (NBS), a classificação (cClassTrib) que você confirmou. Fica só neste navegador: não é enviado para nós.",
     finalidade: "Não pedir de novo a mesma confirmação na próxima importação da mesma empresa.",
     base: "contrato",
     retencao: "Até você limpar os dados do navegador ou apagar a conta neste navegador.",

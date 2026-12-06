@@ -191,7 +191,7 @@ export function PainelMes() {
                 Cada valor é a soma do que a calculadora oficial da Receita Federal (licença MIT) devolveu para cada item, na hora
                 do cálculo. O painel não recalcula nada.
               </li>
-              <li>O mês é o da data de emissão de cada nota, não o dia em que você calculou.</li>
+              <li>O mês é o da emissão da NF-e ou NFC-e e o da competência da NFS-e, não o dia em que você calculou.</li>
               <li>
                 A mesma nota em mais de um cálculo entra uma vez: vale o cálculo mais recente (por exemplo, a revisão com as
                 classificações confirmadas).
@@ -383,7 +383,7 @@ function Produtos({ notas, mes }: { notas: Parameters<typeof produtosDoMes>[0]; 
   return (
     <Bloco titulo="De onde vem o imposto">
       <p className="mt-1 text-sm text-suave">
-        Cada produto ou serviço do mês, do que mais pesa para o que menos pesa. Mesmo produto = mesma descrição e mesmo NCM.
+        Cada produto ou serviço do mês, do que mais pesa para o que menos pesa. Mesmo produto = mesma descrição e mesmo NCM ou NBS.
       </p>
       <ul className="mt-4 divide-y divide-borda">
         {visiveis.map((p) => (
@@ -400,7 +400,7 @@ function Produtos({ notas, mes }: { notas: Parameters<typeof produtosDoMes>[0]; 
             <p className="mt-1.5 text-xs text-suave">
               {p.participacao !== null && `${emPercentual(p.participacao)} do mês · `}
               {p.itens} {p.itens === 1 ? "item" : "itens"} · vendas {reais(p.baseCentavos)} · CBS {reais(p.cbsCentavos)} · IBS {reais(p.ibsCentavos)}
-              {p.ncm && ` · NCM ${p.ncm}`}
+              {p.ncm && ` · NCM/NBS ${p.ncm}`}
               {p.classificacoes.length > 0 && ` · classificação ${p.classificacoes.join(", ")}`}
               {p.itensNaoCalculados > 0 && ` · ${p.itensNaoCalculados} não ${p.itensNaoCalculados === 1 ? "calculado" : "calculados"}`}
             </p>

@@ -4,10 +4,10 @@
  * para que os dois sigam exatamente o mesmo caminho.
  */
 import type { ItemCalculado, NotaCalculada, NotaParaCalcular } from "./lote.ts";
-import type { NotaLida } from "./nfe.ts";
-import { ncmValido, SUGESTAO_PADRAO } from "./premissas.ts";
+import { codigoDoItem, type NotaLida } from "./nfe.ts";
+import { codigoValido, SUGESTAO_PADRAO } from "./premissas.ts";
 
-/** Cada nota vira um pedido só com dados fiscais. Itens sem NCM válido não são enviados. */
+/** Cada nota vira um pedido só com dados fiscais. Itens sem NCM (ou NBS, no serviço) válido não são enviados. */
 export function pedidoDaNota(n: NotaLida, idx: number): NotaParaCalcular {
   return {
     chave: (n.chave || `arquivo-${idx}`).slice(0, 60),
@@ -15,10 +15,11 @@ export function pedidoDaNota(n: NotaLida, idx: number): NotaParaCalcular {
     municipio: n.municipio,
     uf: n.uf,
     itens: n.itens
-      .filter((i) => ncmValido(i.ncm))
+      .filter((i) => codigoValido(i))
       .map((i) => ({
         numero: i.numero,
-        ncm: i.ncm,
+        ncm: i.nbs !== undefined ? "" : i.ncm,
+        ...(i.nbs !== undefined ? { nbs: i.nbs } : {}),
         baseCentavos: Math.max(0, i.baseCentavos),
         quantidade: i.quantidade,
         unidade: i.unidade,
@@ -27,7 +28,7 @@ export function pedidoDaNota(n: NotaLida, idx: number): NotaParaCalcular {
   };
 }
 
-/** Junta o que voltou da calculadora com os itens que nem foram enviados (sem NCM válido). */
+/** Junta o que voltou da calculadora com os itens que nem foram enviados (sem NCM/NBS válido). */
 export function juntarResultado(n: NotaLida, nc: NotaCalculada | null): NotaCalculada {
   const porNumero = new Map((nc?.itens ?? []).map((i) => [i.numero, i]));
   const itens = n.itens.map(
@@ -36,7 +37,7 @@ export function juntarResultado(n: NotaLida, nc: NotaCalculada | null): NotaCalc
         numero: i.numero,
         estado: "SEM_NCM",
         ok: false,
-        mensagem: i.ncm ? `O NCM "${i.ncm}" da nota não tem 8 números.` : "A nota não informa o NCM deste item.",
+        mensagem: mensagemSemCodigo(i),
       },
   );
   const totais = nc?.totais ?? { baseCentavos: 0, cbsCentavos: 0, ibsCentavos: 0, itensCalculados: 0, itensComErro: 0 };
@@ -47,4 +48,10 @@ export function juntarResultado(n: NotaLida, nc: NotaCalculada | null): NotaCalc
     itens,
     totais: { ...totais, itensComErro: itens.filter((i) => !i.ok).length },
   };
+}
+
+function mensagemSemCodigo(i: NotaLida["itens"][number]): string {
+  const { tipo, codigo } = codigoDoItem(i);
+  if (tipo === "NBS") return codigo ? `O código NBS "${codigo}" da nota não tem 9 números.` : "A nota não informa o código NBS do serviço (campo cNBS).";
+  return codigo ? `O NCM "${codigo}" da nota não tem 8 números.` : "A nota não informa o NCM deste item.";
 }

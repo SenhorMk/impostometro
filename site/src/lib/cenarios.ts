@@ -183,7 +183,7 @@ export function compararCenarios(original: Cenario, alternativo: Cenario): Compa
       for (const l of itensA.values()) {
         const o = lado(l);
         somar("nota_so_no_original", -total(o));
-        itens.push({ chave, documento: documento(l.nota), item: l.c.numero, descricao: l.item?.descricao ?? "", ncm: l.item?.ncm ?? "", grupo: "nota_so_no_original", causas: [], original: o, alternativo: null, diferencaCentavos: -total(o) });
+        itens.push({ chave, documento: documento(l.nota), item: l.c.numero, descricao: l.item?.descricao ?? "", ncm: l.item?.nbs ?? l.item?.ncm ?? "", grupo: "nota_so_no_original", causas: [], original: o, alternativo: null, diferencaCentavos: -total(o) });
       }
       continue;
     }
@@ -220,7 +220,7 @@ export function compararCenarios(original: Cenario, alternativo: Cenario): Compa
       }
       const mudouAlgo = causas.length > 0 || grupo === "calculado_so_num_lado" || diferenca !== 0;
       if (mudouAlgo)
-        itens.push({ chave, documento: documento(ref.nota), item: numero, descricao: ref.item?.descricao ?? "", ncm: ref.item?.ncm ?? "", grupo, causas, original: o, alternativo: n, diferencaCentavos: diferenca });
+        itens.push({ chave, documento: documento(ref.nota), item: numero, descricao: ref.item?.descricao ?? "", ncm: ref.item?.nbs ?? ref.item?.ncm ?? "", grupo, causas, original: o, alternativo: n, diferencaCentavos: diferenca });
     }
   }
   for (const [chave, itensB] of b) {
@@ -230,7 +230,7 @@ export function compararCenarios(original: Cenario, alternativo: Cenario): Compa
     for (const l of itensB.values()) {
       const n = lado(l);
       somar("nota_so_no_alternativo", total(n));
-      itens.push({ chave, documento: documento(l.nota), item: l.c.numero, descricao: l.item?.descricao ?? "", ncm: l.item?.ncm ?? "", grupo: "nota_so_no_alternativo", causas: [], original: null, alternativo: n, diferencaCentavos: total(n) });
+      itens.push({ chave, documento: documento(l.nota), item: l.c.numero, descricao: l.item?.descricao ?? "", ncm: l.item?.nbs ?? l.item?.ncm ?? "", grupo: "nota_so_no_alternativo", causas: [], original: null, alternativo: n, diferencaCentavos: total(n) });
     }
   }
 

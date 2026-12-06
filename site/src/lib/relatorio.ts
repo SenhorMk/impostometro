@@ -81,6 +81,7 @@ export type LinhaRelatorio = {
   nota: { modelo: string; numero: string; serie: string; data: string; uf: string; chave: string };
   item: number;
   descricao: string;
+  /** NCM do produto ou, na NFS-e (T25), o NBS do serviço */
   ncm: string;
   cfop: string;
   cClassTrib: string;
@@ -146,7 +147,7 @@ export function montarRelatorio(lote: LoteDoRelatorio, notas: NotaDoRelatorio[],
         nota: { modelo: lida.modelo, numero: lida.numero, serie: lida.serie, data: lida.data, uf: lida.uf, chave: lida.chave },
         item: item.numero,
         descricao: item.descricao,
-        ncm: item.ncm,
+        ncm: item.nbs ?? item.ncm,
         cfop: item.cfop,
         cClassTrib: item.classificacaoUsada ?? item.cClassTrib ?? "",
         origemClassificacao: origemDe(item),
@@ -183,7 +184,7 @@ export function montarRelatorio(lote: LoteDoRelatorio, notas: NotaDoRelatorio[],
   if (totais.itensNaoCalculados > 0)
     avisos.push(`${totais.itensNaoCalculados} ${totais.itensNaoCalculados === 1 ? "item não foi calculado e está" : "itens não foram calculados e estão"} fora da soma.`);
   if (estimadas > 0)
-    avisos.push(`Base estimada em ${estimadas} ${estimadas === 1 ? "item" : "itens"}: a nota não trazia a base da CBS/IBS; usamos valor do produto − desconto + frete + seguro + outras despesas.`);
+    avisos.push(`Base estimada em ${estimadas} ${estimadas === 1 ? "item" : "itens"}: a nota não trazia a base da CBS/IBS; usamos valor do produto − desconto + frete + seguro + outras despesas (no serviço da NFS-e: valor do serviço − desconto incondicionado − ISS).`);
   if (aliquotas?.provisoria) avisos.push("Alíquotas provisórias: o Senado pode mudar a CBS de 2027 até 15/12/2026.");
   avisos.push("Simulação com a calculadora oficial da Receita Federal. Não é o imposto definitivo a recolher nem substitui a apuração do seu contador.");
 

@@ -16,7 +16,7 @@ export type Versoes = { versaoMotor: string; versaoTabelaMotor: string; versaoTa
 
 const COLUNAS = [
   "Modelo", "Número", "Série", "Data", "UF", "Chave de acesso",
-  "Item", "Descrição", "NCM", "CFOP", "cClassTrib", "Origem da classificação", "Origem da base",
+  "Item", "Descrição", "NCM/NBS", "CFOP", "cClassTrib", "Origem da classificação", "Origem da base",
   "Base (R$)", "CBS (R$)", "IBS (R$)", "CBS + IBS (R$)", "Redução CBS (%)", "Alíquota efetiva CBS (%)", "Situação",
   "Memória de cálculo oficial (CBS)",
 ];
@@ -124,7 +124,7 @@ export function planilhaDaComparacao(c: Comparacao, geradoEm = new Date()): stri
   for (const m of c.mudancasGerais) linhas.push(["O que mudou", m]);
   for (const a of c.avisos) linhas.push(["Aviso", a]);
   linhas.push([]);
-  linhas.push(["Documento", "Chave de acesso", "Item", "Descrição", "NCM", "Grupo", "O que mudou", "CBS + IBS original (R$)", "CBS + IBS novo (R$)", "Diferença (R$)"]);
+  linhas.push(["Documento", "Chave de acesso", "Item", "Descrição", "NCM/NBS", "Grupo", "O que mudou", "CBS + IBS original (R$)", "CBS + IBS novo (R$)", "Diferença (R$)"]);
   for (const i of c.itens) {
     const lado = (l: typeof i.original) => (!l ? "" : l.calculado ? r(l.cbsCentavos + l.ibsCentavos) : `não calculado: ${l.motivo ?? ""}`);
     linhas.push([

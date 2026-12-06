@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Evento FICTÍCIO de cancelamento de NFS-e (e101101), padrão nacional. Só para testes. -->
+<evento xmlns="http://www.sped.fazenda.gov.br/nfse" versao="1.01">
+  <infEvento Id="EVT3550308123456780001900000000000001227120000000000110110100">
+    <verAplic>SefinNac_1.0</verAplic>
+    <ambGer>2</ambGer>
+    <nSeqEvento>1</nSeqEvento>
+    <dhProc>2027-03-12T08:00:00-03:00</dhProc>
+    <nDFSe>101</nDFSe>
+    <pedRegEvento versao="1.01">
+      <infPedReg Id="PRE3550308123456780001900000000000001227120000000000110110100">
+        <tpAmb>1</tpAmb>
+        <verAplic>EmissorWeb_1.5.0</verAplic>
+        <dhEvento>2027-03-12T07:59:00-03:00</dhEvento>
+        <CNPJAutor>12345678000190</CNPJAutor>
+        <chNFSe>35503081234567800019000000000000012271200000000001</chNFSe>
+        <nPedRegEvento>1</nPedRegEvento>
+        <e101101>
+          <xDesc>Cancelamento de NFS-e</xDesc>
+          <cMotivo>1</cMotivo>
+          <xMotivo>Erro na emissão</xMotivo>
+        </e101101>
+      </infPedReg>
+    </pedRegEvento>
+  </infEvento>
+</evento>

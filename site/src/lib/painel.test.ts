@@ -176,3 +176,18 @@ test("planilha do mês: totais, produtos e notas, com códigos protegidos para o
   assert.match(csv, /'=Pão;="01022990"/);
   assert.match(csv, new RegExp(`="${A}"`));
 });
+
+
+test("NFS-e preserva o NBS no painel e na planilha do mês", () => {
+  const c = calculo("servico", "2027-04-05T10:00:00Z", [
+    { chave: "9".repeat(50), data: "2027-03-10", itens: [{ numero: 1, descricao: "Software", ncm: "", base: 98000, cbs: 10976, ibs: 98 }] },
+  ]);
+  c.detalhe!.lidas[0].modelo = "NFS-e";
+  c.detalhe!.lidas[0].itens[0].nbs = "115021000";
+  const p = notasDoPainel([c]);
+  assert.equal(p.notas[0].itens[0].ncm, "115021000");
+  const csv = planilhaDoMes(p.notas, "2027-03");
+  assert.match(csv, /NCM\/NBS/);
+  assert.match(csv, /115021000/);
+  assert.equal(resumoPorMes(p.notas)[0].totalCentavos, 11074);
+});
