@@ -7,7 +7,8 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { temAcesso, type Assinatura } from "@/lib/assinatura";
-import { REGIMES, type Empresa } from "@/lib/contas";
+import { REGIMES } from "@/lib/contas";
+import { useEmpresas } from "@/lib/empresas-navegador";
 import { dataBR } from "@/lib/formato";
 import { supabase } from "@/lib/supabase-navegador";
 import { useTemSenha } from "@/lib/tem-senha";
@@ -16,7 +17,6 @@ import { TituloSecao, useConta } from "./PainelConta";
 const quando = new Intl.DateTimeFormat("pt-BR", { dateStyle: "short", timeZone: "America/Sao_Paulo" });
 
 type Resumo = {
-  empresa: (Empresa & { cidade: string | null }) | null;
   assinatura: Assinatura | null;
   calculos: number;
   ultimo: string | null;
@@ -26,30 +26,21 @@ export function VisaoGeral() {
   const { usuario, acesso } = useConta();
   const temSenha = useTemSenha(usuario.id);
   const [resumo, setResumo] = useState<Resumo | null | "erro">(null);
+  // T62: a conta pode ter várias empresas; o quadro mostra a que está em uso.
+  const lista = useEmpresas(usuario.id);
+  const empresa = lista.empresas.find((e) => e.id === lista.ativa) ?? null;
 
   useEffect(() => {
     let vivo = true;
     (async () => {
       const sb = supabase()!;
-      const [emp, ass, calc] = await Promise.all([
-        sb.from("empresas").select("uf, municipio, regime, cnpj, razao_social").eq("usuario_id", usuario.id).maybeSingle(),
+      const [ass, calc] = await Promise.all([
         sb.from("assinaturas").select("status, valido_ate").eq("usuario_id", usuario.id).maybeSingle(),
         sb.from("calculos").select("criado_em", { count: "exact" }).order("criado_em", { ascending: false }).limit(1),
       ]);
-      if (emp.error || ass.error || calc.error) return vivo && setResumo("erro");
-      const empresa = emp.data as Empresa | null;
-      let cidade: string | null = null;
-      if (empresa) {
-        try {
-          const lista: [number, string][] = await (await fetch(`/api/municipios?uf=${empresa.uf}`)).json();
-          cidade = lista.find(([c]) => c === empresa.municipio)?.[1] ?? null;
-        } catch {
-          /* sem o nome da cidade, mostra só o estado */
-        }
-      }
+      if (ass.error || calc.error) return vivo && setResumo("erro");
       if (!vivo) return;
       setResumo({
-        empresa: empresa ? { ...empresa, cidade } : null,
         assinatura: (ass.data as Assinatura | null) ?? null,
         calculos: calc.count ?? calc.data?.length ?? 0,
         ultimo: (calc.data?.[0] as { criado_em?: string } | undefined)?.criado_em ?? null,
@@ -60,7 +51,7 @@ export function VisaoGeral() {
     };
   }, [usuario.id]);
 
-  const r = resumo && resumo !== "erro" ? resumo : null;
+  const r = resumo && resumo !== "erro" && !lista.carregando ? resumo : null;
   const assinante = r ? temAcesso(r.assinatura) : false;
   const plano = !acesso
     ? "…"
@@ -87,7 +78,7 @@ export function VisaoGeral() {
   type Passo = { texto: string; href: string; acao: string };
   const passos: Passo[] = r
     ? ([
-        !r.empresa && { texto: "Informe a cidade e o regime da empresa", href: "/conta/empresa", acao: "Preencher" },
+        !empresa && { texto: "Informe a cidade e o regime da empresa", href: "/conta/empresa", acao: "Preencher" },
         temSenha === false && { texto: "Crie uma senha: a conta foi criada pelo link do e-mail ou pelo Google e ainda não tem uma", href: "/conta/seguranca", acao: "Criar senha" },
         r.calculos === 0 && { texto: "Faça o primeiro cálculo: ele fica guardado no histórico", href: "/#calculadora", acao: "Calcular" },
         acesso?.vendeAssinatura && !assinante && r.assinatura?.status !== "pendente" && {
@@ -113,17 +104,19 @@ export function VisaoGeral() {
       <div className="grid gap-px border border-borda bg-borda sm:grid-cols-3">
         <Quadro rotulo="Plano" valor={plano} detalhe={planoDetalhe} href="/conta/assinatura" acao="Assinatura e cobranças" />
         <Quadro
-          rotulo="Empresa"
-          valor={!r ? "…" : r.empresa ? (r.empresa.razao_social ?? `${r.empresa.cidade ?? ""}${r.empresa.cidade ? " – " : ""}${r.empresa.uf}`) : "Não informada"}
+          rotulo={lista.empresas.length > 1 ? "Empresa em uso" : "Empresa"}
+          valor={!r ? "…" : empresa ? empresa.apelido : "Não informada"}
           detalhe={
             !r
               ? ""
-              : r.empresa
-                ? `${r.empresa.razao_social && r.empresa.cidade ? `${r.empresa.cidade} – ${r.empresa.uf} · ` : ""}${REGIMES.find((x) => x.valor === r.empresa!.regime)?.nome ?? ""}`
-                : "Informe uma vez e use em todos os cálculos."
+              : empresa
+                ? `${empresa.uf} · ${REGIMES.find((x) => x.valor === empresa.regime)?.nome ?? ""}${
+                    lista.empresas.length > 1 ? ` · ${lista.empresas.length} empresas na conta` : ""
+                  }`
+                : "Informe uma vez e use em todos os cálculos. Contador? Cadastre cada cliente."
           }
           href="/conta/empresa"
-          acao={r?.empresa ? "Editar empresa" : "Preencher empresa"}
+          acao={!empresa ? "Preencher empresa" : lista.modo === "varias" ? "Trocar ou cadastrar empresas" : "Editar empresa"}
         />
         <Quadro
           rotulo="Histórico"
@@ -162,6 +155,9 @@ export function VisaoGeral() {
           </Link>
           <Link href="/importar" className="botao-secundario">
             Importar notas (XML)
+          </Link>
+          <Link href="/conta/painel" className="botao-secundario">
+            Painel do mês
           </Link>
         </div>
       </section>

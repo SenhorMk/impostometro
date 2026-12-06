@@ -32,6 +32,13 @@ export async function juntarDados(sb: SupabaseClient, usuario: User): Promise<Da
     return (data as Record<string, unknown> | null) ?? null;
   };
 
+  // T62: a conta pode ter várias empresas.
+  const todas = async (tabela: string) => {
+    const { data, error } = await sb.from(tabela).select("*").eq("usuario_id", usuario.id);
+    if (error) throw new Error(`${tabela}: ${error.message}`);
+    return (data ?? []) as Record<string, unknown>[];
+  };
+
   const aceites = await sb.from("aceites_termos").select("versao, aceito_em").order("aceito_em");
   if (aceites.error && !faltaNoBanco(aceites.error.code)) throw new Error(`aceites_termos: ${aceites.error.message}`);
 
@@ -65,7 +72,7 @@ export async function juntarDados(sb: SupabaseClient, usuario: User): Promise<Da
     },
     perfil: await um("perfis"),
     aceites: (aceites.data ?? []) as Record<string, unknown>[],
-    empresa: await um("empresas"),
+    empresas: await todas("empresas"),
     assinatura: await um("assinaturas"),
     calculos,
     atividades: (atividades.data ?? []) as Record<string, unknown>[],

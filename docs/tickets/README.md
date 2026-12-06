@@ -61,6 +61,8 @@ A divulgação gratuita e a abertura da assinatura têm critérios separados no 
 | [T54](T54-lista-de-espera-confirmacao-email.md) | Confirmar o e-mail da lista de espera (confirmação dupla, e-mail com a marca) | Conversão | A | P0 | T49 | 🟡 Na main e no ar (variáveis e SQL conferidos em 06/12); falta um teste real com e-mail |
 | [T50](T50-demonstracao-publica.md) | Mostrar um mês fictício de notas, calculado, sem conta (`/demonstracao`) | Conversão | A | P1 | T16, T17, T27 | 🟡 Em PR |
 | [T51](T51-hero-resultado-e-oferta.md) | Levar da primeira simulação à experiência mensal (links, oferta coerente) | Conversão | A | P0 | T49, T50 | 🟡 Parte em PR |
+| [T62](T62-varias-empresas-por-conta.md) | Várias empresas na mesma conta, com troca rápida e histórico por empresa (base do T32) | Contador | B | P0 | T15, T18, T48 | 🟡 Em PR #66; SQL depois do merge (Mateus); limite por plano é decisão do Mateus |
+| [T59](T59-painel-do-mes.md) | Painel do mês: CBS e IBS por mês, por produto e o que ficou de fora | Assinatura | B | P1 | 3 | 🟡 Em PR; falta conferir com conta real |
 
 ## Marcos de implementação
 
@@ -77,4 +79,4 @@ A ordem, dependências e evidências dos marcos A, B e C estão no [plano de imp
 | T28 | Alertas por e-mail quando a lei ou a alíquota muda | precisa do T23 e de assinantes |
 | T29 | Painel de administração de alíquotas | no MVP basta o arquivo versionado do T03 |
 | T31 | Comparar com o imposto atual (PIS, Cofins, ICMS, ISS) | lógica toda nossa; a calculadora oficial não faz |
-| T32 | Painel do contador com várias empresas | segundo público; quando houver contadores interessados |
+| T32 | Painel do contador com várias empresas | a base (várias empresas por conta) entrou no T62; falta o painel que junta todos os clientes |
