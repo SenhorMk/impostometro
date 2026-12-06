@@ -225,8 +225,11 @@ export default async function Inicio() {
               <ul className="mt-6 space-y-2 text-sm">
                 {PLANOS.assinante.itens.map((i) => <li key={i} className="border-b border-borda pb-2">{i}</li>)}
               </ul>
-              <Link href="/entrar" className="botao-primario mt-8">Quero ser avisado</Link>
-              <p className="mt-3 text-xs text-suave">Cancele quando quiser, pelo próprio site.</p>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Link href="/lista-espera" className="botao-primario">Quero ser avisado</Link>
+                <Link href="/demonstracao" className="botao-secundario">Ver um mês de exemplo</Link>
+              </div>
+              <p className="mt-3 text-xs text-suave">Só o e-mail, sem criar conta. Cancele a assinatura quando quiser, pelo próprio site.</p>
             </div>
           </div>
         </Secao>
