@@ -41,4 +41,4 @@ Depois de convidar 10 contadores para testar, o Mateus pediu "um help para quem 
 
 ## PR
 
-Link no PR deste ticket (branch `claude/project-thread-0chm8o`).
+https://github.com/SenhorMk/impostometro/pull/69

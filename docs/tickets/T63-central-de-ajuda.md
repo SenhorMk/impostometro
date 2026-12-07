@@ -2,12 +2,12 @@
 
 | Campo | Valor |
 |---|---|
-| Status | 🟡 Em PR (07/12/2026) |
+| Status | 🟡 Em PR #69 (07/12/2026) |
 | Marco | A |
 | Prioridade | P0 (10 contadores convidados para testar em 06/12/2026; Mateus: "precisamos criar um help para quem não sabe usar") |
 | Pontos | 2 |
 | Depende de | T10, T16/T17, T25, T27, T43, T45, T55, T59, T60, T62 (as funções que a ajuda explica) |
-| GitHub | PR deste ticket (link no diário) |
+| GitHub | https://github.com/SenhorMk/impostometro/pull/69 |
 
 ## História
 
