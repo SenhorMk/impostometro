@@ -65,6 +65,7 @@ A divulgação gratuita e a abertura da assinatura têm critérios separados no 
 | [T55](T55-preciso-de-cnpj-em-2027.md) | Saber se preciso de CNPJ em 2027 (guia e teste para pessoa física) | Conteúdo | C | P1 | T19 | 🟡 Em PR |
 | [T62](T62-varias-empresas-por-conta.md) | Várias empresas na mesma conta, com troca rápida e histórico por empresa (base do T32) | Contador | B | P0 | T15, T18, T48 | 🟡 Em PR #66; SQL depois do merge (Mateus); limite por plano é decisão do Mateus |
 | [T59](T59-painel-do-mes.md) | Painel do mês: CBS e IBS por mês, por produto e o que ficou de fora | Assinatura | B | P1 | 3 | 🟡 Em PR; falta conferir com conta real |
+| [T63](T63-central-de-ajuda.md) | Central de ajuda: passo a passo de cada função com as telas, perguntas frequentes e como dar opinião (`/ajuda`) | Conversão | A | P0 | 2 | 🟡 Em PR |
 
 ## Marcos de implementação
 

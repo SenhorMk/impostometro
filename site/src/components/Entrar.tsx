@@ -379,6 +379,12 @@ export function Entrar() {
           </button>
         </>
       )}
+      <p className="mt-5 text-xs text-suave">
+        Problemas para entrar?{" "}
+        <Link href="/ajuda#senha" className="underline hover:text-tinta">
+          Veja a ajuda
+        </Link>
+      </p>
     </div>
   );
 }

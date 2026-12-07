@@ -248,6 +248,13 @@ export function PainelConta({ children }: { children: React.ReactNode }) {
               ))}
             </ul>
           </nav>
+          {/* T63: ajuda a um clique de qualquer seção da conta. */}
+          <p className="pb-3 text-xs text-suave lg:px-4 lg:pt-2">
+            Dúvidas?{" "}
+            <Link href="/ajuda#conta" className="underline hover:text-tinta">
+              Central de ajuda
+            </Link>
+          </p>
         </aside>
 
         <div className="min-w-0 space-y-6 pt-2 lg:pt-0">

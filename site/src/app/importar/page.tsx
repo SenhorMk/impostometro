@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Cabecalho } from "@/components/Cabecalho";
 import { PortaoAssinante } from "@/components/PortaoAssinante";
 import { Rodape } from "@/components/Rodape";
@@ -42,6 +43,13 @@ export default function Importar() {
             <li>Ficam de fora, com o motivo na tela: notas de compra (entrada), devoluções, NFS-e fora do padrão nacional, canceladas e denegadas.</li>
             <li>O resultado é uma simulação com a calculadora oficial, não a apuração do mês.</li>
           </ul>
+          <p className="mt-2 text-suave">
+            Primeira vez?{" "}
+            <Link href="/ajuda#importar" className="font-medium text-marca-700 underline">
+              Veja o passo a passo com as telas
+            </Link>{" "}
+            e onde achar os XMLs.
+          </p>
         </div>
         <div className="mt-8">
           <PortaoAssinante />

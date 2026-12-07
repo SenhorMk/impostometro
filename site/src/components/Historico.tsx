@@ -265,7 +265,10 @@ export function Historico() {
       ) : carregada.itens.length === 0 ? (
         <div className="rounded-2xl border border-borda bg-white p-6 text-center">
           <p className="font-medium">Nenhum cálculo guardado ainda</p>
-          <p className="mt-1 text-sm text-suave">Faça uma simulação ou importe as notas do mês: o resultado aparece aqui.</p>
+          <p className="mt-1 text-sm text-suave">
+            Faça uma simulação ou importe as notas do mês: o resultado aparece aqui.{" "}
+            <Link href="/ajuda#historico" className="underline hover:text-tinta">Como funciona o histórico</Link>
+          </p>
           <div className="mt-4 flex flex-wrap justify-center gap-3">
             <Link href="/#calculadora" className="botao-secundario">
               Fazer uma simulação
