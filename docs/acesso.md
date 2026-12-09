@@ -6,7 +6,7 @@ O site decide **no servidor** quem pode usar cada recurso. A tela só mostra o q
 
 | Valor | O que acontece com a importação de notas | Quando usar |
 |---|---|---|
-| `previa` | aberta a todos, até **20 notas por vez** e 6 lotes a cada 10 minutos por IP; aviso de prévia na tela; assinatura não é vendida | agora, antes de abrir a assinatura (escolha deliberada) |
+| `previa` | **fase de testes (T64, 09/12/2026):** conta logada usa tudo grátis, até 500 notas por lote (situação `teste`); visitante sem conta importa até **20 notas por vez** e 6 lotes a cada 10 minutos por IP, com convite para criar conta; preço e checkout escondidos; assinatura não é vendida | agora, com a assinatura em pausa (escolha deliberada) |
 | `assinatura` | só assinante com pagamento em dia; precisa da chave do Asaas do ambiente em `ASAAS_ENVIROMENT` (`ASAAS_API_KEY_SANDBOX` ou `ASAAS_API_KEY`), `SUPABASE_URL` e `SUPABASE_SECRET_KEY` | depois de testar o Asaas (Lançamento 2) |
 | `fechado` | ninguém importa | manutenção ou emergência |
 | vazio | `assinatura` se a cobrança estiver configurada; senão `fechado` | padrão seguro |
@@ -20,7 +20,7 @@ Mudar a variável na Vercel só vale depois de um novo deploy (Vercel > Deployme
 | Recurso | Visitante | Conta grátis | Assinante em dia | Configuração faltando ou banco fora do ar |
 |---|---|---|---|---|
 | Simulação de uma venda (`/`, `/api/calcular`) | ✅ grátis | ✅ grátis | ✅ grátis | ✅ segue no ar (não depende do banco nem do Asaas) |
-| Importar notas, modo `previa` | ✅ até 20 notas | ✅ até 20 notas | ✅ até 500 notas | ✅ prévia (não precisa do banco) |
+| Importar notas, modo `previa` (fase de testes) | ✅ até 20 notas | ✅ até 500 notas (situação `teste`) | ✅ até 500 notas | ✅ visitante: 20 notas; falha ao conferir login ou assinatura nunca libera as 500 |
 | Importar notas, modo `assinatura` | ❌ 401 "Entre na sua conta" | ❌ 402 "é para assinantes" → `/conta` | ✅ até 500 notas por lote, 50 por pedido | ❌ 503 "Não conseguimos conferir a sua assinatura agora" |
 | Importar notas, modo `fechado` | ❌ 503 → "Simular uma venda" | ❌ 503 | ❌ 503 | ❌ 503 |
 | Assinar (`POST /api/assinatura`) | ❌ 401 | só no modo `assinatura` | já assinante: 409 | ❌ 503 |
@@ -32,7 +32,7 @@ Situações de assinatura (veja `assinatura.ts`): "pendente" (esperando o 1º pa
 
 ## Para a tela: `GET /api/acesso`
 
-Devolve `{ situacao, limiteNotas, mensagem, proximoPasso, vendeAssinatura, cancelamentoDisponivel }`, com o token do login quando houver. Não devolve nomes de variáveis nem detalhes de configuração. `situacao` é uma de `liberado`, `previa`, `entrar`, `assinar`, `indisponivel`. Usado por `PortaoAssinante.tsx` (página `/importar`) e pela página da conta. Se a pergunta falhar, a tela mostra "indisponível", nunca "liberado".
+Devolve `{ situacao, limiteNotas, mensagem, proximoPasso, vendeAssinatura, faseDeTestes, cancelamentoDisponivel }`, com o token do login quando houver. Não devolve nomes de variáveis nem detalhes de configuração. `faseDeTestes` é verdadeiro só no modo `previa` e esconde preço e checkout nas telas (as páginas do servidor leem o mesmo valor no build). `situacao` é uma de `liberado`, `teste`, `previa`, `entrar`, `assinar`, `indisponivel`. Usado por `PortaoAssinante.tsx` (página `/importar`) e pela página da conta. Se a pergunta falhar, a tela mostra "indisponível", nunca "liberado".
 
 ## Limites
 

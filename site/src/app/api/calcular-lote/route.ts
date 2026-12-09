@@ -26,6 +26,7 @@ export async function POST(request: Request) {
     registrarBloqueio(request, "limite_de_pedidos", "calcular-lote", usuario.id);
     return muitosPedidos();
   }
+  // Fase de testes (situação "teste"): conta logada, segue com os limites por IP e por conta acima, como o assinante.
   // Prévia: aberta a todos, então segura mais o volume por IP (6 lotes a cada 10 minutos).
   if (decisao.situacao === "previa" && !dentroDoLimite(`lote:previa:${ip}`, 6, 600_000)) {
     registrarBloqueio(request, "limite_da_previa", "calcular-lote", usuario?.id ?? null);
@@ -41,7 +42,13 @@ export async function POST(request: Request) {
   if (erro) return Response.json({ erro }, { status: 400 });
   const maximo = Math.min(LIMITE_NOTAS_POR_PEDIDO, decisao.limiteNotas);
   if ((corpo as { notas: unknown[] }).notas.length > maximo)
-    return Response.json({ erro: `Na prévia gratuita, mande no máximo ${maximo} notas por vez.`, situacao: decisao.situacao }, { status: 413 });
+    return Response.json(
+      {
+        erro: decisao.situacao === "previa" ? `Sem conta, mande no máximo ${maximo} notas por vez.` : `Mande no máximo ${maximo} notas por pedido.`,
+        situacao: decisao.situacao,
+      },
+      { status: 413 },
+    );
   const notas = (corpo as { notas: NotaParaCalcular[] }).notas;
   // T48: registro de atividades (só quantidades, nunca valores ou chaves das notas).
   if (usuario) registrarImportacao(request, usuario.id, notas.length, notas.reduce((n, nota) => n + nota.itens.length, 0), decisao.situacao);

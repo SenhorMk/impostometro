@@ -5,7 +5,9 @@
  * Matriz completa em docs/acesso.md. Resumo:
  *  - Simulação de uma venda (/api/calcular): sempre grátis, para todos, em qualquer modo.
  *  - Importar notas (/api/calcular-lote) depende do MODO_ACESSO:
- *      "previa"     → aberta a todos, com limite pequeno (LIMITE_NOTAS_PREVIA por vez);
+ *      "previa"     → FASE DE TESTES (09/12/2026): quem entra na conta usa tudo grátis, com o limite de
+ *                     assinante (situação "teste"); visitante sem conta importa até LIMITE_NOTAS_PREVIA
+ *                     por vez. A assinatura não é vendida (fica em pausa, código intacto);
  *      "assinatura" → só assinante com pagamento em dia; precisa da cobrança configurada;
  *      "fechado"    → ninguém importa; a calculadora grátis segue no ar.
  *  - Sem MODO_ACESSO: "assinatura" se a cobrança estiver configurada, senão "fechado".
@@ -18,7 +20,7 @@ import { temAcesso, type Assinatura } from "./assinatura.ts";
 export type ModoAcesso = "previa" | "assinatura" | "fechado";
 
 /** O que a pessoa pode fazer na importação agora. */
-export type Situacao = "liberado" | "previa" | "entrar" | "assinar" | "indisponivel";
+export type Situacao = "liberado" | "teste" | "previa" | "entrar" | "assinar" | "indisponivel";
 
 /** Suposição: 20 notas por vez bastam para testar com um dia de vendas. Ajustável aqui. */
 export const LIMITE_NOTAS_PREVIA = 20;
@@ -53,6 +55,11 @@ export function modoDeAcesso(env: Env = process.env): Modo {
     };
   }
   return { modo: "fechado", cobrancaConfigurada: configurada, aviso: `MODO_ACESSO desconhecido ("${pedido}"); importação fechada` };
+}
+
+/** Fase de testes: o modo "previa" libera tudo para quem tem conta e esconde preço e checkout. */
+export function faseDeTestes(m: Modo): boolean {
+  return m.modo === "previa";
 }
 
 /** Só no modo "assinatura" o site oferece o botão de assinar. */
@@ -94,12 +101,22 @@ export function decidirImportacao(
   if (modo === "previa") {
     // Quem já paga não perde nada se o site voltar para a prévia.
     if (assinante) return liberado();
+    // Fase de testes (09/12/2026): entrou na conta, usa tudo grátis, com o mesmo limite do assinante.
+    // Falha ao conferir o login ou a assinatura não libera: segue como visitante (limite pequeno).
+    if (pessoa.logado && pessoa.assinatura !== "erro")
+      return {
+        situacao: "teste",
+        limiteNotas: LIMITE_NOTAS_ASSINANTE,
+        status: 200,
+        mensagem: "Fase de testes: com a sua conta, tudo está liberado e grátis.",
+        proximoPasso: null,
+      };
     return {
       situacao: "previa",
       limiteNotas: LIMITE_NOTAS_PREVIA,
       status: 200,
-      mensagem: `Prévia gratuita: até ${LIMITE_NOTAS_PREVIA} notas por vez, enquanto a assinatura não abre.`,
-      proximoPasso: null,
+      mensagem: `Sem conta, dá para importar até ${LIMITE_NOTAS_PREVIA} notas por vez. Crie a sua conta grátis para importar até ${LIMITE_NOTAS_ASSINANTE} e guardar o histórico.`,
+      proximoPasso: { texto: "Criar conta grátis", href: "/entrar" },
     };
   }
 

@@ -48,3 +48,4 @@ Uma entrada por entrega, com escopo, pesquisa, decisões, arquivos relevantes, e
 | 06/12/2026 | T60 fase 2: teste com 85 fotos reais de cupom e DANFEs, QR no iPhone, aviso de valor lido num lugar só | [Entrega T60 fase 2](2026-12-06-t60-fotos-reais.md) |
 | 06/12/2026 | T62: várias empresas por conta, troca rápida e isolamento testado no banco | [Entrega T62](2026-12-06-t62-varias-empresas.md) |
 | 06/12/2026 | T59: painel do mês na conta (somas por mês, por produto e cobertura, só lendo o histórico) | [Entrega T59](2026-12-06-t59-painel-do-mes.md) |
+| 09/12/2026 | T64: fase de testes, conta logada usa tudo grátis (assinatura em pausa) | [Entrega T64](2026-12-09-t64-fase-de-testes.md) |

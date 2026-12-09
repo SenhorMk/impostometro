@@ -7,6 +7,7 @@ import { afterEach, test } from "node:test";
 import assert from "node:assert/strict";
 import {
   decidirImportacao,
+  faseDeTestes,
   LIMITE_NOTAS_ASSINANTE,
   LIMITE_NOTAS_PREVIA,
   modoDeAcesso,
@@ -50,6 +51,13 @@ test("prévia só existe quando escrita de propósito, e não vende assinatura",
   assert.equal(vendeAssinatura(modoDeAcesso({ ...COMPLETO, MODO_ACESSO: "previa" })), false);
 });
 
+test("fase de testes só no modo previa (assinatura e fechado não escondem o preço por engano)", () => {
+  assert.equal(faseDeTestes(modoDeAcesso({ MODO_ACESSO: "previa" })), true);
+  assert.equal(faseDeTestes(modoDeAcesso({ ...COMPLETO, MODO_ACESSO: "assinatura" })), false);
+  assert.equal(faseDeTestes(modoDeAcesso({ ...COMPLETO, MODO_ACESSO: "fechado" })), false);
+  assert.equal(faseDeTestes(modoDeAcesso({})), false);
+});
+
 test("MODO_ACESSO=fechado fecha mesmo com tudo configurado; valor desconhecido também fecha", () => {
   assert.equal(modoDeAcesso({ ...COMPLETO, MODO_ACESSO: "fechado" }).modo, "fechado");
   const m = modoDeAcesso({ ...COMPLETO, MODO_ACESSO: "aberto" });
@@ -71,7 +79,9 @@ const casos: [ModoAcesso, string, { logado: boolean; assinatura: Parameters<type
   ["fechado", "visitante", { logado: false, assinatura: null }, "indisponivel", 503, 0],
   ["fechado", "assinante em dia", { logado: true, assinatura: EM_DIA }, "indisponivel", 503, 0],
   ["previa", "visitante", { logado: false, assinatura: null }, "previa", 200, LIMITE_NOTAS_PREVIA],
-  ["previa", "conta grátis", { logado: true, assinatura: null }, "previa", 200, LIMITE_NOTAS_PREVIA],
+  ["previa", "conta grátis (fase de testes)", { logado: true, assinatura: null }, "teste", 200, LIMITE_NOTAS_ASSINANTE],
+  ["previa", "esperando 1º pagamento (fase de testes)", { logado: true, assinatura: PENDENTE }, "teste", 200, LIMITE_NOTAS_ASSINANTE],
+  ["previa", "pagamento vencido (fase de testes)", { logado: true, assinatura: VENCIDA }, "teste", 200, LIMITE_NOTAS_ASSINANTE],
   ["previa", "assinante em dia", { logado: true, assinatura: EM_DIA }, "liberado", 200, LIMITE_NOTAS_ASSINANTE],
   ["previa", "banco fora do ar", { logado: true, assinatura: "erro" }, "previa", 200, LIMITE_NOTAS_PREVIA],
   ["assinatura", "visitante", { logado: false, assinatura: null }, "entrar", 401, 0],
@@ -190,4 +200,15 @@ test("prévia deliberada: visitante entra com limite pequeno, sem precisar do As
   const { decisao } = await acessoImportacao(pedido());
   assert.equal(decisao.situacao, "previa");
   assert.equal(decisao.limiteNotas, LIMITE_NOTAS_PREVIA);
+});
+
+test("fase de testes: conta logada usa tudo; token inventado segue como visitante", async () => {
+  process.env.MODO_ACESSO = "previa";
+  simularSupabase(banco);
+  const gratis = await acessoImportacao(pedido("token-gratis"));
+  assert.equal(gratis.decisao.situacao, "teste");
+  assert.equal(gratis.decisao.limiteNotas, LIMITE_NOTAS_ASSINANTE);
+  const falso = await silenciar(() => acessoImportacao(pedido("token-inventado")));
+  assert.equal(falso.decisao.situacao, "previa");
+  assert.equal(falso.decisao.limiteNotas, LIMITE_NOTAS_PREVIA);
 });

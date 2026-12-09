@@ -64,8 +64,8 @@ export function AssinaturaConta({ usuarioId, acesso }: { usuarioId: string; aces
       <section className="border border-borda bg-white p-5 sm:p-6">
         <h2 className="text-lg font-semibold">Assinatura</h2>
         <p className="mt-1 text-sm text-suave">
-          {acesso.situacao === "previa"
-            ? `A assinatura abre em janeiro de 2027. Até lá, a importação de notas fica aberta como prévia, com até ${acesso.limiteNotas} notas por vez.`
+          {acesso.faseDeTestes
+            ? "Estamos em fase de testes: com a sua conta, todas as funções estão liberadas e grátis, sem cartão e sem cobrança. Avisaremos com antecedência antes de qualquer cobrança começar."
             : "A assinatura ainda não está disponível. A simulação de uma venda continua grátis."}
         </p>
       </section>

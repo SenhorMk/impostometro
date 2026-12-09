@@ -2,7 +2,8 @@
 
 /**
  * Porta da importação de notas (T14 + T37). Mostra o que o SERVIDOR decidiu (via /api/acesso):
- * prévia com limite, assinante liberado, ou o motivo de não poder e o próximo passo.
+ * fase de testes (conta logada, tudo liberado), prévia com limite (sem conta), assinante liberado,
+ * ou o motivo de não poder e o próximo passo.
  * Esconder o importador aqui é só para orientar: /api/calcular-lote aplica a mesma regra.
  */
 import Link from "next/link";
@@ -16,12 +17,34 @@ export function PortaoAssinante() {
 
   if (acesso.situacao === "liberado") return <Importador limiteNotas={acesso.limiteNotas} />;
 
+  if (acesso.situacao === "teste")
+    return (
+      <>
+        <p className="mb-4 rounded-xl border border-marca-200 bg-marca-50 p-3 text-sm text-marca-900" role="note">
+          <strong>{acesso.mensagem}</strong> Importe até {acesso.limiteNotas} notas de uma vez, guarde no histórico e baixe o relatório. Achou
+          algo estranho?{" "}
+          <Link href="/contato#sugestao" className="underline">
+            Conte pra gente
+          </Link>
+          .
+        </p>
+        <Importador limiteNotas={acesso.limiteNotas} />
+      </>
+    );
+
   if (acesso.situacao === "previa")
     return (
       <>
-        <p className="mb-4 rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900" role="note">
-          <strong>{acesso.mensagem}</strong> O resultado é o mesmo da versão completa, que vai importar até 500 notas de uma vez.
-        </p>
+        <div className="mb-4 rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900" role="note">
+          <p>
+            <strong>{acesso.mensagem}</strong>
+          </p>
+          {acesso.proximoPasso && (
+            <Link href={acesso.proximoPasso.href} className="mt-2 inline-block font-semibold underline">
+              {acesso.proximoPasso.texto}
+            </Link>
+          )}
+        </div>
         <Importador limiteNotas={acesso.limiteNotas} />
       </>
     );

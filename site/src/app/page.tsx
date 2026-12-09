@@ -10,6 +10,7 @@ import { Recibo } from "@/components/inicio/Recibo";
 import { Setores } from "@/components/inicio/Setores";
 import { Rodape } from "@/components/Rodape";
 import { ARTIGOS } from "@/dados/conteudo";
+import { faseDeTestes, modoDeAcesso } from "@/lib/acesso-regras";
 import { PLANOS, PRECO_ASSINATURA_NUMERO, SITE } from "@/lib/config";
 import { ATIVIDADES, atividadePorId, calcularExemplo, EXEMPLO_PADRAO } from "@/lib/exemplos";
 import { dataBR } from "@/lib/formato";
@@ -36,7 +37,7 @@ const PERGUNTAS = [
   },
   {
     p: "Preciso de login gov.br?",
-    r: "Não. A simulação é grátis e não pede cadastro. A conta só é necessária para quem assina e quer importar as notas fiscais do mês.",
+    r: "Não. A simulação é grátis e não pede cadastro. A conta só é necessária para importar as notas fiscais do mês e guardar o histórico.",
   },
   {
     p: "Criei a conta pelo link do e-mail e a senha não funciona. E agora?",
@@ -73,6 +74,9 @@ export default async function Inicio() {
   const restaurante = atividadePorId("restaurante")!;
   const exemplo = await calcularExemplo(restaurante.id);
   const guias = [...ARTIGOS].sort((a, b) => b.atualizadoEm.localeCompare(a.atualizadoEm));
+  // Fase de testes (MODO_ACESSO=previa): a assinatura fica em pausa e quem cria conta usa tudo grátis.
+  // Lido no build; mudar MODO_ACESSO na Vercel só vale depois de um novo deploy (docs/acesso.md).
+  const teste = faseDeTestes(modoDeAcesso());
 
   const dadosEstruturados = [
     {
@@ -94,7 +98,7 @@ export default async function Inicio() {
       isAccessibleForFree: true,
       offers: [
         { "@type": "Offer", name: PLANOS.gratis.nome, price: "0", priceCurrency: "BRL" },
-        { "@type": "Offer", name: PLANOS.assinante.nome, price: PRECO_ASSINATURA_NUMERO, priceCurrency: "BRL" },
+        ...(teste ? [] : [{ "@type": "Offer", name: PLANOS.assinante.nome, price: PRECO_ASSINATURA_NUMERO, priceCurrency: "BRL" }]),
       ],
     },
     { "@context": "https://schema.org", "@type": "WebSite", name: SITE.nome, alternateName: SITE.nomeCompleto, url: URL_SITE.href, inLanguage: "pt-BR", publisher: ORGANIZACAO },
@@ -202,7 +206,11 @@ export default async function Inicio() {
         </Secao>
 
         {/* 5. Preço */}
-        <Secao id="planos" rotulo="Preço" titulo={`Uma venda por vez é grátis. O mês inteiro custa ${PLANOS.assinante.preco}.`} className="bg-fundo">
+        <Secao id="planos" rotulo="Preço" titulo={
+            teste
+              ? "Uma venda por vez é grátis. Na fase de testes, o mês inteiro também."
+              : `Uma venda por vez é grátis. O mês inteiro custa ${PLANOS.assinante.preco}.`
+          } className="bg-fundo">
           <div className="mt-10 grid border-t border-tinta md:grid-cols-2">
             <div className="border-b border-borda py-8 md:border-b-0 md:border-r md:pr-10">
               <p className="rotulo-secao">{PLANOS.gratis.nome}</p>
@@ -215,10 +223,20 @@ export default async function Inicio() {
             <div className="py-8 md:pl-10">
               <div className="flex items-start justify-between gap-4">
                 <div>
-                  <p className="rotulo-secao">{PLANOS.assinante.nome} · abre em janeiro de 2027</p>
-                  <p className="mt-3 font-serif text-5xl font-semibold">
-                    {PLANOS.assinante.preco}<span className="font-sans text-base font-normal text-suave">{PLANOS.assinante.periodo}</span>
-                  </p>
+                  {teste ? (
+                    <>
+                      <p className="rotulo-secao">Conta grátis · fase de testes</p>
+                      <p className="mt-3 font-serif text-5xl font-semibold">R$ 0</p>
+                      <p className="mt-1 text-sm text-suave">enquanto durar a fase de testes</p>
+                    </>
+                  ) : (
+                    <>
+                      <p className="rotulo-secao">{PLANOS.assinante.nome} · abre em janeiro de 2027</p>
+                      <p className="mt-3 font-serif text-5xl font-semibold">
+                        {PLANOS.assinante.preco}<span className="font-sans text-base font-normal text-suave">{PLANOS.assinante.periodo}</span>
+                      </p>
+                    </>
+                  )}
                 </div>
                 <IlustracaoImportar className="-mt-2 h-auto w-32 shrink-0 sm:w-44" />
               </div>
@@ -226,10 +244,18 @@ export default async function Inicio() {
                 {PLANOS.assinante.itens.map((i) => <li key={i} className="border-b border-borda pb-2">{i}</li>)}
               </ul>
               <div className="mt-8 flex flex-wrap gap-3">
-                <Link href="/lista-espera" className="botao-primario">Quero ser avisado</Link>
+                {teste ? (
+                  <Link href="/entrar" className="botao-primario">Criar conta grátis</Link>
+                ) : (
+                  <Link href="/lista-espera" className="botao-primario">Quero ser avisado</Link>
+                )}
                 <Link href="/demonstracao" className="botao-secundario">Ver um mês de exemplo</Link>
               </div>
-              <p className="mt-3 text-xs text-suave">Só o e-mail, sem criar conta. Cancele a assinatura quando quiser, pelo próprio site.</p>
+              <p className="mt-3 text-xs text-suave">
+                {teste
+                  ? "Sem cartão e sem cobrança. Se um dia a assinatura abrir, avisamos antes, e nada é cobrado sem você escolher assinar."
+                  : "Só o e-mail, sem criar conta. Cancele a assinatura quando quiser, pelo próprio site."}
+              </p>
             </div>
           </div>
         </Secao>

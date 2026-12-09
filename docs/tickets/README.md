@@ -64,6 +64,7 @@ A divulgação gratuita e a abertura da assinatura têm critérios separados no 
 | [T51](T51-hero-resultado-e-oferta.md) | Levar da primeira simulação à experiência mensal (links, oferta coerente) | Conversão | A | P0 | T49, T50 | 🟡 Parte em PR |
 | [T55](T55-preciso-de-cnpj-em-2027.md) | Saber se preciso de CNPJ em 2027 (guia e teste para pessoa física) | Conteúdo | C | P1 | T19 | 🟡 Em PR |
 | [T62](T62-varias-empresas-por-conta.md) | Várias empresas na mesma conta, com troca rápida e histórico por empresa (base do T32) | Contador | B | P0 | T15, T18, T48 | 🟡 Em PR #66; SQL depois do merge (Mateus); limite por plano é decisão do Mateus |
+| [T64](T64-fase-de-testes-tudo-liberado.md) | Fase de testes: quem entra na conta usa tudo grátis (assinatura em pausa) | Acesso | A | P0 | T37 | 🟡 Em PR |
 | [T59](T59-painel-do-mes.md) | Painel do mês: CBS e IBS por mês, por produto e o que ficou de fora | Assinatura | B | P1 | 3 | 🟡 Em PR; falta conferir com conta real |
 
 ## Marcos de implementação
