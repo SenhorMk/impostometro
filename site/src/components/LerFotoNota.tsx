@@ -6,6 +6,7 @@
  * e o valor vão para os campos da simulação, e o cálculo continua sendo feito pelo botão de
  * sempre. Nada é calculado a partir da foto direto: um dígito lido errado não vira imposto.
  */
+import Link from "next/link";
 import { useId, useRef, useState } from "react";
 import type { Classificacao, CodigoOficial } from "@/lib/codigos";
 import type { LeituraNota } from "@/lib/leitura-nota";
@@ -141,7 +142,8 @@ export function LerFotoNota({ aoPreencher }: { aoPreencher: (p: Preenchimento) =
       </p>
       <p className="mt-1 text-xs text-suave">
         Dica: no DANFE (folha A4), para achar o produto (NCM), fotografe de perto o quadro &quot;Dados do produto&quot;. Cupom de mercado
-        não traz NCM: dele lemos o valor e o estado.
+        não traz NCM: dele lemos o valor e o estado.{" "}
+        <Link href="/ajuda/foto" className="underline hover:text-tinta">Passo a passo com as telas</Link>
       </p>
 
       <input ref={entrada} type="file" accept="image/*" className="sr-only" onChange={aoEscolherArquivo} aria-describedby={idAviso} tabIndex={-1} />

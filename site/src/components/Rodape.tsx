@@ -25,6 +25,7 @@ export function Rodape() {
           <p className="font-semibold text-tinta">Site</p>
           <ul className="mt-2 space-y-1.5">
             <li><Link href="/#calculadora" className="hover:text-tinta">Calculadora</Link></li>
+            <li><Link href="/ajuda" className="hover:text-tinta">Central de ajuda</Link></li>
             <li><Link href="/imposto-2027" className="hover:text-tinta">Imposto 2027 por setor</Link></li>
             <li><Link href="/artigos" className="hover:text-tinta">Guias da reforma</Link></li>
             <li><Link href="/glossario" className="hover:text-tinta">Glossário</Link></li>
@@ -48,7 +49,7 @@ export function Rodape() {
             <li><Link href="/termos" className="hover:text-tinta">Termos de uso</Link></li>
             <li><Link href="/privacidade" className="hover:text-tinta">Privacidade</Link></li>
             <li><Link href="/contato" className="hover:text-tinta">Contato</Link></li>
-            <li><Link href="/contato#sugestao" className="hover:text-tinta">Sugerir melhoria ou apontar erro</Link></li>
+            <li><Link href="/ajuda#feedback" className="hover:text-tinta">Sugerir melhoria ou apontar erro</Link></li>
           </ul>
         </div>
       </div>

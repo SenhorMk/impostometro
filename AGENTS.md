@@ -40,6 +40,7 @@ Site por assinatura barata para empresários calcularem a **CBS e o IBS da refor
 | `site/scripts/porte/` | `comparar.ts` (porte × oficial, 1.519 pedidos) e `exportar-tabelas.mjs` |
 | `site/src/dados/aliquotas.json` | alíquotas de 2027 com fonte e status |
 | `site/src/dados/atividades.json` | dicionário "o que você vende?" (atividade → NCM/NBS + cClassTrib) |
+| `site/src/dados/ajuda.ts` | central de ajuda (`/ajuda`): passo a passo de cada função e perguntas frequentes. Mudou um botão ou uma tela? Atualize o guia e o print (`site/public/ajuda/`) |
 | `testes-dourados/` | 30 operações com resultado conhecido + checagem do dicionário |
 | `scripts/validar-calculadora.sh` | confere o exemplo oficial da Receita (CBS de R$ 42,24) |
 | `docs/` | arquitetura, deploy, manutenção, backlog, decisões, segurança e LGPD (`lgpd.md`) |

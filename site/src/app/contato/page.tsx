@@ -36,6 +36,13 @@ export default function Contato() {
         <h2>Antes de escrever</h2>
         <ul className="mt-2 list-disc space-y-1.5 pl-5">
           <li>
+            <strong className="text-tinta">Não sabe por onde começar?</strong> A{" "}
+            <Link href="/ajuda" className="text-marca-700 underline">
+              central de ajuda
+            </Link>{" "}
+            tem o passo a passo de cada função, com as telas, e as perguntas frequentes.
+          </li>
+          <li>
             <strong className="text-tinta">Dúvida sobre um valor?</strong> Abra &quot;como chegamos nisso&quot; no resultado: ali estão a
             alíquota, a redução, o artigo da lei e a memória de cálculo oficial. Se puder, mande junto a versão da calculadora que
             aparece no fim do resultado.

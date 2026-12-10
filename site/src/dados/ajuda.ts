@@ -1,0 +1,366 @@
+/**
+ * Central de ajuda (T63): um passo a passo curto para cada função do site, em linguagem simples.
+ *
+ * Para quem: (1) contadores que estão testando o site e (2) pessoas comuns que vão precisar de CNPJ
+ * e nota em 2027. Cada guia diz o que a função faz, se precisa de conta e os passos com o nome exato
+ * do botão que aparece na tela. Mudou um botão ou uma tela? Atualize o texto e o print aqui.
+ *
+ * Prints: public/ajuda/*.webp, tirados do próprio site (as telas da conta usam dados fictícios).
+ * Como refazer os prints: docs/tickets/T63-central-de-ajuda.md.
+ */
+
+import { aliquotasPara } from "@/lib/aliquotas";
+
+export type Imagem = { arquivo: string; alt: string; largura: number; altura: number };
+
+export type Guia = {
+  id: string;
+  titulo: string;
+  /** Uma frase: o que a pessoa consegue fazer com isso. */
+  resumo: string;
+  /** Precisa de conta? É grátis? (fase de testes, MODO_ACESSO=previa) */
+  acesso: string;
+  /** O mesmo, quando a cobrança estiver ligada (MODO_ACESSO=assinatura). Sem ele, vale `acesso`. */
+  acessoAssinatura?: string;
+  /** Tempo aproximado para fazer, mostrado no cartão. */
+  tempo: string;
+  /** Precisa de conta? */
+  conta: boolean;
+  publico: "todos" | "contador" | "pessoa";
+  passos: string[];
+  dicas?: string[];
+  imagens: Imagem[];
+  /** Onde fica a função no site. */
+  ir: { href: string; rotulo: string };
+};
+
+function porcento(n: number): string {
+  return `${n.toLocaleString("pt-BR", { maximumFractionDigits: 2 })}%`;
+}
+
+const img = (arquivo: string, alt: string, largura: number, altura: number): Imagem => ({ arquivo: `/ajuda/${arquivo}.webp`, alt, largura, altura });
+
+export const GUIAS: Guia[] = [
+  {
+    id: "simular",
+    titulo: "Simular o imposto de uma venda",
+    resumo: "Diga o que vende, o valor e a cidade, e veja quanto de CBS e IBS a venda paga em 2027, com a conta inteira.",
+    acesso: "Grátis e sem cadastro.",
+    tempo: "1 minuto",
+    conta: false,
+    publico: "todos",
+    passos: [
+      "Na página inicial, no quadro “Simulação de CBS e IBS”, escreva o que você vende no campo “O que você vende?” (por exemplo: pizzaria, corte de cabelo, roupas).",
+      "Escolha uma das opções da lista. Se não achar, toque em “Sei o código NCM ou NBS” e digite o código do produto (NCM) ou do serviço (NBS).",
+      "Digite o valor da venda e escolha o estado e a cidade de onde a venda acontece.",
+      "Toque em “Calcular meu imposto de 2027”. O resultado mostra o total e a separação entre CBS (federal) e IBS (estado e município).",
+      "Toque em “Como chegamos nesse número” para ver a alíquota usada, a redução do seu setor com o artigo da lei e a memória de cálculo oficial da Receita.",
+    ],
+    dicas: [
+      "Quando a lei prevê tratamento especial para o código escolhido, aparece o campo “Tratamento tributário”. Escolha um deles só se a sua venda se encaixa; na dúvida, deixe “Tributação integral” e confirme com o contador.",
+      "Com login, cada simulação fica guardada no seu histórico.",
+    ],
+    imagens: [
+      img("simular-1-busca", "Campo “O que você vende?” com a palavra roupa digitada e a lista de opções aberta", 648, 862),
+      img("simular-3-resultado", "Resultado de uma venda de R$ 1.000,00: R$ 105,00 de CBS e IBS, separado em CBS federal, IBS estadual e IBS municipal", 648, 1588),
+      img("simular-4-conta", "“Como chegamos nesse número” aberto: valor, alíquota, redução, CBS, IBS, total e memória de cálculo oficial", 648, 1700),
+    ],
+    ir: { href: "/#calculadora", rotulo: "Abrir a calculadora" },
+  },
+  {
+    id: "foto",
+    titulo: "Preencher a simulação pela foto da nota",
+    resumo: "Tire uma foto da nota (DANFE ou cupom) e o site preenche o produto, o valor e o estado para você conferir.",
+    acesso: "Grátis e sem cadastro. A foto é lida no seu aparelho e não é enviada nem guardada.",
+    tempo: "1 minuto",
+    conta: false,
+    publico: "pessoa",
+    passos: [
+      "No quadro da simulação, toque em “Tem a nota em mãos? Preencha pela foto”.",
+      "Toque em “Tirar ou escolher a foto”. Fotografe a nota reta, inteira e com boa luz.",
+      "Confira cada campo com a nota: o produto (NCM), o valor e o estado. A foto pode trocar um número; corrija se precisar.",
+      "Se a nota tem mais de um produto, escolha em “Qual produto simular?”.",
+      "Marque “Conferi o produto e o valor com a nota” e toque em “Usar na simulação”. Depois é só calcular.",
+    ],
+    dicas: [
+      "No DANFE (folha A4), fotografe de perto o quadro “Dados do produto”: é ali que está o NCM.",
+      "Cupom de mercado não traz NCM. Dele o site lê só o valor e o estado, e você escolhe o produto na busca.",
+      "Tem o arquivo XML da nota? A importação (abaixo) é mais precisa que a foto.",
+    ],
+    imagens: [
+      img("foto-1-abrir", "Quadro “Preencher pela foto da nota” com o botão “Tirar ou escolher a foto”", 648, 560),
+      img("foto-2-conferir", "Tela de conferência da foto: a nota, o produto escolhido, o valor e a caixa “Conferi o produto e o valor com a nota”", 720, 1824),
+    ],
+    ir: { href: "/#calculadora", rotulo: "Abrir a calculadora" },
+  },
+  {
+    id: "cnpj",
+    titulo: "Fazer o teste “Preciso de CNPJ em 2027?”",
+    resumo: "Para autônomo, motorista de aplicativo, quem aluga ou vende imóveis e produtor rural: descubra em 1 minuto se a reforma obriga você a ter CNPJ e emitir nota.",
+    acesso: "Grátis e sem cadastro. As respostas ficam só no seu aparelho.",
+    tempo: "1 minuto",
+    conta: false,
+    publico: "pessoa",
+    passos: [
+      "Abra o guia “Preciso de CNPJ em 2027?”. O teste fica logo no começo da página.",
+      "Em “Como você ganha dinheiro?”, escolha a opção que mais parece com você.",
+      "Responda as perguntas que aparecem (por exemplo, quanto você recebe por ano). Use valores aproximados.",
+      "Toque em “Ver a resposta”. A resposta diz o que fazer agora e em que artigo da lei ela se apoia.",
+    ],
+    dicas: ["O teste é uma orientação. Antes de abrir o CNPJ, confirme com um contador."],
+    imagens: [img("cnpj-1-teste", "Teste “Preciso de CNPJ em 2027?” com as opções de como a pessoa ganha dinheiro", 716, 1934)],
+    ir: { href: "/artigos/preciso-de-cnpj-em-2027", rotulo: "Fazer o teste" },
+  },
+  {
+    id: "importar",
+    titulo: "Importar as notas do mês (XML ou .zip)",
+    resumo: "Envie os XMLs das notas de venda e veja a CBS e o IBS de cada item e o total do período.",
+    acesso: "Sem conta, até 20 notas por vez para experimentar. Com a conta grátis, o mês inteiro (até 500 notas por vez), guardado no seu histórico. Na fase de testes nada é cobrado.",
+    acessoAssinatura: "Para assinantes: o mês inteiro (até 500 notas por vez), guardado na sua conta.",
+    tempo: "3 minutos",
+    conta: false,
+    publico: "contador",
+    passos: [
+      "Abra “Importar notas”. Antes de enviar, leia o quadro “o que esta importação cobre”.",
+      "Toque em “Escolher arquivos” e selecione os XMLs das notas, ou um .zip com todos eles. Vale NF-e, NFC-e e NFS-e do padrão nacional.",
+      "Confira o resumo: quantas notas entram na análise, quantas ficaram fora da soma e por quê (repetida, cancelada, de outra empresa). Se o arquivo tiver notas de mais de uma empresa, escolha em “Empresa que emitiu”.",
+      "Se as notas ainda não trazem a classificação da reforma (cClassTrib), confira a sugestão de cada produto, marque “Conferi e confirmo as classificações acima” e toque em “Calcular”.",
+      "Veja o total do período e abra cada nota para ver item a item, com a memória de cálculo oficial.",
+    ],
+    dicas: [
+      "O arquivo é lido no seu navegador e não é enviado para nós. Nome, CPF e endereço do cliente são ignorados.",
+      "Onde achar os XMLs: no sistema emissor ou de vendas (exportar XML do mês), com o contador, ou, para a nota de serviço do padrão nacional, no Emissor Nacional em nfse.gov.br.",
+      "Por enquanto a importação cobre empresas do regime regular (lucro real ou presumido). Simples Nacional e MEI ainda não: veja as perguntas frequentes.",
+    ],
+    imagens: [
+      img("importar-1-escolher", "Quadro “Escolha os XMLs das suas notas” com o botão “Escolher arquivos”", 716, 724),
+      img("importar-2-resumo", "Resumo depois de enviar: 5 notas entram na análise, 4 ficaram fora da soma, empresa que emitiu e aviso de cobertura parcial", 716, 1698),
+      img("importar-3-classificacao", "Passo “Confira a classificação dos produtos e serviços” com a sugestão e a caixa de confirmação", 716, 1264),
+      img("importar-4-resultado", "Resultado da importação: total de CBS e IBS do período, o item que ficou fora da soma e as alíquotas e versões usadas", 716, 1180),
+    ],
+    ir: { href: "/importar", rotulo: "Importar notas" },
+  },
+  {
+    id: "relatorio",
+    titulo: "Mandar o relatório para o contador",
+    resumo: "Depois de importar, baixe um PDF com o resumo do período e uma planilha com todos os itens, para conferir ou mandar ao contador.",
+    acesso: "Junto com a importação de notas.",
+    tempo: "1 minuto",
+    conta: false,
+    publico: "todos",
+    passos: [
+      "Importe as notas do período (guia acima).",
+      "No quadro “Relatório para o contador”, toque em “Relatório em PDF”. Na janela de impressão, escolha “Salvar como PDF”.",
+      "Para a planilha com todos os itens e a memória de cálculo, toque em “Planilha (.csv para Excel)”.",
+      "Mande os arquivos por e-mail ou WhatsApp, como preferir. Eles são montados no seu aparelho: não ficam guardados conosco nem viram link público.",
+    ],
+    dicas: [
+      "No painel do mês e no histórico também há botões para baixar planilhas (do mês e do histórico inteiro).",
+      "O relatório traz as premissas, as versões da calculadora e da tabela de alíquotas e o que ficou de fora, para o contador conferir.",
+    ],
+    imagens: [img("relatorio-1-botoes", "Quadro “Relatório para o contador” com os botões “Relatório em PDF” e “Planilha (.csv para Excel)”", 716, 576)],
+    ir: { href: "/importar", rotulo: "Importar notas" },
+  },
+  {
+    id: "conta",
+    titulo: "Criar a conta e entrar",
+    resumo: "A conta guarda o histórico, as empresas e o painel do mês, e libera a importação do mês inteiro. Simular não precisa de conta.",
+    acesso: "Grátis. Na fase de testes, quem tem conta usa todas as funções sem pagar.",
+    acessoAssinatura: "Grátis.",
+    tempo: "2 minutos",
+    conta: false,
+    publico: "todos",
+    passos: [
+      "Toque em “Entrar”, no alto da página.",
+      "Para criar a conta, toque em “Criar conta”, digite seu e-mail e uma senha. Se preferir, use “Prefiro entrar sem senha, com um link no e-mail” ou o botão do Google, quando aparecer.",
+      "Abra o e-mail que mandamos e clique no link ou digite o código de acesso. Na primeira vez, leia e aceite os termos.",
+      "Pronto: em “Minha conta” você vê a visão geral, o painel do mês, as empresas, o histórico, a segurança e a privacidade.",
+    ],
+    dicas: ["Esqueceu a senha? Na tela de entrar, toque em “Esqueci minha senha (ou ainda não tenho uma)”. Serve também para quem criou a conta pelo link do e-mail ou pelo Google e quer ter uma senha."],
+    imagens: [
+      img("conta-1-entrar", "Tela de entrar com as abas “Já tenho conta” e “Criar conta”, e-mail, senha e “Esqueci minha senha”", 720, 1108),
+    ],
+    ir: { href: "/entrar", rotulo: "Entrar ou criar conta" },
+  },
+  {
+    id: "empresas",
+    titulo: "Cadastrar várias empresas (para o contador)",
+    resumo: "Cadastre cada cliente como uma empresa e troque entre elas num clique. Cada uma tem o próprio histórico e os próprios relatórios.",
+    acesso: "Com a conta grátis (fase de testes).",
+    acessoAssinatura: "Com conta de assinante.",
+    tempo: "2 minutos",
+    conta: true,
+    publico: "contador",
+    passos: [
+      "Em “Minha conta”, abra “Empresas”.",
+      "Toque em “+ Cadastrar outra empresa” e preencha o nome para reconhecer, o estado e a cidade, o regime de tributação e, se quiser, o CNPJ.",
+      "Para trabalhar com outra empresa, use o seletor “Empresa em uso”, no alto da conta, ou toque em “Usar esta” na lista.",
+      "Ao importar notas, se o CNPJ das notas for de outra empresa, o site avisa antes de guardar.",
+    ],
+    dicas: [
+      "Com o CNPJ cadastrado, a importação reconhece sozinha de qual empresa são as notas.",
+      "Cada conta só vê as próprias empresas. Você pode mudar ou apagar quando quiser.",
+    ],
+    imagens: [
+      img("empresas-1-lista", "Seção Empresas com três empresas cadastradas e o botão “+ Cadastrar outra empresa”", 720, 1440),
+      img("empresas-2-importar", "Importação com o campo “Guardar no histórico de” e o aviso de CNPJ diferente da empresa escolhida", 720, 1558),
+    ],
+    ir: { href: "/conta/empresa", rotulo: "Abrir Empresas" },
+  },
+  {
+    id: "painel",
+    titulo: "Ver o painel do mês",
+    resumo: "A CBS e o IBS das notas que você importou, somados por mês: quanto deu, como mudou em relação ao mês anterior e quais produtos pesam mais.",
+    acesso: "Com a conta grátis e notas importadas.",
+    acessoAssinatura: "Com conta de assinante e notas importadas.",
+    tempo: "1 minuto",
+    conta: true,
+    publico: "contador",
+    passos: [
+      "Importe as notas com login (o resultado fica guardado).",
+      "Em “Minha conta”, abra “Painel do mês”.",
+      "Escolha o mês em “Mês das vendas”. O mês é o da emissão da nota, não o dia em que você calculou.",
+      "Veja os totais, o gráfico mês a mês, “De onde vem o imposto” e “O que ficou de fora”. Para levar ao contador, toque em “Baixar planilha do mês”.",
+    ],
+    dicas: ["Simulações de uma venda feitas à mão não entram no painel: são testes de preço, não vendas."],
+    imagens: [img("painel-1-mes", "Painel do mês: total de CBS e IBS de abril de 2027, comparação com março, gráfico mês a mês e produtos que mais pesam", 1000, 1294)],
+    ir: { href: "/conta/painel", rotulo: "Abrir o painel do mês" },
+  },
+  {
+    id: "historico",
+    titulo: "Usar o histórico de cálculos",
+    resumo: "Cada simulação e cada importação feita com login fica guardada, separada por mês e por empresa, com a versão da calculadora usada.",
+    acesso: "Com a conta grátis.",
+    tempo: "1 minuto",
+    conta: true,
+    publico: "todos",
+    passos: [
+      "Em “Minha conta”, abra “Histórico de cálculos”.",
+      "Escolha a empresa no campo “Empresa” ou deixe “Todas as empresas”.",
+      "Em cada cálculo: “Reabrir” mostra o resultado completo de novo, “Anotar” guarda um lembrete seu e “Apagar” remove.",
+      "Para mandar tudo ao contador, toque em “Baixar o histórico em planilha (para o contador)”.",
+    ],
+    dicas: ["Dá para comparar dois cálculos do mesmo período, por exemplo antes e depois de corrigir uma classificação."],
+    imagens: [img("historico-1-lista", "Histórico de cálculos separado por mês, com os botões Reabrir, Apagar e Anotar", 720, 1828)],
+    ir: { href: "/conta/historico", rotulo: "Abrir o histórico" },
+  },
+  {
+    id: "privacidade",
+    titulo: "Baixar seus dados ou apagar a conta",
+    resumo: "Você controla o que guardamos: baixe uma cópia de tudo, limpe este navegador ou apague a conta, sozinho.",
+    acesso: "Com a conta grátis.",
+    tempo: "1 minuto",
+    conta: true,
+    publico: "todos",
+    passos: [
+      "Em “Minha conta”, abra “Privacidade e dados”.",
+      "Para receber uma cópia de tudo o que a conta guarda, toque em “Baixar meus dados”. O arquivo vai para a pasta de downloads.",
+      "Para apagar, abra “Apagar minha conta” no fim da página e siga o aviso. A conta, as empresas e o histórico são apagados de uma vez (e a assinatura, se houver, é cancelada antes).",
+    ],
+    dicas: ["Os detalhes de cada dado, por que guardamos e por quanto tempo estão na política de privacidade."],
+    imagens: [img("privacidade-1-dados", "Seção Privacidade e dados com os termos aceitos, “Baixar meus dados”, “Limpar este navegador” e “Apagar minha conta”", 720, 2548)],
+    ir: { href: "/conta/privacidade", rotulo: "Abrir Privacidade e dados" },
+  },
+];
+
+export type Pergunta = { id: string; pergunta: string; resposta: string[]; link?: { href: string; rotulo: string } };
+
+/** A alíquota de 2027 vem da tabela versionada (aliquotas.json): a resposta nunca fica com número velho. */
+const PERIODO_2027 = aliquotasPara("2027-01-01");
+
+/** `fase`: fase de testes (MODO_ACESSO=previa), quando nada é cobrado. */
+export function perguntas(fase: boolean): Pergunta[] {
+  return [
+  {
+    id: "quanto-custa",
+    pergunta: "Quanto custa?",
+    resposta: fase
+      ? [
+          "Nada. Simular uma venda é grátis, sem cadastro e sem limite. Sem conta, dá para importar até 20 notas por vez para experimentar. Com a conta grátis, você importa o mês inteiro e usa histórico, painel, relatório e várias empresas.",
+          "O site está em fase de testes: nada é cobrado, e nada será cobrado sem você escolher assinar.",
+        ]
+      : [
+          "Simular uma venda é grátis, sem cadastro e sem limite. A importação das notas do mês, o painel, o relatório e as várias empresas fazem parte da assinatura. Para ver como fica antes de assinar, abra a demonstração com um mês de notas fictícias.",
+        ],
+    link: fase ? { href: "/entrar", rotulo: "Criar a conta grátis" } : { href: "/#planos", rotulo: "Ver os planos" },
+  },
+  {
+    id: "oficial",
+    pergunta: "O resultado é oficial?",
+    resposta: [
+      "Os números vêm da calculadora que a Receita Federal publicou como código aberto, traduzida para rodar no site e conferida em 1.519 casos com resposta idêntica à oficial. Mas o resultado é uma simulação: não é a apuração do mês, não substitui a nota fiscal e não substitui o contador. Este site não é do governo.",
+    ],
+  },
+  {
+    id: "simples-mei",
+    pergunta: "Sou MEI ou do Simples Nacional. Serve para mim?",
+    resposta: [
+      "A simulação mostra a CBS e o IBS pelo regime regular (lucro real ou presumido). No Simples e no MEI, esses tributos continuam, em regra, dentro do DAS, e a calculadora oficial do Simples ainda só cobre a primeira faixa. Por isso a importação de notas ainda não atende Simples e MEI.",
+      "Para quem está no Simples, a simulação ajuda a entender os números e a conversa com o contador sobre ficar no Simples ou recolher CBS e IBS por fora (o “Simples híbrido”).",
+    ],
+    link: { href: "/artigos/reforma-no-simples-nacional", rotulo: "O que a reforma muda no Simples Nacional" },
+  },
+  {
+    id: "aliquota",
+    pergunta: PERIODO_2027
+      ? `Por que a CBS está em ${porcento(PERIODO_2027.cbs)} e o IBS tão baixo?`
+      : "De onde vem a alíquota da CBS e do IBS?",
+    resposta: PERIODO_2027
+      ? [
+          PERIODO_2027.explicacao.cbs,
+          PERIODO_2027.explicacao.ibs,
+          "Em cada resultado, “Como chegamos nesse número” mostra a alíquota usada, a fonte e a versão da tabela.",
+        ]
+      : ["Em cada resultado, “Como chegamos nesse número” mostra a alíquota usada, a fonte e a versão da tabela."],
+  },
+  {
+    id: "nao-calculado",
+    pergunta: "Por que um item aparece como “não calculado”?",
+    resposta: [
+      "Quando a calculadora oficial não consegue calcular um item (por exemplo, a nota não traz o NCM, ou o produto pede dados do Imposto Seletivo), o site não inventa número: mostra “não calculado” com o motivo, e o item fica fora da soma.",
+    ],
+  },
+  {
+    id: "classificacao",
+    pergunta: "O que é a classificação (cClassTrib) que o site pede para conferir?",
+    resposta: [
+      "É o código da reforma que diz se o produto ou serviço paga a alíquota cheia, tem redução (por exemplo, 60% na saúde e na educação) ou isenção. A maioria é “Tributação integral (000001)”, e por isso essa é a sugestão. Se um produto tem tratamento especial na lei, escolha o certo antes de confirmar; a escolha errada muda o imposto. Na dúvida, pergunte ao contador.",
+    ],
+    link: { href: "/artigos/o-que-e-cclasstrib", rotulo: "O que é cClassTrib e por que ele importa" },
+  },
+  {
+    id: "codigo",
+    pergunta: "Não sei o NCM nem o NBS do que vendo. E agora?",
+    resposta: [
+      "Escreva com suas palavras no campo “O que você vende?”: o site procura no dicionário de atividades e nas tabelas oficiais da Receita. O NCM de um produto também aparece na nota de compra (DANFE), no quadro “Dados do produto”.",
+    ],
+  },
+  {
+    id: "meus-dados",
+    pergunta: "Vocês recebem as minhas notas e os dados dos meus clientes?",
+    resposta: [
+      "Não. O XML e a foto da nota são lidos no seu navegador. Para a conta usamos só código do produto, valor, quantidade, classificação, data e cidade de cada item; nome, CPF e endereço do cliente são ignorados. Com login, o resultado fica no seu histórico e você pode apagar quando quiser.",
+    ],
+    link: { href: "/privacidade", rotulo: "Política de privacidade" },
+  },
+  {
+    id: "senha",
+    pergunta: "Esqueci a senha ou o link do e-mail não funcionou.",
+    resposta: [
+      "Na tela de entrar, toque em “Esqueci minha senha (ou ainda não tenho uma)”: mandamos um link e um código para criar uma senha nova. Se o link do e-mail abrir com erro, peça um novo na mesma tela. Confira também a caixa de spam.",
+    ],
+    link: { href: "/entrar", rotulo: "Ir para a tela de entrar" },
+  },
+  {
+    id: "valor-estranho",
+    pergunta: "Achei um valor estranho. O que faço?",
+    resposta: [
+      "Abra “Como chegamos nesse número” e confira a alíquota, a redução e a classificação usadas. Se ainda parecer errado, conte pra gente (veja logo abaixo como mandar). Ajuda muito mandar o código do produto, a classificação, o valor e a cidade; não mande XML, CPF nem dados de clientes.",
+    ],
+  },
+];
+}
+
+export function guiaPorId(id: string): Guia | undefined {
+  return GUIAS.find((g) => g.id === id);
+}

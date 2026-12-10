@@ -16,6 +16,7 @@
  * Calcular sem confirmar gera um RASCUNHO. Mudar a classificação gera uma nova revisão,
  * e a anterior continua no histórico. Ver src/lib/premissas.ts.
  */
+import Link from "next/link";
 import { unzipSync } from "fflate";
 import { useMemo, useState } from "react";
 import { dataBR } from "@/lib/formato";
@@ -342,7 +343,10 @@ export function Importador({ limiteNotas = LIMITE_NOTAS }: { limiteNotas?: numbe
               <p className="mt-1 text-sm text-suave">
                 Estas notas ainda não trazem a classificação da reforma (cClassTrib). Deixamos uma <strong>sugestão</strong>: tributação integral (000001), que é o
                 caso da maioria dos produtos e serviços. Sugestão não é confirmação: se algum produto ou serviço tem redução ou isenção prevista em lei, escolha abaixo. A
-                escolha vale para aquele NCM naquele tipo de operação (CFOP) ou, na nota de serviço, para aquele código de serviço (NBS).
+                escolha vale para aquele NCM naquele tipo de operação (CFOP) ou, na nota de serviço, para aquele código de serviço (NBS).{" "}
+                <Link href="/ajuda#classificacao" className="font-medium text-marca-700 underline">
+                  O que é isso?
+                </Link>
               </p>
               <ul className="mt-4 divide-y divide-borda">
                 {aClassificar.map((g) => {

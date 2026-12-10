@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { INDEXAR_SITE, URL_SITE } from "@/lib/seo";
 import { ARTIGOS } from "@/dados/conteudo";
 import { ATIVIDADES } from "@/lib/exemplos";
+import { GUIAS } from "@/dados/ajuda";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   if (!INDEXAR_SITE) return [];
@@ -15,6 +16,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/artigos",
     ...ARTIGOS.map(({ slug }) => `/artigos/${slug}`),
     "/glossario",
+    "/ajuda",
+    ...GUIAS.map(({ id }) => `/ajuda/${id}`),
     "/termos",
     "/privacidade",
     "/contato",

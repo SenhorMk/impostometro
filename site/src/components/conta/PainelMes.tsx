@@ -139,6 +139,11 @@ export function PainelMes() {
               Ver histórico
             </Link>
           </div>
+          <p className="mt-3 text-sm text-suave">
+            <Link href="/ajuda/painel" className="underline hover:text-tinta">
+              Como usar o painel do mês
+            </Link>
+          </p>
         </Bloco>
       )}
 

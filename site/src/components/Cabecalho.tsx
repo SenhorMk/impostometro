@@ -15,11 +15,11 @@ export function Cabecalho() {
           <Link href="/imposto-2027" className="text-suave hover:text-tinta">Por setor</Link>
           <Link href="/artigos" className="text-suave hover:text-tinta">Guias</Link>
           <Link href="/glossario" className="text-suave hover:text-tinta">Glossário</Link>
-          <Link href="/#perguntas" className="text-suave hover:text-tinta">Dúvidas</Link>
+          <Link href="/ajuda" className="text-suave hover:text-tinta">Ajuda</Link>
         </nav>
         <div className="flex items-center gap-2">
-          <Link href="/artigos" className="hidden px-2 py-2 text-sm font-medium text-suave hover:text-tinta sm:block md:hidden">
-            Guias
+          <Link href="/ajuda" className="hidden px-2 py-2 text-sm font-medium text-suave hover:text-tinta sm:block md:hidden">
+            Ajuda
           </Link>
           <LinkConta />
           <Link href="/#calculadora" className="botao-primario whitespace-nowrap px-3.5 py-2 text-sm">
