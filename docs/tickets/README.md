@@ -67,6 +67,7 @@ A divulgação gratuita e a abertura da assinatura têm critérios separados no 
 | [T64](T64-fase-de-testes-tudo-liberado.md) | Fase de testes: quem entra na conta usa tudo grátis (assinatura em pausa) | Acesso | A | P0 | T37 | 🟡 Em PR |
 | [T59](T59-painel-do-mes.md) | Painel do mês: CBS e IBS por mês, por produto e o que ficou de fora | Assinatura | B | P1 | 3 | 🟡 Em PR; falta conferir com conta real |
 | [T63](T63-central-de-ajuda.md) | Central de ajuda: passo a passo de cada função com as telas, perguntas frequentes e como dar opinião (`/ajuda`) | Conversão | A | P0 | 2 | 🟡 Em PR |
+| [T65](T65-api-publica-e-mcp.md) | API pública (OpenAPI) e servidor MCP para agentes de IA: simular, comparar, alíquotas, classificação e legislação | Divulgação | C | P1 | 5 | 🟡 Em PR |
 
 ## Marcos de implementação
 
