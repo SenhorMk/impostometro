@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| Status | 🟡 Código em PR. Sem SQL, sem variável nova e sem passo no painel: vale no deploy do merge. Diário: [`../diario/2026-12-10-t65-api-e-mcp.md`](../diario/2026-12-10-t65-api-e-mcp.md) |
+| Status | ✅ No ar (PR #73, merge em 10/12/2026). `/api/mcp` testado em produção: initialize, tools/list, simulação da pizzaria e server/discover. Diário: [`../diario/2026-12-10-t65-api-e-mcp.md`](../diario/2026-12-10-t65-api-e-mcp.md) |
 | Marco e prioridade | C · P1 (divulgação: o produto passa a ser usado de dentro do ChatGPT, do Claude e de outros agentes) |
 | Depende de | T08 (serviço de cálculo), T08b (porte), T10 (busca de códigos), T03 (tabela de alíquotas) |
 | Responsável | Agente de API. Mateus aprova no PR |

@@ -13,6 +13,7 @@ export function Cabecalho() {
         <nav className="hidden items-center gap-7 text-sm md:flex">
           <Link href="/#como-funciona" className="text-suave hover:text-tinta">Como funciona</Link>
           <Link href="/imposto-2027" className="text-suave hover:text-tinta">Por setor</Link>
+          <Link href="/ia" className="text-suave hover:text-tinta">Usar com IA</Link>
           <Link href="/artigos" className="text-suave hover:text-tinta">Guias</Link>
           <Link href="/glossario" className="text-suave hover:text-tinta">Glossário</Link>
           <Link href="/ajuda" className="text-suave hover:text-tinta">Ajuda</Link>

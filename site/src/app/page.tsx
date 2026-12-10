@@ -3,6 +3,8 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { Cabecalho } from "@/components/Cabecalho";
 import { Calculadora } from "@/components/Calculadora";
+import { CopiarEndereco } from "@/components/CopiarEndereco";
+import { ConversaIA } from "@/components/inicio/ConversaIA";
 import { DadosEstruturados } from "@/components/DadosEstruturados";
 import { LinhaDoTempo } from "@/components/inicio/LinhaDoTempo";
 import { IlustracaoCarimbo, IlustracaoImportar } from "@/components/marca/Ilustracoes";
@@ -11,7 +13,7 @@ import { Setores } from "@/components/inicio/Setores";
 import { Rodape } from "@/components/Rodape";
 import { ARTIGOS } from "@/dados/conteudo";
 import { faseDeTestes, modoDeAcesso } from "@/lib/acesso-regras";
-import { PLANOS, PRECO_ASSINATURA_NUMERO, SITE } from "@/lib/config";
+import { ENDERECO_MCP, PLANOS, PRECO_ASSINATURA_NUMERO, SITE } from "@/lib/config";
 import { ATIVIDADES, atividadePorId, calcularExemplo, EXEMPLO_PADRAO } from "@/lib/exemplos";
 import { dataBR } from "@/lib/formato";
 import { ORGANIZACAO, URL_SITE } from "@/lib/seo";
@@ -120,6 +122,10 @@ export default async function Inicio() {
                 A CBS substitui o PIS e a Cofins em janeiro. Diga o que você vende, o valor e a cidade: a calculadora
                 mostra o imposto em reais e a conta inteira, linha por linha.
               </p>
+              <Link href="/ia" className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-tinta underline underline-offset-4">
+                <span className="bg-tinta px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.12em] text-papel no-underline">Novo</span>
+                Pergunte também no ChatGPT e no Claude
+              </Link>
               <dl className="mt-8 hidden max-w-xl border-t border-tinta text-sm md:block">
                 {[
                   ["Base do cálculo", "Calculadora da Receita Federal, código aberto"],
@@ -165,6 +171,28 @@ export default async function Inicio() {
               <a href="#calculadora" className="botao-primario">Fazer a conta da minha venda</a>
             </div>
             <Recibo resultado={exemplo} atividade={restaurante} cidade={EXEMPLO_PADRAO.cidade} />
+          </div>
+        </Secao>
+
+        {/* 2b. Conector de IA (T66): o mesmo cálculo dentro do ChatGPT, do Claude e de outros assistentes. */}
+        <Secao id="ia" rotulo="Com IA" titulo="Pergunte no ChatGPT ou no Claude. A conta continua sendo da calculadora oficial.">
+          <div className="mt-8 grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_27rem]">
+            <div className="max-w-xl space-y-5 leading-relaxed text-suave">
+              <p>
+                Ligue o {SITE.nome} no seu assistente de IA e pergunte do seu jeito, em conversa. O assistente chama esta
+                mesma calculadora e mostra a resposta com a alíquota, a redução, o artigo da lei e a versão usada.
+              </p>
+              <p>
+                É grátis, não pede cadastro nem senha e não recebe nenhum dado seu. Copie o endereço abaixo e cole nos
+                conectores do ChatGPT ou do Claude.
+              </p>
+              <CopiarEndereco endereco={ENDERECO_MCP} />
+              <div className="flex flex-wrap gap-3">
+                <Link href="/ia" className="botao-primario">Ver como conectar</Link>
+                <Link href="/ia#api" className="botao-secundario">API para desenvolvedores</Link>
+              </div>
+            </div>
+            <ConversaIA resultado={exemplo} cidade={EXEMPLO_PADRAO.cidade} />
           </div>
         </Secao>
 
