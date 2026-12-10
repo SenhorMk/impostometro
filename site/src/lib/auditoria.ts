@@ -72,3 +72,8 @@ export function registrarAssistente(request: Request, usuarioId: string, ferrame
 export function registrarPermissoesAssistentes(request: Request, usuarioId: string, ligadas: number, guardar: boolean, todasAsEmpresas: boolean) {
   gravar({ usuario: usuarioId, tipo: "assistente_permissoes", detalhe: { ligadas, guardar, todas_as_empresas: todasAsEmpresas }, ip: ipDoPedido(request), origem: "conta" });
 }
+
+/** T68: chave de API criada ou revogada (nunca a chave nem o nome dela). */
+export function registrarChaveApi(request: Request, usuarioId: string, tipo: "chave_api_criada" | "chave_api_revogada") {
+  gravar({ usuario: usuarioId, tipo, ip: ipDoPedido(request), origem: "conta" });
+}

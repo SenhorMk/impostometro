@@ -6,7 +6,7 @@
  */
 import { AVISO_NAO_OFICIAL, URL_PUBLICA, VERSAO_API } from "./agentes.ts";
 import { ferramentaPorNome } from "./agentes-ferramentas.ts";
-import { LIMITES_API } from "./agentes-http.ts";
+import { LIMITES_API, LIMITES_COM_CHAVE } from "./agentes-http.ts";
 
 type Esquema = Record<string, unknown>;
 
@@ -42,8 +42,12 @@ const respostas = (limite: number) => ({
     content: { "application/json": { schema: { $ref: "#/components/schemas/Erro" } } },
   },
   "413": { description: "Pedido grande demais." },
-  "429": { description: `Mais de ${limite} pedidos por minuto deste IP. Espere o tempo do cabeçalho Retry-After.` },
+  "401": { description: "Mandou uma chave de API errada ou revogada (sem chave, a API funciona com o limite por IP).", content: { "application/json": { schema: { $ref: "#/components/schemas/Erro" } } } },
+  "429": { description: `Mais de ${limite} pedidos por minuto deste IP (sem chave) ou de ${limite * 10} pela chave. Espere o tempo do cabeçalho Retry-After.` },
 });
+
+/** Chave é opcional: a lista vazia ({}) diz que dá para chamar sem nada. */
+const seguranca = [{}, { chave: [] }, { portador: [] }];
 
 export function documentoOpenApi() {
   return {
@@ -53,14 +57,14 @@ export function documentoOpenApi() {
       version: VERSAO_API,
       summary: "CBS e IBS da reforma tributária com a calculadora oficial da Receita Federal.",
       description:
-        "API pública, gratuita, sem cadastro e só de leitura. A conta é feita pelo porte em TypeScript da calculadora oficial da Receita Federal (licença MIT), conferido contra a oficial em 1.519 pedidos. " +
+        "API pública, gratuita e só de leitura. Funciona sem cadastro; com uma chave grátis (criada na conta) o limite é 10 vezes maior e o uso aparece na conta. A conta é feita pelo porte em TypeScript da calculadora oficial da Receita Federal (licença MIT), conferido contra a oficial em 1.519 pedidos. " +
         "Nenhum dado pessoal é pedido ou guardado. Os mesmos recursos estão no servidor MCP em " + URL_PUBLICA + "/api/mcp para agentes de IA.\n\n" +
         AVISO_NAO_OFICIAL,
       license: { name: "MIT (calculadora oficial e porte)", url: "https://github.com/ReceitaFederal/calculadora-rtc-regime-regular/blob/main/LICENSE" },
       contact: { name: "Calcula Reforma by mkautobots", url: URL_PUBLICA + "/contato" },
     },
     servers: [{ url: URL_PUBLICA }],
-    externalDocs: { description: "Como funciona e como conectar agentes", url: "https://github.com/SenhorMk/impostometro/blob/main/docs/api-e-mcp.md" },
+    externalDocs: { description: "Portal para desenvolvedores: exemplos, limites, chaves e como conectar agentes", url: URL_PUBLICA + "/desenvolvedores" },
     paths: {
       "/api/v1/simular": {
         post: {
@@ -77,6 +81,7 @@ export function documentoOpenApi() {
             },
           },
           responses: respostas(LIMITES_API.simular),
+          security: seguranca,
         },
       },
       "/api/v1/comparar": {
@@ -99,6 +104,7 @@ export function documentoOpenApi() {
             },
           },
           responses: respostas(LIMITES_API.comparar),
+          security: seguranca,
         },
       },
       "/api/v1/aliquotas": {
@@ -108,6 +114,7 @@ export function documentoOpenApi() {
           description: descricaoDe("consultar_aliquotas"),
           parameters: parametrosDeConsulta("consultar_aliquotas"),
           responses: respostas(LIMITES_API.consulta),
+          security: seguranca,
         },
       },
       "/api/v1/classificacao": {
@@ -117,6 +124,7 @@ export function documentoOpenApi() {
           description: descricaoDe("buscar_classificacao_fiscal"),
           parameters: parametrosDeConsulta("buscar_classificacao_fiscal", ["consulta"]),
           responses: respostas(LIMITES_API.consulta),
+          security: seguranca,
         },
       },
       "/api/v1/legislacao": {
@@ -126,10 +134,20 @@ export function documentoOpenApi() {
           description: descricaoDe("consultar_legislacao"),
           parameters: parametrosDeConsulta("consultar_legislacao"),
           responses: respostas(LIMITES_API.consulta),
+          security: seguranca,
         },
       },
     },
     components: {
+      securitySchemes: {
+        chave: {
+          type: "apiKey",
+          in: "header",
+          name: "X-Api-Key",
+          description: `Opcional. Chave criada em ${URL_PUBLICA}/conta/desenvolvedor: limite por chave (${LIMITES_COM_CHAVE.simular}/min em simular, ${LIMITES_COM_CHAVE.comparar}/min em comparar, ${LIMITES_COM_CHAVE.consulta}/min nas consultas) e métricas de uso na conta.`,
+        },
+        portador: { type: "http", scheme: "bearer", description: "A mesma chave no cabeçalho Authorization: Bearer cr_..." },
+      },
       schemas: {
         Resposta: {
           type: "object",

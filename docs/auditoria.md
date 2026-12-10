@@ -25,6 +25,7 @@ Cada ação importante gera uma linha na tabela `registro_atividades` do Supabas
 | Importar notas (com a conta aberta) | `importacao` | servidor (`/api/calcular-lote`) | quantas notas e itens (nunca valores nem chaves) |
 | Assistente de IA usa uma ferramenta privada (T67) | `assistente_ia` (resultado `ok`, `negado` ou `erro`) | servidor (`/api/mcp/conta`) | nome da ferramenta e id do assistente (cliente OAuth); nunca a pergunta, números ou notas; IP mascarado |
 | Mudar as permissões dos assistentes (T67) | `assistente_permissoes` | servidor (`/api/conta/assistentes`) | quantas ferramentas ligadas, se pode guardar e se são todas as empresas |
+| Criar ou revogar chave de API (T68) | `chave_api_criada` / `chave_api_revogada` | servidor (`/api/conta/chaves`) | nada (nem a chave nem o nome) |
 | Pedido barrado | `bloqueio` (resultado `negado`) | servidor | motivo (muitos pedidos, sem assinatura, prévia, aviso falso do Asaas, webhook sem token) e rota; IP mascarado |
 | Apagar a conta | (os registros da conta somem junto) | banco | o total do dia fica em `lgpd_registro`, sem identificar |
 

@@ -35,6 +35,7 @@ export const SECOES = [
   { href: "/conta/assinatura", nome: "Plano e cobranças", curto: "Plano" },
   { href: "/conta/historico", nome: "Histórico de cálculos", curto: "Histórico" },
   { href: "/conta/seguranca", nome: "Acesso e segurança", curto: "Segurança" },
+  { href: "/conta/desenvolvedor", nome: "API e integrações", curto: "API" },
   { href: "/conta/privacidade", nome: "Privacidade e dados", curto: "Privacidade" },
 ] as const;
 

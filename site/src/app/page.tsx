@@ -189,7 +189,7 @@ export default async function Inicio() {
               <CopiarEndereco endereco={ENDERECO_MCP} />
               <div className="flex flex-wrap gap-3">
                 <Link href="/ia" className="botao-primario">Ver como conectar</Link>
-                <Link href="/ia#api" className="botao-secundario">API para desenvolvedores</Link>
+                <Link href="/desenvolvedores" className="botao-secundario">API para desenvolvedores</Link>
               </div>
             </div>
             <ConversaIA resultado={exemplo} cidade={EXEMPLO_PADRAO.cidade} />

@@ -27,7 +27,7 @@ export function Rodape() {
             <li><Link href="/#calculadora" className="hover:text-tinta">Calculadora</Link></li>
             <li><Link href="/ajuda" className="hover:text-tinta">Central de ajuda</Link></li>
             <li><Link href="/ia" className="hover:text-tinta">Usar no ChatGPT e no Claude</Link></li>
-            <li><Link href="/ia#api" className="hover:text-tinta">API para desenvolvedores</Link></li>
+            <li><Link href="/desenvolvedores" className="hover:text-tinta">API para desenvolvedores</Link></li>
             <li><Link href="/imposto-2027" className="hover:text-tinta">Imposto 2027 por setor</Link></li>
             <li><Link href="/artigos" className="hover:text-tinta">Guias da reforma</Link></li>
             <li><Link href="/glossario" className="hover:text-tinta">Glossário</Link></li>
