@@ -70,7 +70,8 @@ A divulgação gratuita e a abertura da assinatura têm critérios separados no 
 | [T65](T65-api-publica-e-mcp.md) | API pública (OpenAPI) e servidor MCP para agentes de IA: simular, comparar, alíquotas, classificação e legislação | Divulgação | C | P1 | 5 | ✅ No ar (PR #73, conferido em produção 10/12) |
 | [T66](T66-conector-ia-visivel-no-site.md) | Conector de IA evidente no site: página /ia, seção na página inicial, menu, rodapé e ajuda | Divulgação | C | P1 | 2 | ✅ No ar |
 | [T67](T67-conector-ia-com-login.md) | Conector de IA com login (OAuth): o assistente lê a conta (notas, mês, pendências, planilha) e calcula XML enviado na conversa, com permissões e auditoria | Produto | C | P1 | 5 | ✅ Merged (PR #75); falta SQL e ligar o OAuth |
-| [T68](T68-portal-desenvolvedores.md) | Portal para desenvolvedores: /desenvolvedores, chaves de API grátis (limite 10x), uso por dia na conta | Produto | C | P2 | 3 | 🟡 Em PR |
+| [T68](T68-portal-desenvolvedores.md) | Portal para desenvolvedores: /desenvolvedores, chaves de API grátis (limite 10x), uso por dia na conta | Produto | C | P2 | 3 | ✅ Merged (PR #76); falta SQL |
+| [T69](T69-agentic-completo.md) | Agentic completo: pendências, conciliação (imposto destacado × calculado) e aprovação humana das ações do assistente | Produto | C | P2 | 5 | 🟡 Em PR |
 
 ## Marcos de implementação
 

@@ -168,7 +168,7 @@ export default async function PaginaIA() {
           <h2 id="titulo-conta" className="titulo-secao">Pergunte sobre as suas notas</h2>
           <p className="mt-3 max-w-2xl leading-7 text-suave">
             Tem conta no {SITE.nome}? Use o conector com login e pergunte sobre o que já está na sua conta: “quanto deu de CBS e
-            IBS em março?”, “qual produto pesou mais?”, “tem nota com problema?”, “monte a planilha do mês para o meu contador”.
+            IBS em março?”, “qual produto pesou mais?”, “tem nota com problema?”, “o que eu preciso resolver?”, “o imposto destacado nas notas bate com o calculado?”, “monte a planilha do mês para o meu contador”.
             Também dá para mandar o XML de uma nota na conversa e pedir o cálculo.
           </p>
           <div className="mt-6 max-w-2xl">
@@ -183,7 +183,7 @@ export default async function PaginaIA() {
           />
           <ul className="mt-6 grid max-w-3xl gap-3 text-sm leading-6 text-suave sm:grid-cols-2">
             <li className="border border-borda bg-white p-4"><strong className="text-tinta">Você escolhe o que ele vê.</strong> Em Minha conta → Acesso e segurança → Assistentes de IA você liga ou desliga cada ferramenta e escolhe as empresas.</li>
-            <li className="border border-borda bg-white p-4"><strong className="text-tinta">Ele não muda nada.</strong> O banco não deixa o assistente alterar nem apagar. Guardar um XML no histórico só se você ligar essa opção e pedir.</li>
+            <li className="border border-borda bg-white p-4"><strong className="text-tinta">Ele não muda nada.</strong> O banco não deixa o assistente alterar nem apagar. Para guardar notas ou apagar um cálculo, ele pede e você aprova em Minha conta → Pendências e aprovações.</li>
             <li className="border border-borda bg-white p-4"><strong className="text-tinta">Tudo fica registrado.</strong> Cada uso aparece na atividade da conta. Dá para desconectar a qualquer momento.</li>
             <li className="border border-borda bg-white p-4"><strong className="text-tinta">Mesmos números do site.</strong> As somas são das notas já calculadas pela calculadora oficial, com as versões de cada cálculo.</li>
           </ul>

@@ -111,13 +111,93 @@ export const FERRAMENTAS_DA_CONTA: FerramentaPrivada[] = [
     },
     somenteLeitura: false,
   },
+  {
+    nome: "conciliar_notas",
+    titulo: "Conciliar o imposto destacado nas notas",
+    descricao:
+      "Compara a CBS e o IBS que a PRÓPRIA NOTA destacou (campos do XML da reforma) com o que a calculadora oficial calculou, item por item. " +
+      "Use com as notas guardadas (empresa e mes/de/ate) ou com XMLs mandados na conversa (arquivos; nada é guardado). " +
+      "Notas de 2026 (alíquotas de teste) não são comparadas. Diferença de até 1 centavo por item conta como arredondamento. Só compara; não muda nada.",
+    esquema: {
+      type: "object",
+      properties: {
+        empresa,
+        mes,
+        de,
+        ate,
+        arquivos: {
+          type: "array",
+          minItems: 1,
+          maxItems: MAX_ARQUIVOS_XML,
+          description: "Opcional: XMLs mandados na conversa, no lugar das notas guardadas.",
+          items: {
+            type: "object",
+            properties: { nome: { type: "string", maxLength: 80 }, xml: { type: "string", description: "Texto completo do XML da nota." } },
+            required: ["xml"],
+            additionalProperties: false,
+          },
+        },
+      },
+      additionalProperties: false,
+    },
+    somenteLeitura: true,
+  },
+  {
+    nome: "acompanhar_pendencias",
+    titulo: "Acompanhar as pendências da conta",
+    descricao:
+      "Lista única, por empresa e em ordem de prioridade, do que falta resolver: pedidos esperando aprovação, imposto destacado diferente do calculado, " +
+      "meses já fechados sem nenhuma nota, itens não calculados, classificações não confirmadas, alíquota antiga e números faltando na sequência. " +
+      "Sem período, olha os 3 últimos meses. A lista é montada na hora: o que a pessoa resolve some sozinho. Use para um \"o que eu preciso fazer?\".",
+    esquema: { type: "object", properties: { empresa, mes, de, ate }, additionalProperties: false },
+    somenteLeitura: true,
+  },
+  {
+    nome: "pedir_aprovacao",
+    titulo: "Pedir aprovação da pessoa para uma ação sensível",
+    descricao:
+      "Cria um pedido para a PESSOA aprovar no site antes de qualquer mudança na conta. Ações: guardar_importacao (calcula os XMLs mandados e, se aprovado, guarda no histórico da empresa) " +
+      "e apagar_calculo (apaga um cálculo do histórico, pelo calculoId de consultar_notas_fiscais). Nada é feito até ela clicar Aprovar em Minha conta > Pendências e aprovações. " +
+      "Diga à pessoa que o pedido foi criado e onde aprovar; depois confira com ver_aprovacoes.",
+    esquema: {
+      type: "object",
+      properties: {
+        acao: { type: "string", enum: ["guardar_importacao", "apagar_calculo"], description: "O que a pessoa vai aprovar." },
+        empresa: { ...empresa, description: "guardar_importacao: empresa da conta onde guardar (obrigatória)." },
+        arquivos: {
+          type: "array",
+          minItems: 1,
+          maxItems: MAX_ARQUIVOS_XML,
+          description: "guardar_importacao: XMLs das notas.",
+          items: {
+            type: "object",
+            properties: { nome: { type: "string", maxLength: 80 }, xml: { type: "string", description: "Texto completo do XML da nota." } },
+            required: ["xml"],
+            additionalProperties: false,
+          },
+        },
+        calculoId: { type: "string", maxLength: 40, description: "apagar_calculo: id do cálculo (calculoId em consultar_notas_fiscais)." },
+      },
+      required: ["acao"],
+      additionalProperties: false,
+    },
+    somenteLeitura: false,
+  },
+  {
+    nome: "ver_aprovacoes",
+    titulo: "Ver os pedidos de aprovação",
+    descricao: "Mostra os pedidos de aprovação da conta e a situação de cada um (pendente, aprovada, recusada, vencida ou falhou). Com id, só aquele pedido.",
+    esquema: { type: "object", properties: { id: { type: "string", maxLength: 40, description: "Id do pedido (vem em pedir_aprovacao)." } }, additionalProperties: false },
+    somenteLeitura: true,
+  },
 ];
 
 export const INSTRUCOES_CONTA =
   "Conector com login do Calcula Reforma: além das ferramentas públicas (simular_tributos, comparar_cenarios, consultar_aliquotas, buscar_classificacao_fiscal, consultar_legislacao), " +
-  "lê a conta do usuário: listar_empresas, consultar_notas_fiscais, apurar_periodo, identificar_divergencias, gerar_relatorio e importar_xml. " +
+  "lê a conta do usuário: listar_empresas, consultar_notas_fiscais, apurar_periodo, identificar_divergencias, gerar_relatorio, importar_xml, " +
+  "conciliar_notas (imposto destacado na nota × calculado), acompanhar_pendencias (o que falta fazer) e pedir_aprovacao/ver_aprovacoes (ações sensíveis que a pessoa aprova no site). " +
   "Regras: (1) não calcule impostos por conta própria; some e cite só os números das ferramentas (em centavos); " +
   "(2) diga sempre de qual empresa e período são os números e repasse avisos, premissas e o bloco transparencia; " +
-  "(3) importar_xml com guardar: true só depois de o usuário confirmar, na conversa, que quer guardar; " +
+  "(3) importar_xml com guardar: true só depois de o usuário confirmar, na conversa, que quer guardar; se guardar estiver desligado, ou para apagar um cálculo, use pedir_aprovacao e avise onde aprovar; " +
   "(4) se uma ferramenta estiver desligada, explique onde o usuário liga (vem na resposta) e não insista; " +
   "(5) os dados são do usuário: não os repita para terceiros. É simulação, não apuração oficial, e não substitui o contador.";

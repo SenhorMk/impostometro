@@ -109,7 +109,7 @@ Fontes: [OpenAI: conectar servidores MCP no ChatGPT](https://help.openai.com/art
 
 Segundo endereço, para quem tem conta: **`https://calculareforma.mkautobots.site/api/mcp/conta`**. Faz tudo o que o público faz e, com a autorização da pessoa, lê a conta dela.
 
-### As 6 ferramentas privadas
+### As 10 ferramentas privadas
 
 | Ferramenta | O que faz | Escreve? |
 |---|---|---|
@@ -119,6 +119,10 @@ Segundo endereço, para quem tem conta: **`https://calculareforma.mkautobots.sit
 | `identificar_divergencias` | item não calculado, classificação não confirmada, 000001 com especial disponível, alíquota antiga, notas fora, numeração com falta, cálculos sem detalhe | não |
 | `gerar_relatorio` | planilha CSV do mês (`planilhaDoMes`) + link do painel para o PDF | não |
 | `importar_xml` | lê e calcula até 20 XMLs (2,5 MB) mandados na conversa, mesmo caminho da importação do site; `guardar: true` grava no histórico **só** se a pessoa ligou "pode guardar" | só com permissão |
+| `conciliar_notas` (T69) | CBS/IBS destacado na nota × calculado pelo porte, item a item; notas guardadas ou XMLs da conversa | não |
+| `acompanhar_pendencias` (T69) | lista única por empresa e prioridade: pedidos esperando, diferenças de destaque, mês fechado sem nota e as divergências | não |
+| `pedir_aprovacao` (T69) | cria um pedido (`guardar_importacao` ou `apagar_calculo`) que a pessoa aprova em Minha conta → Pendências e aprovações | só o pedido; a ação depende da pessoa |
+| `ver_aprovacoes` (T69) | situação dos pedidos (pendente, aprovada, recusada, vencida, falhou) | não |
 
 Código: `site/src/lib/agentes-conta.ts` (funções puras, testadas em `agentes-conta.test.ts`), catálogo em `agentes-conta-ferramentas.ts`, leitura do banco em `agentes-conta-servidor.ts`, rota em `src/app/api/mcp/conta/route.ts`. O servidor MCP é o mesmo do público (`tratarMcp` com uma `ConfigMcp` própria).
 
@@ -160,9 +164,16 @@ Feita pelo Mateus, clique por clique, em `/mnt/project-files/PARA-FAZER-MATEUS.t
 - **Código**: `chaves-api.ts` (puro), `chaves-api-servidor.ts` (conferência com memória de 60 s, `contar_uso_api` via `after`), `agentes-acesso.ts` (`controlar`), rota `/api/conta/chaves`, tela `ChavesApi.tsx` em `/conta/desenvolvedor`.
 - **Banco**: SQL `20261210200000_chaves_api.sql` (só sha-256; até 5 ativas; uso 13 meses).
 
+## Agentic completo (T69, etapa 5)
+
+- **Conciliação** (`conciliacao.ts`): destaque lido do XML (`nfe.ts`, campo `destacado`: NF-e `gIBSCBS/gCBS/vCBS` + `gIBSCBS/vIBS`; NFS-e nacional `totCIBS/gCBS/vCBS` + `totCIBS/gIBS/vIBSTot`) comparado com o porte. Até 1 centavo por item = confere. Notas de 2026 não são comparadas (alíquota de teste × simulação de 2027). Sem destaque não vira zero.
+- **Pendências**: `acompanhar_pendencias` reaproveita os achados de `identificar_divergencias` (`achadosDaCarga`) e soma conciliação, mês fechado sem nota e pedidos esperando. A tela `/conta/pendencias` lê a mesma função por `GET /api/conta/pendencias`.
+- **Aprovação humana**: `pedir_aprovacao` grava em `aprovacoes_assistente` (servidor, dono fixo). A pessoa decide em `/conta/pendencias`; `POST /api/conta/aprovacoes` recusa token de assistente, marca a decisão antes de executar (um clique só), apaga os dados do pedido e executa com a chave secreta. Vence em 7 dias; até 20 esperando.
+- **Banco**: SQL `20261210220000_aprovacoes_assistente.sql` (depois dos SQLs do T67 e T68).
+
 ## Próximas etapas (não feitas agora)
 
-Da proposta "agentic first", as etapas 1 (API), 2 (MCP público), 3 (MCP com login, T67) e 4 (portal e chaves de API, T68) estão feitas. O que segue fica registradas para quando houver assinantes:
+Da proposta "agentic first", as etapas 1 (API), 2 (MCP público), 3 (MCP com login, T67), 4 (portal e chaves de API, T68) e 5 (pendências, conciliação e aprovação humana, T69) estão feitas. O que segue fica registrado para quando houver assinantes:
 
 1. **Modelo de receita sugerido**: calculadora e MCP público grátis com limite; API de volume, lote de notas, ERPs e várias empresas na assinatura. **Decisão do T04** (preço e planos).
 

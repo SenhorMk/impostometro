@@ -14,6 +14,7 @@
  *  - Simulações manuais não entram: são testes de preço, não vendas.
  */
 import { mesDeReferencia, nomeDoMes, type CalculoSalvo, type DetalheXml } from "./historico.ts";
+import type { Destacado } from "./nfe.ts";
 import { celula } from "./planilha.ts";
 import { motivosNaoCalculados } from "./preparo.ts";
 
@@ -32,6 +33,8 @@ export type ItemDoPainel = {
   cbsCentavos: number;
   ibsCentavos: number;
   mensagem?: string;
+  /** T69: CBS e IBS que a própria nota destacou (só notas importadas depois do T69 e que trazem os valores) */
+  destacado?: Destacado;
 };
 
 export type NotaDoPainel = {
@@ -122,6 +125,7 @@ export function notasDoPainel(lista: CalculoComDetalhe[]): NotasDoPainel {
           cbsCentavos: it.ok ? (it.cbsCentavos ?? 0) : 0,
           ibsCentavos: it.ok ? (it.ibsCentavos ?? 0) : 0,
           ...(it.ok ? {} : { mensagem: it.mensagem }),
+          ...(l?.destacado ? { destacado: l.destacado } : {}),
         };
       });
       notas.push({

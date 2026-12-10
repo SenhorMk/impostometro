@@ -22,6 +22,7 @@ import { FERRAMENTAS_PRIVADAS, lerPermissoes, PERMISSOES_PADRAO, validarPermisso
 import type { EmpresaSalva } from "./empresas.ts";
 import { arquivosDaDemonstracao, EMPRESA_DEMONSTRACAO } from "./exemplos-nfe/demonstracao.ts";
 import type { CalculoSalvo, DetalheXml, NovoCalculo } from "./historico.ts";
+import type { AprovacaoSalva, NovaAprovacao } from "./aprovacoes.ts";
 
 const MERCADINHO: EmpresaSalva = {
   id: "11111111-1111-4111-8111-111111111111",
@@ -38,6 +39,7 @@ const OFICINA: EmpresaSalva = { ...MERCADINHO, id: "22222222-2222-4222-8222-2222
 /** Fonte falsa: guarda na memória o que importar_xml mandar guardar. */
 function fonteFalsa() {
   const guardados: (CalculoSalvo & { detalhe: DetalheXml | null })[] = [];
+  const pedidos: (AprovacaoSalva & { dados: unknown })[] = [];
   const fonte: FonteDaConta = {
     empresas: async () => [MERCADINHO, OFICINA],
     calculosXml: async () => guardados.map((g) => ({ ...g, detalhe: undefined }) as unknown as CalculoSalvo).reverse(),
@@ -47,8 +49,15 @@ function fonteFalsa() {
       guardados.push({ ...novo, id, criado_em: `2026-12-10T12:0${guardados.length}:00Z`, detalhe: novo.detalhe as DetalheXml | null });
       return { id };
     },
+    aprovacoes: async () => [...pedidos].reverse(),
+    pedirAprovacao: async (nova: NovaAprovacao) => {
+      const id = `aaaaaaaa-0000-4000-8000-00000000000${pedidos.length + 1}`;
+      const vence_em = "2027-02-17T12:00:00Z";
+      pedidos.push({ id, acao: nova.acao, resumo: nova.resumo, situacao: "pendente", empresa_id: nova.empresa_id, assistente: "teste", motivo: null, criada_em: "2027-02-10T12:00:00Z", vence_em, decidida_em: null, dados: nova.dados });
+      return { id, vence_em };
+    },
   };
-  return { fonte, guardados };
+  return { fonte, guardados, pedidos };
 }
 
 const LIBERADO = { status: 200, situacao: "teste", limiteNotas: 50, mensagem: "" };
@@ -172,9 +181,10 @@ test("conta: período e permissões são validados", () => {
   assert.ok("erro" in validarPermissoes({ ferramentas, empresas: "todas" }));
 });
 
-test("conta: catálogo tem as 6 ferramentas privadas e só importar_xml escreve", () => {
+test("conta: catálogo tem as 10 ferramentas privadas e só importar_xml e pedir_aprovacao escrevem", () => {
+  assert.equal(FERRAMENTAS_DA_CONTA.length, 10);
   assert.deepEqual(FERRAMENTAS_DA_CONTA.map((f) => f.nome).sort(), [...FERRAMENTAS_PRIVADAS].sort());
-  assert.deepEqual(FERRAMENTAS_DA_CONTA.filter((f) => !f.somenteLeitura).map((f) => f.nome), ["importar_xml"]);
+  assert.deepEqual(FERRAMENTAS_DA_CONTA.filter((f) => !f.somenteLeitura).map((f) => f.nome), ["importar_xml", "pedir_aprovacao"]);
 });
 
 test("login: metadados do recurso, token e cabeçalho 401", () => {

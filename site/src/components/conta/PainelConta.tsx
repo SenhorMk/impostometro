@@ -31,6 +31,7 @@ import { TrocaEmpresa } from "./TrocaEmpresa";
 export const SECOES = [
   { href: "/conta", nome: "Visão geral", curto: "Início" },
   { href: "/conta/painel", nome: "Painel do mês", curto: "Painel" },
+  { href: "/conta/pendencias", nome: "Pendências e aprovações", curto: "Pendências" },
   { href: "/conta/empresa", nome: "Empresas", curto: "Empresas" },
   { href: "/conta/assinatura", nome: "Plano e cobranças", curto: "Plano" },
   { href: "/conta/historico", nome: "Histórico de cálculos", curto: "Histórico" },

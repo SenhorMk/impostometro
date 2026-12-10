@@ -51,7 +51,8 @@ export default function Termos() {
         <p>
           Você pode conectar um assistente de IA (Claude, ChatGPT e outros) à sua conta. Ele só lê o que você liberar em Minha conta →
           Acesso e segurança → Assistentes de IA, não altera nem apaga nada e só guarda um cálculo no histórico se você ligar essa opção e
-          pedir. O assistente é de outra empresa: o que ele faz com as respostas segue os termos dela. A IA pode interpretar errado; os
+          pedir. Ele também pode pedir para guardar notas ou apagar um cálculo: o pedido só é feito se você clicar &quot;Aprovar&quot; em Minha conta →
+          Pendências e aprovações, e vence em 7 dias. O assistente é de outra empresa: o que ele faz com as respostas segue os termos dela. A IA pode interpretar errado; os
           números que valem são os que o site mostra, com a memória de cálculo.
         </p>
         <h2>API e chaves</h2>

@@ -77,3 +77,15 @@ export function registrarPermissoesAssistentes(request: Request, usuarioId: stri
 export function registrarChaveApi(request: Request, usuarioId: string, tipo: "chave_api_criada" | "chave_api_revogada") {
   gravar({ usuario: usuarioId, tipo, ip: ipDoPedido(request), origem: "conta" });
 }
+
+/** T69: a pessoa aprovou ou recusou um pedido do assistente de IA (só a ação, sem o conteúdo). */
+export function registrarAprovacao(request: Request, usuarioId: string, acao: string, decisao: "aprovada" | "recusada" | "falhou") {
+  gravar({
+    usuario: usuarioId,
+    tipo: decisao === "recusada" ? "aprovacao_recusada" : "aprovacao_aprovada",
+    detalhe: { acao },
+    ip: ipDoPedido(request),
+    resultado: decisao === "falhou" ? "erro" : "ok",
+    origem: "conta",
+  });
+}

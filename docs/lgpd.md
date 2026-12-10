@@ -215,3 +215,10 @@ Ticket: [`tickets/T62-varias-empresas-por-conta.md`](tickets/T62-varias-empresas
 - Item `chaves-api` em `privacidade.ts`; `VERSAO_TERMOS` = `2026-12-10.2`; termos com a seção "API e chaves".
 - Guardado: nome da chave, prefixo visível, sha-256 (a chave inteira não é recuperável), datas; uso por dia e rota (pedidos e erros). Nada do conteúdo dos pedidos nem IP. Base: contrato. Uso apagado após 13 meses (`limpar_uso_api`, diária); chaves somem com a conta (`on delete cascade`).
 - RLS: a pessoa só lê as próprias linhas; escrita só pelo servidor; token de assistente de IA não lê. "Baixar meus dados" inclui `chaves_de_api` (sem o resumo).
+
+### Pedidos de aprovação do assistente e conciliação (T69, 10/12/2026)
+
+- Item `aprovacoes-assistente` em `privacidade.ts`; `VERSAO_TERMOS` = `2026-12-10.3`; termos ("Assistentes de IA") explicam que guardar ou apagar pedido pelo assistente só acontece com "Aprovar".
+- Guardado em `aprovacoes_assistente`: ação, resumo curto (título, empresa e totais), empresa, situação, datas e id do aplicativo do assistente. Enquanto espera, também o cálculo pronto (mesmos campos da importação, sem cliente final) ou o id do cálculo a apagar; esse conteúdo é **apagado ao decidir ou ao vencer (7 dias)**. Tudo sai em 90 dias (`limpar_aprovacoes_assistente`, diária). Base: contrato. `on delete cascade` na conta e na empresa.
+- RLS: a pessoa (e o assistente dela) leem os próprios pedidos; só o servidor grava. "Baixar meus dados" inclui `pedidos_de_aprovacao_do_assistente` (sem os dados da ação).
+- Conciliação: guarda no histórico, junto do item, a CBS e o IBS que a própria nota destacou (`destacado`). É dado fiscal da empresa, já presente no XML que a pessoa importou; nenhum dado de cliente final.

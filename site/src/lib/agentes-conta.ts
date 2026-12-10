@@ -24,8 +24,19 @@ import { calcularNota, versaoDoLote } from "./lote.ts";
 import { juntarResultado, pedidoDaNota } from "./lote-pedidos.ts";
 import { dataDoCalculo } from "./motor.ts";
 import { lerNota, xmlSuspeito, type NotaLida } from "./nfe.ts";
-import { coberturaDoMes, notasDoPainel, planilhaDoMes, produtosDoMes, resumoPorMes, type CalculoComDetalhe, type NotaDoPainel } from "./painel.ts";
+import { coberturaDoMes, notasDoPainel, planilhaDoMes, produtosDoMes, resumoPorMes, somarMeses, type CalculoComDetalhe, type NotaDoPainel } from "./painel.ts";
 import { aplicarClassificacoes, resumirPremissas, SUGESTAO_PADRAO } from "./premissas.ts";
+import {
+  DIAS_PARA_VENCER,
+  EXPLICACAO_SITUACAO_APROVACAO,
+  resumoApagar,
+  resumoGuardar,
+  situacaoAgora,
+  TITULO_ACAO,
+  type AprovacaoSalva,
+  type NovaAprovacao,
+} from "./aprovacoes.ts";
+import { conciliar, EXPLICACAO_SITUACAO, type NotaParaConciliar } from "./conciliacao.ts";
 import { prepararAnalise } from "./preparo.ts";
 import { resumirCobertura } from "./relatorio.ts";
 
@@ -38,6 +49,10 @@ export type FonteDaConta = {
   detalhes(ids: string[]): Promise<Map<string, DetalheXml | null>>;
   /** grava no histórico da conta (só importar_xml, com permissão) */
   guardar(novo: NovoCalculo): Promise<{ id: string }>;
+  /** T69: pedidos de aprovação da conta, do mais novo para o mais antigo */
+  aprovacoes(): Promise<AprovacaoSalva[]>;
+  /** T69: cria um pedido de aprovação (quem grava é o servidor, com o dono fixo) */
+  pedirAprovacao(nova: NovaAprovacao): Promise<{ id: string; vence_em: string }>;
 };
 
 /** A decisão de importação da conta (mesma regra da tela de importar: docs/acesso.md). */
@@ -354,11 +369,8 @@ export async function apurarPeriodo(entrada: unknown, ctx: ContextoConta) {
 
 type Achado = { tipo: string; gravidade: "atencao" | "informacao"; titulo: string; quantidade: number; exemplos: string[]; comoResolver: string };
 
-export async function identificarDivergencias(entrada: unknown, ctx: ContextoConta) {
-  if (!podeUsar(ctx.permissoes, "identificar_divergencias")) return semPermissao("identificar_divergencias");
-  const e = ehObjeto(entrada) ? entrada : {};
-  const carga = await carregar(ctx, e);
-  if ("ok" in carga) return carga;
+/** Os achados de divergência de uma carga (usado por identificar_divergencias e acompanhar_pendencias). */
+function achadosDaCarga(carga: Carga): { achados: Achado[]; notas: NotaDoPainel[] } {
   const painel = notasDoPainel(carga.lista);
   const notas = painel.notas.filter(dentroDoPeriodo(carga.periodo));
   const achados: Achado[] = [];
@@ -457,6 +469,15 @@ export async function identificarDivergencias(entrada: unknown, ctx: ContextoCon
       comoResolver: "Importar em partes menores no site para ter o detalhe por nota.",
     });
 
+  return { achados, notas };
+}
+
+export async function identificarDivergencias(entrada: unknown, ctx: ContextoConta) {
+  if (!podeUsar(ctx.permissoes, "identificar_divergencias")) return semPermissao("identificar_divergencias");
+  const e = ehObjeto(entrada) ? entrada : {};
+  const carga = await carregar(ctx, e);
+  if ("ok" in carga) return carga;
+  const { achados, notas } = achadosDaCarga(carga);
   const atencao = achados.filter((a) => a.gravidade === "atencao").length;
   return {
     ok: true as const,
@@ -508,9 +529,23 @@ export async function gerarRelatorio(entrada: unknown, ctx: ContextoConta) {
 // importar_xml
 // ---------------------------------------------------------------------------
 
-export async function importarXml(entrada: unknown, ctx: ContextoConta) {
-  if (!podeUsar(ctx.permissoes, "importar_xml")) return semPermissao("importar_xml");
-  const e = ehObjeto(entrada) ? entrada : {};
+type XmlsProcessados = {
+  empresa: EmpresaSalva | null;
+  lidas: NotaLida[];
+  comClassificacao: NotaLida[];
+  calculadas: ReturnType<typeof juntarResultado>[];
+  preparo: ReturnType<typeof prepararAnalise>;
+  naoLidos: { arquivo: string; motivo: string }[];
+  versao: ReturnType<typeof versaoDoLote>;
+  premissas: ReturnType<typeof resumirPremissas>;
+  cobertura: ReturnType<typeof resumirCobertura>;
+};
+
+/**
+ * Lê e calcula os XMLs mandados na conversa (importar_xml, conciliar_notas e pedir_aprovacao).
+ * O XML fica só na memória: não é guardado nem vai para log.
+ */
+async function processarXmls(e: Objeto, ctx: ContextoConta): Promise<XmlsProcessados | ErroFerramenta> {
   if (!Array.isArray(e.arquivos) || e.arquivos.length === 0) return erro("SEM_ARQUIVOS", "Mande os XMLs em arquivos: [{ nome, xml }].");
   if (e.arquivos.length > MAX_ARQUIVOS_XML) return erro("ARQUIVOS_DEMAIS", `Mande no máximo ${MAX_ARQUIVOS_XML} XMLs por vez. Para mais, use a importação do site (aceita .zip).`);
   let bytes = 0;
@@ -535,15 +570,6 @@ export async function importarXml(entrada: unknown, ctx: ContextoConta) {
     empresa = acharEmpresa(liberadas, pedida);
     if (!empresa) return erro("EMPRESA_NAO_ENCONTRADA", `Não achamos a empresa "${pedida}" entre as liberadas para assistentes.`, "Use listar_empresas.");
   }
-  const querGuardar = e.guardar === true;
-  if (querGuardar && !ctx.permissoes.guardar)
-    return erro(
-      "GUARDAR_DESLIGADO",
-      "A pessoa não liberou assistentes para guardar no histórico.",
-      `Chame de novo com guardar: false para só calcular, ou peça para ela ligar "pode guardar no histórico" em ${ONDE_MUDAR}.`,
-    );
-  if (querGuardar && !empresaLiberada(ctx.permissoes, empresa?.id ?? null))
-    return erro("EMPRESA_OBRIGATORIA", "Para guardar, diga em qual empresa liberada (campo empresa).");
 
   // 1. Ler (no servidor, só na memória: o XML não é guardado nem vai para log).
   const lidas: NotaLida[] = [];
@@ -571,6 +597,39 @@ export async function importarXml(entrada: unknown, ctx: ContextoConta) {
   const versao = versaoDoLote();
   const premissas = resumirPremissas(comClassificacao, 1, null);
   const cobertura = resumirCobertura(preparo);
+  return { empresa, lidas, comClassificacao, calculadas, preparo, naoLidos, versao, premissas, cobertura };
+}
+
+/** O cálculo pronto para o histórico, marcado como feito por assistente. */
+function novoCalculoDe(p: XmlsProcessados): NovoCalculo | null {
+  const novo = calculoLote({
+    notas: p.calculadas,
+    lidas: p.comClassificacao,
+    ...p.versao,
+    premissas: p.premissas,
+    cobertura: { ...p.cobertura, ...(p.empresa ? { empresa: p.empresa.apelido } : {}) },
+  });
+  if (!novo) return null;
+  novo.titulo = `Assistente de IA · ${novo.titulo}`.slice(0, 200);
+  novo.empresa_id = p.empresa?.id ?? null;
+  return novo;
+}
+
+export async function importarXml(entrada: unknown, ctx: ContextoConta) {
+  if (!podeUsar(ctx.permissoes, "importar_xml")) return semPermissao("importar_xml");
+  const e = ehObjeto(entrada) ? entrada : {};
+  const querGuardar = e.guardar === true;
+  if (querGuardar && !ctx.permissoes.guardar)
+    return erro(
+      "GUARDAR_DESLIGADO",
+      "A pessoa não liberou assistentes para guardar direto no histórico.",
+      `Chame de novo com guardar: false para só calcular, ou use pedir_aprovacao (acao: guardar_importacao): a pessoa aprova no site. Ela também pode ligar "pode guardar no histórico" em ${ONDE_MUDAR}.`,
+    );
+  const p = await processarXmls(e, ctx);
+  if ("ok" in p) return p;
+  const { empresa, lidas, comClassificacao, calculadas, preparo, naoLidos, premissas } = p;
+  if (querGuardar && !empresaLiberada(ctx.permissoes, empresa?.id ?? null))
+    return erro("EMPRESA_OBRIGATORIA", "Para guardar, diga em qual empresa liberada (campo empresa).");
   const totais = calculadas.reduce(
     (s, n) => ({ base: s.base + n.totais.baseCentavos, cbs: s.cbs + n.totais.cbsCentavos, ibs: s.ibs + n.totais.ibsCentavos, ok: s.ok + n.totais.itensCalculados, nao: s.nao + n.totais.itensComErro }),
     { base: 0, cbs: 0, ibs: 0, ok: 0, nao: 0 },
@@ -579,10 +638,8 @@ export async function importarXml(entrada: unknown, ctx: ContextoConta) {
   // 3. Guardar (só com permissão + pedido explícito).
   let guardado: { calculoId: string; verNoSite: string } | null = null;
   if (querGuardar && calculadas.length > 0) {
-    const novo = calculoLote({ notas: calculadas, lidas: comClassificacao, ...versao, premissas, cobertura: { ...cobertura, ...(empresa ? { empresa: empresa.apelido } : {}) } });
+    const novo = novoCalculoDe(p);
     if (novo) {
-      novo.titulo = `Assistente de IA · ${novo.titulo}`.slice(0, 200);
-      novo.empresa_id = empresa?.id ?? null;
       try {
         const { id } = await ctx.fonte.guardar(novo);
         guardado = { calculoId: id, verNoSite: `${URL_PUBLICA}/conta/historico` };
@@ -650,6 +707,306 @@ export async function importarXml(entrada: unknown, ctx: ContextoConta) {
   };
 }
 
+// ---------------------------------------------------------------------------
+// conciliar_notas (T69)
+// ---------------------------------------------------------------------------
+
+/** Notas listadas uma a uma na resposta (as outras entram só na contagem). */
+export const MAX_NOTAS_CONCILIADAS = 30;
+
+export async function conciliarNotas(entrada: unknown, ctx: ContextoConta) {
+  if (!podeUsar(ctx.permissoes, "conciliar_notas")) return semPermissao("conciliar_notas");
+  const e = ehObjeto(entrada) ? entrada : {};
+  let notas: NotaParaConciliar[];
+  let filtro: { empresa: string; periodo: string; origem: string };
+  const avisos: string[] = [];
+  if (Array.isArray(e.arquivos)) {
+    const p = await processarXmls(e, ctx);
+    if ("ok" in p) return p;
+    notas = p.calculadas.map((n, i) => {
+      const l = p.comClassificacao[i];
+      return {
+        chave: l.chave,
+        modelo: l.modelo,
+        numero: l.numero,
+        data: l.data,
+        itens: n.itens.map((it) => {
+          const li = l.itens.find((x) => x.numero === it.numero);
+          return {
+            numero: it.numero,
+            descricao: li?.descricao ?? "",
+            classificacao: li?.classificacaoUsada ?? li?.cClassTrib ?? "",
+            ok: it.ok,
+            cbsCentavos: it.ok ? (it.cbsCentavos ?? 0) : 0,
+            ibsCentavos: it.ok ? (it.ibsCentavos ?? 0) : 0,
+            ...(li?.destacado ? { destacado: li.destacado } : {}),
+          };
+        }),
+      };
+    });
+    filtro = { empresa: p.empresa?.apelido ?? "não informada", periodo: "XMLs enviados na conversa", origem: "conversa (nada foi guardado)" };
+  } else {
+    const carga = await carregar(ctx, e);
+    if ("ok" in carga) return carga;
+    const painel = notasDoPainel(carga.lista);
+    notas = painel.notas.filter(dentroDoPeriodo(carga.periodo)).map((n) => ({ chave: n.chave, modelo: n.modelo, numero: n.numero, data: n.data, itens: n.itens }));
+    filtro = { empresa: carga.empresa?.apelido ?? "todas as liberadas", periodo: carga.periodo?.rotulo ?? "tudo", origem: "histórico da conta" };
+    avisos.push(...avisosDaCarga(carga));
+  }
+  const r = conciliar(notas);
+  const importantes = r.notas.filter((n) => n.situacao === "diferente" || n.situacao === "nao_calculado");
+  const listadas = [...importantes, ...r.notas.filter((n) => n.situacao === "confere")].slice(0, MAX_NOTAS_CONCILIADAS);
+  if (r.contagem.sem_destaque > 0)
+    avisos.push(
+      `${r.contagem.sem_destaque} notas sem os valores de CBS e IBS destacados. Notas guardadas antes da conciliação (10/12/2026) não têm esse dado: importe os XMLs de novo para conciliar.`,
+    );
+  const resumo =
+    r.comparado.itens === 0
+      ? r.contagem.ano_de_teste > 0
+        ? "Nenhuma nota de 2027 para comparar. As de 2026 usam as alíquotas de teste e não são comparadas."
+        : "Nenhum item com CBS e IBS destacados na nota para comparar."
+      : r.contagem.diferente === 0
+        ? `As ${r.contagem.confere} notas comparadas conferem com a calculadora.`
+        : `${r.contagem.diferente} de ${r.contagem.diferente + r.contagem.confere} notas comparadas têm valor destacado diferente do calculado.`;
+  return {
+    ok: true as const,
+    filtro,
+    resumo,
+    contagem: r.contagem,
+    comparado: {
+      itens: r.comparado.itens,
+      destacadoNaNota: r.comparado.destacado,
+      calculado: r.comparado.calculado,
+      diferenca: r.comparado.diferenca,
+      explicacao: "diferenca = calculado − destacado na nota (positivo: a calculadora deu mais que a nota). Só itens de notas de 2027 com os dois valores.",
+    },
+    anoDeTeste: r.contagem.ano_de_teste ? { notas: r.contagem.ano_de_teste, destacadoNaNota: r.destacadoAnoDeTeste, explicacao: EXPLICACAO_SITUACAO.ano_de_teste } : null,
+    notas: listadas.map((n) => ({
+      ...n,
+      itens: n.itens.filter((i) => i.situacao === "diferente" || i.situacao === "nao_calculado" || n.situacao === "confere"),
+    })),
+    notasNaoListadas: r.notas.length - listadas.length,
+    situacoes: EXPLICACAO_SITUACAO,
+    avisos,
+    observacao: "Só compara: nada foi mudado na conta nem na nota. Corrigir a nota é com o emissor e o contador.",
+    unidades: "Valores em centavos de real (100 = R$ 1,00).",
+    aviso: AVISO_SIMULACAO,
+    transparencia: transparenciaDaConta(ctx),
+  };
+}
+
+// ---------------------------------------------------------------------------
+// acompanhar_pendencias (T69)
+// ---------------------------------------------------------------------------
+
+export type Pendencia = {
+  empresa: string;
+  prioridade: "alta" | "media" | "baixa";
+  tipo: string;
+  titulo: string;
+  quantidade: number;
+  exemplos: string[];
+  comoResolver: string;
+  ondeResolver: string;
+};
+
+/** Empresas olhadas de uma vez (cada uma lê até MAX_CALCULOS_LIDOS cálculos). */
+export const MAX_EMPRESAS_PENDENCIAS = 10;
+const PESO = { alta: 0, media: 1, baixa: 2 } as const;
+
+/** Lê empresas e cálculos uma vez só, mesmo chamando carregar() para várias empresas. */
+function comMemoria(ctx: ContextoConta): ContextoConta {
+  let empresas: Promise<EmpresaSalva[]> | null = null;
+  let calculos: Promise<CalculoSalvo[]> | null = null;
+  const fonte: FonteDaConta = {
+    ...ctx.fonte,
+    empresas: () => (empresas ??= ctx.fonte.empresas()),
+    calculosXml: () => (calculos ??= ctx.fonte.calculosXml()),
+  };
+  return { ...ctx, fonte };
+}
+
+export async function acompanharPendencias(entrada: unknown, ctx0: ContextoConta) {
+  if (!podeUsar(ctx0.permissoes, "acompanhar_pendencias")) return semPermissao("acompanhar_pendencias");
+  const ctx = comMemoria(ctx0);
+  const e = ehObjeto(entrada) ? entrada : {};
+  const mesAtual = hoje(ctx).slice(0, 7);
+  // Sem período: os 3 últimos meses (o atual e os 2 anteriores).
+  const pedidoPeriodo = texto(e.mes) || texto(e.de) || texto(e.ate) ? { mes: e.mes, de: e.de, ate: e.ate } : { de: somarMeses(mesAtual, -2), ate: mesAtual };
+  const periodo = lerPeriodo(pedidoPeriodo);
+  if (periodo && "ok" in periodo) return periodo;
+
+  const liberadas = (await ctx.fonte.empresas()).filter((x) => empresaLiberada(ctx.permissoes, x.id));
+  const pedida = texto(e.empresa, 80);
+  let alvo: (EmpresaSalva | null)[];
+  if (pedida) {
+    const achada = acharEmpresa(liberadas, pedida);
+    if (!achada) return erro("EMPRESA_NAO_ENCONTRADA", `Não achamos a empresa "${pedida}" entre as liberadas para assistentes.`, "Use listar_empresas.");
+    alvo = [achada];
+  } else alvo = liberadas.length ? liberadas.slice(0, MAX_EMPRESAS_PENDENCIAS) : [null];
+
+  const pendencias: Pendencia[] = [];
+  const avisos: string[] = [];
+  if (!pedida && liberadas.length > MAX_EMPRESAS_PENDENCIAS)
+    avisos.push(`Olhamos as ${MAX_EMPRESAS_PENDENCIAS} primeiras empresas. Peça uma empresa por vez para ver as outras.`);
+  const todos = await ctx.fonte.calculosXml();
+
+  for (const emp of alvo) {
+    const carga = await carregar(ctx, { ...pedidoPeriodo, ...(emp ? { empresa: emp.id } : {}) });
+    if ("ok" in carga) return carga;
+    const nome = emp?.apelido ?? "todas as liberadas";
+    avisos.push(...avisosDaCarga(carga).map((a) => `${nome}: ${a}`));
+    const { achados, notas } = achadosDaCarga(carga);
+    for (const a of achados)
+      pendencias.push({
+        empresa: nome,
+        prioridade: a.gravidade === "atencao" ? "media" : "baixa",
+        tipo: a.tipo,
+        titulo: a.titulo,
+        quantidade: a.quantidade,
+        exemplos: a.exemplos,
+        comoResolver: a.comoResolver,
+        ondeResolver: `${URL_PUBLICA}/conta/historico`,
+      });
+
+    const c = conciliar(notas.map((n) => ({ chave: n.chave, modelo: n.modelo, numero: n.numero, data: n.data, itens: n.itens })));
+    if (c.contagem.diferente > 0)
+      pendencias.push({
+        empresa: nome,
+        prioridade: "alta",
+        tipo: "conciliacao_diferente",
+        titulo: "CBS/IBS destacado na nota diferente do calculado",
+        quantidade: c.contagem.diferente,
+        exemplos: c.notas.filter((n) => n.situacao === "diferente").slice(0, 5).map((n) => `${n.modelo} ${n.numero} de ${n.data.split("-").reverse().join("/")}`),
+        comoResolver: "Veja item por item (peça ao assistente para conciliar as notas) e confira com o contador se a nota precisa de correção.",
+        ondeResolver: `${URL_PUBLICA}/conta/historico`,
+      });
+
+    // Meses que já terminaram, dentro do período, sem nenhuma nota guardada (só para quem já importou alguma vez).
+    const jaImportou = todos.some((x) => (emp ? x.empresa_id === emp.id : true));
+    if (jaImportou && carga.periodo) {
+      const comNotas = new Set(notas.map((n) => n.mes));
+      const vazios: string[] = [];
+      for (let m = carga.periodo.de.slice(0, 7); m <= carga.periodo.ate.slice(0, 7) && m < mesAtual && vazios.length < 24; m = somarMeses(m, 1))
+        if (!comNotas.has(m)) vazios.push(m);
+      if (vazios.length)
+        pendencias.push({
+          empresa: nome,
+          prioridade: "media",
+          tipo: "mes_sem_notas",
+          titulo: "Mês já fechado sem nenhuma nota guardada",
+          quantidade: vazios.length,
+          exemplos: vazios.map(nomeDoMes),
+          comoResolver: "Se houve vendas, importe os XMLs do mês (no site ou mandando para o assistente). Se não houve, pode ignorar.",
+          ondeResolver: `${URL_PUBLICA}/importar`,
+        });
+    }
+  }
+
+  // Pedidos de aprovação esperando a pessoa.
+  try {
+    const esperando = (await ctx.fonte.aprovacoes()).filter((a) => situacaoAgora(a, ctx.agora) === "pendente" && empresaLiberada(ctx.permissoes, a.empresa_id));
+    if (esperando.length)
+      pendencias.push({
+        empresa: "conta",
+        prioridade: "alta",
+        tipo: "aprovacao_esperando",
+        titulo: "Pedidos do assistente esperando sua aprovação",
+        quantidade: esperando.length,
+        exemplos: esperando.slice(0, 5).map((a) => `${TITULO_ACAO[a.acao]}: ${a.resumo}`),
+        comoResolver: "Abrir o site e aprovar ou recusar cada pedido. Nada é feito sem a aprovação.",
+        ondeResolver: `${URL_PUBLICA}/conta/pendencias`,
+      });
+  } catch {
+    avisos.push("Não deu para ler os pedidos de aprovação agora.");
+  }
+
+  pendencias.sort((a, b) => PESO[a.prioridade] - PESO[b.prioridade] || b.quantidade - a.quantidade);
+  const alta = pendencias.filter((p) => p.prioridade === "alta").length;
+  return {
+    ok: true as const,
+    filtro: { empresa: pedida ? alvo[0]?.apelido : "todas as liberadas", periodo: periodo?.rotulo ?? "tudo" },
+    resumo: pendencias.length === 0 ? "Nenhuma pendência no período. Tudo em dia." : `${pendencias.length} pendências (${alta} com prioridade alta).`,
+    pendencias,
+    avisos,
+    observacao: "Lista montada agora a partir do histórico: quando a pessoa resolve no site, a pendência some sozinha. Nada foi mudado na conta.",
+    verNoSite: `${URL_PUBLICA}/conta/pendencias`,
+    transparencia: transparenciaDaConta(ctx),
+  };
+}
+
+// ---------------------------------------------------------------------------
+// pedir_aprovacao e ver_aprovacoes (T69)
+// ---------------------------------------------------------------------------
+
+/** Tamanho máximo do cálculo guardado num pedido (o banco aceita até 2 MB). */
+export const MAX_BYTES_PEDIDO = 1_800_000;
+const UUID_PEDIDO = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+export async function pedirAprovacao(entrada: unknown, ctx: ContextoConta) {
+  if (!podeUsar(ctx.permissoes, "pedir_aprovacao")) return semPermissao("pedir_aprovacao");
+  const e = ehObjeto(entrada) ? entrada : {};
+  const acao = texto(e.acao, 30);
+  let nova: NovaAprovacao;
+  if (acao === "guardar_importacao") {
+    if (!texto(e.empresa, 80)) return erro("EMPRESA_OBRIGATORIA", "Diga em qual empresa liberada guardar (campo empresa).", "Use listar_empresas.");
+    const p = await processarXmls(e, ctx);
+    if ("ok" in p) return p;
+    const novo = novoCalculoDe(p);
+    if (!novo) return erro("NADA_PARA_GUARDAR", "Nenhuma nota foi calculada, então não há o que guardar.");
+    if (new TextEncoder().encode(JSON.stringify(novo)).length > MAX_BYTES_PEDIDO)
+      return erro("PEDIDO_GRANDE_DEMAIS", "O cálculo é grande demais para um pedido. Mande menos notas por vez ou importe no site.");
+    nova = { acao, resumo: resumoGuardar(novo, p.empresa?.apelido ?? null), empresa_id: p.empresa?.id ?? null, dados: { novo } };
+  } else if (acao === "apagar_calculo") {
+    const id = texto(e.calculoId, 40);
+    if (!UUID_PEDIDO.test(id)) return erro("CALCULO_OBRIGATORIO", "Diga o calculoId (vem em consultar_notas_fiscais).");
+    const calculo = (await ctx.fonte.calculosXml()).find((c) => c.id === id && empresaLiberada(ctx.permissoes, c.empresa_id ?? null));
+    if (!calculo) return erro("CALCULO_NAO_ENCONTRADO", "Não achamos esse cálculo de XML entre as empresas liberadas para assistentes.");
+    nova = { acao, resumo: resumoApagar(calculo.titulo, calculo.criado_em), empresa_id: calculo.empresa_id ?? null, dados: { calculoId: calculo.id, titulo: calculo.titulo } };
+  } else return erro("ACAO_INVALIDA", 'Ação desconhecida. Use acao: "guardar_importacao" (com arquivos e empresa) ou "apagar_calculo" (com calculoId).');
+
+  let criado: { id: string; vence_em: string };
+  try {
+    criado = await ctx.fonte.pedirAprovacao(nova);
+  } catch (falha) {
+    const motivo = falha instanceof Error && falha.message.startsWith("Limite") ? falha.message : "Não deu para criar o pedido agora. Tente de novo em instantes.";
+    return erro("PEDIDO_FALHOU", motivo);
+  }
+  return {
+    ok: true as const,
+    pedido: { id: criado.id, acao: nova.acao, titulo: TITULO_ACAO[nova.acao], resumo: nova.resumo, situacao: "pendente" as const, venceEm: criado.vence_em },
+    proximoPasso: `Nada foi feito ainda. Peça para a pessoa abrir ${URL_PUBLICA}/conta/pendencias e aprovar ou recusar. Depois use ver_aprovacoes para conferir.`,
+    observacao: `O pedido vence em ${DIAS_PARA_VENCER} dias se ninguém decidir.`,
+  };
+}
+
+export async function verAprovacoes(entrada: unknown, ctx: ContextoConta) {
+  if (!podeUsar(ctx.permissoes, "ver_aprovacoes")) return semPermissao("ver_aprovacoes");
+  const e = ehObjeto(entrada) ? entrada : {};
+  const id = texto(e.id, 40);
+  const lista = (await ctx.fonte.aprovacoes()).filter((a) => empresaLiberada(ctx.permissoes, a.empresa_id) && (!id || a.id === id)).slice(0, 20);
+  if (id && lista.length === 0) return erro("PEDIDO_NAO_ENCONTRADO", "Não achamos esse pedido de aprovação.");
+  return {
+    ok: true as const,
+    pedidos: lista.map((a) => {
+      const situacao = situacaoAgora(a, ctx.agora);
+      return {
+        id: a.id,
+        acao: a.acao,
+        titulo: TITULO_ACAO[a.acao],
+        resumo: a.resumo,
+        situacao,
+        explicacao: EXPLICACAO_SITUACAO_APROVACAO[situacao],
+        ...(a.motivo ? { motivo: a.motivo } : {}),
+        criadoEm: a.criada_em,
+        venceEm: a.vence_em,
+        decididoEm: a.decidida_em,
+      };
+    }),
+    verNoSite: `${URL_PUBLICA}/conta/pendencias`,
+  };
+}
+
 export const EXECUTORES: Record<NomePrivada, (entrada: unknown, ctx: ContextoConta) => Promise<unknown>> = {
   listar_empresas: listarEmpresas,
   consultar_notas_fiscais: consultarNotasFiscais,
@@ -657,4 +1014,8 @@ export const EXECUTORES: Record<NomePrivada, (entrada: unknown, ctx: ContextoCon
   identificar_divergencias: identificarDivergencias,
   gerar_relatorio: gerarRelatorio,
   importar_xml: importarXml,
+  conciliar_notas: conciliarNotas,
+  acompanhar_pendencias: acompanharPendencias,
+  pedir_aprovacao: pedirAprovacao,
+  ver_aprovacoes: verAprovacoes,
 };
