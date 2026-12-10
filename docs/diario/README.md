@@ -1,5 +1,7 @@
 # Diário de desenvolvimento
 
+- [10/12/2026: artigo sobre ajuste fiscal, CBS e Imposto Seletivo](2026-12-10-artigo-ajuste-fiscal.md).
+
 Uma entrada por entrega, com escopo, pesquisa, decisões, arquivos relevantes, evidências e pendências. A partir desta etapa, preencher a entrada antes de abrir o PR e completar a verificação de produção após o deploy.
 
 | Data | Entrega | Registro |

@@ -11,6 +11,8 @@
 
 ## História
 
+Atualização em 10/12/2026: artigo jornalístico sobre ajuste fiscal, Imposto Seletivo e transição para CBS, solicitado pelo dono com publicação. [Escopo, fontes e verificação](../diario/2026-12-10-artigo-ajuste-fiscal.md). Revisão contábil continua pendente.
+
 Como pessoa pesquisando uma dúvida específica, quero uma explicação com exemplo e acesso à ferramenta, para resolver minha dúvida e conhecer o produto.
 
 ## Estado existente

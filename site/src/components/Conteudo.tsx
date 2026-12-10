@@ -6,7 +6,7 @@ import { FONTES, type Fonte } from "@/dados/conteudo";
 
 export function FontesConteudo({ fontes }: { fontes: Fonte[] }) {
   return (
-    <ul className="mt-4 space-y-2 text-sm text-suave" aria-label="Fontes oficiais">
+    <ul className="mt-4 space-y-2 text-sm text-suave" aria-label="Fontes consultadas">
       {fontes.map((fonte) => (
         <li key={fonte}>
           Fonte: <a href={FONTES[fonte].url} className="underline underline-offset-4 hover:text-marca-700">{FONTES[fonte].titulo}</a>

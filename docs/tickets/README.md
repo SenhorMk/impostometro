@@ -1,5 +1,7 @@
 # Tickets do MVP
 
+T30: [atualização editorial sobre ajuste fiscal, 10/12/2026](../diario/2026-12-10-artigo-ajuste-fiscal.md).
+
 ## Sequência revisada para lançamento orgânico
 
 A ordem vigente está no [plano de implementação](../plano-implementacao.md), com marcos gratuito e pago separados. Os arquivos abaixo preservam os identificadores existentes; T27 e T30 foram promovidos e T33 a T39 detalham os novos gaps do relatório. Pontos e datas do planejamento original são históricos, sem compromisso atual. Não exigir recrutamento de empresas ou compra de serviços para começar.
