@@ -37,3 +37,9 @@ export const PLANOS = {
     ],
   },
 };
+
+/**
+ * Endereço do servidor MCP (T65/T66): o que a pessoa cola no ChatGPT ou no Claude.
+ * Sempre o de produção, também nas prévias, porque é ele que fica ligado ao assistente da pessoa.
+ */
+export const ENDERECO_MCP = "https://calculareforma.mkautobots.site/api/mcp";

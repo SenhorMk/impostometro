@@ -16,6 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/artigos",
     ...ARTIGOS.map(({ slug }) => `/artigos/${slug}`),
     "/glossario",
+    "/ia",
     "/ajuda",
     ...GUIAS.map(({ id }) => `/ajuda/${id}`),
     "/termos",

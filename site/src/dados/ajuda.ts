@@ -68,6 +68,29 @@ export const GUIAS: Guia[] = [
     ir: { href: "/#calculadora", rotulo: "Abrir a calculadora" },
   },
   {
+    id: "ia",
+    titulo: "Usar no ChatGPT ou no Claude",
+    resumo: "Ligue o Calcula Reforma no seu assistente de IA e pergunte o imposto em conversa. A conta continua sendo da calculadora oficial.",
+    acesso: "Grátis, sem cadastro e sem senha. O conector só faz consultas e não recebe dados seus.",
+    tempo: "2 minutos",
+    conta: false,
+    publico: "todos",
+    passos: [
+      "Abra a página “Usar com IA” (no menu do site) e toque em “Copiar” para copiar o endereço do conector.",
+      "No Claude: vá em Customize, Connectors, “+ Add”, “Add custom connector”, cole o endereço, deixe “No sign-in” e toque em “Add”. Numa conversa nova, toque em “+”, “Connectors” e ligue o Calcula Reforma.",
+      "No ChatGPT (pelo computador): vá em Plugins (ou Apps), toque em “+”, escolha adicionar um servidor MCP, cole o endereço, escolha “sem autenticação” e crie. Numa conversa nova, digite @ e escolha Calcula Reforma.",
+      "Pergunte do seu jeito, por exemplo: “Quanto pago de CBS e IBS numa venda de R$ 1.000 na minha pizzaria em São Paulo em 2027?”.",
+      "Confira na resposta a alíquota, a redução, o artigo da lei e a versão da calculadora. Se faltar a cidade ou o que você vende, o assistente pergunta.",
+    ],
+    dicas: [
+      "No plano grátis do Claude dá para ter 1 conector personalizado. No ChatGPT, os conectores personalizados ficam nos planos pagos; nas contas de empresa, quem adiciona é o administrador.",
+      "Os números vêm da calculadora, não da IA. Se a resposta trouxer um valor sem dizer que veio do Calcula Reforma, peça para o assistente usar o conector.",
+      "Para programadores: as mesmas consultas estão numa API pública, com documentação OpenAPI.",
+    ],
+    imagens: [],
+    ir: { href: "/ia", rotulo: "Abrir a página do conector" },
+  },
+  {
     id: "foto",
     titulo: "Preencher a simulação pela foto da nota",
     resumo: "Tire uma foto da nota (DANFE ou cupom) e o site preenche o produto, o valor e o estado para você conferir.",
@@ -283,6 +306,14 @@ export function perguntas(fase: boolean): Pergunta[] {
           "Simular uma venda é grátis, sem cadastro e sem limite. A importação das notas do mês, o painel, o relatório e as várias empresas fazem parte da assinatura. Para ver como fica antes de assinar, abra a demonstração com um mês de notas fictícias.",
         ],
     link: fase ? { href: "/entrar", rotulo: "Criar a conta grátis" } : { href: "/#planos", rotulo: "Ver os planos" },
+  },
+  {
+    id: "chatgpt-claude",
+    pergunta: "Dá para usar no ChatGPT ou no Claude?",
+    resposta: [
+      "Sim. Copie o endereço do conector na página “Usar com IA” e adicione nos conectores do ChatGPT ou do Claude. Depois é só perguntar em conversa. A conta é feita pela mesma calculadora do site; a IA só explica o resultado. É grátis e não pede cadastro.",
+    ],
+    link: { href: "/ia", rotulo: "Ver como conectar" },
   },
   {
     id: "oficial",
