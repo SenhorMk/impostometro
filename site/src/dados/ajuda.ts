@@ -85,6 +85,7 @@ export const GUIAS: Guia[] = [
     dicas: [
       "No plano grátis do Claude dá para ter 1 conector personalizado. No ChatGPT, os conectores personalizados ficam nos planos pagos; nas contas de empresa, quem adiciona é o administrador.",
       "Os números vêm da calculadora, não da IA. Se a resposta trouxer um valor sem dizer que veio do Calcula Reforma, peça para o assistente usar o conector.",
+      "Tem conta? Use o conector com login (endereço terminado em /api/mcp/conta, escolhendo OAuth no lugar de “sem login”): o assistente abre o site, você entra e clica em Autorizar. Aí dá para perguntar sobre as suas notas, o mês e as pendências. Você escolhe o que ele vê em Minha conta → Acesso e segurança → Assistentes de IA, e desconecta quando quiser.",
       "Para programadores: as mesmas consultas estão numa API pública, com documentação OpenAPI.",
     ],
     imagens: [],

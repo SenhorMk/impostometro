@@ -19,7 +19,7 @@
  * Todas as ferramentas são só de leitura e não recebem dado pessoal.
  */
 import { AVISO_NAO_OFICIAL, URL_PUBLICA, VERSAO_API } from "./agentes.ts";
-import { FERRAMENTAS, ferramentaPorNome } from "./agentes-ferramentas.ts";
+import { FERRAMENTAS, type Ferramenta } from "./agentes-ferramentas.ts";
 import { CorpoInvalido, dentroDoLimite, ipDoPedido, lerJson } from "./limite.ts";
 
 export const VERSOES_MODERNAS = ["2026-07-28"];
@@ -48,8 +48,43 @@ export const INSTRUCOES =
   "(5) item 'não calculado' não tem valor: explique o motivo, nunca estime. " +
   AVISO_NAO_OFICIAL;
 
-const CORS = {
+/**
+ * O que muda entre o conector público (/api/mcp) e o conector com login (/api/mcp/conta, T67):
+ * a lista de ferramentas, as instruções, o limite de pedidos e o tamanho máximo da mensagem.
+ */
+export type FerramentaMcp = Omit<Ferramenta, "executar"> & {
+  executar: (entrada: unknown) => unknown | Promise<unknown>;
+  /** false = pode mudar algo na conta (o assistente pede confirmação à pessoa antes). Padrão: true. */
+  somenteLeitura?: boolean;
+};
+
+export type ConfigMcp = {
+  ferramentas: FerramentaMcp[];
+  instrucoes: string;
+  info: typeof INFO_SERVIDOR & { name: string; title: string };
+  /** chave do limite de pedidos (IP no público, conta no privado) e quantos por minuto */
+  limite: { chave: string; porMinuto: number };
+  tamanhoMaximo: number;
+  /** cache das listas: "public" (igual para todos) ou "private" (por conta) */
+  cache: "public" | "private";
+  /** chamado depois de cada tools/call (auditoria do conector com login) */
+  aoChamar?: (nome: string, ok: boolean, dados: unknown) => void;
+};
+
+function configPublica(request: Request): ConfigMcp {
+  return {
+    ferramentas: FERRAMENTAS,
+    instrucoes: INSTRUCOES,
+    info: INFO_SERVIDOR,
+    limite: { chave: `mcp:${ipDoPedido(request)}`, porMinuto: LIMITE_POR_MINUTO },
+    tamanhoMaximo: TAMANHO_MAXIMO,
+    cache: "public",
+  };
+}
+
+export const CORS = {
   "Access-Control-Allow-Origin": "*",
+  "Access-Control-Expose-Headers": "WWW-Authenticate, Retry-After",
   "Access-Control-Allow-Methods": "POST, OPTIONS",
   "Access-Control-Allow-Headers": "Content-Type, Accept, MCP-Protocol-Version, Mcp-Method, Mcp-Name, Mcp-Session-Id, Authorization",
   "Access-Control-Max-Age": "86400",
@@ -111,18 +146,21 @@ function decodificarCabecalho(valor: string | null): string | null {
   }
 }
 
-function listaDeFerramentas() {
-  return FERRAMENTAS.map((f) => ({
-    name: f.nome,
-    title: f.titulo,
-    description: f.descricao,
-    inputSchema: f.esquema,
-    annotations: { title: f.titulo, readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
-  }));
+function listaDeFerramentas(config: ConfigMcp) {
+  return config.ferramentas.map((f) => {
+    const leitura = f.somenteLeitura !== false;
+    return {
+      name: f.nome,
+      title: f.titulo,
+      description: f.descricao,
+      inputSchema: f.esquema,
+      annotations: { title: f.titulo, readOnlyHint: leitura, destructiveHint: false, idempotentHint: leitura, openWorldHint: false },
+    };
+  });
 }
 
-async function chamarFerramenta(params: Objeto) {
-  const ferramenta = typeof params.name === "string" ? ferramentaPorNome(params.name) : undefined;
+async function chamarFerramenta(params: Objeto, config: ConfigMcp) {
+  const ferramenta = typeof params.name === "string" ? config.ferramentas.find((f) => f.nome === params.name) : undefined;
   if (!ferramenta) return null;
   const argumentos = params.arguments ?? {};
   let dados: unknown;
@@ -133,6 +171,7 @@ async function chamarFerramenta(params: Objeto) {
     dados = { ok: false, erro: { codigo: "FALHA_TECNICA", mensagem: "A ferramenta falhou. Tente de novo em instantes." } };
   }
   const ok = ehObjeto(dados) && dados.ok === true;
+  config.aoChamar?.(ferramenta.nome, ok, dados);
   return {
     content: [{ type: "text", text: JSON.stringify(dados, null, 2) }],
     structuredContent: dados,
@@ -141,11 +180,12 @@ async function chamarFerramenta(params: Objeto) {
 }
 
 /** Trata um POST no endereço do MCP. */
-export async function tratarMcp(request: Request): Promise<Response> {
+export async function tratarMcp(request: Request, configuracao?: ConfigMcp): Promise<Response> {
+  const config = configuracao ?? configPublica(request);
   if (!origemAceita(request.headers.get("origin"))) {
     return falha(null, -32000, "Origem não permitida.", 403);
   }
-  if (!dentroDoLimite(`mcp:${ipDoPedido(request)}`, LIMITE_POR_MINUTO)) {
+  if (!dentroDoLimite(config.limite.chave, config.limite.porMinuto)) {
     const r = falha(null, -32000, "Muitos pedidos seguidos. Espere um minuto e tente de novo.", 429);
     r.headers.set("Retry-After", "60");
     return r;
@@ -153,7 +193,7 @@ export async function tratarMcp(request: Request): Promise<Response> {
 
   let mensagem: unknown;
   try {
-    mensagem = await lerJson(request, TAMANHO_MAXIMO);
+    mensagem = await lerJson(request, config.tamanhoMaximo);
   } catch (e) {
     if (e instanceof CorpoInvalido && e.status === 413) return falha(null, -32600, "Pedido grande demais.", 413);
     return falha(null, -32700, "JSON inválido.", 400);
@@ -190,7 +230,7 @@ export async function tratarMcp(request: Request): Promise<Response> {
     return falha(id, -32600, `MCP-Protocol-Version não suportada. Suportadas: ${VERSOES_SUPORTADAS.join(", ")}.`, 400);
   }
 
-  const extrasModernos = moderna ? { resultType: "complete", _meta: { "io.modelcontextprotocol/serverInfo": INFO_SERVIDOR } } : {};
+  const extrasModernos = moderna ? { resultType: "complete", _meta: { "io.modelcontextprotocol/serverInfo": config.info } } : {};
   const ok = (result: Objeto) => json({ jsonrpc: "2.0", id, result: { ...result, ...extrasModernos } });
 
   switch (metodo) {
@@ -200,8 +240,8 @@ export async function tratarMcp(request: Request): Promise<Response> {
       return ok({
         protocolVersion: VERSOES_LEGADAS.includes(pedida) ? pedida : VERSOES_LEGADAS[0],
         capabilities: { tools: { listChanged: false } },
-        serverInfo: INFO_SERVIDOR,
-        instructions: INSTRUCOES,
+        serverInfo: config.info,
+        instructions: config.instrucoes,
       });
     }
     case "ping":
@@ -211,16 +251,16 @@ export async function tratarMcp(request: Request): Promise<Response> {
       return ok({
         supportedVersions: VERSOES_SUPORTADAS,
         capabilities: { tools: {} },
-        instructions: INSTRUCOES,
+        instructions: config.instrucoes,
         ttlMs: 3_600_000,
-        cacheScope: "public",
+        cacheScope: config.cache,
       });
     case "tools/list":
-      return ok({ tools: listaDeFerramentas(), ...(moderna ? { ttlMs: 3_600_000, cacheScope: "public" } : {}) });
+      return ok({ tools: listaDeFerramentas(config), ...(moderna ? { ttlMs: config.cache === "public" ? 3_600_000 : 300_000, cacheScope: config.cache } : {}) });
     case "tools/call": {
-      const resultado = await chamarFerramenta(params);
+      const resultado = await chamarFerramenta(params, config);
       if (!resultado) {
-        return falha(id, -32602, `Ferramenta desconhecida. Disponíveis: ${FERRAMENTAS.map((f) => f.nome).join(", ")}.`, moderna ? 400 : 200);
+        return falha(id, -32602, `Ferramenta desconhecida. Disponíveis: ${config.ferramentas.map((f) => f.nome).join(", ")}.`, moderna ? 400 : 200);
       }
       return ok(resultado);
     }

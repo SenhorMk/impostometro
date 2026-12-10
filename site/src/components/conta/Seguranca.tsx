@@ -15,6 +15,7 @@ import { useState } from "react";
 import { mensagemErroLogin } from "@/lib/link-acesso";
 import { supabase } from "@/lib/supabase-navegador";
 import { useTemSenha } from "@/lib/tem-senha";
+import { AssistentesIA } from "./AssistentesIA";
 import { AtividadeConta } from "./AtividadeConta";
 import { Bloco, TituloSecao, useConta } from "./PainelConta";
 
@@ -86,6 +87,8 @@ export function Seguranca() {
           Não reconhece o último acesso? Troque a senha e use &quot;Sair de todos os aparelhos&quot; abaixo.
         </p>
       </Bloco>
+
+      <AssistentesIA />
 
       <AtividadeConta />
 

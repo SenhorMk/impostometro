@@ -40,7 +40,7 @@ export default function Privacidade() {
       <main className="mx-auto w-full max-w-3xl px-4 py-14 text-sm leading-relaxed text-suave [&_h2]:mt-10 [&_h2]:text-lg [&_h2]:font-semibold [&_h2]:text-tinta [&_h3]:mt-6 [&_h3]:font-semibold [&_h3]:text-tinta">
         <h1 className="text-3xl font-bold text-tinta">Política de privacidade</h1>
         <p className="mt-2">
-          Versão {VERSAO_TERMOS} (3 de dezembro de 2026). Segue a Lei Geral de Proteção de Dados (Lei 13.709/2018, a LGPD).
+          Versão {VERSAO_TERMOS} (10 de dezembro de 2026). Segue a Lei Geral de Proteção de Dados (Lei 13.709/2018, a LGPD).
         </p>
 
         <div className="mt-6 rounded-2xl border border-borda bg-white p-5 text-tinta">

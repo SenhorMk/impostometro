@@ -55,6 +55,10 @@ export async function juntarDados(sb: SupabaseClient, usuario: User): Promise<Da
   const atividades = await sb.from("registro_atividades").select("criado_em, tipo, origem, resultado, detalhe, ip").order("criado_em", { ascending: false }).limit(5000);
   if (atividades.error && !faltaNoBanco(atividades.error.code)) throw new Error(`registro_atividades: ${atividades.error.message}`);
 
+  // T67: assistentes de IA autorizados (o Supabase guarda) e as permissões escolhidas.
+  const conectados = await sb.auth.oauth.listGrants().catch(() => ({ data: null }));
+  const { data: eu } = await sb.auth.getUser();
+
   const navegador: Record<string, string | null> = {};
   try {
     for (const chave of chavesParaExportar(Object.keys(localStorage))) navegador[chave] = localStorage.getItem(chave);
@@ -76,6 +80,10 @@ export async function juntarDados(sb: SupabaseClient, usuario: User): Promise<Da
     assinatura: await um("assinaturas"),
     calculos,
     atividades: (atividades.data ?? []) as Record<string, unknown>[],
+    assistentesIa: {
+      permissoes: (eu.user?.app_metadata as Record<string, unknown> | undefined)?.assistentes_ia ?? null,
+      conectados: (conectados.data ?? []).map((g) => ({ assistente: g.client.name, site: g.client.uri, autorizado_em: g.granted_at, escopos: g.scopes })),
+    },
     navegador,
   };
 }

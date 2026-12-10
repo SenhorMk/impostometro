@@ -43,3 +43,6 @@ export const PLANOS = {
  * Sempre o de produção, também nas prévias, porque é ele que fica ligado ao assistente da pessoa.
  */
 export const ENDERECO_MCP = "https://calculareforma.mkautobots.site/api/mcp";
+
+/** T67: endereço do conector COM LOGIN (lê a conta de quem autorizar). Mesmo motivo: sempre o de produção. */
+export const ENDERECO_MCP_CONTA = "https://calculareforma.mkautobots.site/api/mcp/conta";

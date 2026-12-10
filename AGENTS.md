@@ -37,7 +37,7 @@ Site por assinatura barata para empresários calcularem a **CBS e o IBS da refor
 | `site/` | Next.js 16 + TypeScript + Tailwind 4: landing page, calculadora grátis e API (`/api/calcular`) |
 | `site/src/motor/` | o **porte**: calculadora da Receita traduzida para TypeScript + tabelas oficiais (`dados/tabelas.json`). Mapa Java → TS no `README.md` da pasta |
 | `site/src/lib/motor.ts` | o **único** ponto do site que chama o porte |
-| `site/src/lib/agentes*.ts` | API pública (`/api/v1`, OpenAPI em `/api/v1/openapi.json`) e servidor MCP (`/api/mcp`) para agentes de IA: 5 ferramentas só de leitura, catálogo único em `agentes-ferramentas.ts`. Guia: [`docs/api-e-mcp.md`](docs/api-e-mcp.md) |
+| `site/src/lib/agentes*.ts` | API pública (`/api/v1`, OpenAPI em `/api/v1/openapi.json`) e servidor MCP (`/api/mcp`) para agentes de IA: 5 ferramentas só de leitura, catálogo único em `agentes-ferramentas.ts`. Conector com login (T67, OAuth do Supabase): `/api/mcp/conta`, ferramentas privadas em `agentes-conta*.ts`, permissões em `agentes-permissoes.ts`. Guia: [`docs/api-e-mcp.md`](docs/api-e-mcp.md) |
 | `site/scripts/porte/` | `comparar.ts` (porte × oficial, 1.519 pedidos) e `exportar-tabelas.mjs` |
 | `site/src/dados/aliquotas.json` | alíquotas de 2027 com fonte e status |
 | `site/src/dados/atividades.json` | dicionário "o que você vende?" (atividade → NCM/NBS + cClassTrib) |

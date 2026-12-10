@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| Status | 🟡 Código em PR. Sem SQL e sem variável. Diário: [`../diario/2026-12-10-t66-conector-ia-no-site.md`](../diario/2026-12-10-t66-conector-ia-no-site.md) |
+| Status | ✅ No ar (PR #74 merged em 10/12/2026; `/ia` respondeu 200 em produção). Sem SQL e sem variável. Diário: [`../diario/2026-12-10-t66-conector-ia-no-site.md`](../diario/2026-12-10-t66-conector-ia-no-site.md) |
 | Marco e prioridade | C · P1 (divulgação) |
 | Depende de | T65 (API pública e servidor MCP, já no ar) |
 | Responsável | Agente de site. Mateus aprova no PR |
@@ -26,4 +26,4 @@ Como visitante do site, quero descobrir que posso usar o Calcula Reforma dentro 
 - [x] Números de exemplo vindos do porte; aviso de que ChatGPT e Claude são marcas de terceiros sem ligação com o site, e de que o site não é do governo.
 - [x] LGPD: nada novo coletado (o botão Copiar roda só no aparelho).
 - [x] Lint, testes, tipos, build e prints no celular (iPhone 13) e no computador (1366 px): `/mnt/project-files/telas-site/conector-ia/`.
-- [ ] Conferir em produção depois do merge.
+- [x] Conferir em produção depois do merge (10/12: `/ia` 200 com o título novo).

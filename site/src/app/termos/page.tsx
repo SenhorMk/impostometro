@@ -18,7 +18,7 @@ export default function Termos() {
       <Cabecalho />
       <main className="mx-auto w-full max-w-2xl px-4 py-14 text-sm leading-relaxed text-suave [&_h2]:mt-8 [&_h2]:text-lg [&_h2]:font-semibold [&_h2]:text-tinta">
         <h1 className="text-3xl font-bold text-tinta">Termos de uso</h1>
-        <p className="mt-2">Versão {VERSAO_TERMOS} (3 de dezembro de 2026). Ainda não revisada por advogado.</p>
+        <p className="mt-2">Versão {VERSAO_TERMOS} (10 de dezembro de 2026). Ainda não revisada por advogado.</p>
         <h2>O que é o {SITE.nome}</h2>
         <p>
           Um site independente que simula a CBS e o IBS da reforma tributária usando a calculadora de tributos
@@ -46,6 +46,13 @@ export default function Termos() {
           , que explica cada dado guardado, por quê e por quanto tempo. Você pode baixar uma cópia dos seus dados e apagar a conta a
           qualquer momento em Minha conta. Contas sem nenhum acesso há {MESES_INATIVIDADE} meses e sem assinatura ativa são apagadas
           automaticamente. Use a importação só com notas da sua empresa ou de quem autorizou você.
+        </p>
+        <h2>Assistentes de IA</h2>
+        <p>
+          Você pode conectar um assistente de IA (Claude, ChatGPT e outros) à sua conta. Ele só lê o que você liberar em Minha conta →
+          Acesso e segurança → Assistentes de IA, não altera nem apaga nada e só guarda um cálculo no histórico se você ligar essa opção e
+          pedir. O assistente é de outra empresa: o que ele faz com as respostas segue os termos dela. A IA pode interpretar errado; os
+          números que valem são os que o site mostra, com a memória de cálculo.
         </p>
         <h2>Mudanças nos termos</h2>
         <p>

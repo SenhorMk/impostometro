@@ -52,3 +52,23 @@ export function registrarBloqueio(request: Request, motivo: string, rota: string
   if (!dentroDoLimite(`auditoria:${motivo}:${rota}:${usuarioId ?? ip}`, 1, 600_000)) return;
   gravar({ usuario: usuarioId, tipo: "bloqueio", detalhe: { motivo, rota }, ip, resultado: "negado", origem });
 }
+
+/**
+ * T67: um assistente de IA usou uma ferramenta privada da conta. Guarda só o nome da ferramenta,
+ * o assistente (id do cliente OAuth, não é dado pessoal) e se deu certo; nunca o que foi perguntado
+ * nem os números. Vira "Assistente de IA usou a conta" no registro de atividades da pessoa.
+ */
+export function registrarAssistente(request: Request, usuarioId: string, ferramenta: string, clienteId: string, resultado: "ok" | "negado" | "erro") {
+  gravar({
+    usuario: usuarioId,
+    tipo: "assistente_ia",
+    detalhe: { ferramenta: ferramenta.slice(0, 40), cliente: clienteId.slice(0, 64) },
+    ip: ipDoPedido(request),
+    resultado,
+  });
+}
+
+/** T67: a pessoa mudou as permissões dos assistentes de IA (só o que ficou ligado, sem ids de empresa). */
+export function registrarPermissoesAssistentes(request: Request, usuarioId: string, ligadas: number, guardar: boolean, todasAsEmpresas: boolean) {
+  gravar({ usuario: usuarioId, tipo: "assistente_permissoes", detalhe: { ligadas, guardar, todas_as_empresas: todasAsEmpresas }, ip: ipDoPedido(request), origem: "conta" });
+}

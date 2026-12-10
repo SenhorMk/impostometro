@@ -6,10 +6,10 @@
  * os outros. Nunca inventa número: item que a calculadora não calculou volta com
  * o motivo e fica fora dos totais.
  */
-import { calcularOperacao } from "@/motor/observabilidade";
-import { versao as versaoCalculadora } from "@/motor/versao";
-import { aliquotasPara, VERSAO_TABELA } from "./aliquotas";
-import { ERROS_AMIGAVEIS, dataDoCalculo } from "./motor";
+import { calcularOperacao } from "../motor/observabilidade.ts";
+import { versao as versaoCalculadora } from "../motor/versao.ts";
+import { aliquotasPara, VERSAO_TABELA } from "./aliquotas.ts";
+import { ERROS_AMIGAVEIS, dataDoCalculo } from "./motor.ts";
 
 export const LIMITE_NOTAS_POR_PEDIDO = 50;
 export const LIMITE_ITENS_POR_NOTA = 990; // a NF-e aceita até 990 itens
