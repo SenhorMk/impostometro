@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| Status | 🟡 Em PR #69 (07/12/2026; segunda versão em 10/12/2026) |
+| Status | ✅ No ar (PR #69, merge em 10/12/2026). Pesquisas prontas no ar (PR #72, 10/12/2026) |
 | Marco | A |
 | Prioridade | P0 (10 contadores convidados para testar em 06/12/2026; Mateus: "precisamos criar um help para quem não sabe usar") |
 | Pontos | 2 |
@@ -26,7 +26,8 @@ Como contador convidado para testar, ou como pessoa que vai precisar de CNPJ em 
 - [x] Segunda versão (10/12/2026, pedido do Mateus: "deixar mais top"): bloco "Comece aqui: 2 minutos, sem cadastro" com botão "Simular agora"; busca que filtra guias e perguntas no aparelho; cartões separados em "Sem cadastro" e "Com a conta grátis"; um guia por página em `/ajuda/[guia]` (anterior/próximo, migalha, endereço próprio no Google).
 - [x] Textos acompanham `MODO_ACESSO` (T64): na fase de testes, conta grátis usa tudo e nada é cobrado; com a cobrança ligada, voltam os textos de assinante.
 - [x] A pergunta da alíquota é montada a partir de `aliquotas.json` (hoje CBS 10,4%), para não ficar com número velho. Prints da simulação e da importação refeitos com a CBS de 10,4%.
-- [ ] Mateus revisar o texto e os prints.
+- [x] Mateus aprovou e o PR #69 entrou no ar em 10/12/2026.
+- [x] Pesquisas (10/12/2026, pedido do Mateus: "coloque algumas pesquisas que podem ajudar o usuário"): 10 pesquisas prontas embaixo da busca (um toque preenche), busca mais tolerante (ignora "como", "meu", "de"; título pesa mais), resultados também nos guias da reforma e no glossário ("Para entender o assunto") e 5 perguntas novas com link para o artigo de fonte: o que são CBS e IBS, quanto vou pagar, preciso de CNPJ, quando começa, crédito das compras.
 
 ## Transparência e limites
 

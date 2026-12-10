@@ -66,7 +66,7 @@ A divulgação gratuita e a abertura da assinatura têm critérios separados no 
 | [T62](T62-varias-empresas-por-conta.md) | Várias empresas na mesma conta, com troca rápida e histórico por empresa (base do T32) | Contador | B | P0 | T15, T18, T48 | 🟡 Em PR #66; SQL depois do merge (Mateus); limite por plano é decisão do Mateus |
 | [T64](T64-fase-de-testes-tudo-liberado.md) | Fase de testes: quem entra na conta usa tudo grátis (assinatura em pausa) | Acesso | A | P0 | T37 | 🟡 Em PR |
 | [T59](T59-painel-do-mes.md) | Painel do mês: CBS e IBS por mês, por produto e o que ficou de fora | Assinatura | B | P1 | 3 | 🟡 Em PR; falta conferir com conta real |
-| [T63](T63-central-de-ajuda.md) | Central de ajuda: passo a passo de cada função com as telas, perguntas frequentes e como dar opinião (`/ajuda`) | Conversão | A | P0 | 2 | 🟡 Em PR |
+| [T63](T63-central-de-ajuda.md) | Central de ajuda: passo a passo de cada função com as telas, perguntas frequentes e como dar opinião (`/ajuda`) | Conversão | A | P0 | 2 | ✅ No ar (PR #69 e PR #72) |
 | [T65](T65-api-publica-e-mcp.md) | API pública (OpenAPI) e servidor MCP para agentes de IA: simular, comparar, alíquotas, classificação e legislação | Divulgação | C | P1 | 5 | ✅ No ar (PR #73, conferido em produção 10/12) |
 | [T66](T66-conector-ia-visivel-no-site.md) | Conector de IA evidente no site: página /ia, seção na página inicial, menu, rodapé e ajuda | Divulgação | C | P1 | 2 | 🟡 Em PR |
 

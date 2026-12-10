@@ -6,7 +6,8 @@ import { ComoDarOpiniao } from "@/components/ajuda/ComoDarOpiniao";
 import { Cabecalho } from "@/components/Cabecalho";
 import { DadosEstruturados } from "@/components/DadosEstruturados";
 import { Rodape } from "@/components/Rodape";
-import { GUIAS, perguntas } from "@/dados/ajuda";
+import { GUIAS, PESQUISAS_PRONTAS, perguntas } from "@/dados/ajuda";
+import { ARTIGOS, GLOSSARIO } from "@/dados/conteudo";
 import { faseDeTestes, modoDeAcesso } from "@/lib/acesso-regras";
 import { SITE } from "@/lib/config";
 
@@ -82,6 +83,23 @@ export default function Ajuda() {
             texto: [g.titulo, g.resumo, ...g.passos, ...(g.dicas ?? [])].join(" "),
           }))}
           perguntas={lista}
+          prontas={PESQUISAS_PRONTAS}
+          extras={[
+            ...ARTIGOS.map((a) => ({
+              href: `/artigos/${a.slug}`,
+              titulo: a.titulo,
+              resumo: a.descricao,
+              tipo: "Guia da reforma" as const,
+              texto: [a.descricao, ...a.secoes.map((x) => x.titulo)].join(" "),
+            })),
+            ...GLOSSARIO.map((g) => ({
+              href: `/glossario#${g.id}`,
+              titulo: g.termo,
+              resumo: g.definicao,
+              tipo: "Glossário" as const,
+              texto: g.definicao,
+            })),
+          ]}
         />
 
         <ComoDarOpiniao />

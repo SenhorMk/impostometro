@@ -51,3 +51,9 @@ Pedido do Mateus depois do elogio no LinkedIn ("simples e direto, sem login e se
 - Cada guia em `/ajuda/[guia]`, com tempo estimado, acesso conforme `MODO_ACESSO`, passos, prints, anterior/próximo e BreadcrumbList. Links do site passaram de `/ajuda#guia` para `/ajuda/guia`; sitemap com os 10 guias.
 - Pergunta da alíquota montada de `aliquotas.json`. Prints refeitos: simulação (R$ 105,00 numa venda de R$ 1.000), importação, relatório, teste do CNPJ. Print da visão geral da conta retirado (mostrava o plano "Prévia grátis", que mudou no T64).
 - `npm run lint`, typegen, `tsc`: ok. `npm test`: 252 ok. `npm run build`: ok (`/ajuda` e os 10 guias estáticos). Playwright 1366 px e 390 px: sem rolagem lateral, sem erro de página. Prints em `/mnt/project-files/telas-site/ajuda-v2/`.
+
+## Merge e pesquisas prontas (10/12/2026)
+
+- Mateus autorizou; PR #69 merged e deploy de produção conferido (`/ajuda/importar` com o texto da fase de testes).
+- Pedido seguinte: "coloque algumas pesquisas que podem ajudar o usuário". Feito: 10 pesquisas prontas (`PESQUISAS_PRONTAS`), busca com palavras vazias ignoradas e título valendo 3 pontos, resultados dos artigos e do glossário, 5 perguntas novas tiradas dos artigos (cada uma com link para o artigo e suas fontes). Conferido no navegador que cada pesquisa pronta traz a pergunta certa no topo.
+- `npm test` 252 ok, lint, tipos, build ok. Prints em `/mnt/project-files/telas-site/ajuda-v3/`.
