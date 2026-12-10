@@ -20,7 +20,7 @@ O catálogo fica num lugar só, `site/src/lib/agentes-ferramentas.ts`. O MCP e o
 
 | Ferramenta MCP | Rota da API | O que faz |
 |---|---|---|
-| `simular_tributos` | `POST /api/v1/simular` | CBS e IBS de uma venda. Entrada: `valor`, `uf`, `cidade` (ou `municipio` IBGE), `atividade` em palavras (ou `codigo` NCM/NBS + `cClassTrib`), `data` opcional |
+| `simular_tributos` | `POST /api/v1/simular` | CBS e IBS de uma venda. Entrada: `valor`, `uf`, `cidade` (ou `municipio` IBGE), `atividade` em palavras (ou `codigo` NCM/NBS + `cClassTrib`), `data` opcional; `seletivo` (`revenda` ou `fabricacao`) só para produto com Imposto Seletivo: sem ele a resposta é `IMPOSTO_SELETIVO_ESCOLHER` |
 | `comparar_cenarios` | `POST /api/v1/comparar` | 2 a 5 simulações e a diferença de cada uma para a primeira, em centavos |
 | `consultar_aliquotas` | `GET /api/v1/aliquotas?data=` | Alíquotas cheias vigentes, status (provisória/oficial), explicação e fontes (`site/src/dados/aliquotas.json`) |
 | `buscar_classificacao_fiscal` | `GET /api/v1/classificacao?consulta=` | NCM, NBS e cClassTrib nas tabelas oficiais + o dicionário de atividades do site |

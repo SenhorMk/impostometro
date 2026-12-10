@@ -6,10 +6,58 @@ import { dataBR, emPercentual, emReais } from "@/lib/formato";
 import type { ResultadoCalculo } from "@/lib/tipos";
 import { AVISO_ALIQUOTA_2027 } from "@/lib/aliquotas";
 
-type Props = { resultado: ResultadoCalculo; descricao: string; cidade: string };
+type Props = {
+  resultado: ResultadoCalculo;
+  descricao: string;
+  cidade: string;
+  /** produto com Imposto Seletivo: a pessoa diz se revende ou fabrica, e a tela calcula de novo */
+  aoEscolherSeletivo?: (situacao: "revenda" | "fabricacao") => void;
+};
 
-export function Resultado({ resultado, descricao, cidade }: Props) {
+export function Resultado({ resultado, descricao, cidade, aoEscolherSeletivo }: Props) {
   const [aberta, setAberta] = useState(false);
+
+  if (!resultado.ok && resultado.impostoSeletivo) {
+    const escolher = resultado.estado === "IMPOSTO_SELETIVO_ESCOLHER";
+    return (
+      <div className="rounded-md border border-tinta bg-white p-5 sm:p-6">
+        <p className="font-mono text-xs uppercase tracking-[0.1em] text-suave">Imposto Seletivo</p>
+        {escolher ? (
+          <>
+            <p className="mt-2 text-lg font-semibold">{resultado.impostoSeletivo.grupo} têm Imposto Seletivo. Como é a sua venda?</p>
+            <p className="mt-1 text-sm text-suave">O Imposto Seletivo é cobrado uma vez só, de quem fabrica, extrai ou importa. Isso muda a conta.</p>
+            {aoEscolherSeletivo && (
+              <div className="mt-4 grid gap-3 sm:grid-cols-2">
+                <button type="button" onClick={() => aoEscolherSeletivo("revenda")} className="botao-primario flex-col items-start justify-start py-3 text-left">
+                  Eu revendo
+                  <span className="block text-xs font-normal opacity-90">Comprei pronto (mercado, bar, distribuidora, loja)</span>
+                </button>
+                <button type="button" onClick={() => aoEscolherSeletivo("fabricacao")} className="rounded-md border border-tinta px-5 py-3 text-left font-semibold hover:bg-fundo">
+                  Eu fabrico ou importo
+                  <span className="block text-xs font-normal text-suave">Indústria, produtor, extração ou importação</span>
+                </button>
+              </div>
+            )}
+          </>
+        ) : (
+          <>
+            <p className="mt-2 text-lg font-semibold">Não calculado, por enquanto</p>
+            <p className="mt-1 text-sm text-tinta">{resultado.mensagem}</p>
+            {aoEscolherSeletivo && (
+              <button type="button" onClick={() => aoEscolherSeletivo("revenda")} className="mt-3 text-sm font-semibold text-marca-700 underline">
+                Na verdade eu revendo (comprei pronto)
+              </button>
+            )}
+          </>
+        )}
+        <p className="mt-4 text-xs text-suave">
+          <Link href="/imposto-seletivo" className="underline hover:text-tinta">
+            Entenda o Imposto Seletivo e veja a lista oficial de produtos
+          </Link>
+        </p>
+      </div>
+    );
+  }
 
   if (!resultado.ok) {
     return (
@@ -59,6 +107,15 @@ export function Resultado({ resultado, descricao, cidade }: Props) {
       )}
 
       <div className="p-5 sm:p-6">
+        {r.impostoSeletivo && (
+          <p className="mb-3 text-sm text-suave">
+            <strong className="text-tinta">Imposto Seletivo: não cobrado nesta venda.</strong> Na revenda de {r.impostoSeletivo.grupo.toLowerCase()} o
+            imposto já foi pago por quem fabricou ou importou (classificação oficial {r.impostoSeletivo.cClassTrib}
+            {r.impostoSeletivo.fundamentacao ? `, ${r.impostoSeletivo.fundamentacao} da LC 214/2025` : ""}).{" "}
+            <Link href="/imposto-seletivo" className="underline hover:text-tinta">Entenda</Link>
+          </p>
+        )}
+
         {r.cbs.reducao > 0 && (
           <p className="mb-3 inline-flex items-center gap-1.5 bg-marcatexto/60 px-2 py-0.5 text-sm font-medium text-tinta">
             Seu setor tem redução de {emPercentual(r.cbs.reducao).replace(",00", "")} na alíquota

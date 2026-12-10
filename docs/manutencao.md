@@ -79,6 +79,10 @@ npm run lint && npx next typegen && npx tsc --noEmit && npm run build
 - Se a Receita criar um caso novo (campo, tipo de alíquota, grupo), acrescente pedidos que o usem em `site/scripts/porte/comparar.ts`.
 - Se a Receita mudar a lista de municípios, regenere `site/src/dados/municipios.json` (`GET /dados-abertos/ufs/municipios?siglaUf=XX` na oficial).
 
+### 4b. Imposto Seletivo (enquanto a Receita não publicar as alíquotas)
+
+Se o teste "a calculadora oficial ainda NÃO tem alíquota de Imposto Seletivo" (`src/lib/imposto-seletivo.test.ts`) quebrar depois de atualizar as tabelas, a Receita publicou alíquotas de IS. Aí: (1) em `src/lib/motor.ts` e `src/lib/lote.ts`, deixe a fabricação mandar o grupo do IS com a classificação certa (ex.: 000001) **sem** `aliquotasNominais.impostoSeletivo`, para a calculadora usar a alíquota dela; (2) mostre o valor do IS no resultado; (3) atualize o texto de `/imposto-seletivo`; (4) rode `porte:comparar` com casos de fabricação. O teste-sentinela é a lembrança: não o "conserte" sem fazer esses passos.
+
 ### 5. Publicar
 
 Abra o pull request explicando o que mudou na Receita e no porte. A CI repete a comparação com a imagem oficial. Depois do merge, a Vercel publica sozinha: não há servidor da calculadora para atualizar.

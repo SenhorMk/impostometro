@@ -8,6 +8,18 @@ export type PedidoCalculo = {
   municipio: number; // código IBGE
   uf: string;
   data?: string; // AAAA-MM-DD; padrão: hoje, ou 01/01/2027 se ainda for 2026
+  /** só para produto com Imposto Seletivo: a pessoa revende (comprou pronto) ou fabrica/importa */
+  seletivo?: "revenda" | "fabricacao";
+};
+
+/** Imposto Seletivo no resultado (ver src/lib/imposto-seletivo.ts). */
+export type InfoSeletivo = {
+  grupo: string; // ex.: "Bebidas alcoólicas"
+  /** revenda = calculado com IS zero (classificação oficial 200007); fabricacao = não calculado */
+  situacao?: "revenda" | "fabricacao";
+  cClassTrib?: string;
+  fundamentacao?: string; // artigo citado na memória oficial do IS
+  memoria?: string; // memória de cálculo oficial do IS
 };
 
 export type ParteTributo = {
@@ -31,6 +43,7 @@ export type ResultadoCalculo =
       percentualSobreVenda: number;
       fundamentacao?: string; // ex.: "Art. 129"
       semAliquota: boolean; // imunidade / não incidência
+      impostoSeletivo?: InfoSeletivo;
       dataFatoGerador: string;
       versaoMotor: string;
       versaoTabelaMotor: string;
@@ -48,4 +61,6 @@ export type ResultadoCalculo =
       estado: string; // INCONSISTENCIA_ENTRADA, NAO_IMPLEMENTADO, FALHA_TECNICA, FORA_DO_AR...
       mensagem: string;
       codigoErro?: string;
+      /** produto com Imposto Seletivo: a tela pergunta se a pessoa revende ou fabrica */
+      impostoSeletivo?: InfoSeletivo;
     };

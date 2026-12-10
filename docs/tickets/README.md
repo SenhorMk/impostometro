@@ -72,6 +72,7 @@ A divulgação gratuita e a abertura da assinatura têm critérios separados no 
 | [T67](T67-conector-ia-com-login.md) | Conector de IA com login (OAuth): o assistente lê a conta (notas, mês, pendências, planilha) e calcula XML enviado na conversa, com permissões e auditoria | Produto | C | P1 | 5 | ✅ Merged (PR #75); falta SQL e ligar o OAuth |
 | [T68](T68-portal-desenvolvedores.md) | Portal para desenvolvedores: /desenvolvedores, chaves de API grátis (limite 10x), uso por dia na conta | Produto | C | P2 | 3 | ✅ Merged (PR #76); falta SQL |
 | [T69](T69-agentic-completo.md) | Agentic completo: pendências, conciliação (imposto destacado × calculado) e aprovação humana das ações do assistente | Produto | C | P2 | 5 | 🟡 Em PR |
+| [T70](T70-imposto-seletivo.md) | Imposto Seletivo: revenda calculada (classificação 200007, CFOP no XML), fabricação "não calculado", página `/imposto-seletivo` com a lista oficial | Produto | B | P1 | 3 | 🟡 Em PR |
 
 ## Marcos de implementação
 

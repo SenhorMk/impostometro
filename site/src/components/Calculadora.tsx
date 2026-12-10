@@ -234,8 +234,8 @@ export function Calculadora() {
     requestAnimationFrame(() => document.getElementById(campo)?.focus());
   }
 
-  async function enviar(e: React.FormEvent) {
-    e.preventDefault();
+  async function enviar(e?: React.FormEvent, seletivo?: "revenda" | "fabricacao") {
+    e?.preventDefault();
     if (carregando) return; // T38: Enter repetido não manda o mesmo cálculo duas vezes
     setErro(null);
     setCampoComErro(null);
@@ -272,7 +272,7 @@ export function Calculadora() {
       const r = await fetch("/api/calcular", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...pedidoBase, valor: v, municipio, uf }),
+        body: JSON.stringify({ ...pedidoBase, valor: v, municipio, uf, ...(seletivo ? { seletivo } : {}) }),
       });
       const json = await lerResposta(r);
       setResultado(json);
@@ -561,6 +561,7 @@ export function Calculadora() {
               resultado={resultado}
               descricao={descricaoDaEscolha(escolha)}
               cidade={nomeCidade ? `${nomeCidade}/${uf}` : uf}
+              aoEscolherSeletivo={(s) => void enviar(undefined, s)}
             />
             {guardado && (
               <p className="mt-3 text-sm text-suave" role="status">

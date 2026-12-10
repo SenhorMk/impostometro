@@ -46,5 +46,6 @@ function validar(p: Partial<PedidoCalculo>): string | null {
   if (typeof p.municipio !== "number" || !Number.isInteger(p.municipio) || p.municipio < 1000000 || p.municipio > 9999999) return "Escolha a cidade.";
   if (typeof p.uf !== "string" || !/^[A-Z]{2}$/.test(p.uf)) return "Escolha o estado.";
   if (p.data !== undefined && (typeof p.data !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(p.data))) return "Data inválida.";
+  if (p.seletivo !== undefined && p.seletivo !== "revenda" && p.seletivo !== "fabricacao") return "Escolha se você revende ou fabrica o produto.";
   return null;
 }

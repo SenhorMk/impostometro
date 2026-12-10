@@ -150,6 +150,7 @@ export type EntradaSimulacao = {
   tipo?: unknown;
   cClassTrib?: unknown;
   data?: unknown;
+  seletivo?: unknown;
 };
 
 export type Simulacao = {
@@ -165,6 +166,7 @@ export type Simulacao = {
     descricaoClassificacao: string | null;
     atividade: { id: string; nome: string } | null;
     data: string;
+    seletivo?: "revenda" | "fabricacao";
   };
   /** o que nós assumimos para montar o pedido (o agente deve contar isso ao usuário) */
   premissas: string[];
@@ -279,7 +281,9 @@ export async function simularTributos(entrada: unknown): Promise<Simulacao | Err
   }
   if (!/^\d{6}$/.test(cClassTrib)) return erro("CCLASSTRIB_INVALIDO", "O cClassTrib tem 6 números (ex.: 000001).");
 
-  const resultado = await calcular({ tipo, codigo, cClassTrib, valor: valorCentavos, municipio: local.codigo, uf, data });
+  const seletivo = e.seletivo === "revenda" || e.seletivo === "fabricacao" ? e.seletivo : undefined;
+  if (e.seletivo !== undefined && !seletivo) return erro("SELETIVO_INVALIDO", "O campo seletivo aceita \"revenda\" ou \"fabricacao\".");
+  const resultado = await calcular({ tipo, codigo, cClassTrib, valor: valorCentavos, municipio: local.codigo, uf, data, seletivo });
 
   return {
     ok: true,
@@ -293,6 +297,7 @@ export async function simularTributos(entrada: unknown): Promise<Simulacao | Err
       descricaoClassificacao: CLASSIFICACOES.get(cClassTrib) ?? null,
       atividade,
       data,
+      ...(seletivo ? { seletivo } : {}),
     },
     premissas,
     resultado,
