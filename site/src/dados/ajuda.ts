@@ -292,6 +292,46 @@ export function perguntas(fase: boolean): Pergunta[] {
     ],
   },
   {
+    id: "cbs-ibs",
+    pergunta: "O que são CBS e IBS?",
+    resposta: [
+      "São os dois impostos novos sobre o consumo. A CBS é federal e substitui PIS e Cofins a partir de 2027. O IBS é de estados e municípios e substitui ICMS e ISS aos poucos, até 2033. Os dois são não cumulativos: o imposto pago nas compras pode virar crédito, quando a lei admite.",
+    ],
+    link: { href: "/artigos/o-que-e-cbs", rotulo: "O que é CBS, em linguagem simples" },
+  },
+  {
+    id: "quanto-vou-pagar",
+    pergunta: "Quanto vou pagar de imposto em 2027?",
+    resposta: [
+      "Para uma venda, a simulação mostra na hora: escreva o que você vende, o valor e a cidade. Para o mês inteiro, importe as notas de venda. O que a empresa recolhe de fato também depende dos créditos das compras, de ajustes e do regime; essa conta final é feita com o contador.",
+    ],
+    link: { href: "/artigos/quanto-vou-pagar-em-2027", rotulo: "Quanto vou pagar de CBS e IBS em 2027?" },
+  },
+  {
+    id: "cnpj-2027",
+    pergunta: "Preciso abrir CNPJ em 2027?",
+    resposta: [
+      "Nem todo mundo. Precisa a pessoa física que passa a ser contribuinte da CBS e do IBS, como o autônomo que recebe R$ 40,5 mil ou mais por ano, e alguns casos de aluguel e venda de imóveis. Esse CNPJ é só cadastral: você continua pessoa física. O teste de 1 minuto diz o seu caso e em que artigo da lei a resposta se apoia.",
+    ],
+    link: { href: "/artigos/preciso-de-cnpj-em-2027", rotulo: "Fazer o teste “Preciso de CNPJ em 2027?”" },
+  },
+  {
+    id: "quando-comeca",
+    pergunta: "Quando a reforma começa e até quando vai a mudança?",
+    resposta: [
+      "2026 foi o ano de teste. Em 2027 a CBS substitui PIS e Cofins e o IBS começa com 0,1%. De 2029 a 2032 o IBS cresce enquanto ICMS e ISS diminuem, e em 2033 o novo modelo vale por inteiro. A calculadora do site usa as alíquotas de 2027.",
+    ],
+    link: { href: "/artigos/linha-do-tempo-2026-a-2033", rotulo: "Linha do tempo de 2026 a 2033" },
+  },
+  {
+    id: "credito",
+    pergunta: "O imposto das minhas compras vira crédito e é descontado?",
+    resposta: [
+      "Pode ser: o imposto pago nas compras vira crédito quando a lei admite, e o crédito vale por 5 anos. Mas esta calculadora ainda não desconta créditos de compras nem fecha a apuração do mês: ela mostra o imposto das vendas. Leve as simulações e as notas de compra ao contador.",
+    ],
+    link: { href: "/artigos/credito-de-cbs-e-ibs", rotulo: "Crédito de CBS e IBS: o que é e quanto tempo vale" },
+  },
+  {
     id: "simples-mei",
     pergunta: "Sou MEI ou do Simples Nacional. Serve para mim?",
     resposta: [
@@ -303,7 +343,7 @@ export function perguntas(fase: boolean): Pergunta[] {
   {
     id: "aliquota",
     pergunta: PERIODO_2027
-      ? `Por que a CBS está em ${porcento(PERIODO_2027.cbs)} e o IBS tão baixo?`
+      ? `Por que a alíquota da CBS está em ${porcento(PERIODO_2027.cbs)} e a do IBS é tão baixa?`
       : "De onde vem a alíquota da CBS e do IBS?",
     resposta: PERIODO_2027
       ? [
@@ -364,3 +404,17 @@ export function perguntas(fase: boolean): Pergunta[] {
 export function guiaPorId(id: string): Guia | undefined {
   return GUIAS.find((g) => g.id === id);
 }
+
+/** Pesquisas prontas embaixo da busca: um toque preenche a caixa. São as dúvidas que mais aparecem. */
+export const PESQUISAS_PRONTAS = [
+  "Quanto vou pagar em 2027",
+  "Preciso de CNPJ",
+  "O que é CBS e IBS",
+  "Sou MEI ou Simples",
+  "Alíquota da CBS",
+  "Importar XML",
+  "Relatório para o contador",
+  "Crédito das compras",
+  "Quando começa a reforma",
+  "Esqueci a senha",
+];
