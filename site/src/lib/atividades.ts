@@ -35,6 +35,8 @@ const TITULOS: Record<string, string> = {
   importacao: "Notas importadas",
   assistente_ia: "Assistente de IA usou a conta",
   assistente_permissoes: "Permissões dos assistentes de IA mudaram",
+  chave_api_criada: "Chave de API criada",
+  chave_api_revogada: "Chave de API revogada",
   bloqueio: "Pedido barrado por segurança",
 };
 
@@ -122,5 +124,5 @@ export function detalheAtividade(a: Atividade): string {
 
 /** Registros que merecem atenção (aparecem destacados): mudanças de acesso e bloqueios. */
 export function atividadeImportante(a: Pick<Atividade, "tipo" | "resultado">): boolean {
-  return a.resultado !== "ok" || ["senha_trocada", "senha_criada", "email_trocado", "troca_email_pedida", "senha_nova_pedida", "assistente_permissoes"].includes(a.tipo);
+  return a.resultado !== "ok" || ["senha_trocada", "senha_criada", "email_trocado", "troca_email_pedida", "senha_nova_pedida", "assistente_permissoes", "chave_api_criada"].includes(a.tipo);
 }

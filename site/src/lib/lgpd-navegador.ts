@@ -59,6 +59,10 @@ export async function juntarDados(sb: SupabaseClient, usuario: User): Promise<Da
   const conectados = await sb.auth.oauth.listGrants().catch(() => ({ data: null }));
   const { data: eu } = await sb.auth.getUser();
 
+  // T68: chaves de API (sem o resumo sha-256) e uso por dia. Sem o SQL do T68, fica vazio.
+  const chaves = await sb.from("chaves_api").select("id, nome, prefixo, criada_em, ultimo_uso_em, revogada_em").order("criada_em");
+  const uso = await sb.from("uso_api_diario").select("chave_id, dia, rota, pedidos, erros").order("dia");
+
   const navegador: Record<string, string | null> = {};
   try {
     for (const chave of chavesParaExportar(Object.keys(localStorage))) navegador[chave] = localStorage.getItem(chave);
@@ -84,6 +88,7 @@ export async function juntarDados(sb: SupabaseClient, usuario: User): Promise<Da
       permissoes: (eu.user?.app_metadata as Record<string, unknown> | undefined)?.assistentes_ia ?? null,
       conectados: (conectados.data ?? []).map((g) => ({ assistente: g.client.name, site: g.client.uri, autorizado_em: g.granted_at, escopos: g.scopes })),
     },
+    chavesApi: { chaves: (chaves.data ?? []) as Record<string, unknown>[], uso: (uso.data ?? []) as Record<string, unknown>[] },
     navegador,
   };
 }

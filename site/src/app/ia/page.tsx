@@ -192,13 +192,14 @@ export default async function PaginaIA() {
         <section id="api" aria-labelledby="titulo-api" className="mt-16 scroll-mt-20 border-t border-tinta pt-10">
           <h2 id="titulo-api" className="titulo-secao">Para desenvolvedores: API</h2>
           <p className="mt-3 max-w-2xl leading-7 text-suave">
-            As mesmas 5 consultas estão numa API pública, grátis e sem chave, descrita no padrão OpenAPI. Limite de uso por
-            endereço IP para evitar abuso.
+            As mesmas 5 consultas estão numa API pública e grátis, descrita no padrão OpenAPI. Funciona sem chave (limite por
+            IP); com uma chave grátis criada na conta, o limite é 10 vezes maior e o uso aparece na conta.
           </p>
           <pre className="mt-4 overflow-x-auto border border-tinta bg-white p-4 font-mono text-sm">{`curl -X POST https://calculareforma.mkautobots.site/api/v1/simular \\
   -H 'content-type: application/json' \\
   -d '{"valor":1000,"uf":"SP","cidade":"São Paulo","atividade":"pizzaria"}'`}</pre>
           <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+            <Link href="/desenvolvedores" className="font-medium text-marca-700 underline">Portal para desenvolvedores</Link>
             <a href="/api/v1/openapi.json" className="font-medium text-marca-700 underline">Documentação OpenAPI</a>
             <a href="https://github.com/SenhorMk/impostometro/blob/main/docs/api-e-mcp.md" className="font-medium text-marca-700 underline" target="_blank" rel="noopener noreferrer">Guia técnico</a>
           </div>

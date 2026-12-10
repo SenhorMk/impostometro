@@ -210,3 +210,8 @@ Ticket: [`tickets/T62-varias-empresas-por-conta.md`](tickets/T62-varias-empresas
 - **Transferência internacional**: as respostas vão para a empresa do assistente que a pessoa escolheu (Anthropic, OpenAI...), a pedido e com consentimento dela (art. 33, VIII). Está na política e na tela de consentimento.
 - **Registro e exclusão**: autorizações ficam no Supabase Auth (somem com a conta; `revokeGrant` desconecta); permissões no `app_metadata`; cada uso em `registro_atividades` (`assistente_ia`, 6 meses). "Baixar meus dados" inclui `assistentes_de_ia` (permissões e assistentes conectados).
 
+### Chaves de API e uso (T68, 10/12/2026)
+
+- Item `chaves-api` em `privacidade.ts`; `VERSAO_TERMOS` = `2026-12-10.2`; termos com a seção "API e chaves".
+- Guardado: nome da chave, prefixo visível, sha-256 (a chave inteira não é recuperável), datas; uso por dia e rota (pedidos e erros). Nada do conteúdo dos pedidos nem IP. Base: contrato. Uso apagado após 13 meses (`limpar_uso_api`, diária); chaves somem com a conta (`on delete cascade`).
+- RLS: a pessoa só lê as próprias linhas; escrita só pelo servidor; token de assistente de IA não lê. "Baixar meus dados" inclui `chaves_de_api` (sem o resumo).

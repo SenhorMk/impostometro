@@ -1,11 +1,12 @@
 import { consultarAliquotas } from "@/lib/agentes";
-import { limitar, parametros, preVoo, responder } from "@/lib/agentes-http";
+import { parametros, preVoo } from "@/lib/agentes-http";
+import { controlar } from "@/lib/agentes-acesso";
 
 /** GET /api/v1/aliquotas?data=2027-01-15 (T65): alíquotas cheias vigentes, status e fontes. */
-export function GET(request: Request) {
-  const limite = limitar(request, "consulta");
-  if (limite) return limite;
-  return responder(consultarAliquotas(parametros(request, ["data"])), "uma-hora");
+export async function GET(request: Request) {
+  const acesso = await controlar(request, "consulta", "aliquotas");
+  if ("resposta" in acesso) return acesso.resposta;
+  return acesso.responder(consultarAliquotas(parametros(request, ["data"])), "uma-hora");
 }
 
 export const OPTIONS = preVoo;

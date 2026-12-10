@@ -224,6 +224,17 @@ export const TRATAMENTOS: Tratamento[] = [
     conta: true,
   },
   {
+    id: "chaves-api",
+    nome: "Chaves de API e uso (só se você criar uma chave)",
+    dados:
+      "Nome que você deu à chave, o começo visível dela (por exemplo cr_AbC123), um resumo embaralhado (sha-256) que não deixa recuperar a chave, datas de criação, último uso e revogação, e quantos pedidos cada chave fez por dia e por rota (e quantos deram erro). Nunca o conteúdo dos pedidos nem o IP.",
+    finalidade: "Dar um limite de uso maior a quem integra o site a outro sistema e mostrar quanto foi usado.",
+    base: "contrato",
+    retencao: "A chave fica até você revogar ou apagar a conta. A contagem diária é apagada depois de 13 meses (limpeza diária automática).",
+    onde: "Supabase, em São Paulo. Você vê e revoga em Minha conta → API e integrações.",
+    conta: true,
+  },
+  {
     id: "assinatura",
     nome: "Assinatura",
     dados:
@@ -300,6 +311,8 @@ export type DadosDaConta = {
   atividades?: Record<string, unknown>[];
   /** T67: assistentes de IA autorizados e as permissões escolhidas */
   assistentesIa?: { permissoes: unknown; conectados: Record<string, unknown>[] };
+  /** T68: chaves de API (sem o resumo) e o uso por dia */
+  chavesApi?: { chaves: Record<string, unknown>[]; uso: Record<string, unknown>[] };
   /** o que está guardado só neste navegador */
   navegador: Record<string, string | null>;
 };
@@ -332,6 +345,7 @@ export function montarExportacao(d: DadosDaConta, geradoEm: Date, versaoTermos: 
     historico_de_calculos: d.calculos,
     registro_de_atividades: d.atividades ?? [],
     assistentes_de_ia: d.assistentesIa ?? { permissoes: null, conectados: [] },
+    chaves_de_api: d.chavesApi ?? { chaves: [], uso: [] },
     guardado_neste_navegador: d.navegador,
   };
 }

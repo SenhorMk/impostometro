@@ -153,12 +153,18 @@ Risco que sobra (documentado para o Mateus): o token do assistente é um token d
 
 Feita pelo Mateus, clique por clique, em `/mnt/project-files/PARA-FAZER-MATEUS.txt` (seção T67): ligar o OAuth Server com Authorization Path `/oauth/consent` e registro dinâmico, liberar o endereço de volta e colar o SQL `20261210180000`. Sem isso, `/api/mcp/conta` responde 503 ou 401 e o conector público continua igual.
 
+## Portal e chaves de API (T68, etapa 4)
+
+- **Portal**: `/desenvolvedores` (`src/app/desenvolvedores/page.tsx`): exemplos curl/JS/Python, resposta de exemplo calculada pelo porte no build, rotas e limites lidos do catálogo, MCP (Claude Code, `mcp.json`), chaves, erros e versões.
+- **Chave opcional**: `X-Api-Key: cr_...` ou `Authorization: Bearer cr_...`. Sem chave: limite por IP (`LIMITES_API`). Com chave: `LIMITES_COM_CHAVE` (10x) por chave, cabeçalho `X-Limite-Por-Minuto`, resposta `Cache-Control: private` e uso contado em `uso_api_diario` (rota + ok/erro). Chave errada/revogada: 401. Banco fora: 503.
+- **Código**: `chaves-api.ts` (puro), `chaves-api-servidor.ts` (conferência com memória de 60 s, `contar_uso_api` via `after`), `agentes-acesso.ts` (`controlar`), rota `/api/conta/chaves`, tela `ChavesApi.tsx` em `/conta/desenvolvedor`.
+- **Banco**: SQL `20261210200000_chaves_api.sql` (só sha-256; até 5 ativas; uso 13 meses).
+
 ## Próximas etapas (não feitas agora)
 
-Da proposta "agentic first", as etapas 1 (API), 2 (MCP público) e 3 (MCP com login, T67) estão feitas. As seguintes ficam registradas para quando houver assinantes:
+Da proposta "agentic first", as etapas 1 (API), 2 (MCP público), 3 (MCP com login, T67) e 4 (portal e chaves de API, T68) estão feitas. O que segue fica registradas para quando houver assinantes:
 
-1. **Portal para desenvolvedores (etapa 4)**: página no site explicando a API e o MCP, chaves de API para volume alto e métricas de uso.
-2. **Modelo de receita sugerido**: calculadora e MCP público grátis com limite; API de volume, lote de notas, ERPs e várias empresas na assinatura. **Decisão do T04** (preço e planos).
+1. **Modelo de receita sugerido**: calculadora e MCP público grátis com limite; API de volume, lote de notas, ERPs e várias empresas na assinatura. **Decisão do T04** (preço e planos).
 
 ## Manutenção
 

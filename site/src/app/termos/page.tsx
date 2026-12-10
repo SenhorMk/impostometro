@@ -54,6 +54,12 @@ export default function Termos() {
           pedir. O assistente é de outra empresa: o que ele faz com as respostas segue os termos dela. A IA pode interpretar errado; os
           números que valem são os que o site mostra, com a memória de cálculo.
         </p>
+        <h2>API e chaves</h2>
+        <p>
+          A API pública pode ser usada sem cadastro, com limite de pedidos. Com uma chave criada na conta, o limite é maior e o uso fica registrado
+          (só a contagem). A chave é como uma senha: não a publique. Podemos revogar chaves usadas para abuso, e os limites podem mudar com aviso no
+          portal para desenvolvedores.
+        </p>
         <h2>Mudanças nos termos</h2>
         <p>
           Quando estes termos ou a política de privacidade mudarem de forma relevante, a versão acima muda e quem tem conta é avisado para

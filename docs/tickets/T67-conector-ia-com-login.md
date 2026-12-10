@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| Status | 🟡 Código em PR. Precisa de 1 SQL (`20261210180000_assistentes_ia.sql`) e de ligar o OAuth Server no Supabase (passo a passo em `/mnt/project-files/PARA-FAZER-MATEUS.txt`). Diário: [`../diario/2026-12-10-t67-conector-ia-com-login.md`](../diario/2026-12-10-t67-conector-ia-com-login.md) |
+| Status | ✅ Merged (PR #75, 10/12/2026). Falta aplicar o SQL (o conector do Supabase travou na confirmação) e ligar o OAuth Server. Precisa de 1 SQL (`20261210180000_assistentes_ia.sql`) e de ligar o OAuth Server no Supabase (passo a passo em `/mnt/project-files/PARA-FAZER-MATEUS.txt`). Diário: [`../diario/2026-12-10-t67-conector-ia-com-login.md`](../diario/2026-12-10-t67-conector-ia-com-login.md) |
 | Marco e prioridade | C · P1 |
 | Depende de | T65 (MCP público), T66 (página /ia), T48 (registro de atividades), T62 (várias empresas), T59 (painel do mês) |
 | Responsável | Agente de site. Mateus aprova no PR e faz a configuração única no Supabase |
