@@ -10,6 +10,8 @@
  * tratamento especial que podem valer para ele (anexos da LC 214/2025). Cada par
  * código + classificação é conferido no porte: só entra se a calculadora calcula.
  * A classificação 000001 (tributação integral) vale para todos.
+ * Produtos com Imposto Seletivo (bebidas, cigarros, veículos...) são conferidos como
+ * revenda, com o grupo do IS que o site manda (src/lib/imposto-seletivo.ts).
  *
  * Saída: src/dados/codigos-oficiais.json (não é usado pelo porte, só pela busca).
  */
@@ -19,6 +21,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { calcularOperacao } from "../../src/motor/observabilidade.ts";
 import { VERSAO_BANCO } from "../../src/motor/tabelas.ts";
+import { ALIQUOTA_PREENCHIMENTO_REVENDA, avisoSeletivo, grupoRevenda } from "../../src/lib/imposto-seletivo.ts";
 
 const caminhoBanco = process.argv[2];
 if (!caminhoBanco) {
@@ -66,6 +69,12 @@ function calcula(tipo: "ncm" | "nbs", codigo: string, cClassTrib: string): boole
     aliquotasNominais: { cbs: 11.2, ibsEstadual: 0.05, ibsMunicipal: 0.05 },
   };
   if (tipo === "ncm") Object.assign(item, { quantidade: 1, unidade: "UN" });
+  // Produto com Imposto Seletivo: a calculadora exige o grupo do IS. Conferimos como revenda
+  // (cClassTrib do IS 200007), que é o caso que o site calcula (ver src/lib/imposto-seletivo.ts).
+  if (tipo === "ncm" && avisoSeletivo(codigo, DATA)) {
+    item.impostoSeletivo = grupoRevenda(100, 1, "UN");
+    (item.aliquotasNominais as Record<string, unknown>).impostoSeletivo = ALIQUOTA_PREENCHIMENTO_REVENDA;
+  }
   const r = calcularOperacao({ id: "busca", versao: "1.0.0", dhFatoGerador: `${DATA}T12:00:00-03:00`, municipio: 3550308, uf: "SP", itens: [item] });
   const obj = (r.corpo as { objetos?: { estadoItem: string }[] }).objetos?.[0];
   return r.status === 200 && obj?.estadoItem === "CALCULO_SIMULADO";

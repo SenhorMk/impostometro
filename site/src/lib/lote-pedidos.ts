@@ -24,6 +24,7 @@ export function pedidoDaNota(n: NotaLida, idx: number): NotaParaCalcular {
         quantidade: i.quantidade,
         unidade: i.unidade,
         cClassTrib: i.classificacaoUsada ?? SUGESTAO_PADRAO,
+        ...(i.cfop ? { cfop: i.cfop } : {}),
       })),
   };
 }

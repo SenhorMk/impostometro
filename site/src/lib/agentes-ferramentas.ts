@@ -49,6 +49,12 @@ export const CAMPOS_SIMULACAO: Record<string, Esquema> = {
     description: "Classificação tributária (6 números). Opcional: com atividade, vem do dicionário; com codigo, o padrão é 000001 (tributação integral, sem redução).",
   },
   data: campoData,
+  seletivo: {
+    type: "string",
+    enum: ["revenda", "fabricacao"],
+    description:
+      "Só para produto com Imposto Seletivo (bebidas, cigarros, veículos, bens minerais...). \"revenda\": quem vende comprou pronto; a CBS e o IBS são calculados e o IS não incide de novo. \"fabricacao\": fabricação, extração ou importação; ainda não calculado, porque a Receita não pôs as alíquotas do IS na calculadora oficial.",
+  },
 };
 
 export const FERRAMENTAS: Ferramenta[] = [

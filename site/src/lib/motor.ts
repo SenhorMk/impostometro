@@ -16,6 +16,7 @@
 import { calcularOperacao } from "../motor/observabilidade.ts";
 import { versao as versaoCalculadora } from "../motor/versao.ts";
 import { aliquotasPara, VERSAO_TABELA } from "./aliquotas.ts";
+import { avisoSeletivo, ALIQUOTA_PREENCHIMENTO_REVENDA, grupoRevenda, CLASSIFICACAO_IS_REVENDA, fundamentacaoDaMemoria, mensagemSemAliquota } from "./imposto-seletivo.ts";
 import type { ParteTributo, PedidoCalculo, ResultadoCalculo } from "./tipos.ts";
 
 /** Mensagens em português simples para os erros mais comuns do motor. */
@@ -24,6 +25,8 @@ export const ERROS_AMIGAVEIS: Record<string, string> = {
   "REG-003": "Não encontramos esse código NBS na tabela oficial para esta data.",
   "REG-010": "Esse código de serviço não combina com a classificação escolhida.",
   "REG-011": "Esse código de produto não combina com a classificação escolhida.",
+  "REG-013": "Este produto tem Imposto Seletivo e a calculadora precisa saber se ele é revendido ou fabricado. Veja /imposto-seletivo.",
+  "REG-035": "A Receita ainda não colocou na calculadora oficial a alíquota do Imposto Seletivo deste produto.",
 };
 
 type Json = Record<string, unknown>;
@@ -81,6 +84,24 @@ export async function calcular(pedido: PedidoCalculo): Promise<ResultadoCalculo>
   };
   if (pedido.tipo === "ncm") Object.assign(item, { quantidade: 1, unidade: "UN" });
 
+  // Imposto Seletivo (ver src/lib/imposto-seletivo.ts): revenda calcula; fabricação ainda não.
+  const seletivo = pedido.tipo === "ncm" ? avisoSeletivo(pedido.codigo, data) : null;
+  if (seletivo) {
+    if (pedido.seletivo !== "revenda") {
+      return {
+        ok: false,
+        estado: pedido.seletivo === "fabricacao" ? "IMPOSTO_SELETIVO_SEM_ALIQUOTA" : "IMPOSTO_SELETIVO_ESCOLHER",
+        mensagem:
+          pedido.seletivo === "fabricacao"
+            ? mensagemSemAliquota(seletivo)
+            : `${seletivo.grupo} têm Imposto Seletivo. Você revende (comprou pronto) ou fabrica/importa?`,
+        impostoSeletivo: { grupo: seletivo.grupo, situacao: pedido.seletivo },
+      };
+    }
+    item.impostoSeletivo = grupoRevenda(pedido.valor, 1, "UN");
+    (item.aliquotasNominais as Json).impostoSeletivo = ALIQUOTA_PREENCHIMENTO_REVENDA;
+  }
+
   const operacao = {
     id: crypto.randomUUID().replaceAll("-", ""),
     versao: "1.0.0",
@@ -132,6 +153,7 @@ export async function calcular(pedido: PedidoCalculo): Promise<ResultadoCalculo>
   const ibsTotal = num(pegar(g, "vIBS"));
   const base = g ? num(pegar(g, "vBC")) : pedido.valor;
   const total = Math.round((cbs.valor + ibsTotal) * 100) / 100;
+  const memoriaIs = pegar(objeto, "tribCalc", "IS", "memoriaCalculo") as string | undefined;
 
   return {
     ok: true,
@@ -145,6 +167,17 @@ export async function calcular(pedido: PedidoCalculo): Promise<ResultadoCalculo>
     percentualSobreVenda: base > 0 ? (total / base) * 100 : 0,
     fundamentacao,
     semAliquota: !g,
+    ...(seletivo && pedido.seletivo === "revenda"
+      ? {
+          impostoSeletivo: {
+            grupo: seletivo.grupo,
+            situacao: "revenda" as const,
+            cClassTrib: CLASSIFICACAO_IS_REVENDA,
+            fundamentacao: fundamentacaoDaMemoria(memoriaIs),
+            memoria: memoriaIs,
+          },
+        }
+      : {}),
     dataFatoGerador: data,
     versaoMotor: versao.versaoApp,
     versaoTabelaMotor: versao.versaoDb,

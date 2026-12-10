@@ -4,6 +4,7 @@
  * Resultado de um lote de notas (T17), com a conta aberta de cada item.
  * Usado no importador e ao reabrir um lote do histórico (T18).
  */
+import Link from "next/link";
 import { useState } from "react";
 import { dataBR, emPercentual, emReais } from "@/lib/formato";
 import { contarEvento } from "@/lib/funil";
@@ -242,6 +243,13 @@ function ItemResultado({ item, calc }: { item: ItemNota; calc: ItemCalculado }) 
           <p>
             <strong className="text-tinta">IBS:</strong> {reais(calc.ibsCentavos ?? 0)}
           </p>
+          {calc.seletivoRevenda && (
+            <p>
+              <strong className="text-tinta">Imposto Seletivo:</strong> não cobrado. O CFOP {item.cfop} é de revenda, e o imposto já foi pago por quem
+              fabricou ou importou (classificação oficial 200007).{" "}
+              <Link href="/imposto-seletivo" className="underline">Entenda</Link>
+            </p>
+          )}
           {calc.memoria && (
             <p className="break-words font-mono text-[11px] leading-relaxed">
               <strong className="font-sans text-tinta">Memória de cálculo oficial (CBS):</strong> {calc.memoria}

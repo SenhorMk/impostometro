@@ -11,7 +11,7 @@
  *  3. as 52 atividades do "o que você vende?" do site;
  *  4. uma varredura de TODAS as classificações tributárias (cClassTrib) vigentes,
  *     com NCM/NBS do anexo de cada uma, em vários valores e datas;
- *  5. Imposto Seletivo (bebidas, cigarros, veículos...) e tributação regular;
+ *  5. Imposto Seletivo (bebidas, cigarros, veículos...), inclusive a revenda que o site usa, e tributação regular;
  *  6. erros de propósito (campos inválidos, NCM inexistente, UF errada...);
  *  7. 300 pedidos aleatórios (semente fixa) para forçar arredondamentos difíceis.
  *
@@ -173,6 +173,20 @@ function casosImpostoSeletivo(): Caso[] {
       nome: `IS ${ncm} com ad rem informada`,
       entrada: operacao(`is-${ncm}-c`, [is(ncm, 333.33, { impostoInformado: 12.5 }, { ...NOMINAIS_2027, impostoSeletivo: { adValorem: 7.5, adRem: 1.25 } })]),
     });
+    // Revenda, como o site manda (src/lib/imposto-seletivo.ts): cClassTrib do IS 200007 e
+    // alíquota do IS só para preencher o campo (0 e 9 têm que dar o mesmo IS zero).
+    for (const adValorem of [0, 9]) {
+      casos.push({
+        nome: `IS ${ncm} revenda (200007) com alíquota ${adValorem}`,
+        entrada: operacao(`is-${ncm}-r${adValorem}`, [
+          item(1, {
+            ncm, cClassTrib: "000001", baseCalculo: 150, quantidade: 12, unidade: "UN",
+            impostoSeletivo: { cst: "200", cClassTrib: "200007", baseCalculo: 150, quantidade: 12, unidade: "UN" },
+            aliquotasNominais: { ...NOMINAIS_2027, impostoSeletivo: { adValorem } },
+          }),
+        ]),
+      });
+    }
     casos.push({
       nome: `IS ${ncm} sem grupo IS`,
       entrada: operacao(`is-${ncm}-d`, [item(1, { ncm, cClassTrib: "000001", baseCalculo: 150, aliquotasNominais: NOMINAIS_2027 })]),

@@ -389,8 +389,17 @@ export function perguntas(fase: boolean): Pergunta[] {
     id: "nao-calculado",
     pergunta: "Por que um item aparece como “não calculado”?",
     resposta: [
-      "Quando a calculadora oficial não consegue calcular um item (por exemplo, a nota não traz o NCM, ou o produto pede dados do Imposto Seletivo), o site não inventa número: mostra “não calculado” com o motivo, e o item fica fora da soma.",
+      "Quando a calculadora oficial não consegue calcular um item (por exemplo, a nota não traz o NCM), o site não inventa número: mostra “não calculado” com o motivo, e o item fica fora da soma.",
     ],
+  },
+  {
+    id: "imposto-seletivo",
+    pergunta: "Vendo bebida, cigarro ou carro. O site calcula?",
+    resposta: [
+      "Esses produtos têm Imposto Seletivo a partir de 2027. Se você revende (comprou pronto), o site calcula a CBS e o IBS normalmente: na simulação, escolha “Eu revendo”; na importação de XML, os itens com CFOP de revenda (como 5102 e 5405) são calculados sozinhos.",
+      "Se você fabrica, extrai ou importa, o item aparece como “não calculado”: o Imposto Seletivo entra na base da CBS e do IBS, e a Receita ainda não colocou as alíquotas dele na calculadora oficial.",
+    ],
+    link: { href: "/imposto-seletivo", rotulo: "Ver a lista oficial de produtos com Imposto Seletivo" },
   },
   {
     id: "classificacao",
