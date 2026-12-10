@@ -61,15 +61,15 @@ export function VisaoGeral() {
         : "Assinante"
       : r?.assinatura?.status === "pendente"
         ? "Esperando o pagamento"
-        : acesso.situacao === "previa"
-          ? "Prévia grátis"
+        : acesso.situacao === "teste"
+          ? "Fase de testes: tudo liberado"
           : "Grátis";
   const planoDetalhe = !acesso
     ? ""
     : assinante && r?.assinatura?.valido_ate
       ? `Acesso até ${dataBR(r.assinatura.valido_ate)}.`
-      : acesso.situacao === "previa"
-        ? `Importação de até ${acesso.limiteNotas} notas por vez, até a assinatura abrir.`
+      : acesso.situacao === "teste"
+        ? `Todas as funções grátis, sem cobrança: importe até ${acesso.limiteNotas} notas por vez.`
         : acesso.vendeAssinatura
           ? "Simulação grátis. Assine para importar as notas do mês."
           : "Simulação de uma venda grátis.";
@@ -81,6 +81,11 @@ export function VisaoGeral() {
         !empresa && { texto: "Informe a cidade e o regime da empresa", href: "/conta/empresa", acao: "Preencher" },
         temSenha === false && { texto: "Crie uma senha: a conta foi criada pelo link do e-mail ou pelo Google e ainda não tem uma", href: "/conta/seguranca", acao: "Criar senha" },
         r.calculos === 0 && { texto: "Faça o primeiro cálculo: ele fica guardado no histórico", href: "/#calculadora", acao: "Calcular" },
+        acesso?.situacao === "teste" && {
+          texto: "Importe o XML das notas do mês: na fase de testes está liberado e grátis",
+          href: "/importar",
+          acao: "Importar",
+        },
         acesso?.vendeAssinatura && !assinante && r.assinatura?.status !== "pendente" && {
           texto: "Assine para importar o XML de todas as notas do mês",
           href: "/conta/assinatura",
@@ -102,7 +107,7 @@ export function VisaoGeral() {
       )}
 
       <div className="grid gap-px border border-borda bg-borda sm:grid-cols-3">
-        <Quadro rotulo="Plano" valor={plano} detalhe={planoDetalhe} href="/conta/assinatura" acao="Assinatura e cobranças" />
+        <Quadro rotulo="Plano" valor={plano} detalhe={planoDetalhe} href="/conta/assinatura" acao={acesso?.faseDeTestes ? "Ver o plano" : "Assinatura e cobranças"} />
         <Quadro
           rotulo={lista.empresas.length > 1 ? "Empresa em uso" : "Empresa"}
           valor={!r ? "…" : empresa ? empresa.apelido : "Não informada"}

@@ -97,14 +97,14 @@ export function Resultado({ resultado, descricao, cidade }: Props) {
         <div className="mt-5 rounded-xl bg-fundo p-4">
           <p className="font-medium">Quer o total do mês, nota por nota?</p>
           <p className="mt-1 text-sm text-suave">
-            Assinantes enviam os XMLs das notas e veem a CBS e o IBS de todas as vendas de uma vez.
+            Com uma conta, você envia os XMLs das notas e vê a CBS e o IBS de todas as vendas de uma vez.
           </p>
           <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold">
             <Link href="/demonstracao" className="text-marca-700 underline">
               Ver um mês de exemplo calculado
             </Link>
             <Link href="/#planos" className="text-marca-700 underline">
-              Como funciona a assinatura
+              Como funciona a importação
             </Link>
           </div>
         </div>
