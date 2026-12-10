@@ -40,7 +40,7 @@ function fonteFalsa() {
   const guardados: (CalculoSalvo & { detalhe: DetalheXml | null })[] = [];
   const fonte: FonteDaConta = {
     empresas: async () => [MERCADINHO, OFICINA],
-    calculosXml: async () => guardados.map(({ detalhe: _d, ...c }) => c).reverse(),
+    calculosXml: async () => guardados.map((g) => ({ ...g, detalhe: undefined }) as unknown as CalculoSalvo).reverse(),
     detalhes: async (ids) => new Map(guardados.filter((g) => ids.includes(g.id)).map((g) => [g.id, g.detalhe])),
     guardar: async (novo: NovoCalculo) => {
       const id = `00000000-0000-4000-8000-00000000000${guardados.length + 1}`;
