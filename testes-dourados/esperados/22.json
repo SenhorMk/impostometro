@@ -1,8 +1,8 @@
 {
   "id": "22",
   "descricao": "Leite (cesta básica, redução 100%)",
-  "motor": "1.7.2",
-  "tabelas": "V0073",
+  "motor": "1.7.3",
+  "tabelas": "V0074",
   "entrada": {
     "id": "dourado-22",
     "versao": "1.0.0",

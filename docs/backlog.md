@@ -34,7 +34,8 @@ A prioridade é tornar o site confiável e utilizável, depois abrir a entrega p
 | [T54](tickets/T54-lista-de-espera-confirmacao-email.md) · Confirmação por e-mail da lista de espera (double opt-in), e-mail com a marca, página /lista-espera | A | 🟡 No ar (PR #60): SQL 20261205120000 e as 3 variáveis conferidos em 06/12; falta um teste real com e-mail | T49 |
 | [T60](tickets/T60-preencher-simulacao-pela-foto-da-nota.md) · Preencher a simulação pela foto da nota: leitura no aparelho, chave conferida pelo dígito verificador, a pessoa confere antes de calcular | C | 🟢 PR #65 na main; fase 2 (fotos reais da internet, QR no iPhone) em PR; falta teste no celular | — |
 | [T62](tickets/T62-varias-empresas-por-conta.md) · Várias empresas por conta: troca rápida, histórico e planilha por empresa, importação reconhece o CNPJ, isolamento testado no banco | B | 🟡 PR #66 (06/12); SQL 20261206150000 depois do merge; limite por plano = Decisão do T62 | T15, T18 |
-| [T63](tickets/T63-central-de-ajuda.md) · Central de ajuda (`/ajuda`): guia passo a passo de cada função com prints, perguntas frequentes, como dar opinião e links nos pontos onde a pessoa trava | A | 🟡 PR #69 (07/12); sem SQL nem variável nova | T45, T59, T60, T62 |
+| [T64](tickets/T64-fase-de-testes-tudo-liberado.md) · Fase de testes: quem entra na conta usa tudo grátis (assinatura em pausa, código intacto) | A | 🟡 Em PR (09/12); sem SQL e sem mudar variável | T37 |
+| [T63](tickets/T63-central-de-ajuda.md) · Central de ajuda (`/ajuda`): guia passo a passo de cada função com prints, perguntas frequentes, como dar opinião e links nos pontos onde a pessoa trava | A | 🟡 PR #69 (07/12, 2ª versão 10/12); sem SQL nem variável nova | T45, T59, T60, T62 |
 | [T50](tickets/T50-demonstracao-publica.md) · Demonstração pública: um mês fictício de notas calculado, sem conta (`/demonstracao`) | A | 🟡 Em PR (06/12) | — |
 | [T51](tickets/T51-hero-resultado-e-oferta.md) · Da primeira simulação à experiência mensal: links para lista de espera e demonstração, aviso do Simples | A | 🟡 Parte em PR (06/12); falta a oferta vinda de `/api/acesso` | — |
 | [T55](tickets/T55-preciso-de-cnpj-em-2027.md) · Guia e teste "Preciso de CNPJ em 2027?" para quem passa a ser contribuinte | C | 🟡 Código em PR; revisão contábil pendente | — |
@@ -59,7 +60,7 @@ Lançamento 1 (calculadora grátis pública): meta 23/12/2026. Lançamento 2 (as
 |---|---|---|---|
 | T01 | Rodar o motor oficial e medir RAM e tempo | ✅ | v1.7.2, 12 ms por cálculo, ~600 MB. `calculadora/` |
 | T02 | 30 operações de referência (testes dourados) | ✅ | `testes-dourados/`. 6 conferidas à mão; falta revisão de contador |
-| T03 | Tabela de alíquotas 2027 versionada | ✅ | `site/src/dados/aliquotas.json`. CBS 11,2% provisória até 15/12/2026 |
+| T03 | Tabela de alíquotas 2027 versionada | ✅ | `site/src/dados/aliquotas.json`. CBS 10,4% (referência 10,5% aprovada pelo Senado em 09/12/2026), provisória até a resolução ser publicada |
 | T04 | Nome, domínio, preço, regime, quem programa | 🧑 | marca decidida em 01/12/2026: "Calcula Reforma by mkautobots" no domínio `calculareforma.mkautobots.site` (T46, [`marca.md`](marca.md)); preço ainda provisório em `site/src/lib/config.ts` |
 | T46 | Marca com o selo mkautobots e imagens do site | 🟡 | logo, favicon, imagem de compartilhamento, e-mails e 3 ilustrações na main (PR #49); busca no INPI com o Mateus |
 
@@ -69,7 +70,7 @@ Lançamento 1 (calculadora grátis pública): meta 23/12/2026. Lançamento 2 (as
 |---|---|---|---|
 | T05 | Vercel e Supabase | 🟡 | site no ar na Vercel (projeto `impostometro`, deploy automático da `main`). Supabase criado e registro do T10 validado no site local; login pendente ([`banco.md`](banco.md)). Domínio depende do T04 |
 | T06 | Repositório, CI e deploy automático | ✅ | CI (`.github/workflows/`) com comparação porte × oficial; a Vercel publica a `main` e gera prévia de cada PR (comentário do bot da Vercel no PR #6) |
-| T08b | Porte da calculadora para TypeScript (roda dentro do site) | ✅ | `site/src/motor/`. 1.519 de 1.519 pedidos idênticos à oficial 1.7.2. Atualização em [`manutencao.md`](manutencao.md) |
+| T08b | Porte da calculadora para TypeScript (roda dentro do site) | ✅ | `site/src/motor/`. 1.519 de 1.519 pedidos idênticos à oficial 1.7.3 (10/12/2026). Atualização em [`manutencao.md`](manutencao.md) |
 | T08 | Serviço de cálculo | ✅ | `site/src/lib/motor.ts`, agora chamando o porte. Quem está logado tem cada cálculo guardado no histórico (T18) |
 
 ## Sprint 2 · Calculadora grátis

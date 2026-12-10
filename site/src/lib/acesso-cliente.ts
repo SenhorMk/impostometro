@@ -15,6 +15,8 @@ export type EstadoAcesso = {
   mensagem: string;
   proximoPasso: { texto: string; href: string } | null;
   vendeAssinatura: boolean;
+  /** Fase de testes (MODO_ACESSO=previa): conta logada usa tudo grátis; preço e checkout ficam escondidos. */
+  faseDeTestes: boolean;
   cancelamentoDisponivel: boolean;
 };
 
@@ -24,6 +26,7 @@ const FALHA: EstadoAcesso = {
   mensagem: "Não conseguimos conferir o seu acesso agora. Recarregue a página em alguns instantes.",
   proximoPasso: null,
   vendeAssinatura: false,
+  faseDeTestes: false,
   cancelamentoDisponivel: false,
 };
 

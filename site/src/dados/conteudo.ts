@@ -187,7 +187,7 @@ export const ARTIGOS: Artigo[] = [
         "Os créditos de PIS e Cofins que não forem usados até a extinção dessas contribuições continuam válidos no mesmo prazo e podem abater a CBS, desde que estejam registrados na escrituração (art. 378). Na virada de 2027, vale saber quanto a empresa tinha de crédito antigo.",
       ], fontes: ["lei"] },
       { titulo: "Onde este site ajuda e onde não ajuda", paragrafos: [
-        "Assinantes guardam cada cálculo com a versão da calculadora e da tabela de alíquotas usadas, para comparar meses e levar ao contador. Esse histórico é uma ferramenta de conferência: não é escrituração, não é livro fiscal e não substitui as notas fiscais.",
+        "Quem tem conta guarda cada cálculo com a versão da calculadora e da tabela de alíquotas usadas, para comparar meses e levar ao contador. Esse histórico é uma ferramenta de conferência: não é escrituração, não é livro fiscal e não substitui as notas fiscais.",
         "Este texto resume a lei para empresários e não é parecer jurídico ou contábil. Antes de decidir, confirme com o seu contador.",
       ] },
     ],

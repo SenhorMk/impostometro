@@ -32,7 +32,7 @@ export const SECOES = [
   { href: "/conta", nome: "Visão geral", curto: "Início" },
   { href: "/conta/painel", nome: "Painel do mês", curto: "Painel" },
   { href: "/conta/empresa", nome: "Empresas", curto: "Empresas" },
-  { href: "/conta/assinatura", nome: "Assinatura e cobranças", curto: "Assinatura" },
+  { href: "/conta/assinatura", nome: "Plano e cobranças", curto: "Plano" },
   { href: "/conta/historico", nome: "Histórico de cálculos", curto: "Histórico" },
   { href: "/conta/seguranca", nome: "Acesso e segurança", curto: "Segurança" },
   { href: "/conta/privacidade", nome: "Privacidade e dados", curto: "Privacidade" },
@@ -251,7 +251,7 @@ export function PainelConta({ children }: { children: React.ReactNode }) {
           {/* T63: ajuda a um clique de qualquer seção da conta. */}
           <p className="pb-3 text-xs text-suave lg:px-4 lg:pt-2">
             Dúvidas?{" "}
-            <Link href="/ajuda#conta" className="underline hover:text-tinta">
+            <Link href="/ajuda" className="underline hover:text-tinta">
               Central de ajuda
             </Link>
           </p>

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Cabecalho } from "@/components/Cabecalho";
 import { PortaoAssinante } from "@/components/PortaoAssinante";
 import { Rodape } from "@/components/Rodape";
+import { faseDeTestes, modoDeAcesso } from "@/lib/acesso-regras";
 
 // Área de assinante (T16/T17). Quem pode importar é decidido no servidor (T37, docs/acesso.md). Fora do Google.
 export const metadata: Metadata = {
@@ -11,11 +12,13 @@ export const metadata: Metadata = {
 };
 
 export default function Importar() {
+  // Lido no build, como o resto da configuração: mudar MODO_ACESSO na Vercel só vale após um novo deploy.
+  const teste = faseDeTestes(modoDeAcesso());
   return (
     <>
       <Cabecalho />
       <main className="mx-auto w-full max-w-3xl px-4 py-10 sm:py-14">
-        <p className="text-sm font-medium text-marca-700">Área de assinante</p>
+        <p className="text-sm font-medium text-marca-700">{teste ? "Fase de testes · grátis com a sua conta" : "Área de assinante"}</p>
         <h1 className="mt-1 text-3xl font-bold tracking-tight">CBS e IBS das notas do mês</h1>
         <p className="mt-2 text-suave">
           Envie os XMLs das suas notas de venda (NF-e e NFC-e) e de serviço (NFS-e do padrão nacional) e veja o imposto da reforma em cada item, calculado pela
@@ -45,7 +48,7 @@ export default function Importar() {
           </ul>
           <p className="mt-2 text-suave">
             Primeira vez?{" "}
-            <Link href="/ajuda#importar" className="font-medium text-marca-700 underline">
+            <Link href="/ajuda/importar" className="font-medium text-marca-700 underline">
               Veja o passo a passo com as telas
             </Link>{" "}
             e onde achar os XMLs.

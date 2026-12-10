@@ -22,7 +22,7 @@ Limitação: sem `withSentryConfig` e sem token de upload, os erros do navegador
 
 `GET /api/saude` faz um cálculo de verdade com a calculadora (camiseta de R$ 100 em São Paulo, caso 01 dos testes dourados) e responde:
 
-- `200 {"ok": true, "calculadora": "1.7.2", "tabelas": "V0073", "aliquotas": "...", "ms": 3}` quando está tudo bem;
+- `200 {"ok": true, "calculadora": "1.7.3", "tabelas": "V0074", "aliquotas": "...", "ms": 3}` quando está tudo bem;
 - `503` quando a calculadora não calcula.
 
 Não usa banco nem serviços de fora, então pode ser chamado a cada poucos minutos sem custo.

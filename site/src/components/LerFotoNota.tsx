@@ -143,7 +143,7 @@ export function LerFotoNota({ aoPreencher }: { aoPreencher: (p: Preenchimento) =
       <p className="mt-1 text-xs text-suave">
         Dica: no DANFE (folha A4), para achar o produto (NCM), fotografe de perto o quadro &quot;Dados do produto&quot;. Cupom de mercado
         não traz NCM: dele lemos o valor e o estado.{" "}
-        <Link href="/ajuda#foto" className="underline hover:text-tinta">Passo a passo com as telas</Link>
+        <Link href="/ajuda/foto" className="underline hover:text-tinta">Passo a passo com as telas</Link>
       </p>
 
       <input ref={entrada} type="file" accept="image/*" className="sr-only" onChange={aoEscolherArquivo} aria-describedby={idAviso} tabIndex={-1} />

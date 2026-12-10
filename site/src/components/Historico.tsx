@@ -267,7 +267,7 @@ export function Historico() {
           <p className="font-medium">Nenhum cálculo guardado ainda</p>
           <p className="mt-1 text-sm text-suave">
             Faça uma simulação ou importe as notas do mês: o resultado aparece aqui.{" "}
-            <Link href="/ajuda#historico" className="underline hover:text-tinta">Como funciona o histórico</Link>
+            <Link href="/ajuda/historico" className="underline hover:text-tinta">Como funciona o histórico</Link>
           </p>
           <div className="mt-4 flex flex-wrap justify-center gap-3">
             <Link href="/#calculadora" className="botao-secundario">

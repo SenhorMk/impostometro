@@ -1,8 +1,8 @@
 {
   "id": "05",
   "descricao": "Desenvolvimento de software pronto (serviço, alíquota cheia)",
-  "motor": "1.7.2",
-  "tabelas": "V0073",
+  "motor": "1.7.3",
+  "tabelas": "V0074",
   "entrada": {
     "id": "dourado-05",
     "versao": "1.0.0",

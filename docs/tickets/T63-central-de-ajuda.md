@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| Status | 🟡 Em PR #69 (07/12/2026) |
+| Status | 🟡 Em PR #69 (07/12/2026; segunda versão em 10/12/2026) |
 | Marco | A |
 | Prioridade | P0 (10 contadores convidados para testar em 06/12/2026; Mateus: "precisamos criar um help para quem não sabe usar") |
 | Pontos | 2 |
@@ -23,13 +23,17 @@ Como contador convidado para testar, ou como pessoa que vai precisar de CNPJ em 
 - [x] Links para a ajuda: cabeçalho ("Ajuda" no lugar de "Dúvidas"), rodapé, calculadora ("Como usar"), foto da nota, `/importar`, passo de classificação da importação ("O que é isso?"), menu da conta, painel do mês vazio, histórico vazio, tela de entrar ("Problemas para entrar?") e `/contato`.
 - [x] `/ajuda` no sitemap. Link `/ajuda#pergunta` abre a pergunta (inclusive no Safari antigo, `AbrirPergunta.tsx`).
 - [x] Sem SQL, sem variável nova, sem fluxo de dados novo (LGPD: `privacidade.ts` e `VERSAO_TERMOS` não mudam).
+- [x] Segunda versão (10/12/2026, pedido do Mateus: "deixar mais top"): bloco "Comece aqui: 2 minutos, sem cadastro" com botão "Simular agora"; busca que filtra guias e perguntas no aparelho; cartões separados em "Sem cadastro" e "Com a conta grátis"; um guia por página em `/ajuda/[guia]` (anterior/próximo, migalha, endereço próprio no Google).
+- [x] Textos acompanham `MODO_ACESSO` (T64): na fase de testes, conta grátis usa tudo e nada é cobrado; com a cobrança ligada, voltam os textos de assinante.
+- [x] A pergunta da alíquota é montada a partir de `aliquotas.json` (hoje CBS 10,4%), para não ficar com número velho. Prints da simulação e da importação refeitos com a CBS de 10,4%.
 - [ ] Mateus revisar o texto e os prints.
 
 ## Transparência e limites
 
 - A ajuda não mostra número calculado próprio: os prints são telas do site com o resultado do porte.
 - O guia de importação diz o que ainda não é coberto (Simples, MEI, NFS-e municipal) e que o resultado é simulação.
-- **Suposição:** "fase de testes, até 20 notas por vez" vale enquanto `MODO_ACESSO=previa` na Vercel. Quando a assinatura abrir, atualizar o guia "Importar" e a pergunta "Quanto custa?" em `site/src/dados/ajuda.ts`.
+- Os textos de preço seguem `MODO_ACESSO` (lido no build): `acesso` vale na fase de testes e `acessoAssinatura` quando a cobrança é religada; "Quanto custa?" tem as duas versões em `perguntas(fase)`.
+- Endereço de guia que não existe mostra a página de "não encontrado", mas com status 200 (mesmo comportamento de `/artigos/[slug]`: `dynamicParams = false` não é aceito com `cacheComponents`).
 
 ## Manutenção (para agentes)
 

@@ -25,7 +25,7 @@ Regras: código em PR, teste simulado ou variável salva **não** contam como va
 | Endereço | <https://calculareforma.mkautobots.site> (domínio verificado na Vercel; `impostometro-opal.vercel.app` continua respondendo, com canônica apontando para o domínio) |
 | Deploy de produção | `dpl_3vvTJDCCbcbtfTwGRX4EWMFMqGje`, Ready |
 | Commit publicado | `88a92b4` (merge do PR #43, que junta os PRs #32 e #36 a #42) |
-| Calculadora / tabelas / alíquotas | 1.7.2 / V0073 / 2026-11-25 (resposta de `/api/saude`) |
+| Calculadora / tabelas / alíquotas | 1.7.3 / V0074 / 2026-12-10 (resposta de `/api/saude`) |
 | PRs abertos que mudam esta lista | nenhum (todos entraram na `main` em 30/11) |
 
 Como foi conferido: páginas e APIs públicas lidas pela ferramenta da Vercel (a rede do agente não acessa o site direto); variáveis de ambiente listadas **só pelo nome** (valores não foram abertos); banco consultado em leitura (tabelas, funções e contagem do funil, nenhum dado pessoal).
@@ -89,7 +89,7 @@ Bloqueia a cobrança, não a calculadora grátis. Cada item precisa ser validado
 | B10 | LGPD | Política completa, baixar meus dados, aceites por versão, contas inativas | 🟡 | L, P | PR #36 na `main` (30/11); SQL `20261128120000_lgpd.sql` **não** aplicado (tabela `aceites_termos` não existe em 30/11): o site usa o jeito antigo de aceite até lá | Rodar o SQL no SQL Editor (Mateus) |
 | B11 | T21 | Termos e privacidade revisados por advogado | ❌ | C | Textos marcados como rascunho | Revisão jurídica (Mateus) |
 | B12 | T04 | Nome e preço finais | ❌ | C | "Calcula Reforma" e R$ 29 são provisórios em `site/src/lib/config.ts` | Decisão (Mateus) |
-| B13 | Alíquota | CBS de 2027 conferida depois de 15/12/2026 | ❌ | C | 11,2% provisória em `aliquotas.json` | Atualizar após o Senado ([`manutencao.md`](manutencao.md)) (agente) |
+| B13 | Alíquota | CBS de 2027 conferida depois de 15/12/2026 | 🟡 | C | 10,4% em `aliquotas.json` (Senado aprovou 10,5% em 09/12/2026) | Mudar para "oficial" quando a resolução sair no Diário Oficial ([`manutencao.md`](manutencao.md)) (agente) |
 
 **Pode cobrar quando:** B1 a B13 verdes, com a evidência anotada, e os planos pagos decididos (abaixo).
 

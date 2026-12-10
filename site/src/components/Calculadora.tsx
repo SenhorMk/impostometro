@@ -550,7 +550,7 @@ export function Calculadora() {
         </button>
         <p className="text-center text-xs text-suave">
           Grátis, sem cadastro. Mesma conta da calculadora oficial da Receita Federal.{" "}
-          <Link href="/ajuda#simular" className="underline hover:text-tinta">Como usar</Link>
+          <Link href="/ajuda/simular" className="underline hover:text-tinta">Como usar</Link>
         </p>
       </form>
 

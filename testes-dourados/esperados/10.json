@@ -1,8 +1,8 @@
 {
   "id": "10",
   "descricao": "Pré-escola, mensalidade de R$ 850,00",
-  "motor": "1.7.2",
-  "tabelas": "V0073",
+  "motor": "1.7.3",
+  "tabelas": "V0074",
   "entrada": {
     "id": "dourado-10",
     "versao": "1.0.0",

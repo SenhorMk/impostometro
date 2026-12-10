@@ -58,7 +58,7 @@ O que **não** foi portado (o site não usa; se alguém mandar, o porte recusa c
 2. Ela escolhe "Restaurante / pizzaria / lanchonete" → NBS `103011000`, cClassTrib `200047`.
 3. O navegador manda `POST /api/calcular` com `{ tipo, codigo, cClassTrib, valor, municipio, uf }`.
 4. `route.ts` valida tudo e chama `calcular()` em `lib/motor.ts`.
-5. `motor.ts` pega as alíquotas vigentes (hoje CBS 11,2%, IBS 0,05% + 0,05%, provisórias), monta a operação no formato da Receita e chama `calcularOperacao()` do porte (o mesmo que `POST /api/calculadora/observabilidade/regime-geral` da oficial).
+5. `motor.ts` pega as alíquotas vigentes (hoje CBS 10,4%, aprovada pelo Senado em 09/12/2026 e aguardando promulgação, IBS 0,05% + 0,05%), monta a operação no formato da Receita e chama `calcularOperacao()` do porte (o mesmo que `POST /api/calculadora/observabilidade/regime-geral` da oficial).
 6. O porte devolve os grupos `gCBS`, `gIBSUF`, `gIBSMun` (com redução e alíquota efetiva) e a `memoriaCalculo` em texto.
 7. `motor.ts` traduz para `ResultadoCalculo` (tipo em `lib/tipos.ts`), incluindo versões e fontes.
 8. `Resultado.tsx` mostra o total e a "conta aberta".

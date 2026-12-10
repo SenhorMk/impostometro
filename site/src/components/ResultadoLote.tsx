@@ -15,6 +15,7 @@ import { ehRascunho, type Premissas } from "@/lib/premissas";
 import { montarRelatorio, type Cobertura, type Relatorio } from "@/lib/relatorio";
 import { RelatorioImpressao } from "./RelatorioImpressao";
 import type { Comparacao } from "@/lib/cenarios";
+import { AVISO_ALIQUOTA_2027 } from "@/lib/aliquotas";
 
 export type LoteCalculado = {
   notas: NotaCalculada[];
@@ -118,7 +119,7 @@ export function ResultadoLote({
           {aliq && (
             <p>
               Alíquotas usadas: CBS {emPercentual(aliq.cbs)}, IBS estadual {emPercentual(aliq.ibsEstadual)} e municipal {emPercentual(aliq.ibsMunicipal)}
-              {aliq.status === "provisorio" && " (provisórias: o Senado pode mudar a CBS de 2027 até 15/12/2026)"}.
+              {aliq.status === "provisorio" && ` (provisória: ${AVISO_ALIQUOTA_2027})`}.
             </p>
           )}
           <p>

@@ -9,6 +9,8 @@
  * Como refazer os prints: docs/tickets/T63-central-de-ajuda.md.
  */
 
+import { aliquotasPara } from "@/lib/aliquotas";
+
 export type Imagem = { arquivo: string; alt: string; largura: number; altura: number };
 
 export type Guia = {
@@ -16,8 +18,14 @@ export type Guia = {
   titulo: string;
   /** Uma frase: o que a pessoa consegue fazer com isso. */
   resumo: string;
-  /** Precisa de conta? É grátis? */
+  /** Precisa de conta? É grátis? (fase de testes, MODO_ACESSO=previa) */
   acesso: string;
+  /** O mesmo, quando a cobrança estiver ligada (MODO_ACESSO=assinatura). Sem ele, vale `acesso`. */
+  acessoAssinatura?: string;
+  /** Tempo aproximado para fazer, mostrado no cartão. */
+  tempo: string;
+  /** Precisa de conta? */
+  conta: boolean;
   publico: "todos" | "contador" | "pessoa";
   passos: string[];
   dicas?: string[];
@@ -25,6 +33,10 @@ export type Guia = {
   /** Onde fica a função no site. */
   ir: { href: string; rotulo: string };
 };
+
+function porcento(n: number): string {
+  return `${n.toLocaleString("pt-BR", { maximumFractionDigits: 2 })}%`;
+}
 
 const img = (arquivo: string, alt: string, largura: number, altura: number): Imagem => ({ arquivo: `/ajuda/${arquivo}.webp`, alt, largura, altura });
 
@@ -34,6 +46,8 @@ export const GUIAS: Guia[] = [
     titulo: "Simular o imposto de uma venda",
     resumo: "Diga o que vende, o valor e a cidade, e veja quanto de CBS e IBS a venda paga em 2027, com a conta inteira.",
     acesso: "Grátis e sem cadastro.",
+    tempo: "1 minuto",
+    conta: false,
     publico: "todos",
     passos: [
       "Na página inicial, no quadro “Simulação de CBS e IBS”, escreva o que você vende no campo “O que você vende?” (por exemplo: pizzaria, corte de cabelo, roupas).",
@@ -48,8 +62,8 @@ export const GUIAS: Guia[] = [
     ],
     imagens: [
       img("simular-1-busca", "Campo “O que você vende?” com a palavra roupa digitada e a lista de opções aberta", 648, 862),
-      img("simular-3-resultado", "Resultado: R$ 113,00 de CBS e IBS, separado em CBS federal, IBS estadual e IBS municipal", 648, 1510),
-      img("simular-4-conta", "“Como chegamos nesse número” aberto: valor, alíquota, redução, CBS, IBS, total e memória de cálculo oficial", 648, 2350),
+      img("simular-3-resultado", "Resultado de uma venda de R$ 1.000,00: R$ 105,00 de CBS e IBS, separado em CBS federal, IBS estadual e IBS municipal", 648, 1588),
+      img("simular-4-conta", "“Como chegamos nesse número” aberto: valor, alíquota, redução, CBS, IBS, total e memória de cálculo oficial", 648, 1700),
     ],
     ir: { href: "/#calculadora", rotulo: "Abrir a calculadora" },
   },
@@ -58,6 +72,8 @@ export const GUIAS: Guia[] = [
     titulo: "Preencher a simulação pela foto da nota",
     resumo: "Tire uma foto da nota (DANFE ou cupom) e o site preenche o produto, o valor e o estado para você conferir.",
     acesso: "Grátis e sem cadastro. A foto é lida no seu aparelho e não é enviada nem guardada.",
+    tempo: "1 minuto",
+    conta: false,
     publico: "pessoa",
     passos: [
       "No quadro da simulação, toque em “Tem a nota em mãos? Preencha pela foto”.",
@@ -82,6 +98,8 @@ export const GUIAS: Guia[] = [
     titulo: "Fazer o teste “Preciso de CNPJ em 2027?”",
     resumo: "Para autônomo, motorista de aplicativo, quem aluga ou vende imóveis e produtor rural: descubra em 1 minuto se a reforma obriga você a ter CNPJ e emitir nota.",
     acesso: "Grátis e sem cadastro. As respostas ficam só no seu aparelho.",
+    tempo: "1 minuto",
+    conta: false,
     publico: "pessoa",
     passos: [
       "Abra o guia “Preciso de CNPJ em 2027?”. O teste fica logo no começo da página.",
@@ -97,7 +115,10 @@ export const GUIAS: Guia[] = [
     id: "importar",
     titulo: "Importar as notas do mês (XML ou .zip)",
     resumo: "Envie os XMLs das notas de venda e veja a CBS e o IBS de cada item e o total do período.",
-    acesso: "Na fase de testes, qualquer pessoa importa até 20 notas por vez, sem pagar. Com login, o resultado fica guardado na sua conta.",
+    acesso: "Sem conta, até 20 notas por vez para experimentar. Com a conta grátis, o mês inteiro (até 500 notas por vez), guardado no seu histórico. Na fase de testes nada é cobrado.",
+    acessoAssinatura: "Para assinantes: o mês inteiro (até 500 notas por vez), guardado na sua conta.",
+    tempo: "3 minutos",
+    conta: false,
     publico: "contador",
     passos: [
       "Abra “Importar notas”. Antes de enviar, leia o quadro “o que esta importação cobre”.",
@@ -112,10 +133,10 @@ export const GUIAS: Guia[] = [
       "Por enquanto a importação cobre empresas do regime regular (lucro real ou presumido). Simples Nacional e MEI ainda não: veja as perguntas frequentes.",
     ],
     imagens: [
-      img("importar-1-escolher", "Quadro “Escolha os XMLs das suas notas” com o botão “Escolher arquivos”", 716, 708),
-      img("importar-2-resumo", "Resumo depois de enviar: 5 notas entram na análise, 4 ficaram fora da soma, empresa que emitiu e aviso de cobertura parcial", 716, 1682),
-      img("importar-3-classificacao", "Passo “Confira a classificação dos produtos e serviços” com a sugestão e a caixa de confirmação", 716, 1224),
-      img("importar-4-resultado", "Resultado da importação: total de CBS e IBS do período e o quadro “Relatório para o contador”", 716, 2450),
+      img("importar-1-escolher", "Quadro “Escolha os XMLs das suas notas” com o botão “Escolher arquivos”", 716, 724),
+      img("importar-2-resumo", "Resumo depois de enviar: 5 notas entram na análise, 4 ficaram fora da soma, empresa que emitiu e aviso de cobertura parcial", 716, 1698),
+      img("importar-3-classificacao", "Passo “Confira a classificação dos produtos e serviços” com a sugestão e a caixa de confirmação", 716, 1264),
+      img("importar-4-resultado", "Resultado da importação: total de CBS e IBS do período, o item que ficou fora da soma e as alíquotas e versões usadas", 716, 1180),
     ],
     ir: { href: "/importar", rotulo: "Importar notas" },
   },
@@ -124,6 +145,8 @@ export const GUIAS: Guia[] = [
     titulo: "Mandar o relatório para o contador",
     resumo: "Depois de importar, baixe um PDF com o resumo do período e uma planilha com todos os itens, para conferir ou mandar ao contador.",
     acesso: "Junto com a importação de notas.",
+    tempo: "1 minuto",
+    conta: false,
     publico: "todos",
     passos: [
       "Importe as notas do período (guia acima).",
@@ -141,8 +164,11 @@ export const GUIAS: Guia[] = [
   {
     id: "conta",
     titulo: "Criar a conta e entrar",
-    resumo: "A conta guarda o histórico, as empresas e o painel do mês. Simular não precisa de conta.",
-    acesso: "Grátis.",
+    resumo: "A conta guarda o histórico, as empresas e o painel do mês, e libera a importação do mês inteiro. Simular não precisa de conta.",
+    acesso: "Grátis. Na fase de testes, quem tem conta usa todas as funções sem pagar.",
+    acessoAssinatura: "Grátis.",
+    tempo: "2 minutos",
+    conta: false,
     publico: "todos",
     passos: [
       "Toque em “Entrar”, no alto da página.",
@@ -153,7 +179,6 @@ export const GUIAS: Guia[] = [
     dicas: ["Esqueceu a senha? Na tela de entrar, toque em “Esqueci minha senha (ou ainda não tenho uma)”. Serve também para quem criou a conta pelo link do e-mail ou pelo Google e quer ter uma senha."],
     imagens: [
       img("conta-1-entrar", "Tela de entrar com as abas “Já tenho conta” e “Criar conta”, e-mail, senha e “Esqueci minha senha”", 720, 1108),
-      img("conta-2-visao-geral", "Visão geral da conta: plano, empresa em uso, histórico e os botões “Simular uma venda” e “Importar notas (XML)”", 720, 1440),
     ],
     ir: { href: "/entrar", rotulo: "Entrar ou criar conta" },
   },
@@ -161,7 +186,10 @@ export const GUIAS: Guia[] = [
     id: "empresas",
     titulo: "Cadastrar várias empresas (para o contador)",
     resumo: "Cadastre cada cliente como uma empresa e troque entre elas num clique. Cada uma tem o próprio histórico e os próprios relatórios.",
-    acesso: "Com conta.",
+    acesso: "Com a conta grátis (fase de testes).",
+    acessoAssinatura: "Com conta de assinante.",
+    tempo: "2 minutos",
+    conta: true,
     publico: "contador",
     passos: [
       "Em “Minha conta”, abra “Empresas”.",
@@ -183,7 +211,10 @@ export const GUIAS: Guia[] = [
     id: "painel",
     titulo: "Ver o painel do mês",
     resumo: "A CBS e o IBS das notas que você importou, somados por mês: quanto deu, como mudou em relação ao mês anterior e quais produtos pesam mais.",
-    acesso: "Com conta e notas importadas.",
+    acesso: "Com a conta grátis e notas importadas.",
+    acessoAssinatura: "Com conta de assinante e notas importadas.",
+    tempo: "1 minuto",
+    conta: true,
     publico: "contador",
     passos: [
       "Importe as notas com login (o resultado fica guardado).",
@@ -199,7 +230,9 @@ export const GUIAS: Guia[] = [
     id: "historico",
     titulo: "Usar o histórico de cálculos",
     resumo: "Cada simulação e cada importação feita com login fica guardada, separada por mês e por empresa, com a versão da calculadora usada.",
-    acesso: "Com conta.",
+    acesso: "Com a conta grátis.",
+    tempo: "1 minuto",
+    conta: true,
     publico: "todos",
     passos: [
       "Em “Minha conta”, abra “Histórico de cálculos”.",
@@ -215,7 +248,9 @@ export const GUIAS: Guia[] = [
     id: "privacidade",
     titulo: "Baixar seus dados ou apagar a conta",
     resumo: "Você controla o que guardamos: baixe uma cópia de tudo, limpe este navegador ou apague a conta, sozinho.",
-    acesso: "Com conta.",
+    acesso: "Com a conta grátis.",
+    tempo: "1 minuto",
+    conta: true,
     publico: "todos",
     passos: [
       "Em “Minha conta”, abra “Privacidade e dados”.",
@@ -230,13 +265,24 @@ export const GUIAS: Guia[] = [
 
 export type Pergunta = { id: string; pergunta: string; resposta: string[]; link?: { href: string; rotulo: string } };
 
-export const PERGUNTAS: Pergunta[] = [
+/** A alíquota de 2027 vem da tabela versionada (aliquotas.json): a resposta nunca fica com número velho. */
+const PERIODO_2027 = aliquotasPara("2027-01-01");
+
+/** `fase`: fase de testes (MODO_ACESSO=previa), quando nada é cobrado. */
+export function perguntas(fase: boolean): Pergunta[] {
+  return [
   {
     id: "quanto-custa",
     pergunta: "Quanto custa?",
-    resposta: [
-      "Simular uma venda é grátis, sem cadastro e sem limite. Enquanto a assinatura não abre, a importação de notas também está aberta como prévia gratuita, até 20 notas por vez.",
-    ],
+    resposta: fase
+      ? [
+          "Nada. Simular uma venda é grátis, sem cadastro e sem limite. Sem conta, dá para importar até 20 notas por vez para experimentar. Com a conta grátis, você importa o mês inteiro e usa histórico, painel, relatório e várias empresas.",
+          "O site está em fase de testes: nada é cobrado, e nada será cobrado sem você escolher assinar.",
+        ]
+      : [
+          "Simular uma venda é grátis, sem cadastro e sem limite. A importação das notas do mês, o painel, o relatório e as várias empresas fazem parte da assinatura. Para ver como fica antes de assinar, abra a demonstração com um mês de notas fictícias.",
+        ],
+    link: fase ? { href: "/entrar", rotulo: "Criar a conta grátis" } : { href: "/#planos", rotulo: "Ver os planos" },
   },
   {
     id: "oficial",
@@ -256,11 +302,16 @@ export const PERGUNTAS: Pergunta[] = [
   },
   {
     id: "aliquota",
-    pergunta: "Por que a CBS está em 11,2% e o IBS tão baixo?",
-    resposta: [
-      "Em 2027 a CBS é cobrada pela alíquota de referência calculada pelo TCU (11,3%) menos 0,1 ponto, que compensa o IBS de teste. Esse número é provisório: o Senado pode fixar outro até 15/12/2026, e o site atualiza quando sair.",
-      "O IBS em 2027 e 2028 é só de teste: 0,05% para o estado e 0,05% para o município. Em cada resultado, “Como chegamos nesse número” mostra a alíquota usada e a fonte.",
-    ],
+    pergunta: PERIODO_2027
+      ? `Por que a CBS está em ${porcento(PERIODO_2027.cbs)} e o IBS tão baixo?`
+      : "De onde vem a alíquota da CBS e do IBS?",
+    resposta: PERIODO_2027
+      ? [
+          PERIODO_2027.explicacao.cbs,
+          PERIODO_2027.explicacao.ibs,
+          "Em cada resultado, “Como chegamos nesse número” mostra a alíquota usada, a fonte e a versão da tabela.",
+        ]
+      : ["Em cada resultado, “Como chegamos nesse número” mostra a alíquota usada, a fonte e a versão da tabela."],
   },
   {
     id: "nao-calculado",
@@ -308,3 +359,8 @@ export const PERGUNTAS: Pergunta[] = [
     ],
   },
 ];
+}
+
+export function guiaPorId(id: string): Guia | undefined {
+  return GUIAS.find((g) => g.id === id);
+}

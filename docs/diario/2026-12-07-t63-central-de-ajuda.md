@@ -42,3 +42,12 @@ Depois de convidar 10 contadores para testar, o Mateus pediu "um help para quem 
 ## PR
 
 https://github.com/SenhorMk/impostometro/pull/69
+
+## Segunda versão (10/12/2026)
+
+Pedido do Mateus depois do elogio no LinkedIn ("simples e direto, sem login e sem paywall, me deu um norte em 2 minutos"): deixar a ajuda "mais top" e alinhada às mudanças do T64 (fase de testes) e da CBS de 10,4%.
+
+- Central: "Comece aqui: 2 minutos, sem cadastro" (3 passos e "Simular agora"), atalhos para contador e para quem vai precisar de CNPJ, busca (`BuscaAjuda.tsx`, filtra no aparelho, sem acento), cartões em "Sem cadastro" e "Com a conta grátis", perguntas, opinião (`ComoDarOpiniao.tsx`).
+- Cada guia em `/ajuda/[guia]`, com tempo estimado, acesso conforme `MODO_ACESSO`, passos, prints, anterior/próximo e BreadcrumbList. Links do site passaram de `/ajuda#guia` para `/ajuda/guia`; sitemap com os 10 guias.
+- Pergunta da alíquota montada de `aliquotas.json`. Prints refeitos: simulação (R$ 105,00 numa venda de R$ 1.000), importação, relatório, teste do CNPJ. Print da visão geral da conta retirado (mostrava o plano "Prévia grátis", que mudou no T64).
+- `npm run lint`, typegen, `tsc`: ok. `npm test`: 252 ok. `npm run build`: ok (`/ajuda` e os 10 guias estáticos). Playwright 1366 px e 390 px: sem rolagem lateral, sem erro de página. Prints em `/mnt/project-files/telas-site/ajuda-v2/`.
