@@ -1,8 +1,8 @@
 {
   "id": "15",
   "descricao": "Escova de dentes (higiene pessoal, redução 60%)",
-  "motor": "1.7.2",
-  "tabelas": "V0073",
+  "motor": "1.7.3",
+  "tabelas": "V0074",
   "entrada": {
     "id": "dourado-15",
     "versao": "1.0.0",

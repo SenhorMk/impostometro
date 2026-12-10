@@ -1,8 +1,8 @@
 {
   "id": "20",
   "descricao": "Contabilidade (profissão intelectual, redução 30%)",
-  "motor": "1.7.2",
-  "tabelas": "V0073",
+  "motor": "1.7.3",
+  "tabelas": "V0074",
   "entrada": {
     "id": "dourado-20",
     "versao": "1.0.0",
