@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| Status | ✅ No ar (PR #69, merge em 10/12/2026). Pesquisas prontas em PR (10/12/2026) |
+| Status | ✅ No ar (PR #69, merge em 10/12/2026). Pesquisas prontas no ar (PR #72, 10/12/2026) |
 | Marco | A |
 | Prioridade | P0 (10 contadores convidados para testar em 06/12/2026; Mateus: "precisamos criar um help para quem não sabe usar") |
 | Pontos | 2 |

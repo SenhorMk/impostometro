@@ -46,6 +46,7 @@ calculadora/        calculadora oficial da Receita em Docker (Java 25), só como
 site/               Next.js 16 + TypeScript + Tailwind: landing, calculadora grátis e API
   src/motor/          o porte: calculadora da Receita em TypeScript + tabelas oficiais
   src/lib/motor.ts    único ponto que chama o porte
+  src/lib/agentes*.ts API pública e servidor MCP para agentes de IA (T65)
   src/dados/          alíquotas 2027, atividades do "o que você vende?" e municípios
 testes-dourados/    30 operações com resultado conhecido + checagem do dicionário
 scripts/            validação do exemplo oficial e exportação das tabelas para o porte
@@ -68,6 +69,7 @@ docs/               arquitetura, deploy, manutenção, backlog e decisões
 | [`docs/backlog.md`](docs/backlog.md) | status de cada ticket e próximo passo |
 | [`docs/tickets/`](docs/tickets/README.md) | cada ticket com história, critérios de aceite e dependências |
 | [`docs/decisoes.md`](docs/decisoes.md) | o que foi decidido e por quê |
+| [`docs/api-e-mcp.md`](docs/api-e-mcp.md) | API pública (OpenAPI) e servidor MCP: ferramentas, como conectar no Claude e no ChatGPT |
 | [`calculadora/README.md`](calculadora/README.md) | como a calculadora oficial funciona, explicado passo a passo |
 | [`site/src/motor/README.md`](site/src/motor/README.md) | o porte: mapa Java → TypeScript e como ele garante o mesmo número |
 | [`testes-dourados/README.md`](testes-dourados/README.md) | o que os testes de referência cobrem |

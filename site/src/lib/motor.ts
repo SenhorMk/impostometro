@@ -13,10 +13,10 @@
  *  3. traduz a resposta para um formato simples, com a memória de cálculo oficial;
  *  4. NUNCA inventa número: se a calculadora não calculou, devolvemos "não calculado" com o motivo.
  */
-import { calcularOperacao } from "@/motor/observabilidade";
-import { versao as versaoCalculadora } from "@/motor/versao";
-import { aliquotasPara, VERSAO_TABELA } from "./aliquotas";
-import type { ParteTributo, PedidoCalculo, ResultadoCalculo } from "./tipos";
+import { calcularOperacao } from "../motor/observabilidade.ts";
+import { versao as versaoCalculadora } from "../motor/versao.ts";
+import { aliquotasPara, VERSAO_TABELA } from "./aliquotas.ts";
+import type { ParteTributo, PedidoCalculo, ResultadoCalculo } from "./tipos.ts";
 
 /** Mensagens em português simples para os erros mais comuns do motor. */
 export const ERROS_AMIGAVEIS: Record<string, string> = {

@@ -25,6 +25,7 @@ Comece pelo [guia de agentes](../AGENTS.md), consulte o [backlog](backlog.md) e 
 | [Guardar histórico](guarda-de-historico.md) | O que a LC 214 exige de guarda e prazos, o que é exagero e textos de marketing honestos (T43) |
 | [Segurança](seguranca.md) | Revisão de segurança, o que foi corrigido, tarefas nas contas e limitações |
 | [Registro de atividades](auditoria.md) | Trilha de auditoria: o que fica registrado, quem grava, prazo, onde ver e consultas prontas |
+| [API e MCP](api-e-mcp.md) | API pública, OpenAPI e servidor MCP para agentes de IA; como conectar no Claude e no ChatGPT; limites e próximas etapas (T65) |
 | [Acesso](acesso.md) | Quem pode usar o quê: simulação grátis, prévia, assinatura e `MODO_ACESSO` (T37) |
 | [LGPD](lgpd.md) | Dados pessoais: registro das operações, bases legais, retenção, direitos, incidente e regra para quem mexe no projeto |
 | [Relatório](relatorio.md) | Relatório do período para o contador (T27): PDF, planilha, campos e garantias dos centavos |

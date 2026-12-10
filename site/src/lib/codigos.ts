@@ -6,8 +6,8 @@
  * calculadora oficial por scripts/porte/exportar-codigos.ts. Roda só no servidor
  * (o arquivo é grande demais para mandar ao navegador).
  */
-import dados from "@/dados/codigos-oficiais.json";
-import { normalizar } from "./busca";
+import dados from "../dados/codigos-oficiais.json" with { type: "json" };
+import { normalizar } from "./busca.ts";
 
 export type Classificacao = { cClassTrib: string; descricao: string };
 export type CodigoOficial = {
