@@ -6,7 +6,7 @@ import { CopiarEndereco } from "@/components/CopiarEndereco";
 import { DadosEstruturados } from "@/components/DadosEstruturados";
 import { ConversaIA } from "@/components/inicio/ConversaIA";
 import { Rodape } from "@/components/Rodape";
-import { ENDERECO_MCP, SITE } from "@/lib/config";
+import { ENDERECO_MCP, ENDERECO_MCP_CONTA, SITE } from "@/lib/config";
 import { calcularExemplo, EXEMPLO_PADRAO } from "@/lib/exemplos";
 
 /**
@@ -161,6 +161,32 @@ export default async function PaginaIA() {
             <p className="font-semibold">Nenhum dado seu</p>
             <p className="mt-2 text-sm leading-6 text-suave">O conector não pede nome, CPF, CNPJ nem notas, e não guarda as perguntas. Só faz consultas, nunca altera nada.</p>
           </div>
+        </section>
+
+        <section id="conta" aria-labelledby="titulo-conta" className="mt-16 scroll-mt-20 border-t border-tinta pt-10">
+          <p className="rotulo-secao">Novo · com a sua conta</p>
+          <h2 id="titulo-conta" className="titulo-secao">Pergunte sobre as suas notas</h2>
+          <p className="mt-3 max-w-2xl leading-7 text-suave">
+            Tem conta no {SITE.nome}? Use o conector com login e pergunte sobre o que já está na sua conta: “quanto deu de CBS e
+            IBS em março?”, “qual produto pesou mais?”, “tem nota com problema?”, “monte a planilha do mês para o meu contador”.
+            Também dá para mandar o XML de uma nota na conversa e pedir o cálculo.
+          </p>
+          <div className="mt-6 max-w-2xl">
+            <CopiarEndereco endereco={ENDERECO_MCP_CONTA} rotulo="Endereço do conector com login" />
+          </div>
+          <Passos
+            itens={[
+              <>Adicione o conector como nos passos acima, mas com o endereço <code className="break-all font-mono text-sm">{ENDERECO_MCP_CONTA}</code>. No Claude, deixe o <B>Sign-in method</B> em <B>OAuth</B>; no ChatGPT, escolha autenticação <B>OAuth</B>.</>,
+              <>O assistente abre a página do {SITE.nome}: entre na sua conta e clique em <B>Autorizar</B>.</>,
+              <>Pronto. Pergunte sobre as suas notas, empresas e meses. Este conector também faz tudo o que o conector sem login faz.</>,
+            ]}
+          />
+          <ul className="mt-6 grid max-w-3xl gap-3 text-sm leading-6 text-suave sm:grid-cols-2">
+            <li className="border border-borda bg-white p-4"><strong className="text-tinta">Você escolhe o que ele vê.</strong> Em Minha conta → Acesso e segurança → Assistentes de IA você liga ou desliga cada ferramenta e escolhe as empresas.</li>
+            <li className="border border-borda bg-white p-4"><strong className="text-tinta">Ele não muda nada.</strong> O banco não deixa o assistente alterar nem apagar. Guardar um XML no histórico só se você ligar essa opção e pedir.</li>
+            <li className="border border-borda bg-white p-4"><strong className="text-tinta">Tudo fica registrado.</strong> Cada uso aparece na atividade da conta. Dá para desconectar a qualquer momento.</li>
+            <li className="border border-borda bg-white p-4"><strong className="text-tinta">Mesmos números do site.</strong> As somas são das notas já calculadas pela calculadora oficial, com as versões de cada cálculo.</li>
+          </ul>
         </section>
 
         <section id="api" aria-labelledby="titulo-api" className="mt-16 scroll-mt-20 border-t border-tinta pt-10">

@@ -169,7 +169,7 @@ export const TRATAMENTOS: Tratamento[] = [
     id: "atividades",
     nome: "Registro de atividades da conta",
     dados:
-      "O que aconteceu na conta e quando: entradas e saídas (com tipo de aparelho, navegador e a rede sem o último número do IP, por exemplo 189.40.12.0/24), conta criada, senha e e-mail trocados, termos aceitos, empresa e histórico alterados, assinatura, importações (só quantas notas) e pedidos barrados por segurança. Nunca e-mail, CPF, CNPJ, valores ou senha.",
+      "O que aconteceu na conta e quando: entradas e saídas (com tipo de aparelho, navegador e a rede sem o último número do IP, por exemplo 189.40.12.0/24), conta criada, senha e e-mail trocados, termos aceitos, empresa e histórico alterados, assinatura, importações (só quantas notas), usos por assistentes de IA (só a ferramenta) e pedidos barrados por segurança. Nunca e-mail, CPF, CNPJ, valores ou senha.",
     finalidade: "Segurança: você e nós conseguirmos ver quem fez o quê e quando, descobrir acessos estranhos e investigar abusos.",
     base: "legitimo-interesse",
     retencao: "6 meses, com limpeza diária automática. Ninguém, nem você, consegue alterar um registro. Apagar a conta apaga os registros dela.",
@@ -195,7 +195,7 @@ export const TRATAMENTOS: Tratamento[] = [
     finalidade: "Você reabrir e comparar cálculos depois e ver o painel do mês (somas por mês e por produto, feitas no seu navegador com o que já está guardado).",
     base: "contrato",
     retencao: "Até você apagar o cálculo (a qualquer momento) ou a conta.",
-    onde: "Supabase, em São Paulo. Os arquivos XML nunca saem do seu computador.",
+    onde: "Supabase, em São Paulo. Na importação pelo site, os arquivos XML nunca saem do seu computador (XML mandado a um assistente de IA: veja o item próprio).",
     conta: true,
   },
   {
@@ -207,6 +207,20 @@ export const TRATAMENTOS: Tratamento[] = [
     base: "contrato",
     retencao: "Até você limpar os dados do navegador ou apagar a conta neste navegador.",
     onde: "Só no seu navegador (armazenamento local).",
+    conta: true,
+  },
+  {
+    id: "assistentes-ia",
+    nome: "Assistentes de IA conectados (só se você conectar)",
+    dados:
+      "Quais assistentes você autorizou (nome, site e data, guardados pelo login do Supabase), as permissões que você escolheu e cada uso registrado na atividade da conta (ferramenta, assistente e se deu certo; nunca a pergunta nem os números). " +
+      "Quando você manda um XML na conversa, o texto da nota passa pelo nosso servidor só para ser lido e calculado na memória: não é guardado nem registrado. Só vira histórico se você ligou \"pode guardar\" e pediu para guardar, com os mesmos campos da importação pelo site (sem dados do cliente final).",
+    finalidade: "Você consultar as suas notas e somas de dentro do Claude, do ChatGPT ou de outro assistente, com controle do que ele vê.",
+    base: "consentimento",
+    retencao:
+      "A autorização vale até você desconectar (Minha conta → Acesso e segurança → Assistentes de IA) ou apagar a conta. O acesso entregue ao assistente vence em 1 hora e é renovado enquanto a autorização valer. O que o assistente recebe fica com a empresa dele, pela política dela.",
+    onde:
+      "Supabase (São Paulo) e Vercel. As respostas vão para a empresa do assistente que você escolheu (por exemplo Anthropic ou OpenAI, que podem tratar fora do Brasil, art. 33, VIII: transferência a seu pedido).",
     conta: true,
   },
   {
@@ -284,6 +298,8 @@ export type DadosDaConta = {
   calculos: Record<string, unknown>[];
   /** registro de atividades da conta (T48); vazio enquanto o SQL não roda */
   atividades?: Record<string, unknown>[];
+  /** T67: assistentes de IA autorizados e as permissões escolhidas */
+  assistentesIa?: { permissoes: unknown; conectados: Record<string, unknown>[] };
   /** o que está guardado só neste navegador */
   navegador: Record<string, string | null>;
 };
@@ -315,6 +331,7 @@ export function montarExportacao(d: DadosDaConta, geradoEm: Date, versaoTermos: 
     assinatura: d.assinatura,
     historico_de_calculos: d.calculos,
     registro_de_atividades: d.atividades ?? [],
+    assistentes_de_ia: d.assistentesIa ?? { permissoes: null, conectados: [] },
     guardado_neste_navegador: d.navegador,
   };
 }

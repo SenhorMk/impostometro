@@ -201,3 +201,12 @@ Ticket: [`tickets/T62-varias-empresas-por-conta.md`](tickets/T62-varias-empresas
 - **Baixar meus dados:** passa a levar `empresas` (lista com todas), no lugar de `empresa`.
 - **Registro de atividades:** eventos de empresa levam só o id da empresa; `calculo_movido` registra de qual para qual empresa (ids). Nunca CNPJ, nome ou apelido.
 - `VERSAO_TERMOS` subiu para `2026-12-06` (o tratamento "Dados das empresas" mudou).
+
+### Assistentes de IA conectados à conta (T67, 10/12/2026)
+
+- **Fluxo novo**: com o conector com login (`/api/mcp/conta`), um assistente de IA autorizado pela pessoa (consentimento em `/oauth/consent`) lê empresas e histórico da conta e calcula XML mandado na conversa. Base legal: **consentimento** (pode desconectar a qualquer momento). Item `assistentes-ia` em `site/src/lib/privacidade.ts`; `VERSAO_TERMOS` subiu para `2026-12-10` e os termos ganharam a seção "Assistentes de IA".
+- **Minimização**: o assistente só vê as ferramentas e empresas que a pessoa liberou (padrão: leitura ligada, guardar desligado). Perfil, assinatura, aceites e atividades ficam fechados para o token de assistente (SQL `20261210180000_assistentes_ia.sql`).
+- **XML na conversa**: passa pelo servidor só na memória para ler e calcular; não vai para log nem banco. Só vira histórico com "pode guardar" ligado e pedido explícito, com os mesmos campos da importação do site (sem dados do cliente final). Isso muda a frase antiga "o XML nunca sai do seu computador", que agora vale para a importação pelo site.
+- **Transferência internacional**: as respostas vão para a empresa do assistente que a pessoa escolheu (Anthropic, OpenAI...), a pedido e com consentimento dela (art. 33, VIII). Está na política e na tela de consentimento.
+- **Registro e exclusão**: autorizações ficam no Supabase Auth (somem com a conta; `revokeGrant` desconecta); permissões no `app_metadata`; cada uso em `registro_atividades` (`assistente_ia`, 6 meses). "Baixar meus dados" inclui `assistentes_de_ia` (permissões e assistentes conectados).
+

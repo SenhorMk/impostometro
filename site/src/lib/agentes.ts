@@ -40,7 +40,7 @@ export const AVISO_NAO_OFICIAL =
 
 export type ErroFerramenta = { ok: false; erro: { codigo: string; mensagem: string; dica?: string } };
 
-function erro(codigo: string, mensagem: string, dica?: string): ErroFerramenta {
+export function erro(codigo: string, mensagem: string, dica?: string): ErroFerramenta {
   return { ok: false, erro: { codigo, mensagem, ...(dica ? { dica } : {}) } };
 }
 

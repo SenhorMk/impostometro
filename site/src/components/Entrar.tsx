@@ -62,7 +62,11 @@ type Enviado = { email: string; motivo: "link" | "confirmar" | "senha" };
 
 const emailValido = (e: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e.trim());
 
-export function Entrar() {
+/** Destino depois de entrar: só caminho do próprio site (T67: a tela de autorizar um assistente). */
+const destinoSeguro = (d?: string) => (d && d.startsWith("/") && !d.startsWith("//") && !d.includes("\\") ? d : "/conta");
+
+export function Entrar({ destino: pedido }: { destino?: string } = {}) {
+  const destino = destinoSeguro(pedido);
   const sessao = useSessao();
   const router = useRouter();
   const googleLigado = useGoogleLigado();
@@ -98,8 +102,8 @@ export function Entrar() {
       <div className="rounded-3xl border border-borda p-7 text-center">
         <h1 className="text-2xl font-bold">Você já entrou</h1>
         <p className="mt-2 text-sm text-suave">{sessao.usuario.email}</p>
-        <Link href="/conta" className="botao-primario mt-6 w-full">
-          Ir para a minha conta
+        <Link href={destino} className="botao-primario mt-6 w-full">
+          {destino === "/conta" ? "Ir para a minha conta" : "Continuar"}
         </Link>
       </div>
     );
@@ -133,7 +137,7 @@ export function Entrar() {
     captcha.resetar(); // cada token do CAPTCHA vale uma tentativa
     setOcupado(false);
     if (error) return setErro(mensagemErroLogin(error));
-    router.push("/conta");
+    router.push(destino);
   }
 
   async function criarConta(e: React.FormEvent) {
@@ -149,14 +153,14 @@ export function Entrar() {
     const { data, error } = await sb.auth.signUp({
       email: em,
       password: senha,
-      options: { emailRedirectTo: `${origem()}/conta`, data: { termos_versao: VERSAO_TERMOS }, captchaToken: captcha.token },
+      options: { emailRedirectTo: `${origem()}${destino}`, data: { termos_versao: VERSAO_TERMOS }, captchaToken: captcha.token },
     });
     captcha.resetar();
     setOcupado(false);
     if (error) return setErro(mensagemErroLogin(error));
     // Com "Confirm email" desligado no Supabase, já vem a sessão. Ligado (o recomendado), pede a confirmação.
     // Se o e-mail já tinha conta, o Supabase responde igual e não manda nada novo: não revelamos.
-    if (data.session) router.push("/conta");
+    if (data.session) router.push(destino);
     else setEnviado({ email: em, motivo: "confirmar" });
   }
 
@@ -169,7 +173,7 @@ export function Entrar() {
     lembrarAceite();
     const { error } = await sb.auth.signInWithOtp({
       email: em,
-      options: { emailRedirectTo: `${origem()}/conta`, data: { termos_versao: VERSAO_TERMOS }, captchaToken: captcha.token },
+      options: { emailRedirectTo: `${origem()}${destino}`, data: { termos_versao: VERSAO_TERMOS }, captchaToken: captcha.token },
     });
     captcha.resetar();
     setOcupado(false);
@@ -194,7 +198,7 @@ export function Entrar() {
   async function comGoogle() {
     setErro(null);
     lembrarAceite();
-    const { error } = await sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: `${origem()}/conta` } });
+    const { error } = await sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: `${origem()}${destino}` } });
     if (error) setErro("Não conseguimos abrir o login do Google. Use e-mail e senha.");
   }
 

@@ -53,3 +53,4 @@ Uma entrada por entrega, com escopo, pesquisa, decisões, arquivos relevantes, e
 | 10/12/2026 | CBS de 10,4% (Senado, 09/12) e calculadora oficial 1.7.3 | [Atualização](2026-12-10-cbs-senado-e-calculadora-1-7-3.md) |
 | 10/12/2026 | T65: API pública (OpenAPI) e servidor MCP para agentes de IA | [Entrega T65](2026-12-10-t65-api-e-mcp.md) |
 | 10/12/2026 | T66: conector de IA evidente no site (/ia, página inicial, menu, rodapé, ajuda) | [Entrega T66](2026-12-10-t66-conector-ia-no-site.md) |
+| 10/12/2026 | T67: conector de IA com login (OAuth do Supabase, 6 ferramentas privadas, permissões, auditoria) | [Entrega T67](2026-12-10-t67-conector-ia-com-login.md) |

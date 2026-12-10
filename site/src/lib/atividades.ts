@@ -33,6 +33,8 @@ const TITULOS: Record<string, string> = {
   assinatura_mudou: "Assinatura mudou",
   dados_baixados: "Cópia dos dados baixada",
   importacao: "Notas importadas",
+  assistente_ia: "Assistente de IA usou a conta",
+  assistente_permissoes: "Permissões dos assistentes de IA mudaram",
   bloqueio: "Pedido barrado por segurança",
 };
 
@@ -52,6 +54,15 @@ const MOTIVOS: Record<string, string> = {
   importacao_indisponivel: "importação fechada",
   aviso_asaas_nao_confere: "aviso de pagamento que não confere com o Asaas",
   webhook_sem_token_valido: "aviso de pagamento sem a senha certa",
+};
+
+const FERRAMENTAS_IA: Record<string, string> = {
+  listar_empresas: "viu as empresas",
+  consultar_notas_fiscais: "leu as notas",
+  apurar_periodo: "somou um período",
+  identificar_divergencias: "procurou pendências",
+  gerar_relatorio: "montou a planilha do mês",
+  importar_xml: "calculou XML enviado na conversa",
 };
 
 const CAMPOS: Record<string, string> = { uf: "estado", municipio: "cidade", regime: "regime", cnpj: "CNPJ", razao_social: "razão social", apelido: "nome" };
@@ -92,6 +103,15 @@ export function detalheAtividade(a: Atividade): string {
       if (typeof d.notas === "number") partes.push(`${d.notas} ${d.notas === 1 ? "nota" : "notas"}`);
       if (typeof d.itens === "number") partes.push(`${d.itens} ${d.itens === 1 ? "item" : "itens"}`);
       break;
+    case "assistente_permissoes":
+      if (typeof d.ligadas === "number") partes.push(`${d.ligadas} ferramentas ligadas`);
+      partes.push(d.guardar ? "pode guardar no histórico" : "não guarda no histórico");
+      if (d.todas_as_empresas === false) partes.push("só algumas empresas");
+      break;
+    case "assistente_ia":
+      if (d.ferramenta) partes.push(FERRAMENTAS_IA[texto(d.ferramenta)] ?? texto(d.ferramenta));
+      if (d.cliente) partes.push(`assistente ${texto(d.cliente).slice(0, 8)}`);
+      break;
     case "bloqueio":
       partes.push(MOTIVOS[texto(d.motivo)] ?? texto(d.motivo));
       break;
@@ -102,5 +122,5 @@ export function detalheAtividade(a: Atividade): string {
 
 /** Registros que merecem atenção (aparecem destacados): mudanças de acesso e bloqueios. */
 export function atividadeImportante(a: Pick<Atividade, "tipo" | "resultado">): boolean {
-  return a.resultado !== "ok" || ["senha_trocada", "senha_criada", "email_trocado", "troca_email_pedida", "senha_nova_pedida"].includes(a.tipo);
+  return a.resultado !== "ok" || ["senha_trocada", "senha_criada", "email_trocado", "troca_email_pedida", "senha_nova_pedida", "assistente_permissoes"].includes(a.tipo);
 }

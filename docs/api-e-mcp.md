@@ -1,4 +1,4 @@
-# API pública e servidor MCP (T65)
+# API pública e servidores MCP (T65 e T67)
 
 O Calcula Reforma pode ser usado por **pessoas** (o site), por **sistemas** (a API) e por **agentes de IA** (o servidor MCP), todos com a mesma conta: o porte da calculadora oficial da Receita (`site/src/motor/`), chamado só por `site/src/lib/motor.ts`.
 
@@ -103,15 +103,62 @@ Fontes: [OpenAI: conectar servidores MCP no ChatGPT](https://help.openai.com/art
 
 - O limite por IP fica na memória de cada instância da Vercel (mesma técnica das outras rotas, `site/src/lib/limite.ts`). Não é barreira global; se um dia aparecer abuso, a regra de rate limit do Firewall da Vercel cobre o site inteiro ([`seguranca.md`](seguranca.md)). **Não precisa configurar nada agora.**
 - **Custo**: R$ 0. Não há chamada a IA paga: quem pensa é o agente do próprio usuário; o site só executa a conta, que leva milissegundos. Cada pedido conta como uma execução de função no plano da Vercel, como uma simulação feita pelo site.
-- **LGPD**: nenhuma ferramenta pede nome, CPF, CNPJ, e-mail ou nota. Nada é gravado em banco nem em log (não registramos as consultas). O IP só serve para o limite de pedidos e some da memória em 1 minuto, igual às rotas que já existiam. Por isso `privacidade.ts` e `VERSAO_TERMOS` não mudaram. Se uma ferramenta futura receber dado da empresa, ela entra no inventário e na regra 9 do `AGENTS.md`.
+- **LGPD (conector público)**: nenhuma ferramenta pede nome, CPF, CNPJ, e-mail ou nota. Nada é gravado em banco nem em log (não registramos as consultas). O IP só serve para o limite de pedidos e some da memória em 1 minuto, igual às rotas que já existiam. Por isso `privacidade.ts` e `VERSAO_TERMOS` não mudaram. Se uma ferramenta futura receber dado da empresa, ela entra no inventário e na regra 9 do `AGENTS.md`.
+
+## Conector com login (T67, etapa 3)
+
+Segundo endereço, para quem tem conta: **`https://calculareforma.mkautobots.site/api/mcp/conta`**. Faz tudo o que o público faz e, com a autorização da pessoa, lê a conta dela.
+
+### As 6 ferramentas privadas
+
+| Ferramenta | O que faz | Escreve? |
+|---|---|---|
+| `listar_empresas` | empresas liberadas da conta (nome, CNPJ, UF, município, regime) | não |
+| `consultar_notas_fiscais` | notas guardadas no histórico, item a item, filtros por empresa, período, número, chave e produto; paginado (até 25) | não |
+| `apurar_periodo` | soma CBS/IBS por mês (débito das vendas) e o que mais pesou; mesmas funções do painel (`painel.ts`) | não |
+| `identificar_divergencias` | item não calculado, classificação não confirmada, 000001 com especial disponível, alíquota antiga, notas fora, numeração com falta, cálculos sem detalhe | não |
+| `gerar_relatorio` | planilha CSV do mês (`planilhaDoMes`) + link do painel para o PDF | não |
+| `importar_xml` | lê e calcula até 20 XMLs (2,5 MB) mandados na conversa, mesmo caminho da importação do site; `guardar: true` grava no histórico **só** se a pessoa ligou "pode guardar" | só com permissão |
+
+Código: `site/src/lib/agentes-conta.ts` (funções puras, testadas em `agentes-conta.test.ts`), catálogo em `agentes-conta-ferramentas.ts`, leitura do banco em `agentes-conta-servidor.ts`, rota em `src/app/api/mcp/conta/route.ts`. O servidor MCP é o mesmo do público (`tratarMcp` com uma `ConfigMcp` própria).
+
+### Como o login funciona
+
+OAuth 2.1, como pede a [autorização do MCP](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization), com o **servidor OAuth 2.1 do próprio Supabase** do site (grátis, beta):
+
+1. O assistente chama `/api/mcp/conta` sem token → `401` com `WWW-Authenticate: Bearer resource_metadata=".../.well-known/oauth-protected-resource/api/mcp/conta"`.
+2. Os metadados (RFC 9728, rota em `src/app/.well-known/oauth-protected-resource/`) apontam o Supabase (`https://<projeto>.supabase.co/auth/v1`) como servidor de autorização.
+3. O assistente se registra sozinho no Supabase (registro dinâmico) e abre o login; o Supabase manda a pessoa para **`/oauth/consent`** no site (`AutorizarAssistente.tsx`): ela entra e clica em Autorizar ou Recusar.
+4. O Supabase entrega ao assistente um token da conta (1 h, renovável) com o campo `client_id`.
+5. A cada pedido, `agentes-oauth.ts` confere o token com o Supabase (`auth.getUser`) e **exige `client_id`** (sessão comum do site é recusada com 403).
+
+### Segurança e isolamento
+
+| Proteção | Onde |
+|---|---|
+| Leitura com o token da pessoa (RLS: só as linhas dela) | `fonteDaConta` em `agentes-conta-servidor.ts` |
+| Token de assistente não grava, não altera e não apaga nada no banco; não lê perfil, assinatura, aceites nem atividades; não apaga a conta nem aceita termos | SQL `20261210180000_assistentes_ia.sql` (regras restritivas com `e_assistente_de_ia()`) |
+| Permissão por ferramenta, por empresa e "pode guardar" (padrão: leitura ligada, guardar desligado) | `agentes-permissoes.ts`, guardadas no `app_metadata` (só a chave secreta escreve) pela rota `PUT /api/conta/assistentes`, que recusa token de assistente |
+| Guardar no histórico: servidor grava com `usuario_id` fixo, confere a empresa com o token da pessoa, título "Assistente de IA · ..." | `guardar` em `agentes-conta-servidor.ts` |
+| Aprovação humana: `importar_xml` vai anotado `readOnlyHint: false` (Claude e ChatGPT pedem confirmação) e as instruções mandam perguntar antes de `guardar` | catálogo e `INSTRUCOES_CONTA` |
+| Mesma regra de quem pode importar do site (fase de testes, assinatura...) | `decidirImportacao` |
+| Auditoria: cada uso de ferramenta privada vira "Assistente de IA usou a conta" (ferramenta + id do assistente, sem pergunta nem número); mudança de permissões também | `registrarAssistente`, `registrarPermissoesAssistentes` em `auditoria.ts` |
+| Limites: 120 pedidos/min por IP antes de conferir o token; 60/min por conta; mensagem até 3 MB | rota e `agentes-conta-servidor.ts` |
+| XML só na memória, nunca em log; recusa DOCTYPE/ENTITY | `importarXml` |
+| A pessoa vê e desconecta os assistentes em Minha conta → Acesso e segurança → Assistentes de IA | `AssistentesIA.tsx` (`auth.oauth.listGrants` / `revokeGrant`) |
+
+Risco que sobra (documentado para o Mateus): o token do assistente é um token de conta do Supabase. As regras acima fecham o banco, mas a API de login do Supabase aceita esse token como aceitaria a sessão da pessoa (por exemplo, trocar a senha). Só autorize assistentes conhecidos; a tela de consentimento avisa isso. Se um dia for preciso fechar de vez, o caminho é o site emitir os próprios tokens (servidor OAuth próprio), sem token do Supabase na mão do assistente.
+
+### Configuração (uma vez, no Supabase)
+
+Feita pelo Mateus, clique por clique, em `/mnt/project-files/PARA-FAZER-MATEUS.txt` (seção T67): ligar o OAuth Server com Authorization Path `/oauth/consent` e registro dinâmico, liberar o endereço de volta e colar o SQL `20261210180000`. Sem isso, `/api/mcp/conta` responde 503 ou 401 e o conector público continua igual.
 
 ## Próximas etapas (não feitas agora)
 
-Da proposta "agentic first", as etapas 1 (API) e 2 (MCP público) estão neste ticket. As seguintes ficam registradas para quando houver assinantes:
+Da proposta "agentic first", as etapas 1 (API), 2 (MCP público) e 3 (MCP com login, T67) estão feitas. As seguintes ficam registradas para quando houver assinantes:
 
-1. **MCP autenticado (etapa 3)**: ferramentas privadas `consultar_notas_fiscais`, `apurar_periodo`, `identificar_divergencias`, `importar_xml`, `gerar_relatorio`. Exige OAuth 2.1 conforme a [autorização do MCP](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization) (o Supabase Auth pode ser o servidor de autorização), permissão por ferramenta, isolamento por conta e empresa (RLS que já existe), registro de cada operação no registro de atividades (T48), entrada no inventário LGPD e nova `VERSAO_TERMOS`. Ações que gravam pedem confirmação humana.
-2. **Portal para desenvolvedores (etapa 4)**: página no site explicando a API e o MCP, chaves de API para volume alto e métricas de uso.
-3. **Modelo de receita sugerido**: calculadora e MCP público grátis com limite; API de volume, lote de notas, ERPs e várias empresas na assinatura. **Decisão do T04** (preço e planos).
+1. **Portal para desenvolvedores (etapa 4)**: página no site explicando a API e o MCP, chaves de API para volume alto e métricas de uso.
+2. **Modelo de receita sugerido**: calculadora e MCP público grátis com limite; API de volume, lote de notas, ERPs e várias empresas na assinatura. **Decisão do T04** (preço e planos).
 
 ## Manutenção
 

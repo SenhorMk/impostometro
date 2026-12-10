@@ -150,3 +150,28 @@ test("limite por IP devolve 429 com Retry-After", async () => {
 test("GET e DELETE: 405", () => {
   assert.equal(metodoNaoPermitido().status, 405);
 });
+
+test("T67: servidor com configuração própria (conector com login): ferramentas, anotações, cache privado e auditoria", async () => {
+  const chamadas: string[] = [];
+  const config = {
+    ferramentas: [
+      { nome: "ler", titulo: "Ler", descricao: "lê", esquema: { type: "object" }, executar: () => ({ ok: true }) },
+      { nome: "guardar", titulo: "Guardar", descricao: "guarda", esquema: { type: "object" }, somenteLeitura: false, executar: () => ({ ok: false, erro: { codigo: "X", mensagem: "x" } }) },
+    ],
+    instrucoes: "privado",
+    info: { name: "conta", title: "Conta", version: "1", websiteUrl: "https://x" },
+    limite: { chave: "conta:u1", porMinuto: 2 },
+    tamanhoMaximo: 3_000_000,
+    cache: "private" as const,
+    aoChamar: (nome: string, ok: boolean) => chamadas.push(`${nome}:${ok}`),
+  };
+  const lista = await corpo(await tratarMcp(moderno("tools/list"), config));
+  const tools = lista.result?.tools as { name: string; annotations: { readOnlyHint: boolean } }[];
+  assert.deepEqual(tools.map((t) => [t.name, t.annotations.readOnlyHint]), [["ler", true], ["guardar", false]]);
+  assert.equal(lista.result?.cacheScope, "private");
+  const r = await corpo(await tratarMcp(moderno("tools/call", { name: "guardar", arguments: {} }), config));
+  assert.equal(r.result?.isError, true);
+  assert.deepEqual(chamadas, ["guardar:false"]);
+  const limite = await tratarMcp(moderno("tools/list"), config);
+  assert.equal(limite.status, 429, "limite por conta");
+});
