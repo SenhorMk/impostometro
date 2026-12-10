@@ -73,6 +73,7 @@ A divulgação gratuita e a abertura da assinatura têm critérios separados no 
 | [T68](T68-portal-desenvolvedores.md) | Portal para desenvolvedores: /desenvolvedores, chaves de API grátis (limite 10x), uso por dia na conta | Produto | C | P2 | 3 | ✅ Merged (PR #76); falta SQL |
 | [T69](T69-agentic-completo.md) | Agentic completo: pendências, conciliação (imposto destacado × calculado) e aprovação humana das ações do assistente | Produto | C | P2 | 5 | 🟡 Em PR |
 | [T70](T70-imposto-seletivo.md) | Imposto Seletivo: revenda calculada (classificação 200007, CFOP no XML), fabricação "não calculado", página `/imposto-seletivo` com a lista oficial | Produto | B | P1 | 3 | 🟡 Em PR |
+| [T71](T71-revisao-seguranca-3.md) | Revisão de segurança 3: token de assistente fora das rotas da pessoa, alerta de assistente desconhecido, testes automáticos de segurança e CodeQL na CI | Segurança | C | P1 | 3 | 🟡 Em PR |
 
 ## Marcos de implementação
 

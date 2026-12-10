@@ -57,3 +57,4 @@ Uma entrada por entrega, com escopo, pesquisa, decisões, arquivos relevantes, e
 | 10/12/2026 | T68: portal para desenvolvedores, chaves de API e métricas | [Entrega T68](2026-12-10-t68-portal-desenvolvedores.md) |
 | 10/12/2026 | T69: agentic completo (pendências, conciliação, aprovação humana) | [Entrega T69](2026-12-10-t69-agentic-completo.md) |
 | 10/12/2026 | T70: Imposto Seletivo (revenda calculada, página com a lista oficial) | [Entrega T70](2026-12-10-t70-imposto-seletivo.md) |
+| 10/12/2026 | T71: Revisão de segurança 3 (assistente fora das rotas da pessoa, testes de segurança na CI) | [Entrega T71](2026-12-10-t71-revisao-seguranca-3.md) |

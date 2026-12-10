@@ -1,8 +1,55 @@
 # Segurança do site
 
-Duas revisões: a "severa" de 27/11/2026, antes de abrir a assinatura, e a segunda, de 01/12/2026 (logo abaixo), depois do login com senha e da área da conta. Cobre o código da `main`, o PR #6 (histórico e funil, cujas tabelas já estão no banco) e a configuração real do Supabase (lida sem alterar nada). Este arquivo explica **o que foi olhado, o que foi corrigido, o que o Mateus precisa fazer nas contas e o que ficou para depois**.
+Três revisões: a "severa" de 27/11/2026, antes de abrir a assinatura; a segunda, de 01/12/2026, depois do login com senha e da área da conta; e a terceira, de 10/12/2026 (logo abaixo), depois da API, dos conectores de IA e das chaves de API. Cobre o código da `main`, o PR #6 (histórico e funil, cujas tabelas já estão no banco) e a configuração real do Supabase (lida sem alterar nada). Este arquivo explica **o que foi olhado, o que foi corrigido, o que o Mateus precisa fazer nas contas e o que ficou para depois**.
 
 Como ler as gravidades: **Alta** = alguém consegue tirar dinheiro, acesso ou dados de outra pessoa; **Média** = dá prejuízo ou abuso, mas sem dados de terceiros; **Baixa** = endurecimento, boa prática.
+
+## Revisão de 10/12/2026 (terceira revisão, T71)
+
+Desde a segunda revisão entraram a API pública e o MCP público (T65), o conector de IA com login por OAuth (T67), as chaves de API (T68), as pendências com aprovação humana (T69) e o Imposto Seletivo (T70). Esta revisão olhou tudo isso com o método da [OWASP ASVS](https://owasp.org/www-project-application-security-verification-standard/) (controle de acesso, autenticação, entrada de dados, limites, segredos) e com a skill pública `security-best-practices` (catálogo `openai/skills`) como roteiro. Nenhuma skill específica de testes de segurança existia no catálogo de skills do Mateus.
+
+### O que foi testado e passou
+
+| Ataque | Como foi testado | Resultado |
+|---|---|---|
+| Assistente gravando ou apagando direto no banco (PostgREST) com o token dele | todos os SQLs rodados num Postgres local (PGlite) com token de assistente simulado (`client_id`) | apagar cálculo: 0 linhas; criar chave de API: `permission denied`; registrar download de dados: recusado |
+| Assistente vendo empresa que a pessoa não liberou | leitura de cada ferramenta privada (`agentes-conta.ts`): todas filtram por `empresaLiberada` e conferem `podeUsar` | ok; "sem empresa" também fica de fora quando a pessoa escolheu só algumas |
+| Assistente aprovando o próprio pedido, mudando as próprias permissões ou criando chave | rotas `/api/conta/aprovacoes`, `/assistentes`, `/chaves`, `/pendencias` | recusam token de assistente (403) |
+| Assistente trocando senha ou e-mail na API de login do Supabase (risco anotado no T67) | código atual do Supabase Auth (`internal/api/api.go`) | só `GET /user` aceita token de cliente OAuth; `PUT /user` (senha, e-mail), 2FA, identidades e sair recusam. **Conferir uma vez em produção depois de ligar o OAuth** (abaixo) |
+| Golpe com "assistente" falso (registro dinâmico deixa qualquer um se registrar com o nome "Claude") | tela `/oauth/consent` | mostrava nome e endereço de volta; agora também **alerta** quando o endereço não é do Claude nem do ChatGPT (item 2) |
+| Chave de API adivinhada ou vazada | `chaves-api*.ts` | 40 caracteres aleatórios, só o sha-256 no banco, limite por IP antes de ir ao banco, revogação na hora |
+| XML malicioso pelo conector (XXE, bomba, enorme) | mesmo leitor da tela (`nfe.ts`): DOCTYPE/ENTITY recusados antes de ler; 20 arquivos e 3 MB por mensagem | ok |
+| Corpo gigante e pedidos em massa | varredura automática de todas as rotas (item 4) | todas leem o corpo com limite; toda rota que trabalha tem limite por minuto, além do Firewall da Vercel (100/min por IP em `/api`) |
+| RLS e funções do banco | Security Advisor do Supabase de produção (10/12) + varredura dos SQLs | RLS em todas as tabelas; funções `security definer` com `search_path` fixo; avisos restantes são de propósito (funções da própria pessoa; `contar_evento` do funil) |
+| Segredos | todo o histórico do git procurando chaves do Asaas, Supabase, Resend e JWT | nada |
+| Dependências | `npm audit --omit=dev` | 0 falhas |
+
+### O que foi achado e corrigido neste PR
+
+| # | Gravidade | Problema | Correção |
+|---|---|---|---|
+| 1 | Média | **Token de assistente de IA entrava nas rotas de assinatura e de importação.** As rotas novas recusavam, mas `/api/assinatura` (ver, assinar, **cancelar**) e a importação usavam `usuarioDoPedido`, que aceitava qualquer token da conta. Um assistente autorizado (ou um falso que a pessoa autorizasse) podia cancelar a assinatura ou ver o status dela, que o banco esconde dele. | `usuarioDoPedido` (`supabase-servidor.ts`) agora só aceita a **sessão do site**: token com `client_id` é recusado antes de ir ao Supabase. Vale para toda rota atual e futura. Teste em `seguranca-tokens.test.ts`. |
+| 2 | Baixa | **Tela de autorização não alertava sobre assistente desconhecido.** O nome do aplicativo é escolhido por quem o registra. | Alerta em destaque quando o endereço de volta não é `claude.ai`, `claude.com`, `anthropic.com`, `chatgpt.com` ou `openai.com` (`destinoConhecido` em `agentes-permissoes.ts`). |
+| 3 | Baixa | **Assistente podia chamar `registrar_dados_baixados`** (criaria registro falso de "baixou os dados" na LGPD) e **`minha_conta_tem_senha`**. | Entraram no SQL do T67 (ainda não aplicado, então **não há passo novo**): as duas recusam token de assistente. |
+| 4 | Baixa (processo) | Nenhum teste impedia alguém de esquecer RLS, limite de pedidos ou a recusa do token de assistente numa rota nova. | Testes automáticos novos na CI (abaixo). |
+
+### Testes automáticos de segurança (rodam em todo PR)
+
+- `site/src/lib/seguranca-varredura.test.ts`: lê o código e os SQLs e quebra se uma tabela nova ficar sem RLS, uma função `security definer` sem `search_path`, dado de conta sem `on delete cascade`, uma função sensível sem a recusa ao assistente, uma rota lendo o corpo sem limite de tamanho, uma rota sem limite de pedidos (exceções listadas com o motivo), uma rota da pessoa sem `usuarioDoPedido`, `eval`, HTML cru fora do lugar conhecido, chave secreta em componente do navegador, `.env` no git ou chave com cara de real no código.
+- `site/src/lib/seguranca-tokens.test.ts`: token de assistente recusado nas rotas da pessoa; quais endereços contam como assistente conhecido.
+- CI `site.yml`: `npm audit --omit=dev --audit-level=high` em todo PR (e roda também quando muda um SQL).
+- CI nova `codeql.yml`: análise de segurança do GitHub (CodeQL, consultas `security-extended`) em todo PR e toda segunda, mais `npm audit` semanal. Achados na aba **Security > Code scanning** do repositório.
+
+### Depois de ligar o OAuth Server (uma conferência, faço eu pelo navegador)
+
+Com o conector com login funcionando, conferir que o token do assistente recebe erro em `PUT /auth/v1/user` (trocar senha/e-mail). Se o Supabase aceitar, a saída é o site emitir os próprios tokens. **Ordem certa:** rodar o SQL do T67 **antes** de ligar o OAuth Server (senão, por alguns minutos, um token de assistente gravaria no banco).
+
+### Riscos aceitos
+
+- **Injeção de instrução pelo conteúdo das notas:** o texto de um XML (descrição de produto, por exemplo) vai para o assistente e pode tentar dar ordens a ele. Por isso nenhuma ferramenta muda nada sozinha: guardar e apagar passam pela aprovação da pessoa no site (T69).
+- Limite por minuto do código vale por instância; a barreira global é o Firewall da Vercel.
+- O funil (`contar_evento`) aceita visitante de propósito; inflar o número não expõe dado.
+- Proteção contra senha vazada do Supabase segue desligada (plano Pro).
 
 ## Revisão de 01/12/2026 (segunda revisão, T47)
 

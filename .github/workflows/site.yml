@@ -5,9 +5,9 @@ name: Site
 on:
   push:
     branches: [main]
-    paths: ["site/**", "testes-dourados/esperados/**", "calculadora/exemplos/**", "calculadora/Dockerfile", ".github/workflows/site.yml"]
+    paths: ["site/**", "supabase/migrations/**", "testes-dourados/esperados/**", "calculadora/exemplos/**", "calculadora/Dockerfile", ".github/workflows/site.yml"]
   pull_request:
-    paths: ["site/**", "testes-dourados/esperados/**", "calculadora/exemplos/**", "calculadora/Dockerfile", ".github/workflows/site.yml"]
+    paths: ["site/**", "supabase/migrations/**", "testes-dourados/esperados/**", "calculadora/exemplos/**", "calculadora/Dockerfile", ".github/workflows/site.yml"]
   workflow_dispatch:
 
 # Segurança: a CI só lê o repositório (não pode escrever, abrir PR nem mexer em segredos).
@@ -29,8 +29,10 @@ jobs:
           cache: npm
           cache-dependency-path: site/package-lock.json
       - run: npm ci
+      - name: Dependências sem falha de segurança conhecida (alta ou crítica)
+        run: npm audit --omit=dev --audit-level=high
       - run: npm run lint
-      - name: Testes do porte da calculadora e da busca oficial
+      - name: Testes do porte, da busca oficial e varredura de segurança (RLS, rotas, tokens)
         run: npm test
       - run: npx next typegen && npx tsc --noEmit
       - run: npm run build
