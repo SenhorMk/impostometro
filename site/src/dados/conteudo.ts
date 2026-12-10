@@ -1,5 +1,9 @@
 /** T19: conteúdo editorial versionado. Fontes e revisão em docs/conteudo.md. */
 export const FONTES = {
+  ajusteCamara: { titulo: "Agência Câmara, 09/12/2026: projeto do ajuste fiscal e Imposto Seletivo", url: "https://www.camara.leg.br/noticias/1328054-camara-aprova-projeto-do-ajuste-fiscal-que-taxa-big-techs-e-rejeita-liberacao-de-cigarros-eletronicos" },
+  ajusteReuters: { titulo: "Reuters/UOL, 10/12/2026: Câmara aprova projeto de lei do ajuste fiscal", url: "https://noticias.uol.com.br/ultimas-noticias/reuters/2026/12/10/camara-aprova-projeto-de-lei-do-ajuste-fiscal-senado-adia-votacao-de-pec-para-esta-5.htm" },
+  ajusteSbt: { titulo: "SBT News, 10/12/2026: Senado aprova PEC do ajuste fiscal", url: "https://sbtnews.sbt.com.br/noticia/politica/senado-aprova-pec-do-ajuste-fiscal" },
+  ajusteSenado: { titulo: "Agência Senado, 10/12/2026, 01h37: relatório da PEC e compensação com CBS", url: "https://www12.senado.leg.br/noticias/materias/2026/12/10/votacao-da-pec-do-ajuste-fiscal-deve-ser-retomada-as-10h-desta-quinta-feira" },
   lei: { titulo: "LC 214/2025, texto atualizado", url: "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm" },
   transicao: { titulo: "Receita Federal: entenda a reforma", url: "https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/acoes-e-programas/reforma-tributaria-do-consumo/entenda" },
   simples: { titulo: "Receita Federal: mudanças no Simples Nacional", url: "https://www8.receita.fazenda.gov.br/SimplesNacional/noticias/NoticiaCompleta.aspx?id=e595d010-1e04-4c3b-95d9-185fc58594b5" },
@@ -25,6 +29,35 @@ export type Artigo = {
 };
 
 export const ARTIGOS: Artigo[] = [
+  {
+    slug: "ajuste-fiscal-cbs-ibs-imposto-seletivo-dezembro-2026",
+    titulo: "Ajuste fiscal avança: o que acompanhar sobre CBS, IBS e Imposto Seletivo",
+    descricao: "Câmara aprova projeto de arrecadação e Senado aprova PEC de gastos. Entenda a ligação com o Imposto Seletivo e a transição dos créditos para a CBS.",
+    atualizadoEm: "2026-12-10",
+    secoes: [
+      { titulo: "O que foi aprovado em cada Casa", paragrafos: [
+        "O pacote de ajuste fiscal avançou no Congresso, mas por dois caminhos diferentes. A Câmara aprovou na noite de quarta-feira, 9 de dezembro, o projeto de lei com medidas de arrecadação, que segue ao Senado. Já a PEC do ajuste fiscal foi aprovada pelo Senado em dois turnos nesta quinta-feira, 10, e encaminhada à Câmara, segundo o SBT News.",
+        "Esta atualização reúne a cobertura publicada em 10/12/2026. Nas fontes consultadas, a aprovação da PEC está registrada no Senado; a aprovação pelos deputados refere-se ao projeto de lei. A tramitação de um texto não conclui automaticamente a do outro.",
+      ], fontes: ["ajusteReuters", "ajusteSbt"] },
+      { titulo: "O ponto mais próximo da reforma tributária: Imposto Seletivo", paragrafos: [
+        "Segundo a Reuters e a Agência Câmara, o relator incorporou ao projeto de arrecadação o texto da medida provisória do Imposto Seletivo. Essa é uma ligação direta entre a votação do pacote fiscal e a regulamentação dos tributos sobre o consumo acompanhada pelo Calcula Reforma.",
+        "Para quem vende produtos alcançados pelo Seletivo, vale acompanhar a redação que sair do Senado, as condições de incidência e as datas de produção de efeitos. A notícia da aprovação na Câmara, isoladamente, não permite tratar todas as disposições do projeto como definitivas.",
+      ], fontes: ["ajusteReuters", "ajusteCamara"] },
+      { titulo: "Créditos de PIS e Cofins na transição para a CBS", paragrafos: [
+        "A Agência Senado informou, na cobertura do relatório da PEC publicada às 01h37 de 10 de dezembro, a inclusão de uma previsão de compensação de créditos de PIS e Cofins com débitos da CBS. Essa reportagem descreve uma etapa anterior à conclusão da votação do Senado; ela não comprova, sozinha, a redação definitiva nem uma autorização já em vigor.",
+        "Para uma empresa com saldo credor, a providência prática é reunir a escrituração e os documentos que demonstram a origem dos créditos. Antes de usá-los em uma compensação, será necessário conferir com o contador a regra aplicável, os requisitos e os procedimentos vigentes. Uma previsão em relatório não basta para lançar o crédito como disponível.",
+      ], fontes: ["ajusteSenado"] },
+      { titulo: "Tributos diferentes pedem contas separadas", paragrafos: [
+        "A Reuters também registra no projeto aprovado pela Câmara medidas sobre tributação de bancos e grandes plataformas digitais. Esses temas ajudam a explicar o objetivo de arrecadação do pacote, mas não devem ser somados automaticamente à CBS e ao IBS de uma venda simulada.",
+        "A calculadora do site estima os tributos da operação dentro da cobertura informada no resultado. Ela não transforma o conjunto de medidas do ajuste fiscal em uma alíquota única para toda empresa, nem fecha a apuração mensal com todos os impostos, créditos e ajustes do negócio.",
+      ], fontes: ["ajusteReuters", "motor"] },
+      { titulo: "Como usar a notícia no planejamento de 2027", paragrafos: [
+        "Separe três perguntas: qual texto foi aprovado, qual etapa legislativa ainda falta e a partir de quando cada regra produz efeitos. Isso evita mudar preços ou emitir notas com base em uma manchete que reúne medidas com tramitações diferentes.",
+        "Na simulação, confira o produto ou serviço, a classificação tributária e a data da operação. Leia a alíquota, seu status e a versão apresentados no resultado; não substitua esses dados por um percentual encontrado em uma notícia sobre outro tributo.",
+        "Use o botão abaixo para simular uma venda e leve a memória de cálculo ao contador. Se a dúvida envolver saldo antigo de PIS/Cofins, compensação, apuração mensal ou uma etapa de incidência do Imposto Seletivo que a ferramenta não cobre, mantenha essa análise separada do resultado simulado.",
+      ], fontes: ["motor"] },
+    ],
+  },
   {
     slug: "preciso-de-cnpj-em-2027",
     titulo: "Preciso de CNPJ em 2027? Quem passa a ser obrigado com a reforma",

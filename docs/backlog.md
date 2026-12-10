@@ -1,5 +1,7 @@
 # Backlog e status
 
+Atualização editorial de 10/12/2026 (T30): artigo sobre ajuste fiscal e relação com CBS/Imposto Seletivo. [Evidências](diario/2026-12-10-artigo-ajuste-fiscal.md).
+
 ## Plano vigente para implementar
 
 A prioridade é tornar o site confiável e utilizável, depois abrir a entrega paga e aprender com aquisição orgânica. O [plano de implementação](plano-implementacao.md) é a ordem vigente; não há requisito de dez empresas, parceiros ou verba de anúncio.
