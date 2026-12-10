@@ -1,8 +1,8 @@
 {
   "id": "09",
   "descricao": "Pré-escola, R$ 1.200 (exemplo oficial da Receita)",
-  "motor": "1.7.2",
-  "tabelas": "V0073",
+  "motor": "1.7.3",
+  "tabelas": "V0074",
   "entrada": {
     "id": "dourado-09",
     "versao": "1.0.0",

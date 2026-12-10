@@ -49,3 +49,4 @@ Uma entrada por entrega, com escopo, pesquisa, decisões, arquivos relevantes, e
 | 06/12/2026 | T62: várias empresas por conta, troca rápida e isolamento testado no banco | [Entrega T62](2026-12-06-t62-varias-empresas.md) |
 | 06/12/2026 | T59: painel do mês na conta (somas por mês, por produto e cobertura, só lendo o histórico) | [Entrega T59](2026-12-06-t59-painel-do-mes.md) |
 | 09/12/2026 | T64: fase de testes, conta logada usa tudo grátis (assinatura em pausa) | [Entrega T64](2026-12-09-t64-fase-de-testes.md) |
+| 10/12/2026 | CBS de 10,4% (Senado, 09/12) e calculadora oficial 1.7.3 | [Atualização](2026-12-10-cbs-senado-e-calculadora-1-7-3.md) |

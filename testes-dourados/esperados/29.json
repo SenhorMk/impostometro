@@ -1,8 +1,8 @@
 {
   "id": "29",
   "descricao": "ERRO: queijo não está no anexo do cClassTrib 200034",
-  "motor": "1.7.2",
-  "tabelas": "V0073",
+  "motor": "1.7.3",
+  "tabelas": "V0074",
   "entrada": {
     "id": "dourado-29",
     "versao": "1.0.0",

@@ -8,9 +8,9 @@ services:
       context: ./calculadora
       target: runtime
       args:
-        CALC_VERSION: "1.7.2"
-        CALC_COMMIT: "39363aa84103c6d58f7e8e76acb2f592691ec382"
-    image: impostometro/calculadora:1.7.2
+        CALC_VERSION: "1.7.3"
+        CALC_COMMIT: "354241487cc78173aa4836084b4a29c4da29d353"
+    image: impostometro/calculadora:1.7.3
     container_name: impostometro-calculadora
     ports:
       - "8080:8080"   # API:   http://localhost:8080/api/swagger-ui.html

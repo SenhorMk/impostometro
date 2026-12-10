@@ -29,7 +29,7 @@ const PERGUNTAS = [
   },
   {
     p: "Qual é a alíquota da CBS em 2027?",
-    r: "O TCU calculou a alíquota de referência em 11,3%. Em 2027 a CBS é cobrada com 0,1 ponto a menos, ou seja, 11,2%, porque o IBS entra em teste com 0,1%. O Senado pode alterar esse número até 15/12/2026. Assim que sair o valor final, atualizamos e mostramos a data da atualização em cada resultado.",
+    r: "O Senado fixou a alíquota de referência em 10,5% em 09/12/2026 (o TCU tinha calculado 11,3%). Em 2027 a CBS é cobrada com 0,1 ponto a menos, ou seja, 10,4%, porque o IBS entra em teste com 0,1%. O texto ainda vai à promulgação; se o número publicado mudar, atualizamos e cada resultado mostra a data da tabela usada.",
   },
   {
     p: "O que acontece com PIS e Cofins?",
@@ -191,7 +191,7 @@ export default async function Inicio() {
             <div className="max-w-md space-y-5 leading-relaxed text-suave">
               <p>
                 <b className="font-semibold text-tinta">CBS no lugar de PIS e Cofins.</b> É federal e entra inteira em 2027.
-                A alíquota prevista é 11,2%, mas o Senado ainda pode mudar até 15/12/2026.
+                O Senado fixou a alíquota de referência em 10,5% (09/12/2026); em 2027 ela é cobrada a 10,4%.
               </p>
               <p>
                 <b className="font-semibold text-tinta">IBS no lugar de ICMS e ISS.</b> É de estados e municípios. Começa em

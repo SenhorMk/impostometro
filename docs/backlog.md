@@ -59,7 +59,7 @@ Lançamento 1 (calculadora grátis pública): meta 23/12/2026. Lançamento 2 (as
 |---|---|---|---|
 | T01 | Rodar o motor oficial e medir RAM e tempo | ✅ | v1.7.2, 12 ms por cálculo, ~600 MB. `calculadora/` |
 | T02 | 30 operações de referência (testes dourados) | ✅ | `testes-dourados/`. 6 conferidas à mão; falta revisão de contador |
-| T03 | Tabela de alíquotas 2027 versionada | ✅ | `site/src/dados/aliquotas.json`. CBS 11,2% provisória até 15/12/2026 |
+| T03 | Tabela de alíquotas 2027 versionada | ✅ | `site/src/dados/aliquotas.json`. CBS 10,4% (referência 10,5% aprovada pelo Senado em 09/12/2026), provisória até a resolução ser publicada |
 | T04 | Nome, domínio, preço, regime, quem programa | 🧑 | marca decidida em 01/12/2026: "Calcula Reforma by mkautobots" no domínio `calculareforma.mkautobots.site` (T46, [`marca.md`](marca.md)); preço ainda provisório em `site/src/lib/config.ts` |
 | T46 | Marca com o selo mkautobots e imagens do site | 🟡 | logo, favicon, imagem de compartilhamento, e-mails e 3 ilustrações na main (PR #49); busca no INPI com o Mateus |
 
@@ -69,7 +69,7 @@ Lançamento 1 (calculadora grátis pública): meta 23/12/2026. Lançamento 2 (as
 |---|---|---|---|
 | T05 | Vercel e Supabase | 🟡 | site no ar na Vercel (projeto `impostometro`, deploy automático da `main`). Supabase criado e registro do T10 validado no site local; login pendente ([`banco.md`](banco.md)). Domínio depende do T04 |
 | T06 | Repositório, CI e deploy automático | ✅ | CI (`.github/workflows/`) com comparação porte × oficial; a Vercel publica a `main` e gera prévia de cada PR (comentário do bot da Vercel no PR #6) |
-| T08b | Porte da calculadora para TypeScript (roda dentro do site) | ✅ | `site/src/motor/`. 1.519 de 1.519 pedidos idênticos à oficial 1.7.2. Atualização em [`manutencao.md`](manutencao.md) |
+| T08b | Porte da calculadora para TypeScript (roda dentro do site) | ✅ | `site/src/motor/`. 1.519 de 1.519 pedidos idênticos à oficial 1.7.3 (10/12/2026). Atualização em [`manutencao.md`](manutencao.md) |
 | T08 | Serviço de cálculo | ✅ | `site/src/lib/motor.ts`, agora chamando o porte. Quem está logado tem cada cálculo guardado no histórico (T18) |
 
 ## Sprint 2 · Calculadora grátis

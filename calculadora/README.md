@@ -3,7 +3,7 @@
 Esta pasta transforma a **calculadora oficial da Reforma Tributária** (CBS, IBS e Imposto Seletivo), publicada pela Receita Federal no GitHub, num container que qualquer pessoa liga com um comando e que sempre dá o mesmo resultado.
 
 - Código original: <https://github.com/ReceitaFederal/calculadora-rtc-regime-regular>
-- Versão empacotada: **1.7.2** (commit `39363aa`), com tabelas oficiais **V0073** de 09/11/2026
+- Versão empacotada: **1.7.3** (commit `3542414`), com tabelas oficiais **V0074** de 26/11/2026
 - Licença: **MIT**, Copyright (c) 2026 Receita Federal do Brasil. A cópia está em [`LICENSE-RECEITA-FEDERAL.txt`](LICENSE-RECEITA-FEDERAL.txt) e também vai dentro da imagem, em `/app/LICENSE-RECEITA-FEDERAL.txt`.
 
 > Nós **não alteramos uma linha** do código da Receita. Só compilamos e empacotamos.
@@ -41,7 +41,7 @@ O banco é gerado durante o build a partir dos scripts SQL oficiais (ferramenta 
 
 Arquivo: [`Dockerfile`](Dockerfile)
 
-1. **Baixa o código oficial numa versão fixa.** Usa a tag `1.7.2` e confere o hash do commit. Se alguém mudar a tag no GitHub, o build falha em vez de pegar outra coisa sem avisar.
+1. **Baixa o código oficial numa versão fixa.** Usa a tag `1.7.3` e confere o hash do commit. Se alguém mudar a tag no GitHub, o build falha em vez de pegar outra coisa sem avisar.
 2. **Gera o banco** com `mvn flyway:migrate`. São mais de 70 scripts SQL da Receita com as tabelas.
 3. **Compila o servidor** com `mvn package`, gerando o `.jar`.
 4. **Monta a imagem final** só com o Java de execução, o `.jar`, o banco e a licença. Roda com um usuário sem privilégios.

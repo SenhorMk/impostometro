@@ -16,7 +16,7 @@ Arquivo: `site/src/dados/aliquotas.json`.
 
 Os testes dourados **não** mudam: eles usam alíquotas fixas de propósito (testam o motor, não a política). O porte também não muda: as alíquotas do site são informadas a ele em cada pedido.
 
-**Pendência conhecida:** a CBS de 2027 (11,2%) é provisória até a resolução do Senado (prazo 15/12/2026). Depois disso, conferir e atualizar.
+**Pendência conhecida:** a CBS de 2027 é 10,4% (referência 10,5% aprovada pelo Senado em 09/12/2026, PRS 76/2026, menos 0,1 p.p.). Está como `provisorio` até a resolução sair no Diário Oficial; saindo igual, mude `status` para `"oficial"` e `versaoTabela`. Se uma lei fixar outro número para 2027, atualize `cbs`.
 
 ## Atualizar a versão da calculadora da Receita (e o porte)
 
@@ -30,8 +30,8 @@ O site **não** usa o Java da Receita: usa o porte em TypeScript (`site/src/moto
 2. Veja a diferença de código entre a versão atual e a nova (troque as versões):
    ```bash
    git clone https://github.com/ReceitaFederal/calculadora-rtc-regime-regular.git /tmp/receita && cd /tmp/receita
-   git diff 1.7.2 <nova> --stat
-   git diff 1.7.2 <nova> -- src/main/java/br/gov/serpro/rtc/domain/service/ src/main/java/br/gov/serpro/rtc/api/model/ src/main/resources/db/
+   git diff 1.7.3 <nova> --stat
+   git diff 1.7.3 <nova> -- src/main/java/br/gov/serpro/rtc/domain/service/ src/main/java/br/gov/serpro/rtc/api/model/ src/main/resources/db/
    ```
    O que importa para o porte:
    - `domain/service/` (regras de cálculo, validações, memória de cálculo);

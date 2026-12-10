@@ -2,7 +2,7 @@
 
 Esta pasta é a **calculadora oficial da Reforma Tributária** da Receita Federal
 ([calculadora-rtc-regime-regular](https://github.com/ReceitaFederal/calculadora-rtc-regime-regular),
-versão **1.7.2**, commit `39363aa`, tabelas **V0073**) traduzida de Java para TypeScript, para rodar
+versão **1.7.3**, commit `3542414`, tabelas **V0074**) traduzida de Java para TypeScript, para rodar
 dentro do site, sem servidor.
 
 Licença: obra derivada da calculadora da Receita, **MIT**, Copyright (c) 2026 Receita Federal do Brasil

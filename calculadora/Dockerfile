@@ -26,8 +26,8 @@ ARG JRE_IMAGE=eclipse-temurin:25-jre
 # O "checksum" é o hash do commit da tag: se alguém mexer na tag, o build falha.
 # -----------------------------------------------------------------------------
 FROM scratch AS calc-src
-ARG CALC_VERSION=1.7.2
-ARG CALC_COMMIT=39363aa84103c6d58f7e8e76acb2f592691ec382
+ARG CALC_VERSION=1.7.3
+ARG CALC_COMMIT=354241487cc78173aa4836084b4a29c4da29d353
 ADD --checksum=${CALC_COMMIT} https://github.com/ReceitaFederal/calculadora-rtc-regime-regular.git?ref=${CALC_VERSION} /
 
 # -----------------------------------------------------------------------------
@@ -65,7 +65,7 @@ RUN mkdir -p calculadora/db \
 # docker compose e no CI: a calculadora pura, sem senha, na porta 8080.
 # -----------------------------------------------------------------------------
 FROM ${JRE_IMAGE} AS runtime
-ARG CALC_VERSION=1.7.2
+ARG CALC_VERSION=1.7.3
 LABEL org.opencontainers.image.title="calculadora-rtc-regime-regular" \
       org.opencontainers.image.version="${CALC_VERSION}" \
       org.opencontainers.image.source="https://github.com/ReceitaFederal/calculadora-rtc-regime-regular" \

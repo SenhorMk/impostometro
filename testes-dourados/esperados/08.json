@@ -1,8 +1,8 @@
 {
   "id": "08",
   "descricao": "Valor alto: R$ 1.000.000,00 com alíquota cheia",
-  "motor": "1.7.2",
-  "tabelas": "V0073",
+  "motor": "1.7.3",
+  "tabelas": "V0074",
   "entrada": {
     "id": "dourado-08",
     "versao": "1.0.0",
