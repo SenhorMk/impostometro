@@ -12,7 +12,10 @@
 --        - empresas e calculos: assistente lê, mas não grava, não altera e não apaga;
 --        - assinaturas, aceites_termos e registro_atividades: assistente não lê;
 --   3. apagar_minha_conta() e aceitar_termos() recusam token de assistente
---      (apagar a conta e aceitar termos são decisões só da pessoa, no site).
+--      (apagar a conta e aceitar termos são decisões só da pessoa, no site);
+--   4. (revisão de segurança 3, dez/2026) registrar_dados_baixados() recusa token de assistente
+--      (não deixa um assistente criar registro falso de "baixou os dados" na LGPD) e
+--      minha_conta_tem_senha() não responde ao assistente (não é da conta dele saber).
 --
 -- Guardar uma importação no histórico pelo assistente (ferramenta importar_xml com guardar)
 -- passa pelo servidor do site, que confere a permissão da conta e grava com a chave secreta.
@@ -147,3 +150,41 @@ grant execute on function public.apagar_minha_conta() to authenticated;
 
 comment on function public.apagar_minha_conta() is 'Apaga a própria conta (T13). Recusa se a assinatura do Asaas ainda estiver viva e recusa token de assistente de IA (T67).';
 comment on function public.aceitar_termos(text) is 'Grava o aceite de uma versão dos termos/privacidade (perfil + histórico). Recusa token de assistente de IA (T67).';
+
+-- 4. Revisão de segurança 3 (dez/2026): mais duas funções que só a pessoa chama ---------------
+create or replace function public.registrar_dados_baixados()
+returns void
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+  if auth.uid() is null then
+    raise exception 'sem login' using errcode = '42501';
+  end if;
+  if public.e_assistente_de_ia() then
+    raise exception 'Assistente de IA não registra download de dados pela pessoa.' using errcode = '42501';
+  end if;
+  perform public.registrar_lgpd('dados_baixados');
+  perform public.registrar_atividade(auth.uid(), 'dados_baixados');
+end;
+$$;
+
+revoke all on function public.registrar_dados_baixados() from public, anon;
+grant execute on function public.registrar_dados_baixados() to authenticated;
+
+create or replace function public.minha_conta_tem_senha()
+returns boolean
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select coalesce(u.encrypted_password, '') <> ''
+  from auth.users as u
+  where u.id = auth.uid()
+    and not public.e_assistente_de_ia();
+$$;
+
+revoke all on function public.minha_conta_tem_senha() from public, anon;
+grant execute on function public.minha_conta_tem_senha() to authenticated;

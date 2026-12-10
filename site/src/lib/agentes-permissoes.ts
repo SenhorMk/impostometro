@@ -123,3 +123,16 @@ export const empresaLiberada = (p: Permissoes, empresaId: string | null | undefi
 
 /** Caminho no site para mudar as permissões (vai nas mensagens de erro para a IA repassar). */
 export const ONDE_MUDAR = "Minha conta > Acesso e segurança > Assistentes de IA";
+
+/**
+ * Endereços de volta dos assistentes mais usados (revisão de segurança 3, dez/2026).
+ * Qualquer um pode registrar um "assistente" no login (registro dinâmico do OAuth) e dar a ele
+ * o nome que quiser, como "Claude". O nome não prova nada; o endereço de volta, sim. Quando ele
+ * não é de um assistente conhecido, a tela de autorização mostra um alerta antes do botão.
+ */
+export const DESTINOS_CONHECIDOS = ["claude.ai", "claude.com", "anthropic.com", "chatgpt.com", "openai.com"] as const;
+
+export function destinoConhecido(hostname: string): boolean {
+  const h = hostname.trim().toLowerCase().replace(/\.$/, "");
+  return DESTINOS_CONHECIDOS.some((d) => h === d || h.endsWith(`.${d}`));
+}

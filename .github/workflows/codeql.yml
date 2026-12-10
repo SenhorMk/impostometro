@@ -1,0 +1,56 @@
+# Análise de segurança do código (CodeQL, do próprio GitHub, grátis em repositório público).
+# Procura falhas comuns no TypeScript do site: injeção, XSS, redirecionamento aberto, segredo no
+# código, expressão regular lenta (ReDoS) e outras. Os achados aparecem na aba
+# "Security" > "Code scanning" do repositório. Revisão de segurança 3 (dez/2026).
+# Toda segunda também confere as bibliotecas (npm audit): falha nova publicada numa dependência
+# aparece mesmo sem ninguém mexer no código.
+name: CodeQL
+
+on:
+  push:
+    branches: [main]
+    paths: ["site/src/**", "site/package-lock.json", ".github/workflows/codeql.yml"]
+  pull_request:
+    paths: ["site/src/**", ".github/workflows/codeql.yml"]
+  schedule:
+    - cron: "17 9 * * 1" # toda segunda, 06h17 em Brasília (pega regra nova do CodeQL)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  analisar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      security-events: write # para publicar os achados na aba Security
+    steps:
+      - uses: actions/checkout@v4
+      - uses: github/codeql-action/init@v3
+        with:
+          languages: javascript-typescript
+          queries: security-extended
+          config: |
+            paths:
+              - site/src
+            paths-ignore:
+              - site/src/motor/dados
+      - uses: github/codeql-action/analyze@v3
+        with:
+          category: "/language:javascript-typescript"
+
+  dependencias:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: site
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Bibliotecas do site sem falha de segurança alta ou crítica
+        run: npm audit --omit=dev --audit-level=high

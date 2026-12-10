@@ -151,7 +151,7 @@ OAuth 2.1, como pede a [autorização do MCP](https://modelcontextprotocol.io/sp
 | XML só na memória, nunca em log; recusa DOCTYPE/ENTITY | `importarXml` |
 | A pessoa vê e desconecta os assistentes em Minha conta → Acesso e segurança → Assistentes de IA | `AssistentesIA.tsx` (`auth.oauth.listGrants` / `revokeGrant`) |
 
-Risco que sobra (documentado para o Mateus): o token do assistente é um token de conta do Supabase. As regras acima fecham o banco, mas a API de login do Supabase aceita esse token como aceitaria a sessão da pessoa (por exemplo, trocar a senha). Só autorize assistentes conhecidos; a tela de consentimento avisa isso. Se um dia for preciso fechar de vez, o caminho é o site emitir os próprios tokens (servidor OAuth próprio), sem token do Supabase na mão do assistente.
+Risco que sobrava, reavaliado na revisão de segurança 3 (dez/2026): o token do assistente é um token de conta do Supabase. No **site**, todas as rotas da pessoa (`/api/conta/*`, `/api/assinatura`, importação) recusam esse token: `usuarioDoPedido` em `supabase-servidor.ts` só aceita a sessão do site. No **banco**, as regras do SQL do T67 fecham gravação e leitura sensível. Na **API de login do Supabase**, o código atual do Supabase Auth (`internal/api/api.go`, rotas `/user`) só aceita token de assistente para LER a conta (`GET /user`); trocar senha ou e-mail (`PUT /user`), fatores de 2FA, identidades e sair recusam token de cliente OAuth. Isso é do Supabase, não nosso: depois de ligar o OAuth Server, vale conferir uma vez em produção (passo no `docs/seguranca.md`). Se um dia o Supabase voltar atrás, o caminho é o site emitir os próprios tokens (servidor OAuth próprio).
 
 ### Configuração (uma vez, no Supabase)
 

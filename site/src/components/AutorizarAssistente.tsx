@@ -11,7 +11,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { OAuthAuthorizationDetails } from "@supabase/supabase-js";
-import { FERRAMENTAS_PRIVADAS, lerPermissoes, NOMES_FERRAMENTAS } from "@/lib/agentes-permissoes";
+import { destinoConhecido, FERRAMENTAS_PRIVADAS, lerPermissoes, NOMES_FERRAMENTAS } from "@/lib/agentes-permissoes";
 import { useSessao } from "@/lib/sessao";
 import { supabase } from "@/lib/supabase-navegador";
 import { Entrar } from "./Entrar";
@@ -103,8 +103,11 @@ export function AutorizarAssistente() {
   const permissoes = lerPermissoes(sessao.configurado && sessao.usuario ? sessao.usuario.app_metadata : null);
   const ligadas = FERRAMENTAS_PRIVADAS.filter((f) => permissoes.ferramentas[f]);
   let destino = "";
+  let conhecido = false;
   try {
-    destino = new URL(d.redirect_uri).hostname;
+    const u = new URL(d.redirect_uri);
+    destino = u.hostname;
+    conhecido = u.protocol === "https:" && destinoConhecido(u.hostname);
   } catch {
     destino = d.redirect_uri;
   }
@@ -118,6 +121,12 @@ export function AutorizarAssistente() {
       <p className="mt-2 text-sm text-suave">
         Conta: <strong>{d.user.email}</strong> · volta para <strong>{destino}</strong>
       </p>
+      {!conhecido && (
+        <p role="alert" className="mt-4 border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">
+          <strong>Atenção:</strong> o endereço de volta ({destino}) não é de um assistente conhecido (Claude ou ChatGPT). Qualquer um pode dar a um
+          aplicativo o nome que quiser. Só autorize se foi você mesmo quem acabou de adicionar este conector.
+        </p>
+      )}
       <h2 className="mt-5 text-sm font-semibold">Ele vai poder</h2>
       <ul className="mt-2 list-disc space-y-1 pl-5 text-sm">
         {ligadas.map((f) => (
