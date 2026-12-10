@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| Status | 🟡 Código em PR. Precisa de 1 SQL (`20261210200000_chaves_api.sql`, depois do SQL do T67). Diário: [`../diario/2026-12-10-t68-portal-desenvolvedores.md`](../diario/2026-12-10-t68-portal-desenvolvedores.md) |
+| Status | ✅ Merged (PR #76, 10/12). Precisa de 1 SQL (`20261210200000_chaves_api.sql`, depois do SQL do T67). Diário: [`../diario/2026-12-10-t68-portal-desenvolvedores.md`](../diario/2026-12-10-t68-portal-desenvolvedores.md) |
 | Marco e prioridade | C · P2 |
 | Depende de | T65 (API e MCP), T67 (`e_assistente_de_ia()` usada nas regras) |
 | Responsável | Agente de site. Mateus aprova no PR |

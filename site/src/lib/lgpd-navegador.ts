@@ -7,6 +7,7 @@
 import type { SupabaseClient, User } from "@supabase/supabase-js";
 import { VERSAO_TERMOS } from "./contas";
 import { chavesParaApagar, chavesParaExportar, type DadosDaConta } from "./privacidade";
+import { COLUNAS_APROVACAO } from "./aprovacoes";
 
 /** O banco ainda não tem a função/tabela (SQL 20261128120000_lgpd.sql não rodou). */
 const faltaNoBanco = (codigo?: string) => codigo === "PGRST202" || codigo === "PGRST205" || codigo === "42883" || codigo === "42P01";
@@ -63,6 +64,9 @@ export async function juntarDados(sb: SupabaseClient, usuario: User): Promise<Da
   const chaves = await sb.from("chaves_api").select("id, nome, prefixo, criada_em, ultimo_uso_em, revogada_em").order("criada_em");
   const uso = await sb.from("uso_api_diario").select("chave_id, dia, rota, pedidos, erros").order("dia");
 
+  // T69: pedidos de aprovação do assistente (o resumo; os dados da ação são temporários). Sem o SQL do T69, fica vazio.
+  const aprovacoes = await sb.from("aprovacoes_assistente").select(COLUNAS_APROVACAO).order("criada_em");
+
   const navegador: Record<string, string | null> = {};
   try {
     for (const chave of chavesParaExportar(Object.keys(localStorage))) navegador[chave] = localStorage.getItem(chave);
@@ -89,6 +93,7 @@ export async function juntarDados(sb: SupabaseClient, usuario: User): Promise<Da
       conectados: (conectados.data ?? []).map((g) => ({ assistente: g.client.name, site: g.client.uri, autorizado_em: g.granted_at, escopos: g.scopes })),
     },
     chavesApi: { chaves: (chaves.data ?? []) as Record<string, unknown>[], uso: (uso.data ?? []) as Record<string, unknown>[] },
+    aprovacoes: (aprovacoes.data ?? []) as Record<string, unknown>[],
     navegador,
   };
 }

@@ -32,7 +32,25 @@ export type ItemNota = {
   /** T35: preenchidos na hora de calcular (src/lib/premissas.ts), não pelo leitor. */
   classificacaoUsada?: string;
   origemClassificacao?: "nota" | "confirmada" | "sugerida";
+  /**
+   * T69 (conciliação): CBS e IBS que a PRÓPRIA NOTA destacou, em centavos, como vieram no XML.
+   * NF-e/NFC-e: det/imposto/IBSCBS/gIBSCBS/gCBS/vCBS e .../gIBSCBS/vIBS. NFS-e nacional:
+   * infNFSe/IBSCBS/totCIBS/gCBS/vCBS e .../totCIBS/gIBS/vIBSTot. Ausente = a nota não trouxe.
+   */
+  destacado?: Destacado;
 };
+
+export type Destacado = { cbsCentavos: number; ibsCentavos: number };
+
+/** Lê os dois valores destacados; só devolve quando os dois vieram e são válidos (nunca inventa zero). */
+export function lerDestacado(cbs: string, ibs: string): Destacado | undefined {
+  if (!cbs || !ibs) return undefined;
+  try {
+    return { cbsCentavos: centavos(cbs), ibsCentavos: centavos(ibs) };
+  } catch {
+    return undefined;
+  }
+}
 
 export type NotaLida = {
   arquivo: string;
@@ -75,6 +93,8 @@ const leitor = new XMLParser({
 type No = Record<string, unknown>;
 const no = (x: unknown): No => (x && typeof x === "object" ? (x as No) : {});
 const texto = (x: unknown): string => (typeof x === "string" ? x : typeof x === "number" ? String(x) : "");
+/** Só põe o campo no item quando a nota trouxe os valores (itens antigos continuam iguais). */
+const comDestacado = (d: Destacado | undefined) => (d ? { destacado: d } : {});
 
 /** "123.45" → 12345. Aceita até 2 casas (o padrão da NF-e para valores). */
 export function centavos(valor: string): number {
@@ -210,6 +230,7 @@ export function lerNota(arquivo: string, xml: string): ResultadoLeitura {
       origemBase,
       cst: g ? texto(g.CST) || null : null,
       cClassTrib: g ? texto(g.cClassTrib) || null : null,
+      ...comDestacado(lerDestacado(texto(no(no(g?.gIBSCBS).gCBS).vCBS), texto(no(g?.gIBSCBS).vIBS))),
     });
   }
 
@@ -391,6 +412,7 @@ function lerNfse(arquivo: string, raiz: No): ResultadoLeitura {
           origemBase,
           cst: texto(trib.CST) || null,
           cClassTrib: texto(trib.cClassTrib) || null,
+          ...comDestacado(lerDestacado(texto(no(no(ibscbsNota.totCIBS).gCBS).vCBS), texto(no(no(ibscbsNota.totCIBS).gIBS).vIBSTot))),
         },
       ],
       avisos,

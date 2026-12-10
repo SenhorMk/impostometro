@@ -20,6 +20,10 @@ export const FERRAMENTAS_PRIVADAS = [
   "identificar_divergencias",
   "gerar_relatorio",
   "importar_xml",
+  "conciliar_notas",
+  "acompanhar_pendencias",
+  "pedir_aprovacao",
+  "ver_aprovacoes",
 ] as const;
 
 export type NomePrivada = (typeof FERRAMENTAS_PRIVADAS)[number];
@@ -46,6 +50,10 @@ export const PERMISSOES_PADRAO: Permissoes = {
     identificar_divergencias: true,
     gerar_relatorio: true,
     importar_xml: true,
+    conciliar_notas: true,
+    acompanhar_pendencias: true,
+    pedir_aprovacao: true,
+    ver_aprovacoes: true,
   },
   guardar: false,
   empresas: "todas",
@@ -60,6 +68,10 @@ export const NOMES_FERRAMENTAS: Record<NomePrivada, { titulo: string; explicacao
   identificar_divergencias: { titulo: "Apontar pendências", explicacao: "Itens não calculados, classificações não confirmadas, notas faltando e cálculos com alíquota antiga." },
   gerar_relatorio: { titulo: "Montar a planilha do mês", explicacao: "A mesma planilha do painel, para mandar ao contador." },
   importar_xml: { titulo: "Calcular XML que você enviar na conversa", explicacao: "Lê e calcula as notas na hora. Só guarda no histórico se a opção abaixo estiver ligada." },
+  conciliar_notas: { titulo: "Conferir o imposto destacado nas notas", explicacao: "Compara a CBS e o IBS que a nota destacou com o que a calculadora calculou. Só compara." },
+  acompanhar_pendencias: { titulo: "Acompanhar pendências", explicacao: "Lista única do que falta resolver em cada empresa: meses sem nota, diferenças e pedidos esperando você." },
+  pedir_aprovacao: { titulo: "Pedir sua aprovação", explicacao: "Propor guardar notas ou apagar um cálculo. Nada é feito até você aprovar no site." },
+  ver_aprovacoes: { titulo: "Ver seus pedidos de aprovação", explicacao: "Saber se você aprovou, recusou ou se o pedido venceu." },
 };
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;

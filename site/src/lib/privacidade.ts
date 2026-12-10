@@ -235,6 +235,19 @@ export const TRATAMENTOS: Tratamento[] = [
     conta: true,
   },
   {
+    id: "aprovacoes-assistente",
+    nome: "Pedidos de aprovação do assistente de IA (só se você conectar um)",
+    dados:
+      "Para cada pedido do assistente (guardar notas no histórico ou apagar um cálculo): a ação, um resumo curto (título, empresa e totais de CBS e IBS), a empresa, a situação, as datas e o nome do aplicativo do assistente. " +
+      "Enquanto o pedido espera você, guardamos também o necessário para fazer a ação (o cálculo pronto, com os mesmos campos da importação e sem dados do cliente final, ou o número do cálculo a apagar).",
+    finalidade: "Nada que mude a sua conta ser feito pelo assistente sem você aprovar (Minha conta → Pendências e aprovações).",
+    base: "contrato",
+    retencao:
+      "O conteúdo para fazer a ação é apagado assim que você aprova ou recusa, ou quando o pedido vence (7 dias). O resumo fica 90 dias para você ver o que decidiu e depois é apagado (limpeza diária automática).",
+    onde: "Supabase, em São Paulo.",
+    conta: true,
+  },
+  {
     id: "assinatura",
     nome: "Assinatura",
     dados:
@@ -313,6 +326,8 @@ export type DadosDaConta = {
   assistentesIa?: { permissoes: unknown; conectados: Record<string, unknown>[] };
   /** T68: chaves de API (sem o resumo) e o uso por dia */
   chavesApi?: { chaves: Record<string, unknown>[]; uso: Record<string, unknown>[] };
+  /** T69: pedidos de aprovação do assistente (sem os dados da ação) */
+  aprovacoes?: Record<string, unknown>[];
   /** o que está guardado só neste navegador */
   navegador: Record<string, string | null>;
 };
@@ -346,6 +361,7 @@ export function montarExportacao(d: DadosDaConta, geradoEm: Date, versaoTermos: 
     registro_de_atividades: d.atividades ?? [],
     assistentes_de_ia: d.assistentesIa ?? { permissoes: null, conectados: [] },
     chaves_de_api: d.chavesApi ?? { chaves: [], uso: [] },
+    pedidos_de_aprovacao_do_assistente: d.aprovacoes ?? [],
     guardado_neste_navegador: d.navegador,
   };
 }
