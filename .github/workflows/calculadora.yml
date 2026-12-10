@@ -34,7 +34,7 @@ jobs:
           context: ./calculadora
           target: runtime
           load: true
-          tags: impostometro/calculadora:1.7.2
+          tags: impostometro/calculadora:1.7.3
           cache-from: type=gha,scope=calculadora
           cache-to: type=gha,mode=max,scope=calculadora
       - name: Subir a calculadora

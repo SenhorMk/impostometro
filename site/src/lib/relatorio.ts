@@ -12,6 +12,7 @@ import type { NotaCalculada } from "./lote.ts";
 import type { ItemNota, NotaLida } from "./nfe.ts";
 import { documentoLegivel, mesLegivel, motivosNaoCalculados, nomeDoMotivo, type MotivoFora, type Preparo } from "./preparo.ts";
 import { ehRascunho, type Premissas } from "./premissas.ts";
+import { AVISO_ALIQUOTA_2027 } from "./aliquotas.ts";
 
 export type NotaDoRelatorio = Pick<NotaLida, "chave" | "modelo" | "numero" | "serie" | "data" | "uf" | "itens">;
 
@@ -185,7 +186,7 @@ export function montarRelatorio(lote: LoteDoRelatorio, notas: NotaDoRelatorio[],
     avisos.push(`${totais.itensNaoCalculados} ${totais.itensNaoCalculados === 1 ? "item não foi calculado e está" : "itens não foram calculados e estão"} fora da soma.`);
   if (estimadas > 0)
     avisos.push(`Base estimada em ${estimadas} ${estimadas === 1 ? "item" : "itens"}: a nota não trazia a base da CBS/IBS; usamos valor do produto − desconto + frete + seguro + outras despesas (no serviço da NFS-e: valor do serviço − desconto incondicionado − ISS).`);
-  if (aliquotas?.provisoria) avisos.push("Alíquotas provisórias: o Senado pode mudar a CBS de 2027 até 15/12/2026.");
+  if (aliquotas?.provisoria) avisos.push(`Alíquotas provisórias: ${AVISO_ALIQUOTA_2027}`);
   avisos.push("Simulação com a calculadora oficial da Receita Federal. Não é o imposto definitivo a recolher nem substitui a apuração do seu contador.");
 
   return {

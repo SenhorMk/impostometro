@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { dataBR, emPercentual, emReais } from "@/lib/formato";
 import type { ResultadoCalculo } from "@/lib/tipos";
+import { AVISO_ALIQUOTA_2027 } from "@/lib/aliquotas";
 
 type Props = { resultado: ResultadoCalculo; descricao: string; cidade: string };
 
@@ -81,7 +82,7 @@ export function Resultado({ resultado, descricao, cidade }: Props) {
         <p className="mt-4 text-xs leading-relaxed text-suave">
           {provisorio && (
             <>
-              <strong>Alíquota provisória:</strong> a CBS de 2027 ainda pode mudar até 15/12/2026.{" "}
+              <strong>Alíquota provisória:</strong> {AVISO_ALIQUOTA_2027}{" "}
             </>
           )}
           <strong>Para quem é:</strong> empresas do regime regular (lucro presumido ou lucro real). No Simples Nacional e no MEI a conta é outra e

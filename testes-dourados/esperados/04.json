@@ -1,8 +1,8 @@
 {
   "id": "04",
   "descricao": "Celular (produto, alíquota cheia)",
-  "motor": "1.7.2",
-  "tabelas": "V0073",
+  "motor": "1.7.3",
+  "tabelas": "V0074",
   "entrada": {
     "id": "dourado-04",
     "versao": "1.0.0",

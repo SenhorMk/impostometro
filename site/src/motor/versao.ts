@@ -7,8 +7,8 @@
  */
 import { VERSAO_BANCO } from "./tabelas.ts";
 
-export const VERSAO_CALCULADORA = "1.7.2";
-export const COMMIT_CALCULADORA = "39363aa84103c6d58f7e8e76acb2f592691ec382";
+export const VERSAO_CALCULADORA = "1.7.3";
+export const COMMIT_CALCULADORA = "354241487cc78173aa4836084b4a29c4da29d353";
 export const REPOSITORIO_CALCULADORA = "https://github.com/ReceitaFederal/calculadora-rtc-regime-regular";
 
 /** Mesmo formato de GET /api/calculadora/dados-abertos/versao do oficial. */

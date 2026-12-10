@@ -1,36 +1,41 @@
 {
-  "versaoTabela": "2026-11-25",
+  "versaoTabela": "2026-12-10",
   "comoUsar": "O serviço de cálculo (T08) escolhe o período cuja vigência contém a data da venda e manda estes percentuais para a calculadora oficial no campo aliquotasNominais. Mudou uma alíquota? Edite este arquivo, mude versaoTabela e abra um pull request. Cada cálculo guarda a versaoTabela usada.",
   "periodos": [
     {
-      "id": "2027-provisorio-tcu",
+      "id": "2027-senado-prs-76-2026",
       "vigenciaInicio": "2027-01-01",
       "vigenciaFim": "2027-12-31",
       "status": "provisorio",
-      "cbs": 11.2,
+      "aviso": "a CBS de 2027 (10,5% de referência, 10,4% cobrada) foi aprovada pelo Senado em 09/12/2026 e aguarda a promulgação da resolução.",
+      "cbs": 10.4,
       "ibsEstadual": 0.05,
       "ibsMunicipal": 0.05,
       "explicacao": {
-        "cbs": "Alíquota de referência da CBS para 2027 calculada pelo TCU em 28/10/2026: 11,3468%, arredondada para 11,3%. Em 2027 e 2028 a CBS é cobrada com 0,1 ponto percentual a menos (compensa o IBS de teste), então 11,3 - 0,1 = 11,2%. O Senado pode mudar esse número por resolução até 15/12/2026; se não votar, vale o cálculo do TCU.",
+        "cbs": "Alíquota de referência da CBS para 2027 fixada pelo Senado em 09/12/2026 (PRS 76/2026): 10,5%. Em 2027 e 2028 a CBS é cobrada com 0,1 ponto percentual a menos, para compensar o IBS de teste, então 10,5 - 0,1 = 10,4%. O TCU tinha calculado 11,3% em 28/10/2026; o Senado baixou para 10,5% (hiato de conformidade de 12,5% em vez de 15,9% e só 2024 como ano-base). O texto foi aprovado e vai à promulgação. Chamamos de provisória até a resolução sair publicada.",
         "ibs": "Em 2027 e 2028 o IBS é cobrado em caráter de teste: 0,05% para o estado e 0,05% para o município (0,1% no total). São os mesmos valores do exemplo oficial da Receita.",
-        "porQueNao8_8": "O backlog começou com CBS de 8,8% porque é o número do exemplo da Receita e da estimativa da Fazenda de 2024. O cálculo oficial do TCU saiu bem maior (11,3%), por isso trocamos."
+        "historico": "Até 09/12/2026 o site usava 11,2% (11,3% do TCU menos 0,1). Antes disso, o backlog usava 8,8% (exemplo da Receita e estimativa da Fazenda de 2024). Cálculos antigos guardados no histórico continuam mostrando a tabela que usaram."
       },
       "pendencias": [
-        "Conferir a resolução do Senado (prazo 15/12/2026) e atualizar cbs se mudar.",
-        "Conferir no texto da LC 214/2025 (arts. 353 a 359 para a CBS e disposições de transição do IBS) o redutor de 0,1 p.p. e as alíquotas de teste do IBS. Suposição até lá: 0,1 p.p. de redutor e 0,05% + 0,05% de IBS."
+        "Conferir a publicação da resolução do Senado (PRS 76/2026) no Diário Oficial e, saindo igual, mudar status para \"oficial\".",
+        "Se uma lei fixar outra alíquota para 2027 (o Senado citou essa possibilidade), atualizar cbs."
       ],
       "fontes": [
         {
-          "titulo": "Senado Notícias, 28/10/2026: TCU calcula alíquota da CBS em 11,3% para 2027",
+          "titulo": "Senado Notícias, 09/12/2026: Senado fixa em 10,5% a alíquota de referência da CBS para 2027 (alíquota-padrão de 10,4% em 2027)",
+          "url": "https://www12.senado.leg.br/noticias/materias/2026/12/09/senado-fixa-em-10-5-a-aliquota-de-referencia-da-cbs-novo-tributo-para-2027"
+        },
+        {
+          "titulo": "Senado Notícias, 09/12/2026: CAE aprova CBS de 10,5% e redução de 0,1 p.p. em 2027 e 2028",
+          "url": "https://www12.senado.leg.br/noticias/materias/2026/12/09/comissao-do-senado-aprova-contribuicao-sobre-bens-e-servicos-de-10-5-para-2027"
+        },
+        {
+          "titulo": "CNN Brasil, 09/12/2026: texto vai à promulgação",
+          "url": "https://www.cnnbrasil.com.br/politica/senado-aprova-aliquota-de-105-para-cbs-em-2027-texto-vai-a-promulgacao/"
+        },
+        {
+          "titulo": "Senado Notícias, 28/10/2026: TCU calcula alíquota da CBS em 11,3% para 2027 (valor anterior)",
           "url": "https://www12.senado.leg.br/noticias/materias/2026/10/28/reforma-tributaria-tcu-calcula-aliquota-da-cbs-em-11-3-para-2027"
-        },
-        {
-          "titulo": "Senado Notícias, 03/11/2026: Senado tem até 15 de dezembro para definir o percentual",
-          "url": "https://www12.senado.leg.br/noticias/materias/2026/11/03/senado-deve-receber-calculo-da-cbs-na-proxima-terca-para-definir-aliquota"
-        },
-        {
-          "titulo": "Mix Vale, 24/11/2026: 11,3468% arredondado para 11,3%; cobrança de 11,2% com o redutor de 0,1 p.p.",
-          "url": "https://www.mixvale.com.br/2026/11/24/cbs-de-2027-tera-aliquota-de-referencia-de-113-calculada-pelo-tcu/"
         },
         {
           "titulo": "Lei Complementar 214/2025 (texto atualizado, Câmara dos Deputados)",
