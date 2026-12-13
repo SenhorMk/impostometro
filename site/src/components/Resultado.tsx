@@ -199,7 +199,7 @@ function ContaAberta({ r }: { r: Extract<ResultadoCalculo, { ok: true }> }) {
         </Passo>
         <Passo n={2} titulo="Alíquota da CBS em 2027">
           {emPercentual(r.cbs.aliquota)}{" "}
-          <span className="text-suave">({r.periodoAliquotas.status === "provisorio" ? "provisória" : "oficial"})</span>
+          <span className="text-suave">({r.periodoAliquotas.status === "provisorio" ? "provisória" : r.periodoAliquotas.norma ?? "oficial"})</span>
           <p className="mt-1 text-suave">{r.periodoAliquotas.explicacaoCbs}</p>
         </Passo>
         <Passo n={3} titulo="Redução do seu setor">

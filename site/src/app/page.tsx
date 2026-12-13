@@ -13,6 +13,7 @@ import { Setores } from "@/components/inicio/Setores";
 import { Rodape } from "@/components/Rodape";
 import { ARTIGOS } from "@/dados/conteudo";
 import { faseDeTestes, modoDeAcesso } from "@/lib/acesso-regras";
+import { DESCRICAO_ALIQUOTA_2027 } from "@/lib/aliquotas";
 import { ENDERECO_MCP, PLANOS, PRECO_ASSINATURA_NUMERO, SITE } from "@/lib/config";
 import { ATIVIDADES, atividadePorId, calcularExemplo, EXEMPLO_PADRAO } from "@/lib/exemplos";
 import { dataBR } from "@/lib/formato";
@@ -31,7 +32,7 @@ const PERGUNTAS = [
   },
   {
     p: "Qual é a alíquota da CBS em 2027?",
-    r: "O Senado fixou a alíquota de referência em 10,5% em 09/12/2026 (o TCU tinha calculado 11,3%). Em 2027 a CBS é cobrada com 0,1 ponto a menos, ou seja, 10,4%, porque o IBS entra em teste com 0,1%. O texto ainda vai à promulgação; se o número publicado mudar, atualizamos e cada resultado mostra a data da tabela usada.",
+    r: "A Resolução do Senado nº 61/2026, publicada no Diário Oficial da União em 11/12/2026, fixou a alíquota de referência em 10,5% para 2027 (o TCU tinha calculado 11,3%). Em 2027 a CBS é cobrada com 0,1 ponto a menos, ou seja, 10,4%, porque o IBS entra em teste com 0,1%. Se uma lei mudar esse número, atualizamos a tabela, e cada resultado mostra a data da tabela usada.",
   },
   {
     p: "O que acontece com PIS e Cofins?",
@@ -206,7 +207,7 @@ export default async function Inicio() {
             <Setores />
           </div>
           <p className="mt-4 text-sm text-suave">
-            Valores antes dos créditos de compras, com a alíquota provisória de 2027.{" "}
+            Valores antes dos créditos de compras, com {DESCRICAO_ALIQUOTA_2027}.{" "}
             <Link href="/imposto-2027" className="font-medium text-tinta underline underline-offset-4">
               Ver as {ATIVIDADES.length} atividades
             </Link>
@@ -219,7 +220,7 @@ export default async function Inicio() {
             <div className="max-w-md space-y-5 leading-relaxed text-suave">
               <p>
                 <b className="font-semibold text-tinta">CBS no lugar de PIS e Cofins.</b> É federal e entra inteira em 2027.
-                O Senado fixou a alíquota de referência em 10,5% (09/12/2026); em 2027 ela é cobrada a 10,4%.
+                A Resolução do Senado nº 61/2026 (Diário Oficial de 11/12/2026) fixou a alíquota de referência em 10,5%; em 2027 ela é cobrada a 10,4%.
               </p>
               <p>
                 <b className="font-semibold text-tinta">IBS no lugar de ICMS e ISS.</b> É de estados e municípios. Começa em

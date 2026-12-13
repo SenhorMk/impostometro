@@ -51,6 +51,8 @@ export type ResultadoCalculo =
       periodoAliquotas: {
         id: string;
         status: string;
+        /** norma que fixou a alíquota, quando já publicada (ex.: "Resolução do Senado nº 61/2026") */
+        norma?: string;
         explicacaoCbs: string;
         explicacaoIbs: string;
         fontes: { titulo: string; url: string }[];

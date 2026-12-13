@@ -6,7 +6,7 @@ Arquivo: `site/src/dados/aliquotas.json`.
 
 1. Edite o período (ou crie um novo com `vigenciaInicio` e `vigenciaFim`):
    - `cbs`, `ibsEstadual`, `ibsMunicipal` em %;
-   - `status`: `"provisorio"` ou `"oficial"`;
+   - `status`: `"provisorio"` (com `aviso`, a frase curta do porquê) ou `"oficial"` (com `norma`, ex.: "Resolução do Senado nº 61/2026");
    - `explicacao.cbs` e `explicacao.ibs` em português simples (aparecem na "conta aberta");
    - `fontes`: sempre com link da fonte oficial (Senado, Diário Oficial, Receita).
 2. Mude `versaoTabela` para a data de hoje (`AAAA-MM-DD`). Ela aparece em cada resultado.
@@ -16,7 +16,7 @@ Arquivo: `site/src/dados/aliquotas.json`.
 
 Os testes dourados **não** mudam: eles usam alíquotas fixas de propósito (testam o motor, não a política). O porte também não muda: as alíquotas do site são informadas a ele em cada pedido.
 
-**Pendência conhecida:** a CBS de 2027 é 10,4% (referência 10,5% aprovada pelo Senado em 09/12/2026, PRS 76/2026, menos 0,1 p.p.). Está como `provisorio` até a resolução sair no Diário Oficial; saindo igual, mude `status` para `"oficial"` e `versaoTabela`. Se uma lei fixar outro número para 2027, atualize `cbs`.
+**Situação em 13/12/2026:** a CBS de 2027 é 10,4% (referência 10,5% da Resolução do Senado nº 61/2026, publicada no Diário Oficial de 11/12/2026, menos 0,1 p.p.) e está como `"oficial"`, com o campo `norma` preenchido. O campo `norma` aparece no recibo, na conversa de exemplo com a IA, na conta aberta e nas páginas por atividade; o campo `aviso` só é usado quando o `status` é `"provisorio"`. Se uma lei fixar outro número para 2027, atualize `cbs`, `explicacao`, `norma` (ou volte para `"provisorio"` com um `aviso`) e revise a pergunta frequente e o calendário em `site/src/app/page.tsx`, que citam a resolução por escrito.
 
 ## Atualizar a versão da calculadora da Receita (e o porte)
 
