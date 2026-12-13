@@ -20,7 +20,7 @@ A divulgação gratuita e a abertura da assinatura têm critérios separados no 
 |---|---|---|---|---|---|---|
 | [T01](T01-rodar-o-motor-oficial-e-medir.md) | Rodar o motor oficial e medir RAM e tempo | E0 Estudo e decisões | S0 | P0 | 3 | ✅ Feito |
 | [T02](T02-montar-30-operacoes-de-referencia-testes.md) | Montar 30 operações de referência (testes dourados) | E0 Estudo e decisões | S0 | P0 | 3 | ✅ Feito |
-| [T03](T03-tabela-de-aliquotas-2027-versionada-com.md) | Tabela de alíquotas 2027 versionada, com fonte oficial | E0 Estudo e decisões | S0 | P0 | 2 | ✅ Feito (valor provisório) |
+| [T03](T03-tabela-de-aliquotas-2027-versionada-com.md) | Tabela de alíquotas 2027 versionada, com fonte oficial | E0 Estudo e decisões | S0 | P0 | 2 | ✅ Feito (valor oficial) |
 | [T04](T04-decisoes-do-mateus-nome-dominio-preco.md) | Decisões do Mateus: nome, domínio, preço e regime | E0 Estudo e decisões | S0 | P0 | 1 | 🧑 Depende do Mateus |
 | [T05](T05-colocar-no-ar-vercel-e-supabase.md) | Colocar no ar: Vercel e Supabase | E1 Infraestrutura | S1 | P0 | 5 | 🟡 Parcial (site no ar na Vercel) |
 | [T06](T06-repositorio-ci-e-deploy-automatico.md) | Repositório, CI e deploy automático | E1 Infraestrutura | S1 | P0 | 3 | ✅ Feito |

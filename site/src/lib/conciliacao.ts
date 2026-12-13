@@ -112,7 +112,7 @@ export function conciliar(notas: NotaParaConciliar[]): Conciliacao {
 export const EXPLICACAO_SITUACAO: Record<SituacaoItem, string> = {
   confere: "O valor destacado na nota bate com o da calculadora (diferença de até 1 centavo por item).",
   diferente:
-    "O valor destacado na nota é diferente do calculado. Causas comuns: classificação (cClassTrib) ou base diferente no emissor, alíquota de 2027 ainda provisória, ou município de incidência diferente. Confira com o contador antes de corrigir a nota.",
+    "O valor destacado na nota é diferente do calculado. Causas comuns: classificação (cClassTrib) ou base diferente no emissor, tabela de alíquotas diferente da usada pelo emissor, ou município de incidência diferente. Confira com o contador antes de corrigir a nota.",
   sem_destaque: "A nota não trouxe os valores de CBS e IBS (o emissor ainda não preenche os campos da reforma), então não há o que comparar.",
   nao_calculado: "A calculadora não calculou o item, então não há o que comparar. Veja o motivo em identificar_divergencias.",
   ano_de_teste:

@@ -185,6 +185,7 @@ export async function calcular(pedido: PedidoCalculo): Promise<ResultadoCalculo>
     periodoAliquotas: {
       id: periodo.id,
       status: periodo.status,
+      norma: periodo.norma,
       explicacaoCbs: periodo.explicacao.cbs,
       explicacaoIbs: periodo.explicacao.ibs,
       fontes: periodo.fontes,

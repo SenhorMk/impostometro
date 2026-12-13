@@ -122,14 +122,14 @@ export const ARTIGOS: Artigo[] = [
     slug: "quanto-vou-pagar-em-2027",
     titulo: "Quanto vou pagar de CBS e IBS em 2027?",
     descricao: "Veja por que o valor depende das operações, do regime da empresa e dos créditos das compras.",
-    atualizadoEm: "2026-11-25",
+    atualizadoEm: "2026-12-13",
     secoes: [
       { titulo: "Separe venda e apuração do mês", paragrafos: [
         "A calculadora estima CBS e IBS sobre uma venda. Para saber quanto a empresa recolherá no mês, também é preciso considerar os créditos admitidos, ajustes e o regime de apuração. A soma das simulações não equivale automaticamente à guia de pagamento.",
         "O tipo de operação influencia o tratamento tributário. Antes de comparar cenários, confira com o contador o produto ou serviço, a classificação e as condições para qualquer redução.",
       ], fontes: ["lei", "glossario"] },
       { titulo: "Confira as premissas de 2027", paragrafos: [
-        "A tabela de alíquotas do site está versionada e, nesta revisão, usa uma hipótese provisória de CBS para 2027. O resultado informa o percentual utilizado, seu status e as fontes. Use essas informações ao comparar uma simulação antiga com uma nova.",
+        "A tabela de alíquotas do site está versionada e cada revisão fica registrada com data. O resultado informa o percentual utilizado, seu status e as fontes. Use essas informações ao comparar uma simulação antiga com uma nova.",
         "Evite transformar uma estimativa em preço definitivo sem revisar as premissas. Alterações de alíquota ou de enquadramento podem mudar o resultado. A documentação da tabela mantém as pendências de conferência.",
       ] },
       { titulo: "Monte um cenário com seus dados", paragrafos: [

@@ -43,7 +43,7 @@ curl -X POST https://calculareforma.mkautobots.site/api/v1/simular \
   -d '{"valor":1000,"uf":"SP","cidade":"São Paulo","atividade":"pizzaria","data":"2027-01-15"}'
 ```
 
-Resposta (resumo): CBS R$ 62,40, IBS R$ 0,60, total R$ 63,00 (6,3% da venda), redução de 40% (art. 275 da LC 214/2025), calculadora 1.7.3, CBS 10,4% provisória.
+Resposta (resumo): CBS R$ 62,40, IBS R$ 0,60, total R$ 63,00 (6,3% da venda), redução de 40% (art. 275 da LC 214/2025), calculadora 1.7.3, CBS 10,4% (Resolução do Senado nº 61/2026).
 
 ## Como conectar num agente de IA
 

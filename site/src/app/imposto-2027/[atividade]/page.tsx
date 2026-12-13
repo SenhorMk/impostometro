@@ -73,7 +73,7 @@ export default async function ImpostoDoSetor({ params }: PageProps<"/imposto-202
           <dl className="mt-4 text-sm leading-relaxed">
             {[
               ["Redução", explicarReducao(resultado.cbs.reducao, resultado.semAliquota)],
-              ["Alíquota da CBS", `${emPercentual(resultado.cbs.aliquota)} (${resultado.periodoAliquotas.status === "provisorio" ? "provisória" : "publicada"}). ${resultado.periodoAliquotas.explicacaoCbs}`],
+              ["Alíquota da CBS", `${emPercentual(resultado.cbs.aliquota)} (${resultado.periodoAliquotas.status === "provisorio" ? "provisória" : resultado.periodoAliquotas.norma ?? "publicada"}). ${resultado.periodoAliquotas.explicacaoCbs}`],
               ...(resultado.fundamentacao ? [["Fundamento legal", `${resultado.fundamentacao} da Lei Complementar 214/2025.`]] : []),
               ["Códigos", `${codigo} ${atividade.codigo} e classificação tributária (cClassTrib) ${atividade.cClassTrib}.`],
               ["Versões", `Calculadora oficial ${resultado.versaoMotor}, tabela ${resultado.versaoTabelaMotor}; nossa tabela de alíquotas de ${resultado.versaoTabelaAliquotas}.`],

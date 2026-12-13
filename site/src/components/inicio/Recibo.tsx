@@ -45,7 +45,7 @@ export function Recibo({ resultado, atividade, cidade }: { resultado: ResultadoC
             <dl>
               <Linha rotulo="Valor da venda" valor={reais(resultado.base)} />
               <Linha
-                rotulo={`Alíquota CBS${resultado.periodoAliquotas.status === "provisorio" ? " (provisória)" : ""}`}
+                rotulo={`Alíquota CBS${resultado.periodoAliquotas.status === "provisorio" ? " (provisória)" : resultado.periodoAliquotas.norma ? ` (${resultado.periodoAliquotas.norma})` : ""}`}
                 valor={emPercentual(resultado.cbs.aliquota)}
               />
               {resultado.cbs.reducao > 0 && (

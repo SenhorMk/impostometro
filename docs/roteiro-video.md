@@ -29,7 +29,7 @@ Tela de celular (390 × 844) para Reels/TikTok/Shorts; repetir em 1366 × 768 pa
 
 - Não criar conta, não entrar com e-mail, não clicar em "Assinar" nem preencher a lista de espera (enviaria e-mail de verdade).
 - Não inventar números na legenda: use só o que aparece na tela.
-- Sempre dizer na legenda ou na descrição: "simulação com a calculadora oficial da Receita; o site não é do governo; a CBS de 2027 é provisória até o Senado confirmar".
+- Sempre dizer na legenda ou na descrição: "simulação com a calculadora oficial da Receita; o site não é do governo; a CBS de 2027 segue a Resolução do Senado nº 61/2026 e cada resultado mostra a data da tabela usada".
 - Se a alíquota mudar depois de 15/12/2026, os valores das cenas 3 e 6 mudam: regrave e atualize este roteiro.
 
 ## Texto curto para a descrição do post

@@ -28,7 +28,12 @@ export function ConversaIA({ resultado, cidade }: { resultado: ResultadoCalculo;
               <p className="text-sm text-suave">
                 Restaurantes têm redução de {resultado.cbs.reducao.toLocaleString("pt-BR")}%
                 {resultado.fundamentacao ? ` (${resultado.fundamentacao} da LC 214/2025)` : ""}. Alíquota da CBS
-                {resultado.periodoAliquotas.status === "provisorio" ? " provisória" : ""}, calculadora {resultado.versaoMotor}.
+                {resultado.periodoAliquotas.status === "provisorio"
+                  ? " provisória"
+                  : resultado.periodoAliquotas.norma
+                    ? ` conforme a ${resultado.periodoAliquotas.norma}`
+                    : ""}
+                , calculadora {resultado.versaoMotor}.
               </p>
             </div>
           ) : (

@@ -1,26 +1,29 @@
 {
-  "versaoTabela": "2026-12-10",
+  "versaoTabela": "2026-12-13",
   "comoUsar": "O serviço de cálculo (T08) escolhe o período cuja vigência contém a data da venda e manda estes percentuais para a calculadora oficial no campo aliquotasNominais. Mudou uma alíquota? Edite este arquivo, mude versaoTabela e abra um pull request. Cada cálculo guarda a versaoTabela usada.",
   "periodos": [
     {
       "id": "2027-senado-prs-76-2026",
       "vigenciaInicio": "2027-01-01",
       "vigenciaFim": "2027-12-31",
-      "status": "provisorio",
-      "aviso": "a CBS de 2027 (10,5% de referência, 10,4% cobrada) foi aprovada pelo Senado em 09/12/2026 e aguarda a promulgação da resolução.",
+      "status": "oficial",
+      "norma": "Resolução do Senado nº 61/2026",
       "cbs": 10.4,
       "ibsEstadual": 0.05,
       "ibsMunicipal": 0.05,
       "explicacao": {
-        "cbs": "Alíquota de referência da CBS para 2027 fixada pelo Senado em 09/12/2026 (PRS 76/2026): 10,5%. Em 2027 e 2028 a CBS é cobrada com 0,1 ponto percentual a menos, para compensar o IBS de teste, então 10,5 - 0,1 = 10,4%. O TCU tinha calculado 11,3% em 28/10/2026; o Senado baixou para 10,5% (hiato de conformidade de 12,5% em vez de 15,9% e só 2024 como ano-base). O texto foi aprovado e vai à promulgação. Chamamos de provisória até a resolução sair publicada.",
+        "cbs": "Alíquota de referência da CBS para 2027: 10,5%, fixada pela Resolução do Senado Federal nº 61/2026 (aprovada em 09/12/2026 como PRS 76/2026, promulgada em 10/12/2026 e publicada no Diário Oficial da União em 11/12/2026, Seção 1, pág. 4). Em 2027 e 2028 a CBS é cobrada com 0,1 ponto percentual a menos, para compensar o IBS de teste, então 10,5 - 0,1 = 10,4%. O TCU tinha calculado 11,3% em 28/10/2026; o Senado baixou para 10,5%. Uma lei federal ainda pode fixar outra alíquota; se isso acontecer, a tabela é atualizada e cada resultado mostra a data da tabela usada.",
         "ibs": "Em 2027 e 2028 o IBS é cobrado em caráter de teste: 0,05% para o estado e 0,05% para o município (0,1% no total). São os mesmos valores do exemplo oficial da Receita.",
         "historico": "Até 09/12/2026 o site usava 11,2% (11,3% do TCU menos 0,1). Antes disso, o backlog usava 8,8% (exemplo da Receita e estimativa da Fazenda de 2024). Cálculos antigos guardados no histórico continuam mostrando a tabela que usaram."
       },
       "pendencias": [
-        "Conferir a publicação da resolução do Senado (PRS 76/2026) no Diário Oficial e, saindo igual, mudar status para \"oficial\".",
-        "Se uma lei fixar outra alíquota para 2027 (o Senado citou essa possibilidade), atualizar cbs."
+        "Se uma lei fixar outra alíquota para 2027 (a própria regra da LC 214/2025 permite), atualizar cbs, status e explicação."
       ],
       "fontes": [
+        {
+          "titulo": "Senado Federal, tramitação do PRS 76/2026: transformado na Resolução nº 61/2026, promulgada em 10/12/2026 e publicada no DOU de 11/12/2026 (Seção 1, pág. 4)",
+          "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/176876"
+        },
         {
           "titulo": "Senado Notícias, 09/12/2026: Senado fixa em 10,5% a alíquota de referência da CBS para 2027 (alíquota-padrão de 10,4% em 2027)",
           "url": "https://www12.senado.leg.br/noticias/materias/2026/12/09/senado-fixa-em-10-5-a-aliquota-de-referencia-da-cbs-novo-tributo-para-2027"
@@ -28,10 +31,6 @@
         {
           "titulo": "Senado Notícias, 09/12/2026: CAE aprova CBS de 10,5% e redução de 0,1 p.p. em 2027 e 2028",
           "url": "https://www12.senado.leg.br/noticias/materias/2026/12/09/comissao-do-senado-aprova-contribuicao-sobre-bens-e-servicos-de-10-5-para-2027"
-        },
-        {
-          "titulo": "CNN Brasil, 09/12/2026: texto vai à promulgação",
-          "url": "https://www.cnnbrasil.com.br/politica/senado-aprova-aliquota-de-105-para-cbs-em-2027-texto-vai-a-promulgacao/"
         },
         {
           "titulo": "Senado Notícias, 28/10/2026: TCU calcula alíquota da CBS em 11,3% para 2027 (valor anterior)",
