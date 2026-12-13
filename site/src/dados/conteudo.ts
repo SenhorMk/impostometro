@@ -4,6 +4,9 @@ export const FONTES = {
   ajusteReuters: { titulo: "Reuters/UOL, 10/12/2026: Câmara aprova projeto de lei do ajuste fiscal", url: "https://noticias.uol.com.br/ultimas-noticias/reuters/2026/12/10/camara-aprova-projeto-de-lei-do-ajuste-fiscal-senado-adia-votacao-de-pec-para-esta-5.htm" },
   ajusteSbt: { titulo: "SBT News, 10/12/2026: Senado aprova PEC do ajuste fiscal", url: "https://sbtnews.sbt.com.br/noticia/politica/senado-aprova-pec-do-ajuste-fiscal" },
   ajusteSenado: { titulo: "Agência Senado, 10/12/2026, 01h37: relatório da PEC e compensação com CBS", url: "https://www12.senado.leg.br/noticias/materias/2026/12/10/votacao-da-pec-do-ajuste-fiscal-deve-ser-retomada-as-10h-desta-quinta-feira" },
+  ajusteSancao: { titulo: "Senado Federal, 11/12/2026: PL 6.155/2026 remetido à sanção", url: "https://www25.senado.leg.br/web/atividade/materias/-/materia/176914" },
+  ajusteEc143: { titulo: "Agência Senado, 11/12/2026: Congresso promulga a Emenda Constitucional 143/2026", url: "https://www12.senado.leg.br/noticias/materias/2026/12/11/congresso-promulga-emenda-do-ajuste-que-pode-poupar-r-1-trilhao-em-10-anos" },
+  fenaconIs: { titulo: "Fenacon: medida provisória regulamenta o Imposto Seletivo para 2027", url: "https://fenacon.org.br/reforma-tributaria/medida-provisoria-regulamenta-o-imposto-seletivo-para-2027/" },
   lei: { titulo: "LC 214/2025, texto atualizado", url: "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm" },
   transicao: { titulo: "Receita Federal: entenda a reforma", url: "https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/acoes-e-programas/reforma-tributaria-do-consumo/entenda" },
   simples: { titulo: "Receita Federal: mudanças no Simples Nacional", url: "https://www8.receita.fazenda.gov.br/SimplesNacional/noticias/NoticiaCompleta.aspx?id=e595d010-1e04-4c3b-95d9-185fc58594b5" },
@@ -32,9 +35,14 @@ export const ARTIGOS: Artigo[] = [
   {
     slug: "ajuste-fiscal-cbs-ibs-imposto-seletivo-dezembro-2026",
     titulo: "Ajuste fiscal avança: o que acompanhar sobre CBS, IBS e Imposto Seletivo",
-    descricao: "Câmara aprova projeto de arrecadação e Senado aprova PEC de gastos. Entenda a ligação com o Imposto Seletivo e a transição dos créditos para a CBS.",
-    atualizadoEm: "2026-12-10",
+    descricao: "Emenda Constitucional 143 promulgada e projeto de arrecadação enviado à sanção. Entenda a ligação com o Imposto Seletivo e a transição dos créditos para a CBS.",
+    atualizadoEm: "2026-12-13",
     secoes: [
+      { titulo: "Atualização de 13/12/2026: votação concluída", paragrafos: [
+        "As duas propostas terminaram de passar pelo Congresso. A PEC do ajuste fiscal virou a Emenda Constitucional 143/2026, promulgada em 11 de dezembro. Entre outros pontos, ela mantém a cobrança do IPI até o Imposto Seletivo entrar em vigor.",
+        "O projeto de lei de arrecadação (PL 6.155/2026), que incorporou as alíquotas da medida provisória do Imposto Seletivo, foi aprovado pelo Senado em 10 de dezembro, voltou à Câmara para as emendas e foi enviado à sanção em 11 de dezembro. O Presidente tem até 4 de janeiro de 2027 para sancionar ou vetar. Pela medida provisória, o Imposto Seletivo começa a ser cobrado em 2 de fevereiro de 2027.",
+        "As seções abaixo são o texto original de 10/12/2026 e descrevem as etapas daquele dia.",
+      ], fontes: ["ajusteEc143", "ajusteSancao", "fenaconIs"] },
       { titulo: "O que foi aprovado em cada Casa", paragrafos: [
         "O pacote de ajuste fiscal avançou no Congresso, mas por dois caminhos diferentes. A Câmara aprovou na noite de quarta-feira, 9 de dezembro, o projeto de lei com medidas de arrecadação, que segue ao Senado. Já a PEC do ajuste fiscal foi aprovada pelo Senado em dois turnos nesta quinta-feira, 10, e encaminhada à Câmara, segundo o SBT News.",
         "Esta atualização reúne a cobertura publicada em 10/12/2026. Nas fontes consultadas, a aprovação da PEC está registrada no Senado; a aprovação pelos deputados refere-se ao projeto de lei. A tramitação de um texto não conclui automaticamente a do outro.",

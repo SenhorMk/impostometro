@@ -61,3 +61,4 @@ Uma entrada por entrega, com escopo, pesquisa, decisões, arquivos relevantes, e
 | 10/12/2026 | T70: Imposto Seletivo (revenda calculada, página com a lista oficial) | [Entrega T70](2026-12-10-t70-imposto-seletivo.md) |
 | 10/12/2026 | T71: Revisão de segurança 3 (assistente fora das rotas da pessoa, testes de segurança na CI) | [Entrega T71](2026-12-10-t71-revisao-seguranca-3.md) |
 | 13/12/2026 | CBS 2027 oficial: Resolução do Senado nº 61/2026 (tira o "provisória") | [CBS oficial](2026-12-13-cbs-resolucao-senado-61.md) |
+| 13/12/2026 | Varredura de novidades: Imposto Seletivo em 02/02/2027, EC 143/2026 e PL 6.155 à sanção | [Varredura 13/12](2026-12-13-varredura-novidades.md) |

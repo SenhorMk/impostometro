@@ -396,7 +396,7 @@ export function perguntas(fase: boolean): Pergunta[] {
     id: "imposto-seletivo",
     pergunta: "Vendo bebida, cigarro ou carro. O site calcula?",
     resposta: [
-      "Esses produtos têm Imposto Seletivo a partir de 2027. Se você revende (comprou pronto), o site calcula a CBS e o IBS normalmente: na simulação, escolha “Eu revendo”; na importação de XML, os itens com CFOP de revenda (como 5102 e 5405) são calculados sozinhos.",
+      "Esses produtos têm Imposto Seletivo a partir de 2 de fevereiro de 2027 (até lá continua o IPI). Se você revende (comprou pronto), o site calcula a CBS e o IBS normalmente: na simulação, escolha “Eu revendo”; na importação de XML, os itens com CFOP de revenda (como 5102 e 5405) são calculados sozinhos.",
       "Se você fabrica, extrai ou importa, o item aparece como “não calculado”: o Imposto Seletivo entra na base da CBS e do IBS, e a Receita ainda não colocou as alíquotas dele na calculadora oficial.",
     ],
     link: { href: "/imposto-seletivo", rotulo: "Ver a lista oficial de produtos com Imposto Seletivo" },
