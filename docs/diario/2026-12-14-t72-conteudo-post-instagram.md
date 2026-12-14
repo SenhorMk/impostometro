@@ -13,7 +13,7 @@ Comparar o carrossel do Instagram enviado pelo Mateus (slides 2 a 8, prints na c
 | 4 | Autônomo acima de R$ 40,5 mil/ano precisa de CNPJ | LC 214, art. 26; Ato Conjunto RFB/CGIBS nº 6/2026 | Certo (já estava no site) | `/artigos/preciso-de-cnpj-em-2027` |
 | 5 | "CNPJ técnico", nota, CBS/IBS + IR até 27,5% | Receita, CNPJ da pessoa física | Certo; 27,5% é a faixa máxima, não incide sobre tudo | artigo do CNPJ (IR à parte), resumo |
 | 6 | Aluguel: >3 imóveis e >R$ 240 mil; temporada "~44%" | LC 214, arts. 251 e 253 (texto via LegJur); porte: hospedagem 200048, art. 281, 40% | Limites certos (já estavam); 44% engana: soma IR máximo com estimativa de 2033 | `/artigos/aluguel-por-temporada-2027` (novo, exemplo do porte), ajuda |
-| 7 | Imposto Seletivo em 2027, mais caro; IPI zera | `/imposto-seletivo` (MP 1.399, Fenacon), Receita "entenda a reforma" | IS e IPI certos; "mais caro" não é automático em 2027 | seção nova em `/imposto-seletivo`, resumo |
+| 7 | Imposto Seletivo em 2027, mais caro; IPI zera | `/imposto-seletivo` (MP 1.399, Fenacon, EC 143/2026 do PR #83), Receita "entenda a reforma" | IS (desde 02/02/2027) e IPI certos; "mais caro" não é automático em 2027 | seção nova em `/imposto-seletivo`, resumo |
 | 8 | CIB, "CPF do imóvel", vale em janeiro | Receita, perguntas e respostas do CIB | Certo (capitais já em 2026; demais municípios em janeiro de 2027) | `/artigos/cib-cpf-do-imovel` (novo), glossário, ajuda |
 
 **Suposição:** o planalto.gov.br não abriu inteiro pela busca do agente; os arts. 251 e 253 da LC 214 foram lidos no LegJur (texto compilado com a LC 227/2026).
