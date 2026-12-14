@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { FontesConteudo, PaginaConteudo } from "@/components/Conteudo";
 import { DadosEstruturados } from "@/components/DadosEstruturados";
+import { ExemploHospedagem } from "@/components/ExemploHospedagem";
 import { TesteCnpj } from "@/components/TesteCnpj";
 import { ARTIGOS, artigoPorSlug } from "@/dados/conteudo";
 import { SITE } from "@/lib/config";
@@ -31,11 +33,17 @@ export default async function Artigo({ params }: PageProps<"/artigos/[slug]">) {
       <article className="mt-8">
         <p className="text-sm text-suave">Revisão editorial: <time dateTime={artigo.atualizadoEm}>{artigo.atualizadoEm.split("-").reverse().join("/")}</time></p>
         {artigo.ferramenta === "teste-cnpj" && <TesteCnpj />}
+        {artigo.ferramenta === "exemplo-hospedagem" && <ExemploHospedagem />}
         {artigo.secoes.map((secao) => (
           <section key={secao.titulo} className="mt-10">
             <h2 className="font-serif text-3xl font-semibold tracking-tight">{secao.titulo}</h2>
             {secao.paragrafos.map((paragrafo) => <p key={paragrafo} className="mt-4 leading-7 text-suave">{paragrafo}</p>)}
             {secao.fontes && <FontesConteudo fontes={secao.fontes} />}
+            {secao.link && (
+              <p className="mt-4">
+                <Link href={secao.link.href} className="font-medium underline underline-offset-4 hover:text-marca-700">{secao.link.rotulo} →</Link>
+              </p>
+            )}
           </section>
         ))}
       </article>

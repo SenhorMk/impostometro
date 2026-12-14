@@ -17,10 +17,16 @@ export const FONTES = {
   cnpjPf: { titulo: "Receita Federal: CNPJ da pessoa física", url: "https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/acoes-e-programas/programas-e-atividades/cnpj-da-pessoa-fisica" },
   guiaCnpjPf: { titulo: "Receita Federal: CNPJ para pessoas físicas, guia em perguntas e respostas", url: "https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/acoes-e-programas/programas-e-atividades/cnpj-da-pessoa-fisica/cnpj_para_pessoas_fisicas_guia_perguntas_respostas_1.0.pdf/@@download/file" },
   nanoempreendedor: { titulo: "Conselho Federal de Contabilidade: dispensa do nanoempreendedor (Ato Conjunto RFB/CGIBS nº 6/2026)", url: "https://cfc.org.br/noticias/receita-federal-e-cgibs-dispensam-nanoempreendedores-de-obrigacoes-do-ibs-e-da-cbs/" },
+  splitManual: { titulo: "Receita Federal, 03/06/2026: documentação técnica da Plataforma Pública do Split Payment (Ato Conjunto RFB/CGIBS nº 2/2026)", url: "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/junho/receita-federal-e-cgibs-publicaram-hoje-a-documentacao-tecnica-da-plataforma-publica-do-split-payment" },
+  splitTestes: { titulo: "Receita Federal, 30/09/2026: comunicado sobre os testes do split payment com as instituições de pagamento", url: "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/setembro/comunicado-5" },
+  split2028: { titulo: "Estadão/DGABC, 30/08/2026: Receita prevê obrigatoriedade do split payment para 2028", url: "https://www.dgabc.com.br/Noticia/4344101/receita-preve-obrigatoriedade-do-split-payment-para-2028-saiba-o-que-falta" },
+  simplesCgsn196: { titulo: "Receita Federal, 24/11/2026: novas regras do Simples Nacional para a transição (Resolução CGSN nº 196/2026)", url: "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/novembro/comite-gestor-do-simples-nacional-publica-novas-regras-para-o-simples-nacional-e-para-a-transicao-da-reforma-tributaria" },
+  cib: { titulo: "Receita Federal: perguntas e respostas sobre o Cadastro Imobiliário Brasileiro (CIB)", url: "https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/perguntas-frequentes/cadastros/cib" },
 } as const;
 
 export type Fonte = keyof typeof FONTES;
-export type Secao = { titulo: string; paragrafos: string[]; fontes?: Fonte[] };
+/** `link`: leva a um guia ou página do site que aprofunda a seção. */
+export type Secao = { titulo: string; paragrafos: string[]; fontes?: Fonte[]; link?: { href: string; rotulo: string } };
 export type Artigo = {
   slug: string;
   titulo: string;
@@ -28,10 +34,137 @@ export type Artigo = {
   atualizadoEm: string;
   secoes: Secao[];
   /** Ferramenta mostrada no topo do artigo (ex.: o teste "Preciso de CNPJ em 2027?"). */
-  ferramenta?: "teste-cnpj";
+  ferramenta?: "teste-cnpj" | "exemplo-hospedagem";
 };
 
 export const ARTIGOS: Artigo[] = [
+  {
+    slug: "o-que-muda-em-2027",
+    titulo: "O que muda em 2027: split payment, Simples, CNPJ, aluguel, Imposto Seletivo e CIB",
+    descricao: "As sete mudanças da reforma tributária que mais circulam nas redes, conferidas na lei e na Receita Federal: o que é verdade, o que é previsão e o que é exagero.",
+    atualizadoEm: "2026-12-14",
+    secoes: [
+      { titulo: "Por que este resumo", paragrafos: [
+        "Muitos posts sobre a reforma juntam regras certas com números sem contexto. Aqui cada ponto foi conferido na lei ou numa publicação da Receita Federal, com a fonte logo abaixo. Quando algo ainda é só previsão, dizemos isso.",
+      ] },
+      { titulo: "1. O imposto separado na hora do pagamento (split payment)", paragrafos: [
+        "Verdade, com uma ressalva. No split payment, quem processa o Pix, o cartão ou o boleto separa a CBS e o IBS antes de o dinheiro cair na conta de quem vendeu. Segundo a Receita, em 2027 ele começa aos poucos, como opção, nas vendas entre empresas. A obrigatoriedade em 2028 é uma previsão da Receita e ainda não está em nenhuma norma.",
+        "O imposto não fica maior por causa disso. O que muda é o momento: o dinheiro do imposto deixa de passar pelo seu caixa.",
+      ], fontes: ["split2028", "splitTestes"], link: { href: "/artigos/split-payment", rotulo: "Split payment: como funciona e quando começa" } },
+      { titulo: "2. Simples Nacional: o imposto conta na emissão da nota", paragrafos: [
+        "Verdade. Pela Resolução CGSN nº 196/2026, a partir de 2027 a receita do Simples passa a contar, em regra, quando a nota é emitida, e não quando o dinheiro entra. Numa venda parcelada, o valor inteiro entra no mês da nota.",
+        "Quem estava no regime de caixa inclui na apuração de dezembro de 2026 o que ainda não recebeu de vendas feitas até 31/12/2026. Quando esse dinheiro entrar depois, ele não é tributado de novo.",
+      ], fontes: ["simplesCgsn196"], link: { href: "/artigos/simples-nacional-imposto-na-emissao-da-nota", rotulo: "Simples em 2027: o fim do regime de caixa" } },
+      { titulo: "3. Autônomo acima de R$ 40,5 mil por ano precisa de CNPJ", paragrafos: [
+        "Verdade. Quem vende ou presta serviço como pessoa física e recebe R$ 40,5 mil ou mais por ano passa a ser contribuinte da CBS e do IBS em 2027 e precisa de CNPJ e nota fiscal. Abaixo disso, a pessoa é nanoempreendedor: não é contribuinte e está dispensada do CNPJ e da nota da reforma até 31/12/2028.",
+        "Para motorista e entregador de aplicativo, conta só 25% do que recebe, então o limite só é atingido com R$ 162 mil brutos por ano.",
+      ], fontes: ["lei", "nanoempreendedor"], link: { href: "/artigos/preciso-de-cnpj-em-2027", rotulo: "Faça o teste “Preciso de CNPJ em 2027?”" } },
+      { titulo: "4. O CNPJ da pessoa física, na prática", paragrafos: [
+        "Verdade. A Receita chama de CNPJ da pessoa física: a inscrição é só um cadastro, e você continua pessoa física. Com ele, você emite nota de cada venda ou serviço e paga CBS e IBS.",
+        "O Imposto de Renda continua do jeito que é, à parte. Os 27,5% são a alíquota da faixa mais alta da tabela e incidem só sobre a parte da renda que passa do limite dessa faixa, não sobre tudo. Este site calcula a CBS e o IBS; ele não calcula o Imposto de Renda nem compara com MEI e Simples. Essa comparação vale fazer com um contador.",
+      ], fontes: ["cnpjPf"] },
+      { titulo: "5. Aluguel e Airbnb", paragrafos: [
+        "Verdade, mas o número de 44% engana. A pessoa física que aluga passa a pagar CBS e IBS quando, no ano anterior, teve mais de 3 imóveis alugados e recebeu mais de R$ 240 mil, ou quando passa de R$ 288 mil no próprio ano. Quem fica abaixo disso continua só com o Imposto de Renda.",
+        "Aluguel por temporada (até 90 dias) segue as regras de hotelaria, com redução de 40% na alíquota. Em 2027 isso dá poucos pontos percentuais, porque o IBS ainda está em teste. Números como “até 44%” somam o Imposto de Renda na faixa mais alta com uma estimativa de 2033, quando o IBS estará completo e a alíquota cheia nem foi fixada ainda.",
+      ], fontes: ["lei"], link: { href: "/artigos/aluguel-por-temporada-2027", rotulo: "Aluguel por temporada em 2027: quem paga e quanto" } },
+      { titulo: "6. Imposto Seletivo", paragrafos: [
+        "Verdade que ele começa em 2027: a cobrança começa em 2 de fevereiro (Medida Provisória 1.399/2026), sobre cigarros, bebidas alcoólicas, bebidas açucaradas, automóveis, aeronaves, embarcações e bens minerais. Mas “mais caro na prateleira” não é automático em 2027: segundo a Fenacon, as alíquotas de 2027 repetem para carros, cigarros e bebidas as alíquotas atuais do IPI. O projeto que incorporou a MP foi enviado à sanção em 11/12/2026.",
+        "Também é verdade que o IPI fica com alíquota zero para quase todos os produtos a partir de 2027. A exceção são os produtos com industrialização incentivada na Zona Franca de Manaus. Nos produtos do Seletivo, a Emenda Constitucional 143/2026 mantém o IPI até o Seletivo começar.",
+      ], fontes: ["fenaconIs", "ajusteEc143", "transicao"], link: { href: "/imposto-seletivo", rotulo: "Ver a lista oficial de produtos com Imposto Seletivo" } },
+      { titulo: "7. O “CPF do imóvel” (CIB)", paragrafos: [
+        "Verdade. O CIB, Cadastro Imobiliário Brasileiro, dá um código único a cada imóvel do país. Nas capitais e no Distrito Federal ele já vale em 2026; nos demais municípios, a partir de janeiro de 2027. Quem cria o código é a prefeitura, ao enviar os dados do imóvel ao sistema nacional.",
+        "O mesmo código passa a aparecer no cartório, nos impostos do imóvel, nas obras e nas operações de aluguel e venda. Na maioria dos casos, o dono não precisa fazer nada além de manter o cadastro do imóvel certo na prefeitura.",
+      ], fontes: ["cib"], link: { href: "/artigos/cib-cpf-do-imovel", rotulo: "CIB, o “CPF do imóvel”: o que é e se você precisa fazer algo" } },
+    ],
+  },
+  {
+    slug: "split-payment",
+    titulo: "Split payment: o imposto separado na hora do pagamento",
+    descricao: "O que é o split payment da reforma tributária, quando começa (2027 opcional, 2028 previsto), o que muda no caixa da empresa e o que fazer agora.",
+    atualizadoEm: "2026-12-14",
+    secoes: [
+      { titulo: "O que é", paragrafos: [
+        "Hoje a empresa recebe o valor cheio da venda e paga o imposto depois, numa guia. Com o split payment, quem processa o pagamento (o banco, a maquininha ou a instituição do Pix) separa a parte da CBS e do IBS na hora e manda direto para o governo. O vendedor recebe o restante.",
+        "Na lei, o nome é recolhimento na liquidação financeira (LC 214/2025). A Receita e o Comitê Gestor do IBS montaram uma plataforma pública que liga as instituições de pagamento ao governo; a documentação técnica saiu em junho de 2026.",
+      ], fontes: ["lei", "splitManual"] },
+      { titulo: "Quando começa", paragrafos: [
+        "Os testes com as instituições de pagamento começaram em 15/10/2026 e, segundo a Receita, não afetam operações reais nem consumidores.",
+        "Pelo que a Receita informou à imprensa em agosto de 2026, em 2027 o split payment começa aos poucos e como opção, nas vendas entre empresas. Nesse período a empresa pode escolher, venda a venda, entre o split e o recolhimento tradicional. A obrigatoriedade geral está prevista para 2028, mas essa data ainda não está em norma e depende de todos os meios de pagamento estarem prontos.",
+      ], fontes: ["splitTestes", "split2028"] },
+      { titulo: "O que muda no caixa", paragrafos: [
+        "O imposto não aumenta por causa do split. O que muda é que o dinheiro do imposto deixa de passar pela sua conta. Quem usa esse valor como capital de giro até a data da guia vai sentir o caixa mais curto.",
+        "Por isso o preço precisa ser formado já contando com a CBS e o IBS, e a previsão de caixa deve considerar o valor líquido que entra, não o bruto da venda.",
+      ] },
+      { titulo: "O que fazer agora", paragrafos: [
+        "Pergunte ao seu banco e à sua maquininha como e quando vão oferecer o split, e combine com o contador se vale aderir em 2027 ou esperar. Use a calculadora deste site para ver quanto de CBS e IBS sai de cada venda: é a parte do imposto que o split vai separar. O valor exato separado também depende dos créditos e das regras de cada operação, que o site ainda não desconta.",
+      ], fontes: ["motor"] },
+    ],
+  },
+  {
+    slug: "simples-nacional-imposto-na-emissao-da-nota",
+    titulo: "Simples Nacional em 2027: o imposto passa a contar na emissão da nota",
+    descricao: "A Resolução CGSN nº 196/2026 acaba com o regime de caixa no Simples: veja o que acontece com a venda parcelada e com o que você não recebeu até 31/12/2026.",
+    atualizadoEm: "2026-12-14",
+    secoes: [
+      { titulo: "O que mudou", paragrafos: [
+        "O Comitê Gestor do Simples Nacional publicou a Resolução CGSN nº 196, de 16 de novembro de 2026, que adapta o Simples à CBS e ao IBS. A partir de 1º de janeiro de 2027, a receita passa a contar, em regra, no faturamento, isto é, quando a nota fiscal é emitida, e não quando o dinheiro entra.",
+      ], fontes: ["simplesCgsn196"] },
+      { titulo: "Venda parcelada", paragrafos: [
+        "Se você emite a nota de uma venda em várias parcelas, o valor inteiro da nota entra na apuração do mês em que ela foi emitida, mesmo que o cliente pague as parcelas nos meses seguintes. Isso pede caixa para pagar o DAS antes de receber tudo.",
+      ], fontes: ["simplesCgsn196"] },
+      { titulo: "Quem usava o regime de caixa", paragrafos: [
+        "Quem apurava pelo regime de caixa precisa incluir na apuração de dezembro de 2026 os valores que ainda não recebeu de vendas feitas até 31/12/2026. Quando esse dinheiro entrar depois, ele não é tributado de novo.",
+        "Na prática: levante o que você tem a receber até o fim do ano e separe dinheiro para o DAS de dezembro, que vence em janeiro de 2027.",
+      ], fontes: ["simplesCgsn196"] },
+      { titulo: "O que este site calcula", paragrafos: [
+        "O site não calcula o DAS nem as faixas do Simples. Ele mostra a CBS e o IBS de uma venda pelo regime regular, o que ajuda na conversa com o contador sobre ficar no Simples ou recolher CBS e IBS por fora.",
+      ], link: { href: "/artigos/reforma-no-simples-nacional", rotulo: "O que a reforma muda no Simples Nacional" } },
+    ],
+  },
+  {
+    slug: "aluguel-por-temporada-2027",
+    titulo: "Aluguel por temporada (Airbnb) em 2027: quem paga CBS e IBS e quanto",
+    descricao: "Locação de até 90 dias segue as regras de hotelaria, com redução de 40%. Veja quem passa a pagar, a conta de 2027 feita pela calculadora e de onde vem o “até 44%”.",
+    atualizadoEm: "2026-12-14",
+    ferramenta: "exemplo-hospedagem",
+    secoes: [
+      { titulo: "A regra", paragrafos: [
+        "Pela LC 214/2025, art. 253, a locação de imóvel residencial por até 90 dias seguidos, feita por quem é contribuinte, é tributada pelas regras da hotelaria, e não pelas do aluguel residencial comum. A hotelaria tem a alíquota reduzida em 40% (art. 281, citado na memória de cálculo oficial).",
+        "O aluguel residencial comum, por mais de 90 dias, tem regra diferente: redução de 70% e um redutor social por imóvel.",
+      ], fontes: ["lei"] },
+      { titulo: "Quem paga", paragrafos: [
+        "A pessoa física passa a pagar CBS e IBS sobre aluguel quando, no ano anterior, teve mais de 3 imóveis alugados e recebeu mais de R$ 240 mil, ou quando passa de R$ 288 mil no próprio ano (art. 251). Desde a LC 227/2026, o que entra com temporada conta nesse limite (art. 253, § 2º). Os valores são corrigidos pelo IPCA.",
+        "Quem tem poucos imóveis ou recebe menos que isso continua pagando só o Imposto de Renda sobre o aluguel. Empresas que fazem hospedagem seguem as regras de hotelaria normalmente.",
+      ], fontes: ["lei", "guiaCnpjPf"], link: { href: "/artigos/preciso-de-cnpj-em-2027", rotulo: "Faça o teste “Preciso de CNPJ em 2027?”" } },
+      { titulo: "De onde vem o “até 44%”", paragrafos: [
+        "Esse número circula nas redes. Ele soma o Imposto de Renda da pessoa física na faixa mais alta (27,5%) com uma estimativa da CBS e do IBS de 2033, quando o IBS estará completo. Dois cuidados: a alíquota cheia de 2033 ainda não foi fixada, e os 27,5% do IR valem só para a parte da renda acima do limite da última faixa, não para tudo.",
+        "Em 2027, a conta da CBS e do IBS é a do exemplo acima, feita pela calculadora com a alíquota oficial do ano. O IBS ainda está em teste (0,1%), então a carga desses dois tributos é bem menor que a projetada para 2033.",
+      ] },
+      { titulo: "O que fazer", paragrafos: [
+        "Some quanto você recebeu de aluguel neste ano e quantos imóveis alugou: é isso que decide se você entra em 2027. Se entrar, a inscrição no CNPJ é da pessoa física, sem abrir empresa. Leve o exemplo e a memória de cálculo ao contador, que confirma o código do seu caso e calcula o Imposto de Renda, que este site não calcula.",
+      ], fontes: ["cnpjPf"] },
+    ],
+  },
+  {
+    slug: "cib-cpf-do-imovel",
+    titulo: "CIB, o “CPF do imóvel”: o que é e se você precisa fazer algo",
+    descricao: "O Cadastro Imobiliário Brasileiro dá um código único a cada imóvel. Vale nas capitais em 2026 e nos demais municípios a partir de janeiro de 2027. Veja o que muda para o dono.",
+    atualizadoEm: "2026-12-14",
+    secoes: [
+      { titulo: "O que é", paragrafos: [
+        "O CIB (Cadastro Imobiliário Brasileiro) é um cadastro nacional de imóveis urbanos e rurais. Cada imóvel recebe um código de sete caracteres mais um dígito (no formato AAAAAAA-D). A obrigação de inscrição está na LC 214/2025, a lei da reforma.",
+      ], fontes: ["cib", "lei"] },
+      { titulo: "Quando vale", paragrafos: [
+        "Imóveis urbanos nas capitais e no Distrito Federal: já em 2026. Imóveis urbanos nos demais municípios: a partir de janeiro de 2027. Imóveis rurais também precisam do CIB; quem tem imóvel no cadastro do Incra sem o código pede a criação no CNIR.",
+      ], fontes: ["cib"] },
+      { titulo: "Quem faz o cadastro", paragrafos: [
+        "Quem gera o código é a prefeitura, ao enviar os dados do imóvel ao Sinter, o sistema nacional. Segundo a Receita, a princípio o dono só precisa manter o cadastro do imóvel atualizado na prefeitura. A inscrição é gratuita, e o código pode ser consultado na Plataforma Sinter. Se não encontrar, procure a prefeitura.",
+      ], fontes: ["cib"] },
+      { titulo: "Para que serve", paragrafos: [
+        "O mesmo código passa a ser usado no registro em cartório, no pagamento de impostos do imóvel, no alvará de construção, no cadastro de obra na Receita e nas operações de aluguel e venda. Com um número único, as informações do imóvel ficam ligadas entre esses órgãos. Por isso vale conferir se o cadastro na prefeitura está certo e se os aluguéis estão declarados.",
+      ], fontes: ["cib"], link: { href: "/artigos/aluguel-por-temporada-2027", rotulo: "Aluguel e temporada em 2027: quem paga CBS e IBS" } },
+    ],
+  },
   {
     slug: "ajuste-fiscal-cbs-ibs-imposto-seletivo-dezembro-2026",
     titulo: "Ajuste fiscal avança: o que acompanhar sobre CBS, IBS e Imposto Seletivo",
@@ -70,7 +203,7 @@ export const ARTIGOS: Artigo[] = [
     slug: "preciso-de-cnpj-em-2027",
     titulo: "Preciso de CNPJ em 2027? Quem passa a ser obrigado com a reforma",
     descricao: "Autônomo, motorista de aplicativo, quem aluga ou vende imóveis e produtor rural: veja quem precisa de CNPJ e nota a partir de 1º de janeiro de 2027, quem fica de fora e o que diz a lei. Faça o teste.",
-    atualizadoEm: "2026-12-06",
+    atualizadoEm: "2026-12-14",
     ferramenta: "teste-cnpj",
     secoes: [
       { titulo: "A resposta curta", paragrafos: [
@@ -89,8 +222,9 @@ export const ARTIGOS: Artigo[] = [
         "Aluguel: entra quem, no ano anterior, alugou mais de 3 imóveis diferentes e recebeu mais de R$ 240 mil. Também entra, no próprio ano, quem recebe mais de R$ 288 mil (o limite mais 20%), com qualquer número de imóveis (LC 214, art. 251, § 2º). Os valores são corrigidos mês a mês pelo IPCA (§ 5º), então o limite que vale em 2027 é um pouco maior. Quem tinha 5 imóveis e recebeu R$ 200 mil no ano passado não entra por esse ano, mas entra se passar do limite do próprio ano.",
         "Venda: entra quem vende mais de 3 imóveis que tinha comprado havia menos de 5 anos, ou mais de 1 imóvel construído pela própria pessoa, no ano anterior ou no próprio ano. Nesse caso o valor não importa.",
         "Aluguel tem redução de 70% na alíquota e, no residencial, um redutor social de R$ 600 por imóvel por mês. A calculadora deste site aplica a redução de 70%, mas ainda não desconta o redutor social.",
+        "Aluguel por temporada (até 90 dias) conta nesse limite e, para quem é contribuinte, segue as regras de hotelaria, com redução de 40% em vez de 70% (LC 214, art. 253).",
         "Perto de algum desses limites, o teste acima não conclui: ele pede para você confirmar com um contador o valor corrigido do mês.",
-      ], fontes: ["lei", "guiaCnpjPf"] },
+      ], fontes: ["lei", "guiaCnpjPf"], link: { href: "/artigos/aluguel-por-temporada-2027", rotulo: "Aluguel por temporada em 2027: quem paga e quanto" } },
       { titulo: "Produtor rural", paragrafos: [
         "O produtor rural pessoa física é contribuinte quando a receita chega a R$ 3,6 milhões por ano (valor corrigido pelo IPCA) ou quando escolhe o regime regular. Quem não é contribuinte está dispensado de se inscrever no CNPJ até 31/12/2028 e usa o CPF nesse período (Ato Conjunto RFB/CGIBS nº 8/2026).",
       ], fontes: ["guiaCnpjPf"] },
@@ -102,6 +236,7 @@ export const ARTIGOS: Artigo[] = [
       ], fontes: ["cnpjPf", "guiaCnpjPf"] },
       { titulo: "E quanto de imposto?", paragrafos: [
         "Quem entra passa a ter CBS e IBS sobre o que vende, no regime regular. Profissões regulamentadas, como advocacia, contabilidade e saúde, têm redução na alíquota. Simule uma venda na calculadora deste site para ver a conta com o artigo da lei.",
+        "O Imposto de Renda continua à parte, como hoje. Este site calcula a CBS e o IBS, não o Imposto de Renda.",
         "Converse com um contador antes de decidir: para alguns autônomos, abrir um MEI ou entrar no Simples Nacional pode sair mais barato. Este site ainda não calcula esses dois regimes.",
       ], fontes: ["motor"] },
     ],
@@ -150,14 +285,15 @@ export const ARTIGOS: Artigo[] = [
     slug: "linha-do-tempo-2026-a-2033",
     titulo: "Reforma tributária: linha do tempo de 2026 a 2033",
     descricao: "Acompanhe a entrada de CBS e IBS e a substituição gradual dos tributos sobre o consumo.",
-    atualizadoEm: "2026-11-25",
+    atualizadoEm: "2026-12-14",
     secoes: [
       { titulo: "2026: fase de teste", paragrafos: [
         "A transição começa com testes de CBS e IBS. A legislação prevê tratamento próprio para o recolhimento e para o cumprimento das obrigações acessórias nessa etapa. A empresa deve acompanhar as orientações aplicáveis aos seus documentos fiscais.",
       ], fontes: ["transicao"] },
       { titulo: "2027 e 2028: CBS e início do IBS", paragrafos: [
         "A CBS substitui PIS e Cofins. O IBS tem cobrança de transição de 0,1%, enquanto a CBS tem redutor de 0,1 ponto percentual. O Imposto Seletivo começa em 2027. O IPI tem alíquotas reduzidas a zero, preservadas as exceções ligadas à Zona Franca de Manaus.",
-      ], fontes: ["transicao"] },
+        "Também em 2027: o split payment começa aos poucos e como opção nas vendas entre empresas (a obrigatoriedade está prevista para 2028, ainda sem norma), o Simples Nacional passa a contar a receita na emissão da nota, e o CIB, o “CPF do imóvel”, chega aos municípios fora das capitais.",
+      ], fontes: ["transicao", "split2028", "simplesCgsn196", "cib"], link: { href: "/artigos/o-que-muda-em-2027", rotulo: "O que muda em 2027, ponto por ponto" } },
       { titulo: "2029 a 2032: substituição gradual", paragrafos: [
         "O IBS avança enquanto ICMS e ISS são reduzidos gradualmente. A convivência dos tributos exige conferir o ano da operação ao planejar preços e configurar a emissão de notas.",
       ], fontes: ["transicao"] },
@@ -171,7 +307,7 @@ export const ARTIGOS: Artigo[] = [
     slug: "reforma-no-simples-nacional",
     titulo: "O que a reforma muda no Simples Nacional",
     descricao: "Entenda a permanência no Simples, a opção pelo regime regular de CBS e IBS e os limites desta calculadora.",
-    atualizadoEm: "2026-11-25",
+    atualizadoEm: "2026-12-14",
     secoes: [
       { titulo: "O Simples continua", paragrafos: [
         "A reforma incorpora CBS e IBS ao Simples Nacional. A empresa pode permanecer no regime e, observadas as regras de opção, recolher esses dois tributos pelo regime regular, fora do DAS. Essa possibilidade é conhecida como Simples híbrido.",
@@ -180,6 +316,9 @@ export const ARTIGOS: Artigo[] = [
         "Ingressar no Simples e escolher a apuração regular de CBS e IBS são decisões distintas. Antes de optar, o contador precisa avaliar as compras, os clientes e as regras de crédito. O perfil da operação influencia o efeito da escolha.",
         "Consulte o Portal do Simples Nacional para os prazos atuais e os procedimentos de opção e renúncia. Os calendários podem ser alterados por novas resoluções; este artigo não recebe nem formaliza pedidos.",
       ], fontes: ["simples", "lei"] },
+      { titulo: "Receita na emissão da nota a partir de 2027", paragrafos: [
+        "A Resolução CGSN nº 196/2026 fez a receita do Simples contar, em regra, quando a nota é emitida, e acabou com o regime de caixa. O que não foi recebido até 31/12/2026 entra na apuração de dezembro de 2026.",
+      ], fontes: ["simplesCgsn196"], link: { href: "/artigos/simples-nacional-imposto-na-emissao-da-nota", rotulo: "Simples em 2027: o fim do regime de caixa" } },
       { titulo: "O que o simulador consegue mostrar", paragrafos: [
         "Este site calcula operações do regime regular. Não apura o DAS, não calcula as faixas do Simples e não escolhe o regime mais vantajoso para a empresa. Uma simulação isolada de CBS e IBS não é uma comparação completa entre regimes.",
         "Se sua empresa é do Simples, use os artigos para entender os termos e leve as dúvidas ao contador antes de usar o resultado no planejamento tributário.",
@@ -315,6 +454,7 @@ export const GLOSSARIO: { id: string; termo: string; definicao: string; fontes: 
   { id: "credito", termo: "Crédito", definicao: "Valor que o contribuinte pode aproveitar para abater débitos de CBS ou IBS quando atende às condições legais. Uma compra não gera crédito aproveitável automaticamente.", fontes: ["glossario"] },
   { id: "nao-cumulatividade", termo: "Não cumulatividade", definicao: "Sistema que permite descontar créditos admitidos de etapas anteriores dos débitos das operações seguintes, evitando a cobrança acumulada ao longo da cadeia.", fontes: ["glossario"] },
   { id: "split-payment", termo: "Split payment", definicao: "Recolhimento em que o valor do tributo é separado na liquidação financeira do pagamento. A aplicação depende das regras e das etapas de implementação; não significa separar imposto em todo pagamento desde já.", fontes: ["lei"] },
+  { id: "cib", termo: "CIB", definicao: "Cadastro Imobiliário Brasileiro, o “CPF do imóvel”: um código único para cada imóvel urbano ou rural, gerado a partir dos dados que a prefeitura envia ao Sinter. Vale nas capitais em 2026 e nos demais municípios a partir de janeiro de 2027.", fontes: ["cib"] },
   { id: "aliquota-de-referencia", termo: "Alíquota de referência", definicao: "Percentual de referência fixado por resolução do Senado conforme as regras legais. A alíquota efetiva de uma operação pode ser diferente, por exemplo quando há redução prevista para aquele enquadramento.", fontes: ["lei"] },
 ];
 

@@ -356,6 +356,39 @@ export function perguntas(fase: boolean): Pergunta[] {
     link: { href: "/artigos/linha-do-tempo-2026-a-2033", rotulo: "Linha do tempo de 2026 a 2033" },
   },
   {
+    id: "split-payment",
+    pergunta: "O que é o split payment e quando começa?",
+    resposta: [
+      "É o imposto separado na hora do pagamento: quem processa o Pix, o cartão ou o boleto separa a CBS e o IBS e manda direto para o governo, e você recebe o restante. O imposto não aumenta; muda o momento em que ele sai do seu caixa.",
+      "Segundo a Receita, em 2027 ele começa aos poucos e como opção nas vendas entre empresas. A obrigatoriedade está prevista para 2028, mas essa data ainda não está em norma.",
+    ],
+    link: { href: "/artigos/split-payment", rotulo: "Split payment: como funciona e quando começa" },
+  },
+  {
+    id: "simples-caixa",
+    pergunta: "Sou do Simples. O imposto passa a contar quando emito a nota?",
+    resposta: [
+      "Sim, em regra, a partir de 2027 (Resolução CGSN nº 196/2026): a receita conta na emissão da nota, não no recebimento. Numa venda parcelada, o valor inteiro entra no mês da nota. Quem usava o regime de caixa inclui na apuração de dezembro de 2026 o que ainda não recebeu de vendas feitas até 31/12/2026.",
+    ],
+    link: { href: "/artigos/simples-nacional-imposto-na-emissao-da-nota", rotulo: "Simples em 2027: o fim do regime de caixa" },
+  },
+  {
+    id: "aluguel-temporada",
+    pergunta: "Alugo imóvel ou faço Airbnb. Vou pagar CBS e IBS?",
+    resposta: [
+      "Só se passar dos limites: no ano anterior, mais de 3 imóveis alugados e mais de R$ 240 mil recebidos, ou mais de R$ 288 mil no próprio ano (valores corrigidos pelo IPCA). Abaixo disso, continua só o Imposto de Renda. Aluguel por temporada (até 90 dias) conta no limite e segue as regras de hotelaria, com redução de 40%.",
+    ],
+    link: { href: "/artigos/aluguel-por-temporada-2027", rotulo: "Aluguel por temporada em 2027: quem paga e quanto" },
+  },
+  {
+    id: "cib",
+    pergunta: "O que é o CIB, o “CPF do imóvel”? Preciso fazer algo?",
+    resposta: [
+      "É um código único para cada imóvel do país. Nas capitais já vale em 2026; nos demais municípios, a partir de janeiro de 2027. Quem gera o código é a prefeitura. Na maioria dos casos, o dono só precisa manter o cadastro do imóvel atualizado na prefeitura.",
+    ],
+    link: { href: "/artigos/cib-cpf-do-imovel", rotulo: "CIB, o “CPF do imóvel”" },
+  },
+  {
     id: "credito",
     pergunta: "O imposto das minhas compras vira crédito e é descontado?",
     resposta: [
@@ -457,6 +490,8 @@ export const PESQUISAS_PRONTAS = [
   "Relatório para o contador",
   "Crédito das compras",
   "Quando começa a reforma",
+  "Split payment",
+  "Aluguel e Airbnb",
   "Usar no ChatGPT ou Claude",
   "Esqueci a senha",
 ];
