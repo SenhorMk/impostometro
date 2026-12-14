@@ -1,5 +1,9 @@
 # Conteúdo editorial (T19)
 
+## Post do Instagram conferido (T72, 14/12/2026)
+
+Novos: `/artigos/o-que-muda-em-2027`, `/artigos/split-payment`, `/artigos/simples-nacional-imposto-na-emissao-da-nota`, `/artigos/aluguel-por-temporada-2027` (exemplo calculado pelo porte no build) e `/artigos/cib-cpf-do-imovel`. Seções podem ter `link` para o guia que as aprofunda. Fontes e veredito ponto a ponto no [diário](diario/2026-12-14-t72-conteudo-post-instagram.md).
+
 ## Atualização jornalística de 10/12/2026
 
 Novo artigo: `/artigos/ajuste-fiscal-cbs-ibs-imposto-seletivo-dezembro-2026`. Relaciona o pacote fiscal ao Imposto Seletivo e à discussão sobre créditos na transição para CBS. Distingue o PL aprovado na Câmara em 09/12 da PEC aprovada no Senado em 10/12. Fontes: Reuters/UOL, SBT News, Agência Câmara e Agência Senado; links junto às seções. A notícia do Senado às 01h37 é identificada como anterior à votação e não é apresentada como redação definitiva. Não há alteração de alíquota ou regra de cálculo. Publicação solicitada expressamente pelo dono nesta sessão. Evidências no [diário](diario/2026-12-10-artigo-ajuste-fiscal.md).

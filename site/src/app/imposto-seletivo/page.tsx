@@ -86,6 +86,14 @@ export default function ImpostoSeletivo() {
         <p className="text-suave">
           Não mostramos as alíquotas da MP aqui porque o site só usa números que passaram pela calculadora oficial. Assim que a Receita publicar uma versão da calculadora com elas, o site passa a calcular o Imposto Seletivo também para quem fabrica.
         </p>
+
+        <h2 className="pt-4 font-serif text-2xl font-semibold">Vai ficar mais caro? E o IPI?</h2>
+        <p className="text-suave">
+          Não automaticamente em 2027. Segundo a Fenacon, as alíquotas da MP repetem as do IPI atual para carros, cigarros e bebidas. Por isso, neste primeiro ano, trocar um imposto pelo outro não deve, sozinho, encarecer esses produtos. Para os anos seguintes, depende das alíquotas que forem fixadas.
+        </p>
+        <p className="text-suave">
+          Ao mesmo tempo, a partir de 2027 o IPI fica com alíquota zero para quase todos os produtos. A exceção são os produtos com industrialização incentivada na Zona Franca de Manaus. Nos produtos do Seletivo, o IPI continua até o Seletivo começar (Emenda Constitucional 143/2026) (<a href="https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/acoes-e-programas/reforma-tributaria-do-consumo/entenda" className="underline underline-offset-4">Receita Federal: entenda a reforma</a>).
+        </p>
       </section>
 
       <section className="mt-10">
