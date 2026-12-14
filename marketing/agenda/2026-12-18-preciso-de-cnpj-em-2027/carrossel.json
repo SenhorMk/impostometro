@@ -1,0 +1,10 @@
+{
+  "slides": [
+    { "tipo": "capa", "kicker": "A partir de 1º de janeiro de 2027", "titulo": "Preciso de <mark>CNPJ</mark> em 2027?", "subtitulo": "Nem todo mundo. Veja quem entra, pela lei, em 1 minuto." },
+    { "tipo": "texto", "rotulo": "Quem precisa", "titulo": "A pessoa física que vira contribuinte da CBS e do IBS.", "texto": "É quem vende ou presta serviço com frequência ou volume de atividade econômica, <b>acima dos limites da lei</b>. Ela passa a se inscrever no CNPJ e a emitir nota fiscal eletrônica.", "fonte": "Decreto 13.075/2026 e Resolução CGIBS 13/2026" },
+    { "tipo": "lista", "titulo": "Os limites, caso a caso", "itens": ["<b>Autônomo:</b> R$ 40,5 mil ou mais por ano. Abaixo disso, dispensado até 31/12/2028.", "<b>Aplicativo:</b> conta só 25% do bruto, ou seja, R$ 162 mil brutos por ano.", "<b>Aluguel:</b> no ano anterior, mais de 3 imóveis e mais de R$ 240 mil; ou mais de R$ 288 mil no próprio ano.", "<b>Venda de imóveis:</b> mais de 3 comprados há menos de 5 anos, ou mais de 1 construído."], "fonte": "LC 214/2025, arts. 26 e 251 (valores corrigidos pelo IPCA)" },
+    { "tipo": "texto", "rotulo": "Calma", "titulo": "CNPJ da pessoa física não é abrir empresa.", "texto": "É só um cadastro: você continua pessoa física. E quem só tem <b>salário, aposentadoria ou investimentos</b> não entra por isso. Quem já é MEI já tem CNPJ.", "fonte": "Receita Federal, CNPJ da pessoa física" },
+    { "tipo": "texto", "rotulo": "Antes de decidir", "titulo": "Converse com um contador.", "texto": "Para alguns autônomos, <b>MEI ou Simples Nacional</b> pode sair mais barato. Perto de algum limite, confirme o valor corrigido do mês." },
+    { "tipo": "cta", "titulo": "Faça o teste <mark>pelo seu caso</mark>.", "texto": "Responde em 1 minuto se você entra, com o artigo da lei de cada resposta.", "chips": ["Grátis", "Sem cadastro", "Sem gov.br"] }
+  ]
+}

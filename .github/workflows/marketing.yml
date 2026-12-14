@@ -1,0 +1,84 @@
+# Marketing automatizado (T74). Guia: marketing/README.md
+# - No pull request: confere os posts da agenda (textos, imagens, limites das redes, palavras proibidas).
+# - Na main, a cada 30 minutos: publica no LinkedIn e no Instagram o que chegou na hora.
+#   Estar na main = o Mateus aprovou (merge do pull request da semana).
+# - Toda segunda: confere se os acessos das redes ainda valem e abre issue antes de vencer.
+# Sem os segredos LINKEDIN_TOKEN / INSTAGRAM_TOKEN, nada é publicado (a rede é pulada).
+# Pausar tudo: Settings → Secrets and variables → Actions → aba Variables → MARKETING_PAUSADO = sim
+name: Marketing
+
+on:
+  pull_request:
+    paths: ["marketing/**", ".github/workflows/marketing.yml"]
+  push:
+    branches: [main]
+    paths: ["marketing/agenda/**"]
+  schedule:
+    - cron: "7,37 * * * *" # publicar (o GitHub pode atrasar alguns minutos)
+    - cron: "0 12 * * 1"   # segunda, 9h de Brasília: conferir acessos
+  workflow_dispatch:
+    inputs:
+      simular:
+        description: "Só mostrar o que seria publicado, sem publicar"
+        type: boolean
+        default: true
+
+concurrency:
+  group: marketing-${{ github.event_name == 'pull_request' && github.ref || 'main' }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  conferir:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node marketing/ferramentas/verificar.mjs
+
+  publicar:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && github.event.schedule != '0 12 * * 1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # Escreve só tags (marca "já publicado") e issues (avisos). Não mexe no código.
+    permissions:
+      contents: write
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node marketing/ferramentas/publicar.mjs
+        env:
+          LINKEDIN_TOKEN: ${{ secrets.LINKEDIN_TOKEN }}
+          INSTAGRAM_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
+          MARKETING_PAUSADO: ${{ vars.MARKETING_PAUSADO }}
+          SIMULAR: ${{ github.event_name == 'workflow_dispatch' && inputs.simular && '1' || '0' }}
+
+  acessos:
+    if: github.event.schedule == '0 12 * * 1' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node marketing/ferramentas/verificar-acessos.mjs
+        env:
+          LINKEDIN_TOKEN: ${{ secrets.LINKEDIN_TOKEN }}
+          LINKEDIN_CLIENT_ID: ${{ secrets.LINKEDIN_CLIENT_ID }}
+          LINKEDIN_CLIENT_SECRET: ${{ secrets.LINKEDIN_CLIENT_SECRET }}
+          INSTAGRAM_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
