@@ -33,7 +33,7 @@ Controlador: **Decisão do T40** (quem é: o Mateus como pessoa física ou uma e
 | Foto da nota (T60) | visitantes que escolhem uma foto | imagem do DANFE/cupom (pode ter CNPJ, CPF, nomes, endereços) e o texto lido dela | preencher a simulação, com conferência da pessoa | legítimo interesse; **não chega ao controlador** | não guarda: processada e descartada no aparelho | só no aparelho (Tesseract e zxing servidos pelo site); só os NCMs vão a `/api/codigos` |
 | Buscas sem resultado | visitantes | termo buscado, versão, data | melhorar dicionário | legítimo interesse | 30 dias (cron diário) | Supabase `sa-east-1` |
 | Funil | visitantes | total por dia e etapa | medir desistência | legítimo interesse (anônimo) | sem prazo (não identifica) | Supabase |
-| Medição de visitas | visitantes | página sem parâmetros, origem, país, aparelho; sem cookie | saber o que traz visitantes | legítimo interesse (não identifica) | prazo do Vercel Web Analytics | Vercel (fora do Brasil) |
+| Medição de visitas | visitantes | página sem parâmetros, origem, país, aparelho, tempo de carregamento; sem cookie | saber o que traz visitantes e se o site está rápido | legítimo interesse (não identifica) | prazo do Vercel Web Analytics e Speed Insights | Vercel (fora do Brasil) |
 | Registros de acesso | visitantes | IP, data, página, navegador | segurança e rate limit | legítimo interesse | memória: 1 min; logs: prazo do plano Vercel/Supabase | Vercel, Supabase |
 | Erros técnicos | visitantes | mensagem e página (sem PII) | corrigir falhas | legítimo interesse | prazo do plano Sentry | Sentry (fora do Brasil) |
 | Lista de espera (T49, confirmação no T54) | visitantes que se inscrevem | e-mail normalizado, data, data da confirmação, hora do último e-mail de confirmação, versão do aceite, origem do formulário; chave HMAC diária do IP (sem o IP) para o limite | confirmar a posse do e-mail e mandar um único aviso de abertura da assinatura | **consentimento** (caixa não pré-marcada + clique no link do e-mail) | pendente: 2 dias; confirmada: 6 meses da confirmação (cron diário; vencida nunca é elegível ao aviso); saída apaga na hora; chave de limite: 1 dia | Supabase (`lista_espera`, `lista_espera_limite`); Cloudflare Turnstile (verificação); Resend (envio dos e-mails) |
@@ -222,3 +222,10 @@ Ticket: [`tickets/T62-varias-empresas-por-conta.md`](tickets/T62-varias-empresas
 - Guardado em `aprovacoes_assistente`: ação, resumo curto (título, empresa e totais), empresa, situação, datas e id do aplicativo do assistente. Enquanto espera, também o cálculo pronto (mesmos campos da importação, sem cliente final) ou o id do cálculo a apagar; esse conteúdo é **apagado ao decidir ou ao vencer (7 dias)**. Tudo sai em 90 dias (`limpar_aprovacoes_assistente`, diária). Base: contrato. `on delete cascade` na conta e na empresa.
 - RLS: a pessoa (e o assistente dela) leem os próprios pedidos; só o servidor grava. "Baixar meus dados" inclui `pedidos_de_aprovacao_do_assistente` (sem os dados da ação).
 - Conciliação: guarda no histórico, junto do item, a CBS e o IBS que a própria nota destacou (`destacado`). É dado fiscal da empresa, já presente no XML que a pessoa importou; nenhum dado de cliente final.
+
+### Speed Insights, funil e buscas pelo servidor (T73, 14/12/2026)
+
+- **Speed Insights** (Vercel): mede o tempo de carregamento (LCP, INP, CLS) de cada página, sem cookie e sem identificar ninguém; o endereço vai sem `?` e `#` (mesmo corte do Web Analytics). Entrou no item `visitas` de `privacidade.ts`; `VERSAO_TERMOS` = `2026-12-14`. Só envia depois que o Mateus liga "Speed Insights" no painel da Vercel.
+- **Funil**: o navegador manda a etapa para `/api/funil`, que usa o IP só para o limite (memória, 1 minuto) e soma no banco com a chave secreta. Nada novo é guardado.
+- **Buscas sem resultado**: mesmos campos e prazo (30 dias); muda só quem grava (o servidor, com a chave secreta) e o momento (depois de 2 s sem digitar).
+

@@ -15,14 +15,18 @@ export type EventoFunil =
   | "importacao_resultado"
   | "relatorio";
 
-/** Do navegador (visita, cálculo grátis, cadastro, importação, relatório). Precisa do SQL 20261128150000 para as etapas novas. */
-export function contarEvento(evento: EventoFunil): void {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const chave = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
-  if (!url || !chave || typeof fetch === "undefined") return;
-  fetch(`${url}/rest/v1/rpc/contar_evento`, {
+/** Etapas que o navegador pode contar. Assinatura e cancelamento só o servidor conta (webhook do Asaas). */
+export const EVENTOS_DO_NAVEGADOR = ["visita", "calculo_gratis", "cadastro", "importacao_inicio", "importacao_resultado", "relatorio"] as const;
+
+/**
+ * Do navegador (visita, cálculo grátis, cadastro, importação, relatório).
+ * T73: passa pela rota /api/funil do próprio site, que tem limite por IP e só ela fala com o banco.
+ */
+export function contarEvento(evento: (typeof EVENTOS_DO_NAVEGADOR)[number]): void {
+  if (typeof fetch === "undefined") return;
+  fetch("/api/funil", {
     method: "POST",
-    headers: { apikey: chave, "Content-Type": "application/json" },
+    headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ evento }),
     keepalive: true, // conta mesmo se a pessoa sair da página em seguida
     credentials: "omit",

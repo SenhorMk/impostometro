@@ -16,7 +16,11 @@ export function GET(request: Request) {
     registrarBloqueio(request, "limite_de_pedidos", "busca-oficial");
     return limite;
   }
-  const q = new URL(request.url).searchParams.get("q")?.trim() ?? "";
+  const parametros = new URL(request.url).searchParams;
+  const q = parametros.get("q")?.trim() ?? "";
+  // A tela só pede o registro depois que a pessoa para de digitar (registrar=1); antes, cada
+  // pedaço de palavra virava uma "busca sem resultado" e escondia os pedidos reais.
+  const registrar = parametros.get("registrar") === "1";
   if (q.length < 2 || q.length > 120) {
     return Response.json({ mensagem: "Digite de 2 a 120 caracteres para buscar." }, { status: 400 });
   }
@@ -29,6 +33,7 @@ export function GET(request: Request) {
   // Só registra quando nada achou nada: dicionário, nomes de NCM/NBS (T10, PR #5) e classificações.
   // Segurança: no máximo 20 registros por IP a cada hora, para ninguém encher a tabela.
   if (
+    registrar &&
     resposta.resultados.length === 0 &&
     buscarAtividades(q).length === 0 &&
     buscarCodigos(q, 1).length === 0 &&

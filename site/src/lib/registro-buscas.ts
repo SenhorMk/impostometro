@@ -1,5 +1,10 @@
-/** Escrita de telemetria no servidor com chave publicável e permissão só de INSERT. */
+/**
+ * Escrita de telemetria no servidor. T73: usa a chave secreta (admin), que fica só na Vercel;
+ * a chave pública deixou de poder gravar nesta tabela (SQL 20261214120000_protecao_banco.sql),
+ * para ninguém de fora encher a lista com lixo.
+ */
 import { normalizar } from "./busca.ts";
+import { admin } from "./supabase-servidor.ts";
 
 export function termoParaRegistro(consulta: string): string | null {
   const termo = normalizar(consulta).replace(/\s+/g, " ");
@@ -16,20 +21,16 @@ export async function registrarBuscaSemResultado(
 ): Promise<"gravado" | "ignorado" | "desativado" | "falha"> {
   const termo = termoParaRegistro(consulta);
   if (!termo) return "ignorado";
-  const endereco = process.env.SUPABASE_URL;
-  const chave = process.env.SUPABASE_PUBLISHABLE_KEY;
-  if (!endereco || !chave) return "desativado";
+  const sb = admin();
+  if (!sb) return "desativado";
 
   try {
-    const resposta = await fetch(new URL("/rest/v1/buscas_sem_resultado", endereco), {
-      method: "POST",
-      headers: { apikey: chave, "Content-Type": "application/json", Prefer: "return=minimal" },
-      body: JSON.stringify({ termo, versao_tabela: versaoTabela, data_simulacao: dataSimulacao }),
-      cache: "no-store",
-      signal: AbortSignal.timeout(2000),
-    });
-    if (resposta.ok) return "gravado";
-    console.warn("Registro de busca indisponível", { status: resposta.status });
+    const { error } = await sb
+      .from("buscas_sem_resultado")
+      .insert({ termo, versao_tabela: versaoTabela, data_simulacao: dataSimulacao })
+      .abortSignal(AbortSignal.timeout(2000));
+    if (!error) return "gravado";
+    console.warn("Registro de busca indisponível", { codigo: error.code });
   } catch {
     console.warn("Registro de busca indisponível: conexão ou configuração.");
   }
