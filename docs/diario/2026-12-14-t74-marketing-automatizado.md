@@ -13,4 +13,4 @@
 
 **Não testado:** chamadas reais às APIs (sem chaves no ambiente do agente). Primeiro teste: Actions → Marketing → Run workflow em modo simulação, depois de o Mateus cadastrar os segredos.
 
-**PR:** ver o índice do diário.
+**PR:** [#86](https://github.com/SenhorMk/impostometro/pull/86)
