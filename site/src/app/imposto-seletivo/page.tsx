@@ -16,6 +16,8 @@ const FONTES_IS = [
   { titulo: "MP 1.399/2026, que fixa as alíquotas do Imposto Seletivo para 2027 (Congresso Nacional)", url: "https://www.congressonacional.leg.br/materias/medidas-provisorias/-/mpv/176208" },
   { titulo: "Fenacon: medida provisória regulamenta o Imposto Seletivo para 2027", url: "https://fenacon.org.br/reforma-tributaria/medida-provisoria-regulamenta-o-imposto-seletivo-para-2027/" },
   { titulo: "Câmara, 09/12/2026: aprovado o PL 6.155/2026, que incorporou a MP do Imposto Seletivo", url: "https://www.camara.leg.br/noticias/1328054-camara-aprova-projeto-do-ajuste-fiscal-que-taxa-big-techs-e-rejeita-liberacao-de-cigarros-eletronicos" },
+  { titulo: "Senado Federal, tramitação do PL 6.155/2026: remetido à sanção em 11/12/2026", url: "https://www25.senado.leg.br/web/atividade/materias/-/materia/176914" },
+  { titulo: "Agência Senado, 11/12/2026: Congresso promulga a Emenda Constitucional 143/2026 (IPI mantido até o Imposto Seletivo entrar em vigor)", url: "https://www12.senado.leg.br/noticias/materias/2026/12/11/congresso-promulga-emenda-do-ajuste-que-pode-poupar-r-1-trilhao-em-10-anos" },
   { titulo: "LC 214/2025 (Livro II: Imposto Seletivo), texto atualizado", url: "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm" },
 ];
 
@@ -61,7 +63,7 @@ export default function ImpostoSeletivo() {
       <section className="mt-10 space-y-4 leading-7">
         <h2 className="font-serif text-2xl font-semibold">O que é</h2>
         <p className="text-suave">
-          O Imposto Seletivo (IS) é um imposto federal da reforma tributária sobre bens prejudiciais à saúde ou ao meio ambiente. Ele começa em 2027 e substitui parte do IPI. Não é a CBS nem o IBS: é cobrado à parte, uma vez só, no começo da cadeia.
+          O Imposto Seletivo (IS) é um imposto federal da reforma tributária sobre bens prejudiciais à saúde ou ao meio ambiente. A cobrança começa em 2 de fevereiro de 2027 (Medida Provisória 1.399/2026) e substitui parte do IPI. Até lá, a Emenda Constitucional 143/2026, promulgada em 11/12/2026, mantém o IPI sobre esses produtos. Não é a CBS nem o IBS: é cobrado à parte, uma vez só, no começo da cadeia.
         </p>
 
         <h2 className="pt-4 font-serif text-2xl font-semibold">Quem paga</h2>
@@ -79,7 +81,7 @@ export default function ImpostoSeletivo() {
 
         <h2 className="pt-4 font-serif text-2xl font-semibold">Quanto é</h2>
         <p className="text-suave">
-          As alíquotas de 2027 foram fixadas pela Medida Provisória 1.399/2026. Segundo a Fenacon, em 2027 elas repetem as alíquotas atuais do IPI para carros, aeronaves, embarcações, cigarros e bebidas, e os bens minerais extraídos até o fim de 2027 têm alíquota zero. A MP ainda precisa ser aprovada pelo Congresso: em 09/12/2026 o texto dela foi incluído no PL 6.155/2026, aprovado pela Câmara e enviado ao Senado.
+          As alíquotas de 2027 foram fixadas pela Medida Provisória 1.399/2026. Segundo a Fenacon, em 2027 elas repetem as alíquotas atuais do IPI para carros, aeronaves, embarcações, cigarros e bebidas, e os bens minerais extraídos até o fim de 2027 têm alíquota zero. O texto da MP foi incluído no PL 6.155/2026, que o Congresso terminou de votar em 11/12/2026 (Senado em 10/12, Câmara confirmou em 11/12) e foi enviado à sanção do Presidente, que tem até 04/01/2027 para sancionar ou vetar. Até a lei sair, valem as regras da MP.
         </p>
         <p className="text-suave">
           Não mostramos as alíquotas da MP aqui porque o site só usa números que passaram pela calculadora oficial. Assim que a Receita publicar uma versão da calculadora com elas, o site passa a calcular o Imposto Seletivo também para quem fabrica.
