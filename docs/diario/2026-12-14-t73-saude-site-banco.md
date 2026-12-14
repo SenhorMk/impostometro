@@ -45,4 +45,4 @@ Ver o ticket [`T73`](../tickets/T73-saude-conversao-busca-banco.md).
 
 ## PR
 
-Preenchido no PR do T73.
+[PR #85](https://github.com/SenhorMk/impostometro/pull/85).
