@@ -1,0 +1,9 @@
+{
+  "slides": [
+    { "tipo": "capa", "kicker": "Publicado no Diário Oficial em 11/12", "titulo": "A CBS de 2027 já tem número: <mark>10,4%</mark>.", "subtitulo": "De onde vem esse número e o que ele não quer dizer." },
+    { "tipo": "texto", "rotulo": "De onde vem", "titulo": "O Senado fixou a referência em 10,5%.", "texto": "A Resolução do Senado nº 61/2026 foi aprovada em 9/12 e publicada no Diário Oficial em 11/12. O TCU tinha calculado <b>11,3%</b>; o Senado baixou para <b>10,5%</b>.", "fonte": "Resolução do Senado nº 61/2026 (DOU 11/12/2026, Seção 1, pág. 4)" },
+    { "tipo": "texto", "rotulo": "Por que 10,4%", "titulo": "Em 2027 e 2028, a CBS sai com 0,1 ponto a menos.", "texto": "Nesses dois anos também entra o IBS de teste: <b>0,05% do estado e 0,05% do município</b>. Por isso a CBS cobrada é 10,5 − 0,1 = <b>10,4%</b>.", "fonte": "LC 214/2025 e Resolução do Senado nº 61/2026" },
+    { "tipo": "lista", "titulo": "O que 10,4% não quer dizer", "itens": ["Não é o imposto de toda venda: saúde, educação e profissões regulamentadas têm <b>redução</b>, e a cesta básica nacional tem <b>alíquota zero</b>.", "Quem está no <b>Simples Nacional</b> segue com regras próprias.", "Uma lei federal ainda pode fixar <b>outro número</b> para 2027."], "fonte": "LC 214/2025" },
+    { "tipo": "cta", "titulo": "Veja a conta de <mark>uma venda sua</mark>.", "texto": "A calculadora já usa 10,4% e mostra a alíquota, a redução com o artigo da lei e a data da tabela usada.", "chips": ["Grátis", "Sem cadastro", "Sem gov.br"] }
+  ]
+}

@@ -43,6 +43,7 @@ Site por assinatura barata para empresários calcularem a **CBS e o IBS da refor
 | `site/src/dados/atividades.json` | dicionário "o que você vende?" (atividade → NCM/NBS + cClassTrib) |
 | `site/src/dados/ajuda.ts` | central de ajuda (`/ajuda`): passo a passo de cada função e perguntas frequentes. Mudou um botão ou uma tela? Atualize o guia e o print (`site/public/ajuda/`) |
 | `testes-dourados/` | 30 operações com resultado conhecido + checagem do dicionário |
+| `marketing/` | marketing automatizado (T74): agenda de posts (`agenda/`), roteiros, publicador do LinkedIn/Instagram e gerador de carrossel (`ferramentas/`). Guia e lista do que o Mateus fornece: `marketing/README.md` |
 | `scripts/validar-calculadora.sh` | confere o exemplo oficial da Receita (CBS de R$ 42,24) |
 | `docs/` | arquitetura, deploy, manutenção, backlog, decisões, segurança e LGPD (`lgpd.md`) |
 | `docs/tickets/` | um arquivo por ticket do MVP, com critérios de aceite e status |

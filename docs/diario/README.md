@@ -64,3 +64,4 @@ Uma entrada por entrega, com escopo, pesquisa, decisões, arquivos relevantes, e
 | 13/12/2026 | Varredura de novidades: Imposto Seletivo em 02/02/2027, EC 143/2026 e PL 6.155 à sanção | [Varredura 13/12](2026-12-13-varredura-novidades.md) |
 | 14/12/2026 | T72: post do Instagram conferido na fonte (split payment, Simples, temporada, CIB, resumo de 2027) | [Entrega T72](2026-12-14-t72-conteudo-post-instagram.md) |
 | 14/12/2026 | T73: relatório de saúde e melhorias (conversão, busca, estado/cidade, proteção do banco) | [Entrega T73](2026-12-14-t73-saude-site-banco.md) |
+| 14/12/2026 | T74: marketing automatizado (agenda, publicação pelas APIs oficiais, primeira semana) | [Entrega T74](2026-12-14-t74-marketing-automatizado.md) |

@@ -1,0 +1,17 @@
+{
+  "titulo": "Preciso de CNPJ em 2027? Quem entra, pela lei",
+  "publicarEm": "2026-12-18T08:30:00-03:00",
+  "redes": {
+    "linkedin": {
+      "texto": "linkedin.txt",
+      "documento": "carrossel.pdf",
+      "tituloDocumento": "Preciso de CNPJ em 2027?",
+      "primeiroComentario": "Teste de 1 minuto, com o artigo da lei de cada resposta: https://calculareforma.mkautobots.site/artigos/preciso-de-cnpj-em-2027?utm_source=linkedin&utm_campaign=cnpj-2027"
+    },
+    "instagram": {
+      "publicarEm": "2026-12-18T12:00:00-03:00",
+      "legenda": "instagram.txt",
+      "imagens": ["slide-01.jpg", "slide-02.jpg", "slide-03.jpg", "slide-04.jpg", "slide-05.jpg", "slide-06.jpg"]
+    }
+  }
+}

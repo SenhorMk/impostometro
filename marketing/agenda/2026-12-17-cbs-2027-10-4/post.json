@@ -1,0 +1,17 @@
+{
+  "titulo": "A CBS de 2027 já tem número: 10,4%",
+  "publicarEm": "2026-12-17T08:30:00-03:00",
+  "redes": {
+    "linkedin": {
+      "texto": "linkedin.txt",
+      "documento": "carrossel.pdf",
+      "tituloDocumento": "CBS 2027: de onde vem o 10,4%",
+      "primeiroComentario": "Simule uma venda com a alíquota nova (mostra a norma e a data da tabela): https://calculareforma.mkautobots.site/?utm_source=linkedin&utm_campaign=cbs-10-4"
+    },
+    "instagram": {
+      "publicarEm": "2026-12-17T12:00:00-03:00",
+      "legenda": "instagram.txt",
+      "imagens": ["slide-01.jpg", "slide-02.jpg", "slide-03.jpg", "slide-04.jpg", "slide-05.jpg"]
+    }
+  }
+}

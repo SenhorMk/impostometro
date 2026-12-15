@@ -1,0 +1,17 @@
+{
+  "titulo": "Carrossel: 7 coisas que estão dizendo sobre 2027 (verdade ou exagero?)",
+  "publicarEm": "2026-12-16T08:30:00-03:00",
+  "redes": {
+    "linkedin": {
+      "texto": "linkedin.txt",
+      "documento": "carrossel.pdf",
+      "tituloDocumento": "7 coisas sobre 2027: verdade ou exagero?",
+      "primeiroComentario": "Guia com as fontes de cada ponto: https://calculareforma.mkautobots.site/artigos/o-que-muda-em-2027?utm_source=linkedin&utm_campaign=carrossel-7-coisas"
+    },
+    "instagram": {
+      "publicarEm": "2026-12-16T12:00:00-03:00",
+      "legenda": "instagram.txt",
+      "imagens": ["slide-01.jpg", "slide-02.jpg", "slide-03.jpg", "slide-04.jpg", "slide-05.jpg", "slide-06.jpg", "slide-07.jpg", "slide-08.jpg", "slide-09.jpg", "slide-10.jpg"]
+    }
+  }
+}
