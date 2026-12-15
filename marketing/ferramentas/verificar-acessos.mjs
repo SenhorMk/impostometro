@@ -6,6 +6,7 @@
 // parceiros aprovados do programa de marketing, então a troca é manual (2 minutos).
 
 import { abrirAviso as avisar, COMO } from "./avisos.mjs";
+import { descobrirInstagram } from "./instagram-conta.mjs";
 
 const DIAS_AVISO = 10;
 const hoje = new Date();
@@ -39,19 +40,21 @@ async function linkedin() {
 async function instagram() {
   const token = process.env.INSTAGRAM_TOKEN;
   if (!token) return console.log("Instagram: sem INSTAGRAM_TOKEN, pulei.");
-  const r = await fetch(`https://graph.instagram.com/me?${new URLSearchParams({ fields: "username", access_token: token })}`);
-  const json = await r.json().catch(() => ({}));
-  if (!r.ok || json.error) {
-    console.log("Instagram: acesso recusado.");
-    return avisar("Marketing: renovar o acesso do Instagram", COMO.instagram("O acesso do Instagram venceu ou foi cancelado. Os posts do Instagram estão parados."));
+  let conta;
+  try {
+    conta = await descobrirInstagram(token);
+  } catch (e) {
+    console.log(`Instagram: ${e.message}.`);
+    return avisar("Marketing: renovar o acesso do Instagram", COMO.instagram(`O acesso do Instagram não funcionou (${e.message}). Os posts do Instagram estão parados.`));
   }
-  // Pede à Meta para estender o token (vale para tokens com mais de 24 h).
-  // Suposição: a Meta devolve o mesmo token com validade nova; se devolver outro, o atual
-  // continua valendo até a data dele e a issue acima avisa quando vencer.
-  const rr = await fetch(`https://graph.instagram.com/refresh_access_token?${new URLSearchParams({ grant_type: "ig_refresh_token", access_token: token })}`);
-  const novo = await rr.json().catch(() => ({}));
-  const mesmo = novo.access_token === token;
-  console.log(`Instagram: acesso ativo (@${json.username}).${rr.ok ? ` Renovação pedida: ${mesmo ? "mesmo token, validade estendida" : "a Meta emitiu outro token; o atual segue até vencer"}.` : ""}`);
+  console.log(`Instagram: acesso ativo (@${conta.username}, token de ${conta.tipo}).`);
+  if (conta.host.includes("graph.instagram.com")) {
+    // Token do Instagram: pede à Meta para estender (vale para tokens com mais de 24 h).
+    // Suposição: a Meta devolve o mesmo token com validade nova; se devolver outro, o atual segue até vencer.
+    const rr = await fetch(`https://graph.instagram.com/refresh_access_token?${new URLSearchParams({ grant_type: "ig_refresh_token", access_token: token })}`);
+    const novo = await rr.json().catch(() => ({}));
+    if (rr.ok) console.log(`Instagram: renovação pedida (${novo.access_token === token ? "mesmo token, validade estendida" : "a Meta emitiu outro token; o atual segue até vencer"}).`);
+  }
 }
 
 

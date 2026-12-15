@@ -21,6 +21,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { listarPosts, conferirPost } from "./agenda.mjs";
 import { jaPublicado, marcarPublicado, abrirAviso, limpar, COMO } from "./avisos.mjs";
+import { descobrirInstagram } from "./instagram-conta.mjs";
 
 const SIMULAR = process.env.SIMULAR === "1";
 const AGORA = process.env.AGORA ? new Date(process.env.AGORA) : new Date();
@@ -133,13 +134,14 @@ async function publicarLinkedin(post, r) {
   }
 }
 
-// ---------- Instagram (conta profissional, login do Instagram) ----------
+// ---------- Instagram (conta profissional; token de Página do Facebook ou do Instagram) ----------
 
-const IG = `https://graph.instagram.com${process.env.INSTAGRAM_VERSAO ? `/${process.env.INSTAGRAM_VERSAO}` : ""}`;
+let contaIg; // { host, id, username, tipo }, descoberta uma vez por rodada
 
 async function instagram(caminho, params = {}, metodo = "POST") {
+  contaIg ??= await descobrirInstagram(process.env.INSTAGRAM_TOKEN);
   const corpo = new URLSearchParams({ ...params, access_token: process.env.INSTAGRAM_TOKEN });
-  const url = metodo === "GET" ? `${IG}${caminho}?${corpo}` : `${IG}${caminho}`;
+  const url = metodo === "GET" ? `${contaIg.host}${caminho}?${corpo}` : `${contaIg.host}${caminho}`;
   const r = await fetch(url, metodo === "GET" ? {} : { method: "POST", body: corpo });
   const json = await r.json().catch(() => ({}));
   if (!r.ok || json.error) {
@@ -166,7 +168,8 @@ async function esperarContainer(id) {
 }
 
 async function publicarInstagram(post, r) {
-  const { user_id: conta } = await instagram("/me", { fields: "user_id,username" }, "GET");
+  contaIg ??= await descobrirInstagram(process.env.INSTAGRAM_TOKEN);
+  const conta = contaIg.id;
   let criacao;
   if (r.imagens.length === 1) {
     ({ id: criacao } = await instagram(`/${conta}/media`, { image_url: urlPublica(post, r.imagens[0]), caption: r.textoLido }));
@@ -205,7 +208,7 @@ async function rodada() {
       // Na simulação, só confere se a chave funciona (leitura do perfil; nada é publicado).
       try {
         if (rede === "linkedin") console.log(`${rede}: acesso funcionando (${await autorLinkedin()}).`);
-        else console.log(`${rede}: acesso funcionando (@${(await instagram("/me", { fields: "username" }, "GET")).username}).`);
+        else { const c = await descobrirInstagram(process.env.INSTAGRAM_TOKEN); console.log(`${rede}: acesso funcionando (@${c.username}, token de ${c.tipo}).`); }
       } catch (e) { console.log(`${rede}: a chave não funcionou: ${limpar(e.message)}`); }
     }
     // Só um post por rede a cada rodada: o mais antigo que já chegou na hora.

@@ -44,3 +44,7 @@ Como dono do Calcula Reforma, quero que os posts, carrosséis e roteiros saiam t
 - A versão da API do LinkedIn é a de 2 meses atrás (`LinkedIn-Version`); dá para fixar com `LINKEDIN_VERSAO`.
 - Se o repositório virar privado, o Instagram não consegue baixar as imagens pelo link `raw`: aí é preciso servir as imagens pelo site.
 - Vídeo (Reels), TikTok, Facebook e página de empresa no LinkedIn ficam fora por enquanto (motivos no README).
+
+## Ajuste de 15/12/2026: Instagram pela Página do Facebook
+
+A Meta mudou o painel: apps novos não oferecem mais a "API com login do Instagram"; só "login unificado" (exige portfólio empresarial, que a Meta bloqueou para a conta do Mateus por restrição de anúncios) e "login do Facebook" (obsoleto, mas funciona). O publicador agora descobre sozinho o tipo de token (`ferramentas/instagram-conta.mjs`): token de Página do Facebook (`graph.facebook.com`, `instagram_business_account` da Página; não vence), token de usuário do Facebook (procura em `me/accounts`) ou token do Instagram (`graph.instagram.com`). O README traz o passo a passo sem portfólio. **Suposição:** o caminho "login do Facebook" segue funcionando enquanto a Meta não desligar; se desligar, o aviso de segunda abre issue.

@@ -37,17 +37,24 @@ A API do Instagram só publica em conta **profissional** (Criador de conteúdo o
 3. Role até **Para profissionais** → **Tipo de conta e ferramentas** → **Mudar para conta profissional**.
 4. Escolha a categoria (por exemplo, "Serviços financeiros" ou "Software") → **Criador de conteúdo** ou **Empresa** → **Concluir**.
 
-### Parte 2. App da Meta para o Instagram
+### Parte 2. Token do Instagram pela Meta (sem portfólio empresarial)
 
-1. Abra https://developers.facebook.com e clique em **Começar** (ou **Get Started**). Entre com o seu Facebook e confirme o e-mail ou telefone se pedir. Isso cria sua conta de desenvolvedor (grátis).
-2. Clique em **Meus apps** (**My Apps**) → **Criar app** (**Create app**).
-3. Nome do app: `Calcula Reforma Publicador`. E-mail de contato: o seu. → **Avançar**.
-4. Em casos de uso, marque **Gerenciar mensagens e conteúdo no Instagram** (**Manage messaging & content on Instagram**) → **Avançar**.
-5. Em portfólio empresarial, escolha **Ainda não quero conectar um portfólio** → **Avançar** → **Criar app** (pode pedir sua senha do Facebook).
-6. No painel do app, menu da esquerda: **Casos de uso** (**Use cases**) → **Personalizar** (**Customize**) ao lado do Instagram → **Configuração da API com login do Instagram** (**API setup with Instagram business login**).
-7. Na seção **1. Gerar tokens de acesso** (**Generate access tokens**), clique em **Adicionar conta** (**Add account**), entre na conta do Instagram da Parte 1 e clique em **Permitir**.
-   - Se aparecer erro de permissão ("Insufficient developer role"): menu da esquerda → **Funções do app** (**App roles**) → **Funções** → **Adicionar pessoas** → **Testador do Instagram** → digite o @ da conta → **Adicionar**. Depois, no Instagram pelo navegador (instagram.com): **Configurações** → **Apps e sites** → **Convites de testador** → **Aceitar**. Volte ao passo 7.
-8. Ao lado da conta, clique em **Gerar token** (**Generate token**), entre de novo se pedir, marque **Eu entendo** e clique em **Copiar**. Esse é o `INSTAGRAM_TOKEN`. Cole num bloco de notas por enquanto (não mande no chat).
+Em dezembro de 2026 a Meta mudou o painel: apps novos só mostram "login unificado" (exige portfólio empresarial, e a Meta pode bloquear a criação de portfólio para contas com restrição de anúncios) e "login do Facebook" (marcado como obsoleto, mas funciona e não exige portfólio). Usamos o **login do Facebook**, que pede uma **Página do Facebook** ligada ao Instagram da marca. Vantagem: o token da Página **não vence**, então não há renovação. O robô descobre sozinho a conta e o endereço pelo token (`ferramentas/instagram-conta.mjs`).
+
+**A. Página do Facebook da marca (grátis, 3 minutos)**
+1. Abra https://www.facebook.com/pages/create → **Nome da Página:** `Calcula Reforma` → **Categoria:** "Software" → **Criar Página** → pule as etapas opcionais.
+2. Ligue o Instagram: na Página, **Configurações** → **Contas vinculadas** (ou "Instagram") → **Conectar conta** → entre na conta da marca → **Confirmar**.
+
+**B. App da Meta (no seu Facebook pessoal)**
+3. https://developers.facebook.com → **Meus apps** → **Criar app** → nome `Calcula Reforma Publicador` → caso de uso **Gerenciar mensagens e conteúdo no Instagram** → **Ainda não quero conectar um portfólio** → **Criar app**. (Se já criou, só abra o app.)
+4. **Casos de uso** → **Personalizar** ao lado do Instagram → **Configuração da API com login do Facebook** → na seção **1. Adicionar permissões obrigatórias**, clique em **Adicionar** ao lado de cada permissão (`instagram_basic`, `instagram_content_publish`, `pages_show_list`, `pages_read_engagement`, `business_management` se aparecer).
+
+**C. Gerar o token que não vence (Explorador da Graph API)**
+5. Abra https://developers.facebook.com/tools/explorer → à direita, em **App da Meta**, escolha `Calcula Reforma Publicador`.
+6. Em **Usuário ou Página**, deixe **Token do usuário**. Em **Permissões**, adicione `instagram_basic`, `instagram_content_publish`, `pages_show_list`, `pages_read_engagement` → **Generate Access Token** → na janela, escolha a Página **Calcula Reforma** e a conta do Instagram da marca → **Continuar/Salvar**.
+7. Clique no **i** azul ao lado do token → **Abrir na Ferramenta de Token de Acesso** → no fim da página, **Estender token de acesso** → digite a senha se pedir → **copie o token novo** (de longa duração).
+8. Volte ao Explorador, **cole esse token** no campo **Token de acesso**, troque o campo de consulta por `me/accounts` e clique em **Enviar**.
+9. Na resposta, ache a Página "Calcula Reforma" e copie o valor de `access_token` dela (sem as aspas). **Esse é o `INSTAGRAM_TOKEN`** (token da Página, não vence).
 
 O app fica em "modo de desenvolvimento". Isso basta para publicar na sua própria conta; não precisa de revisão da Meta.
 
@@ -75,13 +82,13 @@ Depois:
 | `LINKEDIN_TOKEN` | o token da Parte 3, passo 5 |
 | `LINKEDIN_CLIENT_ID` | o Client ID da Parte 3, passo 4 |
 | `LINKEDIN_CLIENT_SECRET` | o Primary Client Secret da Parte 3, passo 4 |
-| `INSTAGRAM_TOKEN` | o token da Parte 2, passo 8 |
+| `INSTAGRAM_TOKEN` | o token da Página, da Parte 2, passo 9 |
 
 Pronto. Me avise no chat ("coloquei as chaves") e eu rodo um teste em modo simulação antes do primeiro post de verdade.
 
 ### De quanto em quanto tempo renovar
 
-Os dois tokens duram cerca de **60 dias**. O LinkedIn só dá renovação automática para parceiros aprovados do programa de marketing, então é manual: 2 minutos. Toda segunda o robô confere e, quando faltar 10 dias ou menos, abre uma issue no GitHub com o passo a passo (o GitHub manda e-mail para você). O texto da issue está em `ferramentas/avisos.mjs`.
+O token do LinkedIn dura cerca de **60 dias** (o da Página do Facebook não vence). O LinkedIn só dá renovação automática para parceiros aprovados do programa de marketing, então é manual: 2 minutos. Toda segunda o robô confere e, quando faltar 10 dias ou menos, abre uma issue no GitHub com o passo a passo (o GitHub manda e-mail para você). O texto da issue está em `ferramentas/avisos.mjs`.
 
 ## Como é um post na agenda
 
