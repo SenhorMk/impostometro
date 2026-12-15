@@ -59,6 +59,9 @@ export const GUIAS: Guia[] = [
     dicas: [
       "Quando a lei prevê tratamento especial para o código escolhido, aparece o campo “Tratamento tributário”. Escolha um deles só se a sua venda se encaixa; na dúvida, deixe “Tributação integral” e confirme com o contador.",
       "Com login, cada simulação fica guardada no seu histórico.",
+      "A busca entende singular e plural e corrige um erro de digitação. Se aparecer “Parecidos nas tabelas oficiais”, confira se a descrição é mesmo o que você vende.",
+      "Digitou o CNAE da empresa? A busca é pelo que você vende (produto ou serviço), não pela atividade da empresa: escreva em palavras, como “consultoria” ou “roupas”.",
+      "Depois do resultado, “Calcular minhas notas” leva para a importação dos XML do mês.",
     ],
     imagens: [
       img("simular-1-busca", "Campo “O que você vende?” com a palavra roupa digitada e a lista de opções aberta", 648, 862),
