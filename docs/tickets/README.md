@@ -77,6 +77,7 @@ A divulgação gratuita e a abertura da assinatura têm critérios separados no 
 | [T70](T70-imposto-seletivo.md) | Imposto Seletivo: revenda calculada (classificação 200007, CFOP no XML), fabricação "não calculado", página `/imposto-seletivo` com a lista oficial | Produto | B | P1 | 3 | 🟡 Em PR |
 | [T71](T71-revisao-seguranca-3.md) | Revisão de segurança 3: token de assistente fora das rotas da pessoa, alerta de assistente desconhecido, testes automáticos de segurança e CodeQL na CI | Segurança | C | P1 | 3 | 🟡 Em PR |
 | [T72](T72-conteudo-post-instagram-2027.md) | Conteúdo: split payment, Simples na emissão da nota, aluguel por temporada, CIB e resumo "o que muda em 2027", conferidos na fonte | Conteúdo | B | P1 | 2 | 🟡 Em PR |
+| [T73](T73-saude-conversao-busca-banco.md) | Melhorias do relatório de saúde: conversão depois do cálculo, busca tolerante, estado/cidade e proteção do banco | Site + banco | B | P0 | 2 | 🟡 Em PR |
 | [T74](T74-marketing-automatizado.md) | Marketing automatizado: posts aprovados por PR e publicados pelas APIs oficiais do LinkedIn e do Instagram | Divulgação | B | P1 | 3 | 🟡 Em PR |
 
 ## Marcos de implementação

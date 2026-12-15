@@ -1,6 +1,7 @@
 import { CorpoInvalido, lerJson, limitarPorIp } from "@/lib/limite";
 import { registrarBloqueio } from "@/lib/auditoria";
 import { calcular } from "@/lib/motor";
+import municipios from "@/dados/municipios.json";
 import type { PedidoCalculo } from "@/lib/tipos";
 
 /**
@@ -45,6 +46,10 @@ function validar(p: Partial<PedidoCalculo>): string | null {
   if (p.valor > 1_000_000_000) return "Valor muito alto para uma simulação.";
   if (typeof p.municipio !== "number" || !Number.isInteger(p.municipio) || p.municipio < 1000000 || p.municipio > 9999999) return "Escolha a cidade.";
   if (typeof p.uf !== "string" || !/^[A-Z]{2}$/.test(p.uf)) return "Escolha o estado.";
+  // A calculadora oficial recusa cidade de outro estado (REG-018); melhor explicar antes.
+  const cidades = (municipios as unknown as Record<string, [number, string][]>)[p.uf];
+  if (!cidades) return "Escolha o estado.";
+  if (!cidades.some(([c]) => c === p.municipio)) return "Essa cidade não é do estado escolhido. Confira o estado e a cidade.";
   if (p.data !== undefined && (typeof p.data !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(p.data))) return "Data inválida.";
   if (p.seletivo !== undefined && p.seletivo !== "revenda" && p.seletivo !== "fabricacao") return "Escolha se você revende ou fabrica o produto.";
   return null;

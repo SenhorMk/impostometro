@@ -12,9 +12,11 @@ type Props = {
   cidade: string;
   /** produto com Imposto Seletivo: a pessoa diz se revende ou fabrica, e a tela calcula de novo */
   aoEscolherSeletivo?: (situacao: "revenda" | "fabricacao") => void;
+  /** T73: o que mostrar no fim do resultado (a calculadora grátis convida para importar e criar conta; o histórico, nada). */
+  proximoPasso?: React.ReactNode;
 };
 
-export function Resultado({ resultado, descricao, cidade, aoEscolherSeletivo }: Props) {
+export function Resultado({ resultado, descricao, cidade, aoEscolherSeletivo, proximoPasso }: Props) {
   const [aberta, setAberta] = useState(false);
 
   if (!resultado.ok && resultado.impostoSeletivo) {
@@ -151,20 +153,7 @@ export function Resultado({ resultado, descricao, cidade, aoEscolherSeletivo }: 
           </Link>
         </p>
 
-        <div className="mt-5 rounded-xl bg-fundo p-4">
-          <p className="font-medium">Quer o total do mês, nota por nota?</p>
-          <p className="mt-1 text-sm text-suave">
-            Com uma conta, você envia os XMLs das notas e vê a CBS e o IBS de todas as vendas de uma vez.
-          </p>
-          <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold">
-            <Link href="/demonstracao" className="text-marca-700 underline">
-              Ver um mês de exemplo calculado
-            </Link>
-            <Link href="/#planos" className="text-marca-700 underline">
-              Como funciona a importação
-            </Link>
-          </div>
-        </div>
+        {proximoPasso}
       </div>
     </div>
   );

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
-import { buscarAtividades, SUGESTOES_INICIAIS, type Atividade } from "@/lib/busca";
+import { atividadePorId, buscarAtividades, pareceCnae, SUGESTOES_INICIAIS, type Atividade } from "@/lib/busca";
 import type { CodigoOficial } from "@/lib/codigos";
 import { lerValor } from "@/lib/formato";
 import type { ResultadoCalculo } from "@/lib/tipos";
@@ -91,6 +91,7 @@ export function Calculadora() {
   useEffect(() => {
     if (!termoOficial) return;
     let cancelado = false;
+    let registro: ReturnType<typeof setTimeout> | undefined;
     const espera = setTimeout(() => {
       setBuscandoOficiais(true);
       fetch(`/api/codigos?q=${encodeURIComponent(termoOficial)}`)
@@ -99,13 +100,23 @@ export function Calculadora() {
           if (cancelado) return;
           setOficiais(lista);
           // Nada no dicionário nem nos produtos/serviços: procura nas descrições das classificações
-          // (cClassTrib). Esse endpoint também registra a busca sem resultado, para crescer o dicionário.
+          // (cClassTrib). A busca sem resultado é registrada logo abaixo, depois de uma pausa.
           let achadas: ResultadoBuscaOficial[] = [];
-          if (lista.length === 0 && buscarAtividades(termoOficial).length === 0) {
+          // Só parecidos (parte das palavras) contam como "não achou" para procurar mais e registrar.
+          const exatos = lista.filter((o) => !o.parecido);
+          if (exatos.length === 0 && buscarAtividades(termoOficial).length === 0) {
             const r = await fetch(`/api/busca-oficial?q=${encodeURIComponent(termoOficial)}`);
             if (r.ok) achadas = ((await r.json()) as RespostaBuscaOficial).resultados.filter((x) => x.tipo === "classificacao");
           }
-          if (!cancelado) setClassificacoes(achadas);
+          if (cancelado) return;
+          setClassificacoes(achadas);
+          // Nada achado em lugar nenhum: só registra a busca se a pessoa parar de digitar por 2 segundos,
+          // para não guardar cada pedaço da palavra ("hardwa", "hardwar"...).
+          if (exatos.length === 0 && achadas.length === 0 && buscarAtividades(termoOficial).length === 0) {
+            registro = setTimeout(() => {
+              void fetch(`/api/busca-oficial?q=${encodeURIComponent(termoOficial)}&registrar=1`).catch(() => {});
+            }, 2000);
+          }
         })
         .catch(() => {
           if (!cancelado) {
@@ -118,6 +129,7 @@ export function Calculadora() {
     return () => {
       cancelado = true;
       clearTimeout(espera);
+      clearTimeout(registro);
     };
   }, [termoOficial]);
 
@@ -198,11 +210,18 @@ export function Calculadora() {
       escolherOficial(p.oficial);
     }
     if (p.valor) setValor(p.valor);
-    if (p.uf && UFS.includes(p.uf) && p.uf !== uf) setUf(p.uf);
+    if (p.uf && UFS.includes(p.uf) && p.uf !== uf) trocarEstado(p.uf);
     const faltando = [!p.oficial && "o que você vende", !p.valor && "o valor"].filter(Boolean).join(" e ");
     setAvisoFoto(
       `Preenchido pela foto${faltando ? `; falta ${faltando}` : ""}. Confira os campos${p.uf ? ", escolha a cidade" : ""} e clique em calcular.`,
     );
+  }
+
+  /** Troca o estado e já põe a capital: a cidade do estado anterior nunca vai junto no cálculo. */
+  function trocarEstado(novo: string) {
+    setUf(novo);
+    setMunicipio(CAPITAIS[novo]);
+    setMunicipios([]);
   }
 
   function escolherOpcao(o: Opcao) {
@@ -263,6 +282,10 @@ export function Calculadora() {
     const v = lerValor(valor);
     if (!v || v <= 0) {
       erroNoCampo("valor", "Informe o valor da venda.");
+      return;
+    }
+    if (municipios.length === 0 || !municipios.some(([c]) => c === municipio)) {
+      setErro("Espere carregar as cidades do estado e confira a cidade.");
       return;
     }
 
@@ -369,7 +392,9 @@ export function Calculadora() {
                     }`}
                   >
                     {o.tipo === "oficial" && (i === 0 || opcoes[i - 1].tipo !== "oficial") && (
-                      <span className="mb-1.5 block text-xs font-medium uppercase tracking-wide text-suave">Nas tabelas oficiais da Receita</span>
+                      <span className="mb-1.5 block text-xs font-medium uppercase tracking-wide text-suave">
+                        {o.oficial.parecido ? "Parecidos nas tabelas oficiais (confira se é o seu caso)" : "Nas tabelas oficiais da Receita"}
+                      </span>
                     )}
                     {o.tipo === "classificacao" && (i === 0 || opcoes[i - 1].tipo !== "classificacao") && (
                       <span className="mb-1.5 block text-xs font-medium uppercase tracking-wide text-suave">Classificações da reforma</span>
@@ -397,7 +422,14 @@ export function Calculadora() {
                 {opcoes.length === 0 && buscandoOficiais && <li className="px-3 py-3 text-sm text-suave">Procurando nas tabelas oficiais…</li>}
                 {opcoes.length === 0 && !buscandoOficiais && consulta.trim().length >= 2 && (
                   <li className="px-3 py-3 text-sm text-suave">
-                    Não achamos “{consulta}”.{" "}
+                    {pareceCnae(consulta) ? (
+                      <>
+                        Isso parece um código CNAE, que é a atividade da empresa. Aqui a busca é pelo que você vende: escreva em
+                        palavras (ex.: “consultoria”, “roupas”) ou{" "}
+                      </>
+                    ) : (
+                      <>Não achamos “{consulta}”. Tente uma palavra mais simples ou{" "}</>
+                    )}
                     <button
                       type="button"
                       className="font-medium text-marca-700 underline"
@@ -406,8 +438,24 @@ export function Calculadora() {
                         setModoCodigo(true);
                       }}
                     >
-                      Digitar o código NCM ou NBS
+                      digite o código NCM ou NBS
                     </button>
+                    .
+                    <span className="mt-2 flex flex-wrap gap-1.5">
+                      {SUGESTOES_VAZIO.map((a) => (
+                        <button
+                          key={a.id}
+                          type="button"
+                          className="rounded-full border border-borda px-2.5 py-1 text-xs text-tinta hover:bg-marca-50"
+                          onMouseDown={(e) => {
+                            e.preventDefault();
+                            escolherAtividade(a);
+                          }}
+                        >
+                          {a.nome}
+                        </button>
+                      ))}
+                    </span>
                   </li>
                 )}
               </ul>
@@ -513,7 +561,7 @@ export function Calculadora() {
             <label htmlFor="uf" className="rotulo">
               Estado
             </label>
-            <select id="uf" className="campo" value={uf} onChange={(e) => setUf(e.target.value)}>
+            <select id="uf" className="campo" value={uf} onChange={(e) => trocarEstado(e.target.value)}>
               {UFS.map((u) => (
                 <option key={u}>{u}</option>
               ))}
@@ -562,6 +610,7 @@ export function Calculadora() {
               descricao={descricaoDaEscolha(escolha)}
               cidade={nomeCidade ? `${nomeCidade}/${uf}` : uf}
               aoEscolherSeletivo={(s) => void enviar(undefined, s)}
+              proximoPasso={<ProximoPasso comConta={guardado !== null} />}
             />
             {guardado && (
               <p className="mt-3 text-sm text-suave" role="status">
@@ -581,6 +630,40 @@ export function Calculadora() {
             )}
           </div>
         )}
+      </div>
+    </div>
+  );
+}
+
+/** Atalhos mostrados quando a busca não acha nada (as dúvidas mais comuns das buscas sem resultado). */
+const SUGESTOES_VAZIO = ["consultoria-empresarial", "servicos-administrativos", "representante-comercial", "aulas-cursos-livres"]
+  .map(atividadePorId)
+  .filter((a): a is Atividade => Boolean(a));
+
+/**
+ * T73: depois do primeiro cálculo, o próximo passo. 6 em cada 10 visitas calculam e vão embora
+ * (relatório de 14/12/2026); aqui a pessoa vê o que ganha com a conta e com a importação de notas.
+ */
+function ProximoPasso({ comConta }: { comConta: boolean }) {
+  return (
+    <div className="mt-5 rounded-xl bg-fundo p-4">
+      <p className="font-medium">E agora? Leve isso para o mês inteiro</p>
+      <p className="mt-1 text-sm text-suave">
+        Tem as notas do mês? Envie os XML (NF-e, NFC-e ou NFS-e nacional) e veja a CBS e o IBS de todas de uma vez.
+        {!comConta && " Com uma conta grátis, você também guarda os cálculos e compara os meses."}
+      </p>
+      <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm">
+        <Link href="/importar" className="botao-primario px-4 py-2 text-sm">
+          Calcular minhas notas
+        </Link>
+        {!comConta && (
+          <Link href="/entrar" className="botao-secundario px-4 py-2 text-sm">
+            Criar conta grátis
+          </Link>
+        )}
+        <Link href="/demonstracao" className="font-semibold text-marca-700 underline">
+          Ver um mês de exemplo
+        </Link>
       </div>
     </div>
   );

@@ -57,6 +57,12 @@ No navegador, testar busca por código, escolha por teclado, campo restante vazi
 
 O servidor agenda o registro no Supabase após a resposta, somente quando o dicionário e as tabelas oficiais não encontram correspondência. Normaliza e filtra o termo preventivamente; grava termo, versão e data. RLS permite inserção restrita e impede leitura pública; limpeza diária mantém até 30 dias mais o intervalo até a execução. A integração real foi validada no site local e a política de privacidade foi atualizada. Sem variáveis de ambiente, a coleta fica desativada. Configuração, evidências e limitações em [`banco.md`](banco.md). Publicação depende do T05.
 
+**T73 (14/12/2026):** a tela só pede o registro (`/api/busca-oficial?...&registrar=1`) depois de 2 segundos sem digitar, para não guardar pedaços de palavra; o servidor grava com a chave secreta (a chave pública não grava mais, SQL `20261214120000_protecao_banco.sql`).
+
+## Busca tolerante (T73, 14/12/2026)
+
+Tudo em `src/lib/` (fora do porte): `singular()`/`contem()` fazem singular e plural se acharem; `corrigirDigitacao()` corrige uma letra usando as palavras do dicionário ou das descrições oficiais; `buscarCodigosParecidos()` (só em `/api/codigos`, quando não há resultado exato) tira as palavras que atrapalham e marca `parecido: true`, e a tela pede para conferir; `pareceCnae()` explica que CNAE não é o que se vende. Testes em `src/lib/busca-tolerante.test.ts`.
+
 ## Junção com o PR #5 (26/11/2026)
 
 O PR #5 acrescentou os **nomes** das 10.417 NCM e 920 NBS (exportados do banco oficial completo para `site/src/dados/codigos-oficiais.json`, com os tratamentos especiais que a calculadora aceita). A ordem no formulário ficou:
