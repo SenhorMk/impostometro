@@ -1,0 +1,17 @@
+{
+  "titulo": "Mesmo preço, custo diferente: o crédito da CBS nas compras",
+  "publicarEm": "2026-12-19T08:30:00-03:00",
+  "redes": {
+    "linkedin": {
+      "texto": "linkedin.txt",
+      "documento": "carrossel.pdf",
+      "tituloDocumento": "Mesmo preço, custo diferente: o crédito da CBS",
+      "primeiroComentario": "Guia completo, com os artigos da lei: https://calculareforma.mkautobots.site/artigos/credito-depende-do-fornecedor-2027?utm_source=linkedin&utm_campaign=credito-fornecedor"
+    },
+    "instagram": {
+      "publicarEm": "2026-12-19T12:00:00-03:00",
+      "legenda": "instagram.txt",
+      "imagens": ["slide-01.jpg", "slide-02.jpg", "slide-03.jpg", "slide-04.jpg", "slide-05.jpg", "slide-06.jpg", "slide-07.jpg"]
+    }
+  }
+}

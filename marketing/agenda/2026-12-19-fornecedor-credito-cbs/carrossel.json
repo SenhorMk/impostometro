@@ -1,0 +1,11 @@
+{
+  "slides": [
+    { "tipo": "capa", "kicker": "Compras em 2027", "titulo": "Mesmo preço, <mark>custo diferente</mark>.", "subtitulo": "Por que dois fornecedores que cobram igual vão pesar diferente no seu caixa." },
+    { "tipo": "texto", "rotulo": "Como funciona o crédito", "titulo": "A CBS que vem na nota de compra volta para você.", "texto": "Você paga a CBS embutida na compra e depois <b>desconta esse valor</b> da CBS das suas vendas. É o crédito. Por isso, o que importa é o custo <b>depois</b> do crédito.", "fonte": "LC 214/2025 (não cumulatividade)" },
+    { "tipo": "texto", "rotulo": "Fornecedor 1 · regime regular, em dia", "titulo": "Crédito cheio.", "texto": "Compra de R$ 100 + <b>R$ 10,40 de CBS</b> (10,4% em 2027). Você paga R$ 110,40 e recupera R$ 10,40. <b>Custo real: R$ 100.</b>", "fonte": "Calculadora do site (porte da Receita 1.7.3), CBS 10,4%" },
+    { "tipo": "texto", "rotulo": "Fornecedor 2 · Simples Nacional", "titulo": "Crédito menor.", "texto": "Mesmos R$ 110,40. Mas o crédito é só a CBS que ele pagou <b>dentro do DAS</b>, que é menor e depende da faixa dele. <b>Custo real: mais de R$ 100.</b> Ele pode optar por recolher a CBS por fora e dar crédito cheio.", "fonte": "LC 214/2025 e LC 123/2006" },
+    { "tipo": "texto", "rotulo": "Fornecedor 3 · irregular ou sem nota", "titulo": "O crédito pode não vir.", "texto": "A lei liga o crédito ao imposto <b>ter sido pago</b> e à nota fiscal. Sem isso, você paga os R$ 110,40 e <b>não recupera nada</b>.", "fonte": "LC 214/2025" },
+    { "tipo": "lista", "titulo": "O que fazer antes de 2027", "itens": ["Liste seus <b>principais fornecedores</b> e o regime de cada um.", "Na cotação, compare <b>custo depois do crédito</b>, não só o preço.", "Revise <b>contratos longos</b> que passam de janeiro de 2027.", "Leve a lista ao seu <b>contador</b>."] },
+    { "tipo": "cta", "titulo": "Veja a CBS de <mark>uma compra sua</mark>.", "texto": "A calculadora mostra a CBS e o IBS de cada item, com o artigo da lei. O IBS de teste (0,1% em 2027) ficou fora desta conta para simplificar.", "chips": ["Grátis", "Sem cadastro", "Sem gov.br"] }
+  ]
+}
