@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { FontesConteudo, PaginaConteudo } from "@/components/Conteudo";
+import { CalculadoraEstoque } from "@/components/CalculadoraEstoque";
+import { ChecklistRegime } from "@/components/ChecklistRegime";
+import { Comparar2026x2027 } from "@/components/Comparar2026x2027";
 import { DadosEstruturados } from "@/components/DadosEstruturados";
 import { ExemploFornecedor } from "@/components/ExemploFornecedor";
 import { ExemploHospedagem } from "@/components/ExemploHospedagem";
@@ -36,6 +39,9 @@ export default async function Artigo({ params }: PageProps<"/artigos/[slug]">) {
         {artigo.ferramenta === "teste-cnpj" && <TesteCnpj />}
         {artigo.ferramenta === "exemplo-hospedagem" && <ExemploHospedagem />}
         {artigo.ferramenta === "exemplo-fornecedor" && <ExemploFornecedor />}
+        {artigo.ferramenta === "credito-estoque" && <CalculadoraEstoque />}
+        {artigo.ferramenta === "comparar-2026-2027" && <Comparar2026x2027 />}
+        {artigo.ferramenta === "checklist-regime" && <ChecklistRegime />}
         {artigo.secoes.map((secao) => (
           <section key={secao.titulo} className="mt-10">
             <h2 className="font-serif text-3xl font-semibold tracking-tight">{secao.titulo}</h2>

@@ -1,5 +1,9 @@
 # Conteúdo editorial (T19)
 
+## Conteúdo dos vídeos de 2027 (T76, 17/12/2026)
+
+Guias `comparar-2026-e-2027`, `credito-de-cbs-sobre-o-estoque`, `mei-em-2027`, `pix-vai-ser-taxado-em-2027`, `nota-de-debito-e-nota-de-credito` e `checklist-reforma-2027-por-regime`, mais 7 termos no glossário. Fontes e números no diário da T76. Revisão contábil pendente.
+
 ## Crédito depende do fornecedor (T75, 17/12/2026)
 
 Novo: `/artigos/credito-depende-do-fornecedor-2027`, com exemplo calculado pelo porte no build (`ExemploFornecedor`). O crédito do fornecedor do Simples não tem número, porque o site não calcula o DAS. Fontes no [diário](diario/2026-12-17-t75-guia-credito-fornecedor.md).
