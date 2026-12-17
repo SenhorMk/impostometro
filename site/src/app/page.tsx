@@ -6,12 +6,14 @@ import { Calculadora } from "@/components/Calculadora";
 import { CopiarEndereco } from "@/components/CopiarEndereco";
 import { ConversaIA } from "@/components/inicio/ConversaIA";
 import { DadosEstruturados } from "@/components/DadosEstruturados";
+import { GradeFerramentas } from "@/components/ferramentas/Cartoes";
 import { LinhaDoTempo } from "@/components/inicio/LinhaDoTempo";
 import { IlustracaoCarimbo, IlustracaoImportar } from "@/components/marca/Ilustracoes";
 import { Recibo } from "@/components/inicio/Recibo";
 import { Setores } from "@/components/inicio/Setores";
 import { Rodape } from "@/components/Rodape";
 import { ARTIGOS } from "@/dados/conteudo";
+import { FERRAMENTAS } from "@/dados/ferramentas";
 import { faseDeTestes, modoDeAcesso } from "@/lib/acesso-regras";
 import { DESCRICAO_ALIQUOTA_2027 } from "@/lib/aliquotas";
 import { ENDERECO_MCP, PLANOS, PRECO_ASSINATURA_NUMERO, SITE } from "@/lib/config";
@@ -149,6 +151,22 @@ export default async function Inicio() {
                 <Calculadora />
               </div>
             </div>
+          </div>
+        </section>
+
+        {/* 1b. T77: as ferramentas logo abaixo da calculadora, à vista, sem precisar abrir um guia. */}
+        <section id="ferramentas" className="scroll-mt-16 border-t border-tinta bg-fundo">
+          <div className="mx-auto max-w-6xl px-4 py-12 md:py-16">
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <p className="rotulo-secao">Ferramentas</p>
+                <h2 className="titulo-secao mt-2 max-w-2xl">Além de uma venda, dá para fazer tudo isto.</h2>
+              </div>
+              <Link href="/ferramentas" className="botao-secundario bg-white px-4 py-2 text-sm">
+                Ver todas as ferramentas
+              </Link>
+            </div>
+            <GradeFerramentas ferramentas={FERRAMENTAS.filter((f) => f.inicio && f.id !== "venda")} className="mt-8" />
           </div>
         </section>
 

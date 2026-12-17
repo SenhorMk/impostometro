@@ -12,7 +12,12 @@ import { useEmpresas } from "@/lib/empresas-navegador";
 import { dataBR } from "@/lib/formato";
 import { supabase } from "@/lib/supabase-navegador";
 import { useTemSenha } from "@/lib/tem-senha";
+import { GradeFerramentas } from "@/components/ferramentas/Cartoes";
+import { FERRAMENTAS } from "@/dados/ferramentas";
 import { TituloSecao, useConta } from "./PainelConta";
+
+/** Atalhos da visão geral: o que a conta faz primeiro, depois as contas grátis mais usadas. */
+const ATALHOS = ["venda", "importar", "painel", "comparar", "estoque", "pendencias"].map((id) => FERRAMENTAS.find((f) => f.id === id)!);
 
 const quando = new Intl.DateTimeFormat("pt-BR", { dateStyle: "short", timeZone: "America/Sao_Paulo" });
 
@@ -106,6 +111,17 @@ export function VisaoGeral() {
         </p>
       )}
 
+      {/* T77: as funções do site à vista dentro da conta, não só no menu ou dentro de um guia. */}
+      <section>
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 className="text-lg font-semibold">Suas ferramentas</h2>
+          <Link href="/conta/ferramentas" className="text-sm font-medium text-marca-700 underline hover:text-tinta">
+            Ver todas
+          </Link>
+        </div>
+        <GradeFerramentas ferramentas={ATALHOS} compacto naConta colunas={3} className="mt-3" />
+      </section>
+
       <div className="grid gap-px border border-borda bg-borda sm:grid-cols-3">
         <Quadro rotulo="Plano" valor={plano} detalhe={planoDetalhe} href="/conta/assinatura" acao={acesso?.faseDeTestes ? "Ver o plano" : "Assinatura e cobranças"} />
         <Quadro
@@ -150,22 +166,6 @@ export function VisaoGeral() {
           </ol>
         </section>
       )}
-
-      <section className="border border-borda bg-white p-5 sm:p-6">
-        <h2 className="text-lg font-semibold">Calcular</h2>
-        <p className="mt-1 text-sm text-suave">Simule uma venda ou envie os XMLs das notas do mês e veja a CBS e o IBS de cada item.</p>
-        <div className="mt-4 flex flex-wrap gap-3">
-          <Link href="/#calculadora" className="botao-primario">
-            Simular uma venda
-          </Link>
-          <Link href="/importar" className="botao-secundario">
-            Importar notas (XML)
-          </Link>
-          <Link href="/conta/painel" className="botao-secundario">
-            Painel do mês
-          </Link>
-        </div>
-      </section>
 
       <div className="grid gap-px border border-borda bg-borda sm:grid-cols-2">
         <Link href="/conta/seguranca" className="block bg-white p-5 transition hover:bg-fundo">

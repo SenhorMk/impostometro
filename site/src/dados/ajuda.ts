@@ -129,14 +129,14 @@ export const GUIAS: Guia[] = [
     conta: false,
     publico: "pessoa",
     passos: [
-      "Abra o guia “Preciso de CNPJ em 2027?”. O teste fica logo no começo da página.",
+      "No topo do site (no celular, em “Menu”), toque em “Ferramentas” e depois em “Preciso de CNPJ?”. O teste aparece logo no topo da página.",
       "Em “Como você ganha dinheiro?”, escolha a opção que mais parece com você.",
       "Responda as perguntas que aparecem (por exemplo, quanto você recebe por ano). Use valores aproximados.",
       "Toque em “Ver a resposta”. A resposta diz o que fazer agora e em que artigo da lei ela se apoia.",
     ],
     dicas: ["O teste é uma orientação. Antes de abrir o CNPJ, confirme com um contador."],
     imagens: [img("cnpj-1-teste", "Teste “Preciso de CNPJ em 2027?” com as opções de como a pessoa ganha dinheiro", 716, 1934)],
-    ir: { href: "/artigos/preciso-de-cnpj-em-2027", rotulo: "Fazer o teste" },
+    ir: { href: "/ferramentas/preciso-de-cnpj", rotulo: "Fazer o teste" },
   },
   {
     id: "importar",
@@ -299,6 +299,15 @@ const PERIODO_2027 = aliquotasPara("2027-01-01");
 export function perguntas(fase: boolean): Pergunta[] {
   return [
   {
+    id: "ferramentas",
+    pergunta: "Onde ficam todas as ferramentas do site?",
+    resposta: [
+      "Em “Ferramentas”, no topo de qualquer página (no celular, toque em “Menu”). Lá estão a calculadora, o 2026 x 2027, o crédito do estoque, o teste do CNPJ, o checklist por regime e as funções da conta, como importar notas e o painel do mês.",
+      "Com a conta aberta, as mesmas ferramentas aparecem em Minha conta, na Visão geral e na seção “Ferramentas”.",
+    ],
+    link: { href: "/ferramentas", rotulo: "Ver todas as ferramentas" },
+  },
+  {
     id: "quanto-custa",
     pergunta: "Quanto custa?",
     resposta: fase
@@ -348,7 +357,7 @@ export function perguntas(fase: boolean): Pergunta[] {
     resposta: [
       "Nem todo mundo. Precisa a pessoa física que passa a ser contribuinte da CBS e do IBS, como o autônomo que recebe R$ 40,5 mil ou mais por ano, e alguns casos de aluguel e venda de imóveis. Esse CNPJ é só cadastral: você continua pessoa física. O teste de 1 minuto diz o seu caso e em que artigo da lei a resposta se apoia.",
     ],
-    link: { href: "/artigos/preciso-de-cnpj-em-2027", rotulo: "Fazer o teste “Preciso de CNPJ em 2027?”" },
+    link: { href: "/ferramentas/preciso-de-cnpj", rotulo: "Fazer o teste “Preciso de CNPJ em 2027?”" },
   },
   {
     id: "quando-comeca",
@@ -412,10 +421,10 @@ export function perguntas(fase: boolean): Pergunta[] {
     id: "comparar-2026-2027",
     pergunta: "Vou pagar mais imposto em 2027 do que em 2026?",
     resposta: [
-      "Depende do regime, do que você vende, das compras e de quem é o cliente. O guia \"2026 x 2027\" compara o PIS/Cofins de hoje com a CBS e o IBS de 2027 para um mês seu: a parte de 2027 sai da calculadora oficial e a de 2026 é conta da lei, feita pelo site.",
+      "Depende do regime, do que você vende, das compras e de quem é o cliente. A ferramenta \"2026 x 2027\" compara o PIS/Cofins de hoje com a CBS e o IBS de 2027 para um mês seu: a parte de 2027 sai da calculadora oficial e a de 2026 é conta da lei, feita pelo site.",
       "Serviço vendido para pessoa física no lucro presumido costuma sentir mais, porque o maior custo é salário, que não dá crédito.",
     ],
-    link: { href: "/artigos/comparar-2026-e-2027", rotulo: "Comparar 2026 e 2027" },
+    link: { href: "/ferramentas/comparar-2026-e-2027", rotulo: "Comparar 2026 e 2027" },
   },
   {
     id: "credito-estoque",
@@ -423,7 +432,7 @@ export function perguntas(fase: boolean): Pergunta[] {
     resposta: [
       "Se a empresa estava no PIS/Cofins cumulativo (em geral, o lucro presumido), sim: 9,25% do estoque elegível vira crédito de CBS, usado em 12 parcelas. Conte o estoque em 31/12/2026 e informe o crédito até 30/06/2027. O guia tem a conta e a lista do que não entra.",
     ],
-    link: { href: "/artigos/credito-de-cbs-sobre-o-estoque", rotulo: "Crédito de CBS sobre o estoque" },
+    link: { href: "/ferramentas/credito-do-estoque", rotulo: "Calcular o crédito do estoque" },
   },
   {
     id: "pix-taxado",

@@ -67,3 +67,4 @@ Uma entrada por entrega, com escopo, pesquisa, decisões, arquivos relevantes, e
 | 14/12/2026 | T74: marketing automatizado (agenda, publicação pelas APIs oficiais, primeira semana) | [Entrega T74](2026-12-14-t74-marketing-automatizado.md) |
 | 17/12/2026 | T75: guia "o crédito de CBS depende do fornecedor" (exemplo do porte, LC 214 e LC 123) | [Entrega T75](2026-12-17-t75-guia-credito-fornecedor.md) |
 | 17/12/2026 | T76: conteúdo e ferramentas dos 4 vídeos de 2027 (estoque, 2026 x 2027, MEI, Pix, checklist, glossário) | [Entrega T76](2026-12-17-t76-conteudo-dos-videos-2027.md) |
+| 17/12/2026 | T77: ferramentas à vista (/ferramentas, páginas próprias, menu no celular, ferramentas na conta) | [Entrega T77](2026-12-17-t77-ferramentas-visiveis.md) |

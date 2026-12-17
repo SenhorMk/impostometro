@@ -1,4 +1,6 @@
 /** T19: conteúdo editorial versionado. Fontes e revisão em docs/conteudo.md. */
+import type { IdEmbutida } from "@/dados/ferramentas";
+
 export const FONTES = {
   ajusteCamara: { titulo: "Agência Câmara, 09/12/2026: projeto do ajuste fiscal e Imposto Seletivo", url: "https://www.camara.leg.br/noticias/1328054-camara-aprova-projeto-do-ajuste-fiscal-que-taxa-big-techs-e-rejeita-liberacao-de-cigarros-eletronicos" },
   ajusteReuters: { titulo: "Reuters/UOL, 10/12/2026: Câmara aprova projeto de lei do ajuste fiscal", url: "https://noticias.uol.com.br/ultimas-noticias/reuters/2026/12/10/camara-aprova-projeto-de-lei-do-ajuste-fiscal-senado-adia-votacao-de-pec-para-esta-5.htm" },
@@ -46,7 +48,7 @@ export type Artigo = {
   atualizadoEm: string;
   secoes: Secao[];
   /** Ferramenta mostrada no topo do artigo (ex.: o teste "Preciso de CNPJ em 2027?"). */
-  ferramenta?: "teste-cnpj" | "exemplo-hospedagem" | "exemplo-fornecedor" | "credito-estoque" | "comparar-2026-2027" | "checklist-regime";
+  ferramenta?: IdEmbutida;
 };
 
 export const ARTIGOS: Artigo[] = [

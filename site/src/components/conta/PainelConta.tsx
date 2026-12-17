@@ -30,6 +30,7 @@ import { TrocaEmpresa } from "./TrocaEmpresa";
 /** As seções da conta, na ordem do menu. Mudou aqui, muda no celular e no computador. */
 export const SECOES = [
   { href: "/conta", nome: "Visão geral", curto: "Início" },
+  { href: "/conta/ferramentas", nome: "Ferramentas", curto: "Ferramentas" },
   { href: "/conta/painel", nome: "Painel do mês", curto: "Painel" },
   { href: "/conta/pendencias", nome: "Pendências e aprovações", curto: "Pendências" },
   { href: "/conta/empresa", nome: "Empresas", curto: "Empresas" },
