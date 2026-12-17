@@ -1,0 +1,11 @@
+{
+  "slides": [
+    { "tipo": "capa", "kicker": "Reforma tributária, ano a ano", "titulo": "2027 é só <mark>o começo</mark>.", "subtitulo": "O que entra, o que sai e quando, de 2027 a 2033, pela Constituição." },
+    { "tipo": "texto", "rotulo": "2027 e 2028", "titulo": "Sai PIS e Cofins. Entra a CBS.", "texto": "A CBS é cobrada a <b>10,4%</b> em 2027 (referência de 10,5% menos 0,1 ponto). O IBS entra em teste com <b>0,1%</b>. O IPI vai a zero para quase todos os produtos e começa o Imposto Seletivo.", "fonte": "EC 132/2023 (ADCT, art. 126) e Resolução do Senado nº 61/2026" },
+    { "tipo": "texto", "rotulo": "O que NÃO muda em 2027", "titulo": "ICMS e ISS continuam como hoje.", "texto": "Em 2027 e 2028, a reforma <b>não reduz</b> o ICMS nem o ISS. O imposto estadual e o municipal da sua venda seguem as regras de hoje; a troca por IBS começa em 2029.", "fonte": "EC 132/2023 (ADCT, arts. 128 e 129)" },
+    { "tipo": "lista", "titulo": "2029 a 2032: a troca é aos poucos", "itens": ["<b>2029:</b> ICMS e ISS em 9/10 das alíquotas de hoje.", "<b>2030:</b> 8/10.", "<b>2031:</b> 7/10.", "<b>2032:</b> 6/10.", "Enquanto isso, o <b>IBS sobe</b> para ocupar o espaço."], "fonte": "EC 132/2023 (ADCT, art. 128)" },
+    { "tipo": "texto", "rotulo": "2033", "titulo": "ICMS e ISS deixam de existir.", "texto": "A partir de 2033 ficam a <b>CBS</b>, o <b>IBS</b> e o <b>Imposto Seletivo</b> no consumo. Imposto de Renda e contribuições sobre a folha ficam fora desta troca.", "fonte": "EC 132/2023 (ADCT, art. 129)" },
+    { "tipo": "lista", "titulo": "O que isso muda para você", "itens": ["Por <b>7 anos</b>, nota e preço convivem com tributos velhos e novos.", "Planejar preço pede saber <b>o ano da venda</b>.", "Contratos longos: vale rever a <b>cláusula de imposto</b>.", "Confira com seu <b>contador</b> como fica cada ano no seu caso."] },
+    { "tipo": "cta", "titulo": "Veja a CBS e o IBS de <mark>2027</mark> numa venda sua.", "texto": "A calculadora mostra cada parte, com a alíquota, a norma e o artigo da lei.", "chips": ["Grátis", "Sem cadastro", "Sem gov.br"] }
+  ]
+}

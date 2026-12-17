@@ -1,0 +1,17 @@
+{
+  "titulo": "2027 é só o começo: a reforma ano a ano, até 2033",
+  "publicarEm": "2026-12-21T08:30:00-03:00",
+  "redes": {
+    "linkedin": {
+      "texto": "linkedin.txt",
+      "documento": "carrossel.pdf",
+      "tituloDocumento": "Reforma tributária: de 2027 a 2033",
+      "primeiroComentario": "Linha do tempo completa, com as fontes: https://calculareforma.mkautobots.site/artigos/linha-do-tempo-2026-a-2033?utm_source=linkedin&utm_campaign=linha-do-tempo"
+    },
+    "instagram": {
+      "publicarEm": "2026-12-21T12:00:00-03:00",
+      "legenda": "instagram.txt",
+      "imagens": ["slide-01.jpg", "slide-02.jpg", "slide-03.jpg", "slide-04.jpg", "slide-05.jpg", "slide-06.jpg", "slide-07.jpg"]
+    }
+  }
+}

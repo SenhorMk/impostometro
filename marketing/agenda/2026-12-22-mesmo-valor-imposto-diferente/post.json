@@ -1,0 +1,17 @@
+{
+  "titulo": "Mesmo valor, cinco impostos: o código que decide a CBS de cada item",
+  "publicarEm": "2026-12-22T08:30:00-03:00",
+  "redes": {
+    "linkedin": {
+      "texto": "linkedin.txt",
+      "documento": "carrossel.pdf",
+      "tituloDocumento": "Mesmo R$ 1.000, cinco impostos diferentes",
+      "primeiroComentario": "Teste com a sua atividade (mostra o código e o artigo da lei): https://calculareforma.mkautobots.site/?utm_source=linkedin&utm_campaign=cclasstrib"
+    },
+    "instagram": {
+      "publicarEm": "2026-12-22T12:00:00-03:00",
+      "legenda": "instagram.txt",
+      "imagens": ["slide-01.jpg", "slide-02.jpg", "slide-03.jpg", "slide-04.jpg", "slide-05.jpg", "slide-06.jpg"]
+    }
+  }
+}

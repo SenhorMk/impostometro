@@ -1,0 +1,11 @@
+{
+  "slides": [
+    { "tipo": "capa", "kicker": "Apuração da CBS e do IBS", "titulo": "Na reforma, <mark>ficar calado</mark> também é responder.", "subtitulo": "Como funciona a apuração assistida e por que conferir a tempo importa." },
+    { "tipo": "texto", "rotulo": "Apuração assistida", "titulo": "O governo propõe o saldo do mês.", "texto": "Na apuração assistida, o governo apresenta à empresa o saldo da CBS e do IBS do período. A empresa <b>confere, confirma ou ajusta</b>.", "fonte": "LC 214/2025, art. 46" },
+    { "tipo": "lista", "titulo": "As três saídas possíveis", "itens": ["<b>Confirmou:</b> o valor vira confissão de dívida.", "<b>Não respondeu no prazo:</b> o saldo apresentado é presumido correto.", "<b>Ajustou:</b> precisa ter os próprios números para mostrar a diferença."], "fonte": "LC 214/2025, art. 46" },
+    { "tipo": "texto", "rotulo": "Crédito tem validade", "titulo": "5 anos para usar cada crédito.", "texto": "O crédito de CBS e IBS das compras vale por <b>5 anos</b>, contados do período seguinte ao da apropriação. Quem não sabe de que mês veio cada crédito arrisca deixar valor vencer.", "fonte": "LC 214/2025, art. 54" },
+    { "tipo": "texto", "rotulo": "Na virada de 2027", "titulo": "Crédito antigo de PIS e Cofins não some.", "texto": "O saldo que estiver <b>registrado na escrituração</b> continua valendo no mesmo prazo e pode abater a CBS. Vale saber quanto a empresa tem antes de janeiro.", "fonte": "LC 214/2025, art. 378" },
+    { "tipo": "lista", "titulo": "O que combinar com o contador agora", "itens": ["<b>Quem</b> confere a apuração proposta, e até quando.", "<b>Com quais números:</b> notas de venda e de compra, mês a mês.", "<b>Quanto</b> sobra de crédito de PIS e Cofins em 31/12/2026.", "Nenhuma lei obriga a comprar sistema: o que vale é <b>ter os números</b>."] },
+    { "tipo": "cta", "titulo": "Tenha <mark>os seus números</mark> para conferir.", "texto": "Com conta grátis, cada cálculo fica guardado com a versão da calculadora e da tabela usadas. Não é escrituração: é uma ferramenta de conferência.", "chips": ["Grátis na fase de testes", "Sem gov.br"] }
+  ]
+}
