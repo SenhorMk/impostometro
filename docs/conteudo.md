@@ -1,5 +1,9 @@
 # Conteúdo editorial (T19)
 
+## Crédito depende do fornecedor (T75, 17/12/2026)
+
+Novo: `/artigos/credito-depende-do-fornecedor-2027`, com exemplo calculado pelo porte no build (`ExemploFornecedor`). O crédito do fornecedor do Simples não tem número, porque o site não calcula o DAS. Fontes no [diário](diario/2026-12-17-t75-guia-credito-fornecedor.md).
+
 ## Post do Instagram conferido (T72, 14/12/2026)
 
 Novos: `/artigos/o-que-muda-em-2027`, `/artigos/split-payment`, `/artigos/simples-nacional-imposto-na-emissao-da-nota`, `/artigos/aluguel-por-temporada-2027` (exemplo calculado pelo porte no build) e `/artigos/cib-cpf-do-imovel`. Seções podem ter `link` para o guia que as aprofunda. Fontes e veredito ponto a ponto no [diário](diario/2026-12-14-t72-conteudo-post-instagram.md).

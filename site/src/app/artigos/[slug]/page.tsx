@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { FontesConteudo, PaginaConteudo } from "@/components/Conteudo";
 import { DadosEstruturados } from "@/components/DadosEstruturados";
+import { ExemploFornecedor } from "@/components/ExemploFornecedor";
 import { ExemploHospedagem } from "@/components/ExemploHospedagem";
 import { TesteCnpj } from "@/components/TesteCnpj";
 import { ARTIGOS, artigoPorSlug } from "@/dados/conteudo";
@@ -34,6 +35,7 @@ export default async function Artigo({ params }: PageProps<"/artigos/[slug]">) {
         <p className="text-sm text-suave">Revisão editorial: <time dateTime={artigo.atualizadoEm}>{artigo.atualizadoEm.split("-").reverse().join("/")}</time></p>
         {artigo.ferramenta === "teste-cnpj" && <TesteCnpj />}
         {artigo.ferramenta === "exemplo-hospedagem" && <ExemploHospedagem />}
+        {artigo.ferramenta === "exemplo-fornecedor" && <ExemploFornecedor />}
         {artigo.secoes.map((secao) => (
           <section key={secao.titulo} className="mt-10">
             <h2 className="font-serif text-3xl font-semibold tracking-tight">{secao.titulo}</h2>
