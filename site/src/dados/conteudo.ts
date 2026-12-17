@@ -21,6 +21,7 @@ export const FONTES = {
   splitTestes: { titulo: "Receita Federal, 30/09/2026: comunicado sobre os testes do split payment com as instituições de pagamento", url: "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/setembro/comunicado-5" },
   split2028: { titulo: "Estadão/DGABC, 30/08/2026: Receita prevê obrigatoriedade do split payment para 2028", url: "https://www.dgabc.com.br/Noticia/4344101/receita-preve-obrigatoriedade-do-split-payment-para-2028-saiba-o-que-falta" },
   simplesCgsn196: { titulo: "Receita Federal, 24/11/2026: novas regras do Simples Nacional para a transição (Resolução CGSN nº 196/2026)", url: "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/novembro/comite-gestor-do-simples-nacional-publica-novas-regras-para-o-simples-nacional-e-para-a-transicao-da-reforma-tributaria" },
+  lc123: { titulo: "LC 123/2006 (Simples Nacional), texto atualizado: art. 23, crédito na compra de optante", url: "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm" },
   cib: { titulo: "Receita Federal: perguntas e respostas sobre o Cadastro Imobiliário Brasileiro (CIB)", url: "https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/perguntas-frequentes/cadastros/cib" },
 } as const;
 
@@ -34,7 +35,7 @@ export type Artigo = {
   atualizadoEm: string;
   secoes: Secao[];
   /** Ferramenta mostrada no topo do artigo (ex.: o teste "Preciso de CNPJ em 2027?"). */
-  ferramenta?: "teste-cnpj" | "exemplo-hospedagem";
+  ferramenta?: "teste-cnpj" | "exemplo-hospedagem" | "exemplo-fornecedor";
 };
 
 export const ARTIGOS: Artigo[] = [
@@ -119,6 +120,44 @@ export const ARTIGOS: Artigo[] = [
       { titulo: "O que este site calcula", paragrafos: [
         "O site não calcula o DAS nem as faixas do Simples. Ele mostra a CBS e o IBS de uma venda pelo regime regular, o que ajuda na conversa com o contador sobre ficar no Simples ou recolher CBS e IBS por fora.",
       ], link: { href: "/artigos/reforma-no-simples-nacional", rotulo: "O que a reforma muda no Simples Nacional" } },
+    ],
+  },
+  {
+    slug: "credito-depende-do-fornecedor-2027",
+    titulo: "Em 2027, o crédito de CBS depende do fornecedor: compare o custo, não só o preço",
+    descricao: "Fornecedor do regime regular, do Simples ou irregular: quanto de CBS a sua empresa recupera em cada caso, com a conta da calculadora e os artigos da LC 214.",
+    atualizadoEm: "2026-12-17",
+    ferramenta: "exemplo-fornecedor",
+    secoes: [
+      { titulo: "Por que o fornecedor passa a pesar", paragrafos: [
+        "Na CBS e no IBS, a empresa do regime regular (lucro real ou presumido) desconta do imposto das vendas o imposto que veio nas compras. Esse desconto é o crédito. O tamanho dele depende de quem vendeu para você: dois fornecedores com o mesmo preço podem deixar custos diferentes no seu caixa.",
+        "O exemplo acima mostra a conta de uma loja de roupas. Com crédito cheio, a loja paga de CBS só a diferença entre a venda e a compra. Quando o crédito diminui, a CBS que a loja paga aumenta, mesmo com o preço da compra igual.",
+      ], fontes: ["lei"] },
+      { titulo: "Fornecedor do regime regular, em dia", paragrafos: [
+        "O crédito é a CBS e o IBS destacados na nota de compra (LC 214/2025, art. 47, § 2º, I). É o caso do crédito cheio.",
+        "A lei põe duas condições: a compra tem que estar numa nota fiscal eletrônica válida (art. 47, § 1º, II) e o imposto daquela compra tem que ter sido extinto, por exemplo pago pelo fornecedor ou separado no split payment (art. 47, caput, e art. 27).",
+      ], fontes: ["lei"] },
+      { titulo: "Fornecedor do Simples Nacional", paragrafos: [
+        "Se o fornecedor paga a CBS e o IBS dentro do DAS, você recebe crédito só do valor que ele recolheu por esse regime (LC 214/2025, art. 47, § 9º, II, e LC 123/2006, art. 23, § 1º-A). A alíquota desse crédito vem informada na nota (LC 123/2006, art. 23, § 2º). Esse valor costuma ser menor que o de um fornecedor do regime regular e muda conforme a faixa de faturamento dele.",
+        "O fornecedor do Simples pode escolher recolher a CBS e o IBS por fora do DAS, pelo regime regular, e continuar no Simples para os outros tributos (art. 41, §§ 3º e 4º). Nesse caso, o cliente dele tem crédito cheio, como no fornecedor regular.",
+        "Este site não calcula o DAS nem as faixas do Simples. Por isso o exemplo não põe número no crédito do fornecedor do Simples: ele mostra só que a CBS paga pela loja fica entre o caso do crédito cheio e o caso sem crédito.",
+      ], fontes: ["lei", "lc123"], link: { href: "/artigos/reforma-no-simples-nacional", rotulo: "O que a reforma muda no Simples Nacional" } },
+      { titulo: "Fornecedor sem nota ou com imposto em aberto", paragrafos: [
+        "Sem nota fiscal eletrônica válida, não há crédito. E, como a lei liga o crédito ao imposto da compra ter sido extinto, um fornecedor que não paga a CBS e o IBS pode deixar o cliente sem crédito (art. 47, caput). No pior caso, a sua empresa paga a CBS da venda inteira.",
+        "Como essa conferência vai funcionar na prática em 2027, com o split payment ainda começando como opção, depende da regulamentação e dos sistemas da Receita. Acompanhe com o seu contador.",
+      ], fontes: ["lei", "splitTestes"], link: { href: "/artigos/split-payment", rotulo: "Split payment: como funciona e quando começa" } },
+      { titulo: "Se você compra: pergunte aos seus fornecedores", paragrafos: [
+        "Liste os fornecedores que mais pesam nas suas compras e pergunte a cada um em que regime ele vai estar em 2027 e, se for do Simples, se vai recolher a CBS e o IBS por fora.",
+        "Na cotação, compare o custo depois do crédito, e não só o preço. Um fornecedor um pouco mais caro, com crédito cheio, pode sair mais barato no fim; o contrário também acontece. Revise contratos longos que passam de janeiro de 2027 e guarde as notas de compra: o crédito vale por 5 anos (art. 54).",
+      ], fontes: ["lei"], link: { href: "/artigos/credito-de-cbs-e-ibs", rotulo: "Crédito de CBS e IBS: o que é e quanto tempo vale" } },
+      { titulo: "Se você é fornecedor do Simples: converse com seus clientes e com o contador", paragrafos: [
+        "Se você vende para empresas do regime regular, seus clientes podem começar a comparar o crédito que você passa. Alguns podem preferir quem dá crédito cheio.",
+        "Recolher a CBS e o IBS por fora pode resolver isso, mas muda a sua conta: você passa a apurar esses tributos como uma empresa do regime regular, com débitos e créditos, e o imposto que sai do seu caixa pode ser maior. Se você vende quase só para consumidor final, o crédito pesa pouco para o seu cliente. Avalie com o seu contador, com os números da sua empresa, e confira os prazos de opção no Portal do Simples Nacional.",
+      ], fontes: ["simples", "lei"] },
+      { titulo: "O que este site calcula", paragrafos: [
+        "A calculadora mostra a CBS e o IBS de cada venda ou compra pelo regime regular, com a alíquota usada, a fonte e a memória de cálculo oficial. Ela ainda não desconta créditos de compras, não calcula o DAS e não escolhe o melhor fornecedor ou regime. Use as simulações para conversar com os fornecedores e com o contador.",
+        "Este texto resume a lei para empresários e não é parecer jurídico ou contábil.",
+      ], fontes: ["motor"] },
     ],
   },
   {
@@ -413,7 +452,7 @@ export const ARTIGOS: Artigo[] = [
       ], fontes: ["glossario", "lei"] },
       { titulo: "Quando o crédito pode ser usado", paragrafos: [
         "Em regra, o crédito exige documento fiscal eletrônico idôneo e que o imposto da etapa anterior tenha sido extinto, por exemplo pago (art. 47). Uma compra não gera crédito aproveitável automaticamente: há exceções e vedações na lei.",
-      ], fontes: ["lei"] },
+      ], fontes: ["lei"], link: { href: "/artigos/credito-depende-do-fornecedor-2027", rotulo: "Em 2027, o crédito depende do fornecedor" } },
       { titulo: "Prazo de 5 anos", paragrafos: [
         "O direito de usar o crédito acaba após 5 anos, contados do primeiro dia do período seguinte ao da apropriação (art. 54). Controlar a origem de cada crédito por mês evita perder valores.",
         "Créditos antigos de PIS e Cofins registrados na escrituração continuam válidos no mesmo prazo e podem abater a CBS (art. 378).",

@@ -79,6 +79,7 @@ A divulgação gratuita e a abertura da assinatura têm critérios separados no 
 | [T72](T72-conteudo-post-instagram-2027.md) | Conteúdo: split payment, Simples na emissão da nota, aluguel por temporada, CIB e resumo "o que muda em 2027", conferidos na fonte | Conteúdo | B | P1 | 2 | 🟡 Em PR |
 | [T73](T73-saude-conversao-busca-banco.md) | Melhorias do relatório de saúde: conversão depois do cálculo, busca tolerante, estado/cidade e proteção do banco | Site + banco | B | P0 | 2 | 🟡 Em PR |
 | [T74](T74-marketing-automatizado.md) | Marketing automatizado: posts aprovados por PR e publicados pelas APIs oficiais do LinkedIn e do Instagram | Divulgação | B | P1 | 3 | 🟡 Em PR |
+| [T75](T75-guia-credito-fornecedor.md) | Conteúdo: em 2027, o crédito de CBS depende do fornecedor (regular, Simples, irregular), com exemplo do porte | Conteúdo | B | P1 | 1 | 🟡 Em PR |
 
 ## Marcos de implementação
 

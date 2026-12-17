@@ -400,6 +400,15 @@ export function perguntas(fase: boolean): Pergunta[] {
     link: { href: "/artigos/credito-de-cbs-e-ibs", rotulo: "Crédito de CBS e IBS: o que é e quanto tempo vale" },
   },
   {
+    id: "credito-fornecedor",
+    pergunta: "Em 2027, faz diferença comprar de fornecedor do Simples?",
+    resposta: [
+      "Pode fazer, se a sua empresa é do regime regular. Com fornecedor do regime regular em dia, o crédito é a CBS e o IBS da nota, inteiros. Com fornecedor do Simples que paga tudo no DAS, o crédito é só o valor recolhido por ele nesse regime, que costuma ser menor. Sem nota válida ou com o imposto da compra em aberto, o crédito pode não vir (LC 214/2025, art. 47).",
+      "Na cotação, compare o custo depois do crédito, não só o preço, e pergunte aos fornecedores se vão recolher CBS e IBS por fora do DAS. Se você é o fornecedor do Simples, avalie essa opção com o seu contador.",
+    ],
+    link: { href: "/artigos/credito-depende-do-fornecedor-2027", rotulo: "Em 2027, o crédito depende do fornecedor" },
+  },
+  {
     id: "simples-mei",
     pergunta: "Sou MEI ou do Simples Nacional. Serve para mim?",
     resposta: [
@@ -492,6 +501,7 @@ export const PESQUISAS_PRONTAS = [
   "Importar XML",
   "Relatório para o contador",
   "Crédito das compras",
+  "Fornecedor do Simples",
   "Quando começa a reforma",
   "Split payment",
   "Aluguel e Airbnb",

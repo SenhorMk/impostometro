@@ -65,3 +65,4 @@ Uma entrada por entrega, com escopo, pesquisa, decisões, arquivos relevantes, e
 | 14/12/2026 | T72: post do Instagram conferido na fonte (split payment, Simples, temporada, CIB, resumo de 2027) | [Entrega T72](2026-12-14-t72-conteudo-post-instagram.md) |
 | 14/12/2026 | T73: relatório de saúde e melhorias (conversão, busca, estado/cidade, proteção do banco) | [Entrega T73](2026-12-14-t73-saude-site-banco.md) |
 | 14/12/2026 | T74: marketing automatizado (agenda, publicação pelas APIs oficiais, primeira semana) | [Entrega T74](2026-12-14-t74-marketing-automatizado.md) |
+| 17/12/2026 | T75: guia "o crédito de CBS depende do fornecedor" (exemplo do porte, LC 214 e LC 123) | [Entrega T75](2026-12-17-t75-guia-credito-fornecedor.md) |
