@@ -1,0 +1,17 @@
+{
+  "titulo": "Apuração assistida: na reforma, ficar calado também é responder",
+  "publicarEm": "2026-12-23T08:30:00-03:00",
+  "redes": {
+    "linkedin": {
+      "texto": "linkedin.txt",
+      "documento": "carrossel.pdf",
+      "tituloDocumento": "Apuração assistida: ficar calado também é responder",
+      "primeiroComentario": "Guia com os artigos da LC 214 (apuração assistida, prazo do crédito e PIS/Cofins antigos): https://calculareforma.mkautobots.site/artigos/guardar-historico-reforma-tributaria?utm_source=linkedin&utm_campaign=apuracao-assistida"
+    },
+    "instagram": {
+      "publicarEm": "2026-12-23T12:00:00-03:00",
+      "legenda": "instagram.txt",
+      "imagens": ["slide-01.jpg", "slide-02.jpg", "slide-03.jpg", "slide-04.jpg", "slide-05.jpg", "slide-06.jpg", "slide-07.jpg"]
+    }
+  }
+}

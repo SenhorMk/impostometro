@@ -1,0 +1,22 @@
+Na CBS e no IBS, deixar de responder também é uma resposta.
+
+A LC 214/2025 (art. 46) criou a apuração assistida: o governo apresenta à empresa o saldo da CBS e do IBS do período. A partir daí, três caminhos:
+
+1. A empresa confirma: o valor vira confissão de dívida.
+2. A empresa não se manifesta no prazo: o saldo apresentado é presumido correto.
+3. A empresa ajusta: e aí precisa ter os próprios números para mostrar a diferença.
+
+Junto com isso, duas regras que pesam na conferência:
+
+• Crédito de CBS e IBS tem validade: 5 anos, contados do período seguinte ao da apropriação (art. 54). Sem saber de que mês veio cada crédito, dá para deixar valor vencer.
+• Crédito antigo de PIS e Cofins não some na virada: o que estiver registrado na escrituração continua valendo no mesmo prazo e pode abater a CBS (art. 378).
+
+Antes de janeiro, vale combinar com o contador quem confere a apuração, com quais números, e quanto sobra de crédito de PIS e Cofins em 31/12/2026.
+
+E um aviso: nenhuma lei obriga a comprar sistema de histórico. O que a lei pede é emitir nota, escriturar e guardar os documentos. O resto é ter os números organizados para conferir a tempo.
+
+Contadores: como vocês estão se organizando para conferir a apuração dos clientes todo mês?
+
+Guia com os artigos da lei no primeiro comentário.
+
+#reformatributaria #CBS #IBS #apuracaoassistida #contabilidade

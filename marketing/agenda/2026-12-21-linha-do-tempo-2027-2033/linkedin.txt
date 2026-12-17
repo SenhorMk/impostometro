@@ -1,0 +1,19 @@
+Muita gente está tratando 2027 como "o ano em que tudo muda". Não é bem assim.
+
+A Constituição (EC 132/2023) desenhou uma troca em etapas. Resumi em um carrossel:
+
+2027 e 2028: PIS e Cofins saem e entra a CBS, cobrada a 10,4% em 2027 (Resolução do Senado nº 61/2026). O IBS entra em teste com 0,1%. O IPI vai a zero para quase todos os produtos e começa o Imposto Seletivo.
+
+O detalhe que pouca gente comenta: em 2027 e 2028, a reforma não reduz o ICMS nem o ISS. Eles seguem como hoje.
+
+2029 a 2032: ICMS e ISS caem aos poucos, para 9/10, 8/10, 7/10 e 6/10 das alíquotas de hoje (ADCT, art. 128), enquanto o IBS sobe.
+
+2033: ICMS e ISS deixam de existir (ADCT, art. 129).
+
+Na prática, são 7 anos de nota fiscal e preço convivendo com tributo velho e tributo novo. Quem tem contrato longo ou tabela de preço anual vai precisar saber o ano de cada venda.
+
+Contadores: qual etapa vocês acham que vai dar mais trabalho aos clientes, 2027 ou 2029?
+
+Fiz uma calculadora grátis que mostra a CBS e o IBS de 2027 numa venda, com a norma e o artigo da lei. Link no primeiro comentário.
+
+#reformatributaria #CBS #IBS #ICMS #contabilidade

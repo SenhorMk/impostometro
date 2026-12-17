@@ -1,0 +1,56 @@
+{
+  "slides": [
+    {
+      "tipo": "capa",
+      "kicker": "CBS + IBS em 2027, venda de R$ 1.000",
+      "titulo": "Mesmo valor. <mark>Cinco impostos</mark> diferentes.",
+      "subtitulo": "O que decide é um código de 6 dígitos em cada item da nota: o cClassTrib."
+    },
+    {
+      "tipo": "texto",
+      "rotulo": "O código novo da nota",
+      "titulo": "cClassTrib: a classificação tributária de cada item.",
+      "texto": "Com a reforma, cada item da nota leva um código que diz como a CBS e o IBS tratam aquela venda: <b>alíquota cheia, reduzida ou zero</b>, e com base em qual artigo da lei.",
+      "fonte": "Portal NF-e, Informe Técnico 2025.002"
+    },
+    {
+      "tipo": "lista",
+      "titulo": "R$ 1.000 em São Paulo, 01/01/2027",
+      "itens": [
+        "<b>Roupas</b> · 000001: R$ 105,00",
+        "<b>Contabilidade</b> · 200052: R$ 73,50",
+        "<b>Restaurante</b> · 200047: R$ 63,00",
+        "<b>Dentista</b> · 200029: R$ 42,00",
+        "<b>Arroz</b> · 200003: R$ 0,00"
+      ],
+      "fonte": "Calculadora do site (porte da Receita 1.7.3), CBS 10,4% + IBS 0,1%. Reduções: LC 214, arts. 127, 275, 130 e 125"
+    },
+    {
+      "tipo": "texto",
+      "rotulo": "Por que importa",
+      "titulo": "Código errado, imposto errado.",
+      "texto": "Usar a redução sem cumprir a condição da lei faz o imposto sair <b>menor do que deveria</b>. Esquecer a redução faz sair <b>maior</b>, e o preço fica fora do mercado. Nos dois casos, a nota sai errada.",
+      "fonte": "LC 214/2025"
+    },
+    {
+      "tipo": "lista",
+      "titulo": "O que fazer antes de janeiro",
+      "itens": [
+        "Liste o que você <b>mais vende</b>.",
+        "Confira o <b>cClassTrib</b> de cada item com o contador.",
+        "Pergunte ao seu <b>emissor de notas</b> quando os campos novos ficam prontos.",
+        "Leia o <b>artigo da lei</b> de cada redução: algumas têm condição."
+      ]
+    },
+    {
+      "tipo": "cta",
+      "titulo": "Veja o código e o imposto <mark>do que você vende</mark>.",
+      "texto": "Escreva sua atividade: a calculadora sugere o cClassTrib e mostra a conta com o artigo da lei. Confira o código antes de usar na nota.",
+      "chips": [
+        "Grátis",
+        "Sem cadastro",
+        "Sem gov.br"
+      ]
+    }
+  ]
+}
