@@ -25,6 +25,7 @@ export function Rodape() {
           <p className="font-semibold text-tinta">Site</p>
           <ul className="mt-2 space-y-1.5">
             <li><Link href="/#calculadora" className="hover:text-tinta">Calculadora</Link></li>
+            <li><Link href="/ferramentas" className="hover:text-tinta">Todas as ferramentas</Link></li>
             <li><Link href="/ajuda" className="hover:text-tinta">Central de ajuda</Link></li>
             <li><Link href="/ia" className="hover:text-tinta">Usar no ChatGPT e no Claude</Link></li>
             <li><Link href="/desenvolvedores" className="hover:text-tinta">API para desenvolvedores</Link></li>

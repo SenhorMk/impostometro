@@ -2,14 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { FontesConteudo, PaginaConteudo } from "@/components/Conteudo";
-import { CalculadoraEstoque } from "@/components/CalculadoraEstoque";
-import { ChecklistRegime } from "@/components/ChecklistRegime";
-import { Comparar2026x2027 } from "@/components/Comparar2026x2027";
 import { DadosEstruturados } from "@/components/DadosEstruturados";
-import { ExemploFornecedor } from "@/components/ExemploFornecedor";
-import { ExemploHospedagem } from "@/components/ExemploHospedagem";
-import { TesteCnpj } from "@/components/TesteCnpj";
+import { GradeFerramentas } from "@/components/ferramentas/Cartoes";
+import { FerramentaEmbutida } from "@/components/ferramentas/FerramentaEmbutida";
 import { ARTIGOS, artigoPorSlug } from "@/dados/conteudo";
+import { FERRAMENTAS } from "@/dados/ferramentas";
 import { SITE } from "@/lib/config";
 import { ORGANIZACAO, URL_SITE } from "@/lib/seo";
 
@@ -36,12 +33,7 @@ export default async function Artigo({ params }: PageProps<"/artigos/[slug]">) {
     <PaginaConteudo titulo={artigo.titulo} descricao={artigo.descricao}>
       <article className="mt-8">
         <p className="text-sm text-suave">Revisão editorial: <time dateTime={artigo.atualizadoEm}>{artigo.atualizadoEm.split("-").reverse().join("/")}</time></p>
-        {artigo.ferramenta === "teste-cnpj" && <TesteCnpj />}
-        {artigo.ferramenta === "exemplo-hospedagem" && <ExemploHospedagem />}
-        {artigo.ferramenta === "exemplo-fornecedor" && <ExemploFornecedor />}
-        {artigo.ferramenta === "credito-estoque" && <CalculadoraEstoque />}
-        {artigo.ferramenta === "comparar-2026-2027" && <Comparar2026x2027 />}
-        {artigo.ferramenta === "checklist-regime" && <ChecklistRegime />}
+        {artigo.ferramenta && <FerramentaEmbutida id={artigo.ferramenta} />}
         {artigo.secoes.map((secao) => (
           <section key={secao.titulo} className="mt-10">
             <h2 className="font-serif text-3xl font-semibold tracking-tight">{secao.titulo}</h2>
@@ -55,6 +47,14 @@ export default async function Artigo({ params }: PageProps<"/artigos/[slug]">) {
           </section>
         ))}
       </article>
+      {/* T77: as ferramentas também ficam à vista no fim de cada guia, não só dentro de um artigo. */}
+      <section className="mt-12 border-t border-tinta pt-8">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 className="font-serif text-2xl font-semibold">Ferramentas para usar agora</h2>
+          <Link href="/ferramentas" className="text-sm font-medium underline underline-offset-4">Ver todas</Link>
+        </div>
+        <GradeFerramentas ferramentas={FERRAMENTAS.filter((f) => f.inicio && !f.conta).slice(0, 6)} compacto colunas={3} className="mt-5" />
+      </section>
       <DadosEstruturados
         dados={[
           {

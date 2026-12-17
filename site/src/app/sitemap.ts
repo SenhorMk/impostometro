@@ -3,6 +3,7 @@ import { INDEXAR_SITE, URL_SITE } from "@/lib/seo";
 import { ARTIGOS } from "@/dados/conteudo";
 import { ATIVIDADES } from "@/lib/exemplos";
 import { GUIAS } from "@/dados/ajuda";
+import { FERRAMENTAS_COM_PAGINA } from "@/dados/ferramentas";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   if (!INDEXAR_SITE) return [];
@@ -11,6 +12,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const datas = new Map(ARTIGOS.map(({ slug, atualizadoEm }) => [`/artigos/${slug}`, atualizadoEm]));
   return [
     "/",
+    "/ferramentas",
+    ...FERRAMENTAS_COM_PAGINA.map(({ pagina }) => `/ferramentas/${pagina.slug}`),
     "/imposto-2027",
     ...ATIVIDADES.map(({ id }) => `/imposto-2027/${id}`),
     "/artigos",

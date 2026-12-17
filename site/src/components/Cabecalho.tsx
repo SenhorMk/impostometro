@@ -2,6 +2,8 @@ import Link from "next/link";
 import { Logotipo } from "@/components/marca/Marca";
 import { SITE } from "@/lib/config";
 import { LinkConta } from "./LinkConta";
+import { LINKS_CABECALHO } from "./links-cabecalho";
+import { MenuCelular } from "./MenuCelular";
 
 export function Cabecalho() {
   return (
@@ -10,18 +12,19 @@ export function Cabecalho() {
         <Link href="/" aria-label={`${SITE.nomeCompleto}, página inicial`} className="shrink-0">
           <Logotipo />
         </Link>
-        <nav className="hidden items-center gap-7 text-sm md:flex">
-          <Link href="/#como-funciona" className="text-suave hover:text-tinta">Como funciona</Link>
-          <Link href="/imposto-2027" className="text-suave hover:text-tinta">Por setor</Link>
-          <Link href="/ia" className="text-suave hover:text-tinta">Usar com IA</Link>
-          <Link href="/artigos" className="text-suave hover:text-tinta">Guias</Link>
-          <Link href="/glossario" className="text-suave hover:text-tinta">Glossário</Link>
-          <Link href="/ajuda" className="text-suave hover:text-tinta">Ajuda</Link>
+        <nav className="hidden items-center gap-6 text-sm md:flex">
+          {LINKS_CABECALHO.map((l) =>
+            l.href === "/ferramentas" ? (
+              <Link key={l.href} href={l.href} className="border border-tinta px-2.5 py-1 font-medium text-tinta transition hover:bg-tinta hover:text-papel">
+                {l.nome}
+              </Link>
+            ) : (
+              <Link key={l.href} href={l.href} className="text-suave hover:text-tinta">{l.nome}</Link>
+            ),
+          )}
         </nav>
-        <div className="flex items-center gap-2">
-          <Link href="/ajuda" className="hidden px-2 py-2 text-sm font-medium text-suave hover:text-tinta sm:block md:hidden">
-            Ajuda
-          </Link>
+        <div className="flex items-center gap-1 sm:gap-2">
+          <MenuCelular />
           <LinkConta />
           <Link href="/#calculadora" className="botao-primario whitespace-nowrap px-3.5 py-2 text-sm">
             Calcular<span className="hidden sm:inline">&nbsp;grátis</span>
