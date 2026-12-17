@@ -37,4 +37,4 @@ Com crédito cheio a loja paga R$ 10,40 de CBS; sem crédito, até R$ 20,80. O c
 
 ## PR
 
-Link no ticket depois de aberto.
+[PR #89](https://github.com/SenhorMk/impostometro/pull/89)
