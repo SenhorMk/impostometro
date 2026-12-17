@@ -27,4 +27,4 @@ LC 214/2025 art. 12 § 1º II, art. 26, art. 381 e 383; Decreto 12.955/2026 arts
 
 ## PR
 
-(link no PR)
+[PR #91](https://github.com/SenhorMk/impostometro/pull/91)
