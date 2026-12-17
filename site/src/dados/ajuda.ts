@@ -409,6 +409,39 @@ export function perguntas(fase: boolean): Pergunta[] {
     link: { href: "/artigos/credito-depende-do-fornecedor-2027", rotulo: "Em 2027, o crédito depende do fornecedor" },
   },
   {
+    id: "comparar-2026-2027",
+    pergunta: "Vou pagar mais imposto em 2027 do que em 2026?",
+    resposta: [
+      "Depende do regime, do que você vende, das compras e de quem é o cliente. O guia \"2026 x 2027\" compara o PIS/Cofins de hoje com a CBS e o IBS de 2027 para um mês seu: a parte de 2027 sai da calculadora oficial e a de 2026 é conta da lei, feita pelo site.",
+      "Serviço vendido para pessoa física no lucro presumido costuma sentir mais, porque o maior custo é salário, que não dá crédito.",
+    ],
+    link: { href: "/artigos/comparar-2026-e-2027", rotulo: "Comparar 2026 e 2027" },
+  },
+  {
+    id: "credito-estoque",
+    pergunta: "Meu estoque de 31/12/2026 vira crédito de CBS?",
+    resposta: [
+      "Se a empresa estava no PIS/Cofins cumulativo (em geral, o lucro presumido), sim: 9,25% do estoque elegível vira crédito de CBS, usado em 12 parcelas. Conte o estoque em 31/12/2026 e informe o crédito até 30/06/2027. O guia tem a conta e a lista do que não entra.",
+    ],
+    link: { href: "/artigos/credito-de-cbs-sobre-o-estoque", rotulo: "Crédito de CBS sobre o estoque" },
+  },
+  {
+    id: "pix-taxado",
+    pergunta: "O Pix vai ser taxado em 2027?",
+    resposta: [
+      "Não. Não existe imposto sobre o Pix. O que muda em 2027 é para quem vende ou presta serviço por conta própria acima do limite do nanoempreendedor: essa pessoa pode precisar de CNPJ e nota fiscal, seja qual for a forma de receber.",
+    ],
+    link: { href: "/artigos/pix-vai-ser-taxado-em-2027", rotulo: "Pix vai ser taxado em 2027?" },
+  },
+  {
+    id: "mei-2027",
+    pergunta: "O que muda para o MEI em 2027?",
+    resposta: [
+      "A guia continua fixa. O teto deve subir para R$ 110 mil (depende do Orçamento de 2027), o MEI pode ter até 2 empregados e pode usar a declaração anual como documento fiscal nas vendas para pessoa física. Cliente empresa não toma crédito de CBS da compra feita de MEI.",
+    ],
+    link: { href: "/artigos/mei-em-2027", rotulo: "MEI em 2027" },
+  },
+  {
     id: "simples-mei",
     pergunta: "Sou MEI ou do Simples Nacional. Serve para mim?",
     resposta: [

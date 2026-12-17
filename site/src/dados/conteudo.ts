@@ -23,6 +23,17 @@ export const FONTES = {
   simplesCgsn196: { titulo: "Receita Federal, 24/11/2026: novas regras do Simples Nacional para a transição (Resolução CGSN nº 196/2026)", url: "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/novembro/comite-gestor-do-simples-nacional-publica-novas-regras-para-o-simples-nacional-e-para-a-transicao-da-reforma-tributaria" },
   lc123: { titulo: "LC 123/2006 (Simples Nacional), texto atualizado: art. 23, crédito na compra de optante", url: "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm" },
   cib: { titulo: "Receita Federal: perguntas e respostas sobre o Cadastro Imobiliário Brasileiro (CIB)", url: "https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/perguntas-frequentes/cadastros/cib" },
+  estoque381: { titulo: "Pallotta Martins, 09/11/2026: crédito de CBS sobre o estoque de 31/12 (LC 214, art. 381; Decreto 12.955/2026, arts. 605 a 613; NT EFD-Contribuições 13/2026)", url: "https://pallottamartins.com.br/2026/11/09/estoque-de-31-de-dezembro-vale-credito-de-cbs-e-a-receita-acaba-de-dizer-como-declarar/" },
+  estoqueConjur: { titulo: "ConJur, 04/11/2026: crédito da CBS de mercadorias adquiridas no regime de PIS/Cofins (art. 381 e 383)", url: "https://conjur.com.br/2026-nov-04/credito-da-cbs-de-mercadorias-adquiridas-no-regime-de-pis-cofins/" },
+  lc238: { titulo: "Jettax: o que muda com a LC 238/2026 (teto do MEI, empregados, perdão de dívidas)", url: "https://www.jettax.com.br/blog/novo-limite-do-mei-o-que-muda-com-a-lei-complementar-238-2026/" },
+  lc238Orcamento: { titulo: "Ganhe Recompensa, 06/12/2026: a condição orçamentária do teto de R$ 110 mil (LC 238/2026, art. 3º)", url: "https://ganherecompensa.com.br/blog/limite-mei-110-mil-o-que-muda" },
+  decreto13140: { titulo: "Decreto 13.140/2026: nanoempreendedor sem CNPJ e nota; DASN-Simei como documento fiscal do MEI", url: "https://horams.com.br/decreto-13140-nanoempreendedor-dispensa-cnpj-nota-mei-dasn-simei/" },
+  meiNotaPf: { titulo: "Omie: nota fiscal do MEI para pessoa física em 2027 (Resolução CGSN nº 195/2026)", url: "https://www.omie.com.br/blog/fim-nota-fiscal-mei-2027/" },
+  decreto13075: { titulo: "Decreto 13.075/2026: CNPJ e documento fiscal da pessoa física a partir de 01/01/2027", url: "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/D13075.htm" },
+  pixReceita: { titulo: "Agência Gov, 14/01/2026: Receita Federal diz que não existe tributação do Pix", url: "https://agenciagov.ebc.com.br/noticias/202601/receita-federal-orienta-a-populacao-sobre-fake-news-envolvendo-pix-e-tributacao" },
+  notaDebitoJuros: { titulo: "JK Contabilidade: juros e multa cobrados de clientes e a nota de débito (LC 214, art. 12, § 1º, II)", url: "https://www.contabiljk.com.br/artigos/reforma-juros-multa-clientes" },
+  pisCumulativo: { titulo: "Lei 9.718/1998 (PIS/Cofins cumulativo)", url: "https://www.planalto.gov.br/ccivil_03/leis/l9718compilada.htm" },
+  pisNaoCumulativo: { titulo: "Lei 10.833/2003 (Cofins não cumulativa, 7,6%)", url: "https://www.planalto.gov.br/ccivil_03/leis/2003/l10.833.htm" },
 } as const;
 
 export type Fonte = keyof typeof FONTES;
@@ -35,10 +46,146 @@ export type Artigo = {
   atualizadoEm: string;
   secoes: Secao[];
   /** Ferramenta mostrada no topo do artigo (ex.: o teste "Preciso de CNPJ em 2027?"). */
-  ferramenta?: "teste-cnpj" | "exemplo-hospedagem" | "exemplo-fornecedor";
+  ferramenta?: "teste-cnpj" | "exemplo-hospedagem" | "exemplo-fornecedor" | "credito-estoque" | "comparar-2026-2027" | "checklist-regime";
 };
 
 export const ARTIGOS: Artigo[] = [
+  {
+    slug: "comparar-2026-e-2027",
+    titulo: "2026 x 2027: compare o PIS e a Cofins de hoje com a CBS",
+    descricao: "Informe o regime, o que a empresa vende, as vendas e as compras do mês e veja quanto muda de 2026 para 2027. A CBS e o IBS saem da calculadora oficial.",
+    atualizadoEm: "2026-12-17",
+    ferramenta: "comparar-2026-2027",
+    secoes: [
+      { titulo: "O que a comparação mostra", paragrafos: [
+        "Em 2027, o PIS e a Cofins acabam e a CBS entra no lugar. A simulação acima coloca os dois lado a lado para um mês: de um lado o PIS/Cofins que a empresa pagaria em 2026, do outro a CBS e o IBS de teste de 2027, já descontado o crédito das compras.",
+        "A CBS e o IBS de 2027 vêm da calculadora oficial da Receita, com a alíquota de 10,4% fixada pela Resolução do Senado nº 61/2026 e as reduções de cada setor. O PIS/Cofins de 2026 é uma conta deste site pelas alíquotas gerais da lei, porque a calculadora da Receita não tem PIS nem Cofins.",
+      ], fontes: ["motor", "pisCumulativo", "pisNaoCumulativo"] },
+      { titulo: "Por que o serviço vendido ao consumidor sente mais", paragrafos: [
+        "No lucro presumido, o PIS/Cofins era de 3,65% sem crédito. A CBS é bem maior, mas desconta o imposto das compras. Uma loja compra muito e desconta muito; um serviço tem como maior custo o salário, que não dá crédito. Por isso o mesmo faturamento pode ter resultados opostos.",
+        "Quem é o cliente também pesa. Uma empresa do regime regular desconta a CBS que pagou a você; o consumidor não tem de onde descontar. Antes de mudar o preço, faça a conta com os seus números e converse com o contador.",
+      ], fontes: ["lei"], link: { href: "/artigos/credito-depende-do-fornecedor-2027", rotulo: "Por que o crédito depende do fornecedor" } },
+      { titulo: "O que fica de fora", paragrafos: [
+        "ICMS, ISS, Imposto de Renda e INSS continuam iguais em 2027 e não entram na comparação. Produtos monofásicos, alíquota zero de PIS/Cofins, substituição tributária e o Simples Nacional também ficam de fora. O resultado é uma estimativa para conversar com o contador, não a guia do mês.",
+      ] },
+    ],
+  },
+  {
+    slug: "credito-de-cbs-sobre-o-estoque",
+    titulo: "Seu estoque de 31/12/2026 vira crédito de CBS: quanto e como",
+    descricao: "Quem estava no PIS/Cofins cumulativo (lucro presumido) ganha 9,25% do estoque como crédito de CBS, usado em 12 parcelas. Calcule o valor e veja o que fazer até 30/06/2027.",
+    atualizadoEm: "2026-12-17",
+    ferramenta: "credito-estoque",
+    secoes: [
+      { titulo: "A regra em uma frase", paragrafos: [
+        "A empresa que estava no regime cumulativo de PIS/Cofins em 31/12/2026, como a do lucro presumido, e passa a pagar CBS no regime regular em 2027 pode transformar 9,25% do estoque daquele dia em crédito de CBS (LC 214/2025, art. 381). O crédito é usado em 12 parcelas mensais, só para pagar CBS.",
+      ], fontes: ["estoque381", "lei"] },
+      { titulo: "O que entra e o que não entra", paragrafos: [
+        "Entram bens novos para revenda, para produção ou para prestar serviço, pelo custo de compra segundo as regras do Imposto de Renda. Em produtos acabados ou em elaboração, contam só a matéria-prima e a embalagem.",
+        "Ficam de fora o material de uso e consumo, o ativo imobilizado, imóveis, mercadorias de terceiros e bens comprados com alíquota zero, isenção ou suspensão de PIS/Cofins. Importados têm conta própria: o crédito é o PIS/Cofins-Importação pago, sem o adicional.",
+      ], fontes: ["estoque381", "estoqueConjur"] },
+      { titulo: "Prazos", paragrafos: [
+        "O estoque é o da posição de 31/12/2026, com memória de cálculo por item. O crédito é informado uma única vez na EFD-Contribuições, até 30/06/2027. As 12 parcelas começam no período seguinte, e o prazo para usar é de 5 anos. Não há ressarcimento nem uso em outro tributo.",
+      ], fontes: ["estoque381", "estoqueConjur"] },
+      { titulo: "Lucro real e Simples", paragrafos: [
+        "No lucro real, o crédito vale só para a parte do estoque que não deu crédito de PIS/Cofins, como receitas que ficavam no regime cumulativo e alguns produtos monofásicos ou com substituição tributária listados na lei.",
+        "Suposição: quem continua no Simples com a CBS dentro do DAS não usa este crédito, porque a regra foi feita para quem passa ao regime regular. Se a sua empresa do Simples optou por recolher CBS e IBS por fora, confirme com o contador.",
+      ], fontes: ["estoque381"] },
+      { titulo: "De onde vem a conta", paragrafos: [
+        "A calculadora acima faz só a conta da lei (estoque × 9,25% e a divisão em 12 parcelas). Ela não é da calculadora da Receita, que calcula a CBS de uma venda e não este crédito de transição. Quem define o valor do estoque elegível é a empresa com o contador.",
+      ] },
+    ],
+  },
+  {
+    slug: "mei-em-2027",
+    titulo: "MEI em 2027: novo teto, dois empregados, nota para pessoa física e a CBS",
+    descricao: "O que muda para o MEI em 2027: teto de R$ 110 mil (que depende do Orçamento), até 2 empregados, perdão de dívidas do INSS, nota fiscal e por que o cliente empresa não toma crédito.",
+    atualizadoEm: "2026-12-17",
+    secoes: [
+      { titulo: "A guia continua fixa", paragrafos: [
+        "O MEI continua pagando um valor fixo por mês no DAS. A CBS e o IBS não aparecem como imposto a mais para ele em 2027. O que muda são o limite, os empregados, a nota fiscal e a relação com clientes que são empresas.",
+      ], fontes: ["simples"] },
+      { titulo: "Teto de R$ 110 mil em 2027 e R$ 140 mil em 2028", paragrafos: [
+        "A LC 238/2026, publicada em 21/10/2026, sobe o limite do MEI de R$ 81 mil para R$ 110 mil em 2027 e R$ 140 mil em 2028. Quem abre no meio do ano tem limite proporcional: em 2027, cerca de R$ 9.166,67 por mês de atividade.",
+        "A lei condiciona o aumento a que a perda de arrecadação esteja prevista no Orçamento federal. Em 17/12/2026, o Orçamento de 2027 ainda estava em votação no Congresso. Até isso se confirmar, trate o novo teto como provável, não como certo.",
+      ], fontes: ["lc238", "lc238Orcamento"] },
+      { titulo: "Até dois empregados", paragrafos: [
+        "A partir de 01/01/2027, o MEI pode ter até dois empregados, cada um recebendo um salário mínimo ou o piso da categoria.",
+      ], fontes: ["lc238"] },
+      { titulo: "Perdão das dívidas do INSS", paragrafos: [
+        "A mesma lei perdoa dívidas do MEI com a União vencidas até 13/10/2026, como a contribuição do INSS do DAS, com juros e multa. A parte de ICMS e ISS do DAS não é perdoada. Para manter o perdão, é preciso pagar em dia as guias que vencem nos seis meses seguintes à lei. Os meses perdoados não contam para a aposentadoria.",
+      ], fontes: ["lc238"] },
+      { titulo: "Nota fiscal em 2027", paragrafos: [
+        "Pelo Decreto 13.140/2026 e pela Resolução CGSN nº 195/2026, a partir de 2027 o MEI pode usar a declaração anual (DASN-Simei) como documento fiscal nas vendas para pessoa física. Para cliente com CNPJ, a nota continua obrigatória. Venda sem nota continua contando no faturamento e no limite.",
+      ], fontes: ["decreto13140", "meiNotaPf"] },
+      { titulo: "Cliente empresa e crédito", paragrafos: [
+        "Em 2027, a empresa do regime regular desconta a CBS das compras. A compra feita de um MEI não passa esse crédito. Para quem vende ao consumidor, nada muda. Para quem vende para empresas, o cliente pode passar a comparar o preço do MEI com o de um fornecedor que dá crédito. Se isso acontecer, converse com um contador sobre virar microempresa ou recolher CBS e IBS por fora no Simples.",
+      ], fontes: ["lei", "lc123"], link: { href: "/artigos/credito-depende-do-fornecedor-2027", rotulo: "Em 2027, o crédito depende do fornecedor" } },
+    ],
+  },
+  {
+    slug: "pix-vai-ser-taxado-em-2027",
+    titulo: "Pix vai ser taxado em 2027? Não. O que muda é para quem trabalha por conta própria",
+    descricao: "Não existe imposto sobre o Pix. Em 2027, o que conta é a atividade e quanto ela fatura: entenda quem pode precisar de CNPJ e nota fiscal e faça o teste.",
+    atualizadoEm: "2026-12-17",
+    ferramenta: "teste-cnpj",
+    secoes: [
+      { titulo: "Não existe imposto sobre o Pix", paragrafos: [
+        "A Receita Federal repetiu em janeiro de 2026: não existe tributação do Pix nem de movimentação financeira, e a Constituição proíbe isso. O Pix é só o caminho do dinheiro. O que interessa é o motivo do pagamento: venda, serviço, salário, presente ou reembolso.",
+      ], fontes: ["pixReceita"] },
+      { titulo: "Duas pessoas, o mesmo Pix, situações diferentes", paragrafos: [
+        "Exemplo: duas pessoas recebem R$ 6 mil por mês pelo Pix. A primeira recebe R$ 3 mil de salário e R$ 3 mil de um trabalho por conta própria: a atividade fatura R$ 36 mil por ano. A segunda recebe os R$ 6 mil só do trabalho por conta própria: R$ 72 mil por ano. O extrato é igual, mas só a segunda pode passar do limite.",
+        "Salário, aposentadoria, dinheiro de família e divisão de conta entre amigos não são faturamento de atividade. Some só o que você recebe pelo seu trabalho ou pelas suas vendas, pelo valor bruto, antes dos custos.",
+      ] },
+      { titulo: "Qual é o limite", paragrafos: [
+        "Quem trabalha por conta própria sem ser MEI e fatura menos da metade do limite do MEI é nanoempreendedor: não é contribuinte da CBS e do IBS (LC 214, art. 26). Com o teto do MEI de R$ 81 mil, isso dá menos de R$ 40,5 mil por ano. Se o teto de R$ 110 mil valer em 2027, o limite passa a menos de R$ 55 mil; isso depende do Orçamento de 2027 (veja o guia do MEI).",
+        "Motorista e entregador de aplicativo contam só 25% do que recebem. Aluguel e venda de imóveis têm regras próprias. O teste acima faz essas contas e mostra o artigo da lei.",
+      ], fontes: ["lei", "lc238Orcamento"], link: { href: "/artigos/mei-em-2027", rotulo: "MEI em 2027: o novo teto" } },
+      { titulo: "Acima do limite: CNPJ de pessoa física", paragrafos: [
+        "Pelo Decreto 13.075/2026, a pessoa física que é contribuinte precisa de CNPJ e de documento fiscal a partir de 01/01/2027. Esse CNPJ é só um cadastro: a pessoa não vira empresa e continua declarando o Imposto de Renda como pessoa física. O cadastro é gratuito, no gov.br.",
+        "O nanoempreendedor está dispensado do CNPJ e da nota da reforma. Pelo Decreto 13.140/2026, na parte federal a dispensa não tem data para acabar; no IBS, a regra a partir de 2029 depende do Comitê Gestor.",
+      ], fontes: ["decreto13075", "decreto13140", "cnpjPf"] },
+      { titulo: "O que fazer agora", paragrafos: [
+        "Separe a conta pessoal da conta do trabalho, guarde os comprovantes do que recebe pela atividade e faça o teste. Se estiver perto ou acima do limite, converse com um contador sobre MEI ou Simples: em muitos casos o MEI sai mais barato e mais simples.",
+      ] },
+    ],
+  },
+  {
+    slug: "nota-de-debito-e-nota-de-credito",
+    titulo: "Nota de débito e nota de crédito: juros de atraso e descontos passam a ter CBS e IBS",
+    descricao: "Em 2027, juros e multa cobrados do cliente atrasado entram na base da CBS e do IBS e pedem uma nota de débito. Desconto dado depois pede nota de crédito. Entenda com exemplos.",
+    atualizadoEm: "2026-12-17",
+    secoes: [
+      { titulo: "Por que essas notas existem", paragrafos: [
+        "Na CBS e no IBS, a conta do mês sai das notas fiscais. Se o valor de uma venda muda depois de a nota ser emitida, o ajuste também precisa de um documento fiscal. A nota de débito aumenta o imposto da operação; a nota de crédito diminui. Elas ficam ligadas à nota original.",
+      ], fontes: ["nfe"] },
+      { titulo: "Juros e multa do cliente atrasado", paragrafos: [
+        "A lei diz que o valor da operação inclui juros, multas, acréscimos e encargos cobrados pelo fornecedor (LC 214, art. 12, § 1º, II). Então, se o cliente paga com atraso e você cobra juros e multa, esse valor a mais também tem CBS e IBS.",
+        "Exemplo com números redondos: venda de R$ 1.000 e 2% de multa pelo atraso, R$ 20. A CBS e o IBS incidem também sobre esses R$ 20. A nota de débito é emitida por quem vendeu, no recebimento, pelo valor efetivamente recebido, e aponta a nota da venda.",
+      ], fontes: ["lei", "notaDebitoJuros"] },
+      { titulo: "Desconto dado depois da venda", paragrafos: [
+        "Se você vendeu por R$ 1.000 e depois deu um desconto, o imposto destacado na nota ficou maior que o devido. A nota de crédito corrige isso e reduz o imposto. Ela também mexe no crédito do cliente, por isso precisa estar ligada à nota original.",
+      ], fontes: ["nfe"] },
+      { titulo: "O que fazer", paragrafos: [
+        "Pergunte ao fornecedor do emissor de notas se ele já emite notas de débito e de crédito ligadas à nota original. Se você vende a prazo, combine com o contador como registrar os juros e a multa recebidos a partir de 2027.",
+      ] },
+    ],
+  },
+  {
+    slug: "checklist-reforma-2027-por-regime",
+    titulo: "Checklist da reforma: o que fazer até dezembro de 2026 e no 1º semestre de 2027",
+    descricao: "Lista por regime (presumido, real, Simples, MEI e pessoa física) com o que fazer e quando. Marque o que já fez e salve em PDF para levar ao contador.",
+    atualizadoEm: "2026-12-17",
+    ferramenta: "checklist-regime",
+    secoes: [
+      { titulo: "Como usar", paragrafos: [
+        "Encontre o seu regime, marque o que já fez e use o botão para imprimir ou salvar em PDF. As marcações ficam só na sua tela. Cada passo tem um guia com a explicação e as fontes.",
+      ] },
+      { titulo: "Fontes de cada passo", paragrafos: [
+        "Crédito do estoque: LC 214, art. 381. Simples e regime de caixa: Resolução CGSN nº 196/2026. MEI: LC 238/2026 e Decreto 13.140/2026. Pessoa física: LC 214, art. 26, e Decreto 13.075/2026. Juros e multa: LC 214, art. 12, § 1º, II.",
+      ], fontes: ["estoque381", "simplesCgsn196", "lc238", "decreto13140", "decreto13075", "notaDebitoJuros"] },
+    ],
+  },
   {
     slug: "o-que-muda-em-2027",
     titulo: "O que muda em 2027: split payment, Simples, CNPJ, aluguel, Imposto Seletivo e CIB",
@@ -316,8 +463,8 @@ export const ARTIGOS: Artigo[] = [
       ] },
       { titulo: "Monte um cenário com seus dados", paragrafos: [
         "Separe vendas representativas do seu negócio e simule cada atividade. Identifique quais itens a ferramenta consegue calcular e quais exigem análise específica. Depois reúna os documentos de compras para o contador avaliar os créditos.",
-        "O simulador atual não apura o DAS do Simples Nacional, não compara toda a carga tributária anterior com a nova e não promete economia. O resultado ajuda a discutir uma operação concreta.",
-      ] },
+        "O simulador atual não apura o DAS do Simples Nacional e não promete economia. O resultado ajuda a discutir uma operação concreta.",
+      ], link: { href: "/artigos/comparar-2026-e-2027", rotulo: "Compare o PIS/Cofins de 2026 com a CBS de 2027" } },
     ],
   },
   {
@@ -495,6 +642,13 @@ export const GLOSSARIO: { id: string; termo: string; definicao: string; fontes: 
   { id: "split-payment", termo: "Split payment", definicao: "Recolhimento em que o valor do tributo é separado na liquidação financeira do pagamento. A aplicação depende das regras e das etapas de implementação; não significa separar imposto em todo pagamento desde já.", fontes: ["lei"] },
   { id: "cib", termo: "CIB", definicao: "Cadastro Imobiliário Brasileiro, o “CPF do imóvel”: um código único para cada imóvel urbano ou rural, gerado a partir dos dados que a prefeitura envia ao Sinter. Vale nas capitais em 2026 e nos demais municípios a partir de janeiro de 2027.", fontes: ["cib"] },
   { id: "aliquota-de-referencia", termo: "Alíquota de referência", definicao: "Percentual de referência fixado por resolução do Senado conforme as regras legais. A alíquota efetiva de uma operação pode ser diferente, por exemplo quando há redução prevista para aquele enquadramento.", fontes: ["lei"] },
+  { id: "apuracao-assistida", termo: "Apuração assistida", definicao: "Forma de apurar a CBS e o IBS em que o fisco soma os débitos das notas de venda e os créditos das notas de compra e mostra o saldo do mês para a empresa conferir. A nota fiscal passa a ser a base da conta.", fontes: ["lei", "glossario"] },
+  { id: "nao-cumulatividade-plena", termo: "Não cumulatividade plena", definicao: "Regra da CBS e do IBS: dá crédito de tudo o que a empresa compra com imposto pago, menos o que a lei proíbe, como bens de uso pessoal. No PIS, na Cofins e no ICMS, só dava crédito o que a lei listava.", fontes: ["lei"] },
+  { id: "aliquota-zero-isencao", termo: "Alíquota zero e isenção", definicao: "Nas duas, a venda não paga CBS e IBS. A diferença está nas compras: com alíquota zero, a empresa mantém o crédito do que comprou; com isenção, em regra, perde esse crédito.", fontes: ["lei"] },
+  { id: "ibs-uf-municipio", termo: "IBS UF e IBS Município", definicao: "As duas partes do IBS que aparecem separadas na nota: a do estado e a do município. O IBS pertence ao lugar de quem compra (o destino), e por isso a nota mostra cada parte.", fontes: ["lei", "nfe"] },
+  { id: "nota-de-debito-credito", termo: "Nota de débito e nota de crédito", definicao: "Documentos fiscais que ajustam uma venda já feita: a nota de débito aumenta a CBS e o IBS (por exemplo, juros de atraso cobrados do cliente) e a nota de crédito diminui (por exemplo, um desconto dado depois). Ficam ligadas à nota original.", fontes: ["lei", "notaDebitoJuros"] },
+  { id: "credito-presumido-estoque", termo: "Crédito presumido do estoque", definicao: "Crédito de CBS de 9,25% sobre o estoque de 31/12/2026 para quem estava no PIS/Cofins cumulativo, usado em 12 parcelas mensais (LC 214, art. 381).", fontes: ["estoque381"] },
+  { id: "nanoempreendedor", termo: "Nanoempreendedor", definicao: "Pessoa física que não é MEI e fatura menos da metade do limite do MEI por ano. Não é contribuinte da CBS e do IBS (LC 214, art. 26). Motorista e entregador de aplicativo contam só 25% do que recebem.", fontes: ["lei", "decreto13140"] },
 ];
 
 export function artigoPorSlug(slug: string): Artigo | undefined {
