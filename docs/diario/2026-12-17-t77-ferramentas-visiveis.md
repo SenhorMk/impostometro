@@ -23,4 +23,4 @@ Documentação local do Next.js 16 (`node_modules/next/dist/docs/`) para rotas d
 
 ## PR
 
-(link no PR)
+[PR #92](https://github.com/SenhorMk/impostometro/pull/92)
