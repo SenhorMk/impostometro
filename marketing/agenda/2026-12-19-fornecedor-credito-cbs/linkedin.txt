@@ -1,0 +1,22 @@
+Dois fornecedores. Mesmo produto. Mesmo preço. Em 2027, eles podem custar diferente para você.
+
+Com a CBS, a empresa do regime regular desconta o imposto que pagou nas compras do imposto das vendas. É o crédito. Só que o tamanho desse crédito depende de quem vendeu.
+
+Fiz a conta na calculadora, com a CBS de 2027 (10,4%), numa compra de R$ 100 + R$ 10,40 de CBS:
+
+✅ Fornecedor do regime regular, em dia: você recupera os R$ 10,40. Custo real: R$ 100.
+⚠️ Fornecedor do Simples: o crédito é só a CBS que ele pagou no DAS, que é menor e depende da faixa. Custo real: mais de R$ 100. (Ele pode optar por recolher a CBS por fora e dar crédito cheio.)
+❌ Fornecedor irregular ou sem nota: a lei liga o crédito ao imposto pago. Você paga R$ 110,40 e pode não recuperar nada.
+
+Na nota, empataram. No caixa, não. E a planilha de cotação continua comparando só o preço.
+
+O que fazer antes de janeiro:
+1. Liste seus principais fornecedores e o regime de cada um.
+2. Na cotação, compare o custo depois do crédito, não só o preço.
+3. Revise contratos longos que passam de 2027.
+
+Na sua empresa, quem está cuidando disso: compras, financeiro, o contador ou ninguém?
+
+Link para simular no primeiro comentário. (O IBS de teste, de 0,1% em 2027, ficou fora da conta para simplificar.)
+
+#reformatributaria #CBS #IBS #simplesnacional #contabilidade
