@@ -7,15 +7,19 @@
  * Esconder o importador aqui é só para orientar: /api/calcular-lote aplica a mesma regra.
  */
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useAcesso } from "@/lib/acesso-cliente";
 import { Importador } from "./Importador";
 
 export function PortaoAssinante() {
   const acesso = useAcesso();
+  // O Next guarda a página como estava ao sair (cacheComponents). Voltar pelo botão do navegador mantém a importação;
+  // entrar de novo por um link ("Importar notas") começa uma importação nova (18/12/2026).
+  const { bfcacheId } = useRouter();
 
   if (!acesso) return <p className="rounded-2xl border border-borda bg-white p-6 text-center text-suave">Conferindo o seu acesso…</p>;
 
-  if (acesso.situacao === "liberado") return <Importador limiteNotas={acesso.limiteNotas} />;
+  if (acesso.situacao === "liberado") return <Importador key={bfcacheId} limiteNotas={acesso.limiteNotas} />;
 
   if (acesso.situacao === "teste")
     return (
@@ -28,7 +32,7 @@ export function PortaoAssinante() {
           </Link>
           .
         </p>
-        <Importador limiteNotas={acesso.limiteNotas} />
+        <Importador key={bfcacheId} limiteNotas={acesso.limiteNotas} />
       </>
     );
 
@@ -45,7 +49,7 @@ export function PortaoAssinante() {
             </Link>
           )}
         </div>
-        <Importador limiteNotas={acesso.limiteNotas} />
+        <Importador key={bfcacheId} limiteNotas={acesso.limiteNotas} />
       </>
     );
 

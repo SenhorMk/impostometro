@@ -82,6 +82,7 @@ A divulgação gratuita e a abertura da assinatura têm critérios separados no 
 | [T75](T75-guia-credito-fornecedor.md) | Conteúdo: em 2027, o crédito de CBS depende do fornecedor (regular, Simples, irregular), com exemplo do porte | Conteúdo | B | P1 | 1 | 🟡 Em PR |
 | [T76](T76-conteudo-dos-videos-2027.md) | Conteúdo e ferramentas dos vídeos de 2027: estoque, 2026 x 2027, MEI, Pix, checklist, notas de débito, glossário | Conteúdo | B | P1 | 2 | 🟡 Em PR |
 | [T77](T77-ferramentas-visiveis.md) | Ferramentas à vista: /ferramentas, página própria para cada ferramenta que estava num guia, grade na página inicial, menu no celular e ferramentas na conta | Site | B | P1 | 2 | 🟡 Em PR |
+| [T78](T78-voltar-para-conta-e-importacoes.md) | Caminho de volta para a conta e importações guardadas à vista em /importar | Site | B | P1 | 1 | 🟡 Em PR |
 
 ## Marcos de implementação
 
