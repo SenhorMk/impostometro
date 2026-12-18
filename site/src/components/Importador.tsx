@@ -46,6 +46,7 @@ import { useEmpresas } from "@/lib/empresas-navegador";
 import { juntarResultado, pedidoDaNota } from "@/lib/lote-pedidos";
 import { ResultadoLote, type LoteCalculado } from "./ResultadoLote";
 import { ComparacaoCenarios } from "./ComparacaoCenarios";
+import { ImportacoesGuardadas } from "./ImportacoesGuardadas";
 
 const LIMITE_NOTAS = 500;
 const NOTAS_POR_PEDIDO = 50;
@@ -114,6 +115,9 @@ export function Importador({ limiteNotas = LIMITE_NOTAS }: { limiteNotas?: numbe
   const sessao = useSessao();
   const contas = useEmpresas(sessao.configurado ? (sessao.usuario?.id ?? null) : null);
   const [empresaEscolhida, setEmpresaEscolhida] = useState<string | null>(null);
+  /** O que aconteceu com o resultado no histórico da conta (null = sem login, nada a dizer além do convite). */
+  const [guardado, setGuardado] = useState<Guardado | null>(null);
+  const logado = sessao.configurado && Boolean(sessao.usuario);
 
   const preparo = useMemo(
     () => prepararAnalise({ lidas, eventos, escopo, limiteNotas, arquivosNaoLidos: rejeitadas.length }),
@@ -242,8 +246,16 @@ export function Importador({ limiteNotas = LIMITE_NOTAS }: { limiteNotas?: numbe
     contarEvento("importacao_resultado");
     setProgresso(null);
     if (confirmar && empresa !== "todas") guardarMemoria(empresa, premissas, armazenamento());
-    // T18: guarda no histórico da conta (só os dados fiscais; sem esperar, sem travar a tela).
-    void salvarNoHistorico(calculoLote({ notas: final, lidas: comClassificacao, ...versoes, premissas, cobertura: resumirCobertura(preparo) }), destino);
+    // T18: guarda no histórico da conta (só os dados fiscais; sem travar a tela) e avisa onde ficou (18/12/2026).
+    const nomeDestino = destino ? (contas.empresas.find((e) => e.id === destino)?.apelido ?? null) : null;
+    if (logado) setGuardado({ estado: "salvando" });
+    void salvarNoHistorico(calculoLote({ notas: final, lidas: comClassificacao, ...versoes, premissas, cobertura: resumirCobertura(preparo) }), destino).then(
+      (r) =>
+        setGuardado(
+          r.estado === "salvo" ? { estado: "salvo", empresa: nomeDestino ?? r.empresa, id: r.id } : r.estado === "falha" ? { estado: "falha" } : null,
+        ),
+      () => setGuardado({ estado: "falha" }),
+    );
   }
 
   /** T35: volta para as classificações sem apagar o resultado atual (que vira uma revisão anterior). */
@@ -256,6 +268,7 @@ export function Importador({ limiteNotas = LIMITE_NOTAS }: { limiteNotas?: numbe
     }
     setResultado(null);
     setConfirmado(false);
+    setGuardado(null);
   }
 
   function mudarEscopo(novo: Partial<Escopo>) {
@@ -283,10 +296,30 @@ export function Importador({ limiteNotas = LIMITE_NOTAS }: { limiteNotas?: numbe
     setEscolhas({});
     setConfirmado(false);
     setErro(null);
+    setGuardado(null);
   }
 
   return (
     <div className="space-y-6">
+      {(lidas.length > 0 || rejeitadas.length > 0 || eventos.length > 0) && !lendo && (
+        <div className="flex flex-wrap items-center justify-between gap-3 border border-tinta bg-white px-4 py-3">
+          <p className="text-sm">
+            <span className="font-medium">{resultado ? "Importação calculada" : "Importação em andamento"}</span>
+            {logado && <span className="text-suave"> · {resultado ? "já está no histórico da conta" : "ao calcular, vai para o histórico da conta"}</span>}
+          </p>
+          <div className="flex flex-wrap items-center gap-3 text-sm">
+            {logado && (
+              <Link href="/conta/historico" className="text-suave underline hover:text-tinta">
+                Importações guardadas
+              </Link>
+            )}
+            <button type="button" onClick={recomecar} className="botao-secundario px-3.5 py-2 text-sm">
+              + Nova importação
+            </button>
+          </div>
+        </div>
+      )}
+
       {lidas.length === 0 && !lendo && (
         <label
           htmlFor="arquivos"
@@ -305,6 +338,8 @@ export function Importador({ limiteNotas = LIMITE_NOTAS }: { limiteNotas?: numbe
           />
         </label>
       )}
+
+      {lidas.length === 0 && rejeitadas.length === 0 && eventos.length === 0 && !lendo && logado && <ImportacoesGuardadas />}
 
       {lendo && <p className="rounded-2xl border border-borda bg-white p-6 text-center text-suave">Lendo as notas no seu computador…</p>}
       {erro && <p role="alert" className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800">{erro}</p>}
@@ -406,6 +441,7 @@ export function Importador({ limiteNotas = LIMITE_NOTAS }: { limiteNotas?: numbe
                   </option>
                 ))}
               </select>
+              <p className="mt-1.5 text-xs text-suave">O resultado é guardado sozinho ao calcular. Você pode apagar ou mudar de empresa depois, no histórico.</p>
               {avisoDestino && (
                 <p className="mt-1.5 bg-amber-50 p-2 text-xs text-amber-900" role="status">
                   {avisoDestino}
@@ -433,6 +469,7 @@ export function Importador({ limiteNotas = LIMITE_NOTAS }: { limiteNotas?: numbe
 
       {resultado && (
         <>
+          <AvisoHistorico guardado={guardado} logado={logado} onNova={recomecar} />
           <ResultadoLote
             resultado={resultado}
             notas={notasDoResultado}
@@ -466,6 +503,60 @@ export function Importador({ limiteNotas = LIMITE_NOTAS }: { limiteNotas?: numbe
           )}
         </>
       )}
+    </div>
+  );
+}
+
+type Guardado = { estado: "salvando" } | { estado: "salvo"; empresa: string | null; id: string | null } | { estado: "falha" };
+
+/** Diz, logo acima do resultado, se ele foi guardado no histórico e em qual empresa, com o caminho até lá (18/12/2026). */
+function AvisoHistorico({ guardado, logado, onNova }: { guardado: Guardado | null; logado: boolean; onNova: () => void }) {
+  if (!logado) {
+    return (
+      <p className="border border-borda bg-white p-4 text-sm text-suave" role="status">
+        Sem login, este resultado não fica guardado: baixe o relatório antes de sair.{" "}
+        <Link href="/entrar" className="font-medium text-marca-700 underline">
+          Entre
+        </Link>{" "}
+        para guardar as próximas importações no histórico.
+      </p>
+    );
+  }
+  if (!guardado || guardado.estado === "salvando") {
+    return (
+      <p className="border border-borda bg-white p-4 text-sm text-suave" role="status">
+        Guardando no histórico da sua conta…
+      </p>
+    );
+  }
+  if (guardado.estado === "falha") {
+    return (
+      <p className="border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900" role="alert">
+        Não conseguimos guardar este resultado no histórico agora. Ele continua aqui na tela: baixe o relatório ou calcule de novo daqui a pouco.
+      </p>
+    );
+  }
+  return (
+    <div className="border border-marca-200 bg-marca-50 p-4 text-sm text-marca-900" role="status">
+      <p className="font-medium">
+        <span aria-hidden>✓ </span>
+        Guardado no histórico{guardado.empresa ? <> de <strong>{guardado.empresa}</strong></> : null}.
+      </p>
+      <p className="mt-1">Não precisa clicar em nada para salvar. Para ver de novo depois, abra o histórico da conta.</p>
+      <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
+        <Link href={guardado.id ? `/conta/historico?abrir=${encodeURIComponent(guardado.id)}` : "/conta/historico"} className="font-semibold underline">
+          Ver no histórico →
+        </Link>
+        <Link href="/conta/painel" className="underline">
+          Painel do mês
+        </Link>
+        <Link href="/conta/pendencias" className="underline">
+          Pendências
+        </Link>
+        <button type="button" onClick={onNova} className="underline">
+          Importar outro mês
+        </button>
+      </div>
     </div>
   );
 }
@@ -508,7 +599,7 @@ function Cobertura({
           {n} {n === 1 ? "nota entra" : "notas entram"} na análise · {p.itens} {p.itens === 1 ? "item" : "itens"}
         </h2>
         <button type="button" onClick={onRecomecar} className="text-sm text-suave underline hover:text-tinta">
-          Recomeçar
+          Tirar os arquivos e recomeçar
         </button>
       </div>
 

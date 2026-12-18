@@ -28,7 +28,7 @@ const semColunasT43 = (e: { code?: string } | null) => e?.code === "42703" || e?
 export async function salvarNoHistorico(
   calculo: NovoCalculo | null,
   empresaId?: string | null,
-): Promise<{ estado: "salvo"; empresa: string | null } | { estado: "sem-login" | "falha" }> {
+): Promise<{ estado: "salvo"; empresa: string | null; id: string | null } | { estado: "sem-login" | "falha" }> {
   const sb = supabase();
   if (!sb || !calculo) return { estado: "sem-login" };
   const { data } = await sb.auth.getSession();
@@ -36,24 +36,26 @@ export async function salvarNoHistorico(
   const guardada = empresaAtivaGuardada(data.session.user.id);
   const empresa = empresaId === undefined ? (guardada?.id ?? null) : empresaId;
   let apelido = empresa && guardada?.id === empresa ? guardada.apelido : null;
-  let { error } = await sb.from("calculos").insert(empresa ? { ...calculo, empresa_id: empresa } : calculo);
+  // .select("id"): devolve o id do cálculo guardado, para a tela linkar direto para ele no histórico.
+  const inserir = (linha: object) => sb.from("calculos").insert(linha).select("id").maybeSingle();
+  let { data: salvo, error } = await inserir(empresa ? { ...calculo, empresa_id: empresa } : calculo);
   if (empresa && (error?.code === "23503" || (semColunasT43(error) && /empresa_id/.test(error?.message ?? "")))) {
     // empresa apagada ou banco sem o T62: guarda sem empresa (melhor do que perder o cálculo)
     apelido = null;
-    ({ error } = await sb.from("calculos").insert(calculo));
+    ({ data: salvo, error } = await inserir(calculo));
   }
   if (semColunasT43(error)) {
     // Banco sem a migração do T43: grava sem o período (a lista usa a data do cálculo).
     const semPeriodo = { ...calculo };
     delete semPeriodo.periodo_inicio;
     delete semPeriodo.periodo_fim;
-    ({ error } = await sb.from("calculos").insert(semPeriodo));
+    ({ data: salvo, error } = await inserir(semPeriodo));
   }
   if (error) {
     console.warn("Não foi possível salvar no histórico", error.code);
     return { estado: "falha" };
   }
-  return { estado: "salvo", empresa: apelido };
+  return { estado: "salvo", empresa: apelido, id: (salvo as { id?: string } | null)?.id ?? null };
 }
 
 /**

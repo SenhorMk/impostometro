@@ -153,8 +153,10 @@ export const GUIAS: Guia[] = [
       "Confira o resumo: quantas notas entram na análise, quantas ficaram fora da soma e por quê (repetida, cancelada, de outra empresa). Se o arquivo tiver notas de mais de uma empresa, escolha em “Empresa que emitiu”.",
       "Se as notas ainda não trazem a classificação da reforma (cClassTrib), confira a sugestão de cada produto, marque “Conferi e confirmo as classificações acima” e toque em “Calcular”.",
       "Veja o total do período e abra cada nota para ver item a item, com a memória de cálculo oficial.",
+      "Com login, o resultado é guardado sozinho no histórico (não precisa clicar em nada): aparece o aviso “Guardado no histórico de …”, com o link para abrir a importação no histórico. Para o próximo mês, toque em “+ Nova importação”.",
     ],
     dicas: [
+      "As últimas importações aparecem em “Suas importações guardadas”, no começo da página. Para voltar à conta, use a faixa “← Voltar para …” logo abaixo do cabeçalho.",
       "O arquivo é lido no seu navegador e não é enviado para nós. Nome, CPF e endereço do cliente são ignorados.",
       "Onde achar os XMLs: no sistema emissor ou de vendas (exportar XML do mês), com o contador, ou, para a nota de serviço do padrão nacional, no Emissor Nacional em nfse.gov.br.",
       "Por enquanto a importação cobre empresas do regime regular (lucro real ou presumido). Simples Nacional e MEI ainda não: veja as perguntas frequentes.",

@@ -60,6 +60,30 @@ export function Historico() {
     };
   }, [usuario]);
 
+  // Link direto para um cálculo (/conta/historico?abrir=<id>), usado por /importar depois de calcular (18/12/2026):
+  // mostra todas as empresas, abre o cálculo e rola até ele. Lido uma vez, e o endereço volta a ser /conta/historico.
+  useEffect(() => {
+    if (!lista || !("itens" in lista)) return;
+    const id = new URLSearchParams(window.location.search).get("abrir");
+    if (!id) return;
+    window.history.replaceState(null, "", window.location.pathname);
+    if (!lista.itens.some((c) => c.id === id)) return;
+    let vivo = true;
+    queueMicrotask(() => {
+      if (!vivo) return;
+      setFiltro("todas");
+      setAberto({ id, estado: "carregando" });
+      requestAnimationFrame(() => document.getElementById(`calculo-${id}`)?.scrollIntoView({ block: "start" }));
+    });
+    abrirDoHistorico(id).then(
+      (detalhe) => vivo && setAberto((a) => (a?.id === id ? { id, estado: "pronto", detalhe } : a)),
+      () => vivo && setAberto((a) => (a?.id === id ? { id, estado: "erro" } : a)),
+    );
+    return () => {
+      vivo = false;
+    };
+  }, [lista]);
+
   if (!sessao.configurado || (!sessao.carregando && !usuario)) {
     return (
       <div className="rounded-3xl border border-borda p-7 text-center">
@@ -130,7 +154,7 @@ export function Historico() {
     const total = c.cbs_centavos + c.ibs_centavos;
     const estaAberto = aberto?.id === c.id;
     return (
-      <li key={c.id} className="rounded-2xl border border-borda bg-white">
+      <li key={c.id} id={`calculo-${c.id}`} className="scroll-mt-32 rounded-2xl border border-borda bg-white">
         <div className="flex flex-wrap items-start justify-between gap-3 p-4">
           <div className="min-w-0">
             <p className="text-xs text-suave">

@@ -41,6 +41,9 @@ export const SECOES = [
   { href: "/conta/privacidade", nome: "Privacidade e dados", curto: "Privacidade" },
 ] as const;
 
+/** Onde a conta anota a última seção aberta, para a faixa "Voltar para..." fora da conta (BarraConta). Só nesta aba. */
+export const CHAVE_ULTIMA_SECAO = "conta:ultima-secao";
+
 type Perfil = "carregando" | "ok" | "falta" | "desatualizado" | "erro";
 
 export type ContextoConta = {
@@ -82,6 +85,14 @@ export function PainelConta({ children }: { children: React.ReactNode }) {
       menu.current.scrollLeft = atual.offsetLeft - menu.current.clientWidth / 2 + atual.clientWidth / 2;
     }
   }, [caminho, perfil]);
+  // Anota a seção aberta para o "Voltar para ..." das páginas fora da conta (importar, ferramentas...).
+  useEffect(() => {
+    try {
+      if (SECOES.some((s) => s.href === caminho)) sessionStorage.setItem(CHAVE_ULTIMA_SECAO, caminho);
+    } catch {
+      // sem armazenamento: o "voltar" leva à Visão geral
+    }
+  }, [caminho]);
   const usuario = sessao.configurado ? sessao.usuario : null;
 
   // O que o link do e-mail trouxe no endereço (null no servidor; lido no navegador).

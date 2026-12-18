@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Logotipo } from "@/components/marca/Marca";
 import { SITE } from "@/lib/config";
+import { BarraConta } from "./BarraConta";
 import { LinkConta } from "./LinkConta";
 import { LINKS_CABECALHO } from "./links-cabecalho";
 import { MenuCelular } from "./MenuCelular";
@@ -31,6 +32,8 @@ export function Cabecalho() {
           </Link>
         </div>
       </div>
+      {/* Logado e fora da conta: caminho de volta para o perfil e atalhos (some dentro de /conta). */}
+      <BarraConta />
     </header>
   );
 }
