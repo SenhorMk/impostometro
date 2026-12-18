@@ -23,4 +23,4 @@ Documentação local do Next.js 16: `node_modules/next/dist/docs/01-app/02-guide
 
 ## PR
 
-(link no PR)
+[PR #93](https://github.com/SenhorMk/impostometro/pull/93)
