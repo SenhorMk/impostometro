@@ -763,7 +763,7 @@ export async function conciliarNotas(entrada: unknown, ctx: ContextoConta) {
   const resumo =
     r.comparado.itens === 0
       ? r.contagem.ano_de_teste > 0
-        ? "Nenhuma nota de 2027 para comparar. As de 2026 usam as alíquotas de teste e não são comparadas."
+        ? "Nenhuma nota de 01/03/2027 em diante para comparar. As anteriores usam as alíquotas de teste e não são comparadas."
         : "Nenhum item com CBS e IBS destacados na nota para comparar."
       : r.contagem.diferente === 0
         ? `As ${r.contagem.confere} notas comparadas conferem com a calculadora.`

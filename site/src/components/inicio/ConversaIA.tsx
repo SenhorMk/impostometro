@@ -15,7 +15,7 @@ export function ConversaIA({ resultado, cidade }: { resultado: ResultadoCalculo;
       </p>
       <div className="space-y-4 p-4 text-[15px] leading-relaxed">
         <p className="ml-auto max-w-[85%] bg-fundo px-3.5 py-2.5">
-          Tenho uma pizzaria em {cidade}. Quanto de CBS e IBS pago numa venda de R$ 1.000 em janeiro de 2027?
+          Tenho uma pizzaria em {cidade}. Quanto de CBS e IBS pago numa venda de R$ 1.000 em março de 2027?
         </p>
         <div className="max-w-[92%]">
           <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-suave">usou Calcula Reforma · simular_tributos</p>

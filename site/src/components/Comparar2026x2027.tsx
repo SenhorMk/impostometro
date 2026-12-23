@@ -10,6 +10,7 @@
 import Link from "next/link";
 import { useId, useMemo, useState, type FormEvent } from "react";
 import atividades from "@/dados/atividades.json";
+import { INICIO_COBRANCA } from "@/lib/calendario";
 import { comparar, PIS_COFINS, type Comparacao, type Regime } from "@/lib/comparar-2026-2027";
 import { emPercentual, emReais, lerValor } from "@/lib/formato";
 import type { PedidoCalculo, ResultadoCalculo } from "@/lib/tipos";
@@ -65,7 +66,7 @@ export function Comparar2026x2027() {
     setErro("");
     setCarregando(true);
     setPronto(null);
-    const base = { municipio: LOCAL.municipio, uf: LOCAL.uf, data: "2027-01-01" };
+    const base = { municipio: LOCAL.municipio, uf: LOCAL.uf, data: INICIO_COBRANCA };
     const [rv, rc] = await Promise.all([
       calcular({ tipo: a.tipo as "ncm" | "nbs", codigo: a.codigo, cClassTrib: a.cClassTrib, valor: v, ...base }),
       c > 0

@@ -13,7 +13,7 @@ export const CHECKLIST_2027: PerfilChecklist[] = [
       { quando: "até 31/12/2026", texto: "Revisar o cadastro de produtos e serviços: NCM ou NBS, CST e cClassTrib de cada item. Um código errado se repete em todas as notas." },
       { quando: "até 31/12/2026", texto: "Confirmar com o fornecedor do emissor de notas que os campos de CBS e IBS estão prontos." },
       { quando: "1º semestre de 2027", texto: "Revisar contratos com cláusula de \"tributos inclusos\" ou de reajuste, porque a CBS é cobrada por fora do preço." },
-      { quando: "a partir de 01/01/2027", texto: "Vende a prazo? Juros e multa cobrados do cliente passam a ter CBS e IBS, com nota de débito ligada à nota da venda." },
+      { quando: "a partir de 01/03/2027", texto: "Vende a prazo? Juros e multa cobrados do cliente passam a ter CBS e IBS, com nota de débito ligada à nota da venda." },
     ],
   },
   {

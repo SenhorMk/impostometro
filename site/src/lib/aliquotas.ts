@@ -1,4 +1,5 @@
 import tabela from "../dados/aliquotas.json" with { type: "json" };
+import { INICIO_COBRANCA } from "./calendario.ts";
 
 export type PeriodoAliquota = (typeof tabela.periodos)[number];
 
@@ -29,7 +30,7 @@ export function descricaoAliquota(periodo: { status: string; norma?: string } | 
   return periodo.norma ? `a alíquota de ${ano} fixada pela ${periodo.norma}` : `a alíquota oficial de ${ano}`;
 }
 
-/** Aviso do período vigente na data (ex.: "2027-01-01"). */
-export const AVISO_ALIQUOTA_2027 = avisoProvisorio(aliquotasPara("2027-01-01"));
+/** Aviso do período vigente no primeiro dia da cobrança (1º/3/2027, lib/calendario.ts). */
+export const AVISO_ALIQUOTA_2027 = avisoProvisorio(aliquotasPara(INICIO_COBRANCA));
 
-export const DESCRICAO_ALIQUOTA_2027 = descricaoAliquota(aliquotasPara("2027-01-01"), "2027");
+export const DESCRICAO_ALIQUOTA_2027 = descricaoAliquota(aliquotasPara(INICIO_COBRANCA), "2027");
