@@ -1,10 +1,10 @@
 {
-  "versaoTabela": "2026-12-13",
+  "versaoTabela": "2026-12-23",
   "comoUsar": "O serviço de cálculo (T08) escolhe o período cuja vigência contém a data da venda e manda estes percentuais para a calculadora oficial no campo aliquotasNominais. Mudou uma alíquota? Edite este arquivo, mude versaoTabela e abra um pull request. Cada cálculo guarda a versaoTabela usada.",
   "periodos": [
     {
       "id": "2027-senado-prs-76-2026",
-      "vigenciaInicio": "2027-01-01",
+      "vigenciaInicio": "2027-03-01",
       "vigenciaFim": "2027-12-31",
       "status": "oficial",
       "norma": "Resolução do Senado nº 61/2026",
@@ -14,7 +14,8 @@
       "explicacao": {
         "cbs": "Alíquota de referência da CBS para 2027: 10,5%, fixada pela Resolução do Senado Federal nº 61/2026 (aprovada em 09/12/2026 como PRS 76/2026, promulgada em 10/12/2026 e publicada no Diário Oficial da União em 11/12/2026, Seção 1, pág. 4). Em 2027 e 2028 a CBS é cobrada com 0,1 ponto percentual a menos, para compensar o IBS de teste, então 10,5 - 0,1 = 10,4%. O TCU tinha calculado 11,3% em 28/10/2026; o Senado baixou para 10,5%. Uma lei federal ainda pode fixar outra alíquota; se isso acontecer, a tabela é atualizada e cada resultado mostra a data da tabela usada.",
         "ibs": "Em 2027 e 2028 o IBS é cobrado em caráter de teste: 0,05% para o estado e 0,05% para o município (0,1% no total). São os mesmos valores do exemplo oficial da Receita.",
-        "historico": "Até 09/12/2026 o site usava 11,2% (11,3% do TCU menos 0,1). Antes disso, o backlog usava 8,8% (exemplo da Receita e estimativa da Fazenda de 2024). Cálculos antigos guardados no histórico continuam mostrando a tabela que usaram."
+        "historico": "Até 09/12/2026 o site usava 11,2% (11,3% do TCU menos 0,1). Antes disso, o backlog usava 8,8% (exemplo da Receita e estimativa da Fazenda de 2024). Cálculos antigos guardados no histórico continuam mostrando a tabela que usaram.",
+        "adiamento": "Início da cobrança: 01/03/2027. Era 01/01/2027, mas em 21/12/2026 o ministro Dias Toffoli (STF, ADIs 8.053 e 8.071) homologou acordo entre a União, o Comitê Gestor do IBS e entidades empresariais que adia a cobrança da CBS, das novas alíquotas do IBS e do Imposto Seletivo para 01/03/2027. Em janeiro e fevereiro de 2027 continuam os tributos de 31/12/2026 (PIS/Cofins, IPI, IOF-Seguros, ICMS e ISS). A decisão vale desde já; o caso ainda será julgado no plenário presencial do STF, sem data marcada. Se o plenário mudar a data, esta tabela é atualizada."
       },
       "pendencias": [
         "Se uma lei fixar outra alíquota para 2027 (a própria regra da LC 214/2025 permite), atualizar cbs, status e explicação."

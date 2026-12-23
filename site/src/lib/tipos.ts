@@ -7,7 +7,7 @@ export type PedidoCalculo = {
   valor: number; // valor da venda em reais
   municipio: number; // código IBGE
   uf: string;
-  data?: string; // AAAA-MM-DD; padrão: hoje, ou 01/01/2027 se ainda for 2026
+  data?: string; // AAAA-MM-DD; padrão: hoje; antes de 01/03/2027 (início da cobrança) usa 01/03/2027
   /** só para produto com Imposto Seletivo: a pessoa revende (comprou pronto) ou fabrica/importa */
   seletivo?: "revenda" | "fabricacao";
 };

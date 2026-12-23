@@ -11,7 +11,7 @@ Junto com isso, duas regras que pesam na conferência:
 • Crédito de CBS e IBS tem validade: 5 anos, contados do período seguinte ao da apropriação (art. 54). Sem saber de que mês veio cada crédito, dá para deixar valor vencer.
 • Crédito antigo de PIS e Cofins não some na virada: o que estiver registrado na escrituração continua valendo no mesmo prazo e pode abater a CBS (art. 378).
 
-Antes de janeiro, vale combinar com o contador quem confere a apuração, com quais números, e quanto sobra de crédito de PIS e Cofins em 31/12/2026.
+Antes de março (o STF adiou o início da cobrança da CBS e do IBS para 1º/3/2027), vale combinar com o contador quem confere a apuração, com quais números, e quanto sobra de crédito de PIS e Cofins na virada.
 
 E um aviso: nenhuma lei obriga a comprar sistema de histórico. O que a lei pede é emitir nota, escriturar e guardar os documentos. O resto é ter os números organizados para conferir a tempo.
 

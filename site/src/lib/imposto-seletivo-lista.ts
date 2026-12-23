@@ -5,6 +5,7 @@
  */
 import dados from "../dados/codigos-oficiais.json" with { type: "json" };
 import { avisoSeletivo, GRUPOS_SELETIVO, type AvisoSeletivo } from "./imposto-seletivo.ts";
+import { INICIO_COBRANCA } from "./calendario.ts";
 
 type Linha = [string, string, string, string, number[]];
 const codigos = (dados as unknown as { codigos: Linha[] }).codigos;
@@ -12,7 +13,7 @@ const codigos = (dados as unknown as { codigos: Linha[] }).codigos;
 export type ProdutoSeletivo = AvisoSeletivo & { descricao: string };
 export type GrupoComProdutos = { id: string; nome: string; produtos: ProdutoSeletivo[] };
 
-export function produtosComSeletivo(data = "2027-01-01"): GrupoComProdutos[] {
+export function produtosComSeletivo(data = INICIO_COBRANCA): GrupoComProdutos[] {
   const produtos: ProdutoSeletivo[] = [];
   for (const [tipo, codigo, descricao] of codigos) {
     if (tipo !== "ncm" || codigo.length !== 8) continue;

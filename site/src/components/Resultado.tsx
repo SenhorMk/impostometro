@@ -5,6 +5,7 @@ import { useState } from "react";
 import { dataBR, emPercentual, emReais } from "@/lib/formato";
 import type { ResultadoCalculo } from "@/lib/tipos";
 import { AVISO_ALIQUOTA_2027 } from "@/lib/aliquotas";
+import { AVISO_ADIAMENTO } from "@/lib/calendario";
 
 type Props = {
   resultado: ResultadoCalculo;
@@ -144,6 +145,7 @@ export function Resultado({ resultado, descricao, cidade, aoEscolherSeletivo, pr
               <strong>Alíquota provisória:</strong> {AVISO_ALIQUOTA_2027}{" "}
             </>
           )}
+          <strong>Data:</strong> {AVISO_ADIAMENTO} Vendas com data anterior são calculadas como se fossem de 01/03/2027.{" "}
           <strong>Para quem é:</strong> empresas do regime regular (lucro presumido ou lucro real). No Simples Nacional e no MEI a conta é outra e
           ainda não está aqui.{" "}
           Simulação feita com as regras e tabelas da calculadora oficial da Receita Federal (versão {r.versaoMotor}). Não substitui o seu

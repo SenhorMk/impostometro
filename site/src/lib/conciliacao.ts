@@ -5,14 +5,16 @@
  * Só funções puras (testadas em conciliacao.test.ts). Regras:
  *  - Nenhum número novo: "destacado" é o texto do XML convertido para centavos; "calculado" é o que
  *    a calculadora devolveu; a diferença é só uma subtração dos dois.
- *  - Notas de 2026 (ano de teste, CBS 0,9% e IBS 0,1%) não são comparadas: o site simula 2027 para
+ *  - Notas de antes de 1º/3/2027 (ano de teste, CBS 0,9% e IBS 0,1%; janeiro e fevereiro de 2027
+ *    seguem a regra de 2026 por decisão do STF de 21/12/2026) não são comparadas: o site simula 2027 para
  *    elas, então a diferença seria esperada e não quer dizer erro. Mostramos só o que a nota destacou.
  *  - Até 1 centavo por item (em cada tributo) conta como "confere": é arredondamento.
  */
 import type { Destacado } from "./nfe.ts";
+import { INICIO_COBRANCA } from "./calendario.ts";
 
-/** Primeiro dia em que a nota e o site usam as mesmas regras (CBS e IBS de 2027). */
-export const INICIO_COMPARACAO = "2027-01-01";
+/** Primeiro dia em que a nota e o site usam as mesmas regras: início da cobrança (lib/calendario.ts). */
+export const INICIO_COMPARACAO = INICIO_COBRANCA;
 /** Diferença de até 1 centavo por item, em cada tributo, é arredondamento. */
 export const TOLERANCIA_CENTAVOS = 1;
 
@@ -116,5 +118,5 @@ export const EXPLICACAO_SITUACAO: Record<SituacaoItem, string> = {
   sem_destaque: "A nota não trouxe os valores de CBS e IBS (o emissor ainda não preenche os campos da reforma), então não há o que comparar.",
   nao_calculado: "A calculadora não calculou o item, então não há o que comparar. Veja o motivo em identificar_divergencias.",
   ano_de_teste:
-    "Nota de 2026: o destaque segue as alíquotas de teste (CBS 0,9% e IBS 0,1%) e o site simula 2027 para ela, então não comparamos. A conciliação começa com as notas de 2027.",
+    "Nota de antes de 1º/3/2027: o destaque segue as alíquotas de teste (CBS 0,9% e IBS 0,1%), que valem em 2026 e, por decisão do STF de 21/12/2026, também em janeiro e fevereiro de 2027. O site simula a cobrança de verdade para ela, então não comparamos. A conciliação começa com as notas de 1º/3/2027 em diante.",
 };

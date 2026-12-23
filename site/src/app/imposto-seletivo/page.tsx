@@ -63,7 +63,7 @@ export default function ImpostoSeletivo() {
       <section className="mt-10 space-y-4 leading-7">
         <h2 className="font-serif text-2xl font-semibold">O que é</h2>
         <p className="text-suave">
-          O Imposto Seletivo (IS) é um imposto federal da reforma tributária sobre bens prejudiciais à saúde ou ao meio ambiente. A cobrança começa em 2 de fevereiro de 2027 (Medida Provisória 1.399/2026) e substitui parte do IPI. Até lá, a Emenda Constitucional 143/2026, promulgada em 11/12/2026, mantém o IPI sobre esses produtos. Não é a CBS nem o IBS: é cobrado à parte, uma vez só, no começo da cadeia.
+          O Imposto Seletivo (IS) é um imposto federal da reforma tributária sobre bens prejudiciais à saúde ou ao meio ambiente. A cobrança começa em 1º de março de 2027 e substitui parte do IPI. A Medida Provisória 1.399/2026 marcava 2 de fevereiro, mas uma decisão do STF de 21/12/2026 adiou o início da CBS, do IBS e do Imposto Seletivo para 1º de março. Até lá, a Emenda Constitucional 143/2026, promulgada em 11/12/2026, mantém o IPI sobre esses produtos. Não é a CBS nem o IBS: é cobrado à parte, uma vez só, no começo da cadeia.
         </p>
 
         <h2 className="pt-4 font-serif text-2xl font-semibold">Quem paga</h2>
