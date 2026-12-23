@@ -29,4 +29,4 @@ O Mateus pediu para olhar as notícias da reforma e atualizar o site. A notícia
 
 ## PR
 
-(preencher)
+[PR #94](https://github.com/SenhorMk/impostometro/pull/94)
