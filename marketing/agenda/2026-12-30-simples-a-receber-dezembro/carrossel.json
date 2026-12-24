@@ -1,0 +1,62 @@
+{
+  "slides": [
+    {
+      "tipo": "capa",
+      "kicker": "Simples Nacional, regime de caixa",
+      "titulo": "O DAS de dezembro pode vir <mark>maior</mark>.",
+      "subtitulo": "O que você vendeu e ainda não recebeu entra na conta deste mês."
+    },
+    {
+      "tipo": "texto",
+      "rotulo": "A regra de transição",
+      "titulo": "Vendeu até 31/12 e não recebeu? Entra em dezembro.",
+      "texto": "Vale para quem usa o <b>regime de caixa</b>, isto é, paga o imposto quando o dinheiro entra. Quando o cliente pagar, em 2027, <b>não é tributado de novo</b>.",
+      "fonte": "Receita Federal, 24/11/2026; Resolução CGSN nº 196/2026"
+    },
+    {
+      "tipo": "lista",
+      "titulo": "Serviço de R$ 30 mil em 3 vezes",
+      "itens": [
+        "Feito em dezembro, <b>R$ 10.000</b> por mês até fevereiro.",
+        "<b>Pelo caixa de antes:</b> dezembro teria R$ 10.000 de receita.",
+        "<b>Com a transição:</b> dezembro tem R$ 30.000."
+      ],
+      "fonte": "Exemplo ilustrativo da receita, não do imposto. Resolução CGSN nº 196/2026"
+    },
+    {
+      "tipo": "texto",
+      "rotulo": "De 2027 em diante",
+      "titulo": "Conta a nota, não o pagamento.",
+      "texto": "A receita passa a contar, em regra, na <b>emissão da nota</b>. Numa venda parcelada, o valor inteiro entra no mês da nota.",
+      "fonte": "Receita Federal, 24/11/2026; Resolução CGSN nº 196/2026"
+    },
+    {
+      "tipo": "texto",
+      "rotulo": "E o adiamento?",
+      "titulo": "Março vale para a CBS e o IBS.",
+      "texto": "O comunicado de 23/12 <b>não cita o regime de caixa</b>. Sem orientação nova do Comitê Gestor do Simples, vale a data da resolução.",
+      "fonte": "Comunicado conjunto, 23/12/2026"
+    },
+    {
+      "tipo": "lista",
+      "titulo": "O que fazer até o DAS",
+      "itens": [
+        "Liste tudo que falta <b>receber</b> de vendas até 31/12.",
+        "Passe a lista ao <b>contador</b>.",
+        "Separe o dinheiro: o DAS vence em <b>20/01/2027</b>.",
+        "Nas vendas parceladas de 2027, conte com o DAS <b>antes</b> das parcelas."
+      ],
+      "fonte": "Resolução CGSN nº 196/2026; LC 123/2006, art. 21"
+    },
+    {
+      "tipo": "cta",
+      "titulo": "Entenda o que muda <mark>no seu Simples</mark>.",
+      "texto": "Guia com a fonte da Receita. O site não calcula o DAS: ele mostra a CBS e o IBS de uma venda no regime regular.",
+      "chips": [
+        "Grátis",
+        "Sem cadastro",
+        "Sem gov.br"
+      ]
+    }
+  ]
+}

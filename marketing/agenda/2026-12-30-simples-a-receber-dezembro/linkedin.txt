@@ -1,0 +1,24 @@
+Sua empresa é do Simples e paga imposto só quando o cliente paga? O DAS de dezembro pode vir maior.
+
+É o regime de caixa, e ele acaba na virada do ano. A Resolução CGSN nº 196/2026 traz a regra de transição:
+
+• O que você vendeu até 31/12/2026 e ainda não recebeu entra na apuração de dezembro.
+• Quando o cliente pagar, em 2027, esse valor não é tributado de novo.
+• A partir de 1º/01/2027, a receita conta, em regra, na emissão da nota, e não quando o dinheiro entra.
+
+Exemplo: um serviço de R$ 30.000 feito em dezembro, para receber em três vezes de R$ 10.000 (dezembro, janeiro e fevereiro).
+
+• Pelo regime de caixa de antes, dezembro teria R$ 10.000 de receita.
+• Com a regra de transição, entram os R$ 30.000.
+
+O imposto não é cobrado duas vezes. O que muda é o momento: ele chega antes do dinheiro. O DAS de dezembro vence em 20/01/2027.
+
+E o adiamento da reforma para março? O comunicado da Receita e do Comitê Gestor do IBS de 23/12 não cita o regime de caixa. Sem orientação nova, vale a data da resolução.
+
+Quem já apura pela emissão da nota (competência) não muda nada nesse ponto.
+
+Contadores: vocês já pediram aos clientes do Simples a lista do que têm a receber?
+
+Guia com a fonte da Receita no primeiro comentário.
+
+#simplesnacional #reformatributaria #DAS #fluxodecaixa #contabilidade
