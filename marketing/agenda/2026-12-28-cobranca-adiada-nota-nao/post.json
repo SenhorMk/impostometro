@@ -1,0 +1,25 @@
+{
+  "titulo": "A cobrança da CBS foi adiada para março. O destaque na nota, não",
+  "publicarEm": "2026-12-28T08:30:00-03:00",
+  "redes": {
+    "linkedin": {
+      "texto": "linkedin.txt",
+      "documento": "carrossel.pdf",
+      "tituloDocumento": "CBS e IBS: o que muda em janeiro, fevereiro e março de 2027",
+      "primeiroComentario": "Guia com o que muda em 2027 e as fontes: https://calculareforma.mkautobots.site/artigos/o-que-muda-em-2027?utm_source=linkedin&utm_campaign=adiamento-marco"
+    },
+    "instagram": {
+      "publicarEm": "2026-12-28T12:00:00-03:00",
+      "legenda": "instagram.txt",
+      "imagens": [
+        "slide-01.jpg",
+        "slide-02.jpg",
+        "slide-03.jpg",
+        "slide-04.jpg",
+        "slide-05.jpg",
+        "slide-06.jpg",
+        "slide-07.jpg"
+      ]
+    }
+  }
+}

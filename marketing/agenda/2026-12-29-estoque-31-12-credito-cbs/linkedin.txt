@@ -1,0 +1,23 @@
+O estoque de 31/12 pode virar crédito de CBS. Mas só para quem contar direito.
+
+A LC 214/2025 (art. 381) criou um crédito de transição para a empresa que está no PIS/Cofins cumulativo, como a do lucro presumido, e passa a pagar CBS no regime regular em 2027.
+
+A conta: 9,25% do custo do estoque que se enquadra na regra.
+
+Exemplo: R$ 200.000 de estoque elegível dão R$ 18.500 de crédito, usados em 12 parcelas de cerca de R$ 1.541,66.
+
+O que entra: mercadoria nova para revenda, matéria-prima e embalagem.
+
+O que fica de fora: material de uso e consumo, máquinas e móveis da empresa, imóveis, mercadoria de terceiros e itens comprados com alíquota zero, isenção ou suspensão de PIS/Cofins. Importado tem conta própria. No lucro real, só a parte do estoque que não deu crédito.
+
+Três cuidados:
+
+1. O crédito só abate CBS. Não vira dinheiro na conta nem paga outro tributo.
+2. Ele é informado uma única vez na EFD-Contribuições, até 30/06/2027.
+3. A cobrança da CBS foi adiada para 1º de março, mas o comunicado da Receita e do Comitê Gestor de 23/12 não fala do estoque. Até sair orientação nova, a data para contar é 31/12/2026.
+
+Contadores: vocês estão pedindo o inventário item a item, com a nota de entrada, ou só o total?
+
+Guia e calculadora do crédito no primeiro comentário.
+
+#reformatributaria #CBS #lucropresumido #estoque #contabilidade

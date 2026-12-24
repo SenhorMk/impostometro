@@ -1,0 +1,25 @@
+{
+  "titulo": "Estoque de 31/12: a contagem que pode virar crédito de CBS",
+  "publicarEm": "2026-12-29T08:30:00-03:00",
+  "redes": {
+    "linkedin": {
+      "texto": "linkedin.txt",
+      "documento": "carrossel.pdf",
+      "tituloDocumento": "Estoque de 31/12/2026: quem pode ter crédito de CBS",
+      "primeiroComentario": "Guia com a regra, os prazos e uma calculadora do crédito: https://calculareforma.mkautobots.site/artigos/credito-de-cbs-sobre-o-estoque?utm_source=linkedin&utm_campaign=estoque-31-12"
+    },
+    "instagram": {
+      "publicarEm": "2026-12-29T12:00:00-03:00",
+      "legenda": "instagram.txt",
+      "imagens": [
+        "slide-01.jpg",
+        "slide-02.jpg",
+        "slide-03.jpg",
+        "slide-04.jpg",
+        "slide-05.jpg",
+        "slide-06.jpg",
+        "slide-07.jpg"
+      ]
+    }
+  }
+}
