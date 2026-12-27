@@ -1,0 +1,68 @@
+{
+  "slides": [
+    {
+      "tipo": "capa",
+      "kicker": "Lucro presumido: atenção em 31/12",
+      "titulo": "Seu estoque pode virar <mark>crédito de CBS</mark>.",
+      "subtitulo": "Quem tem direito, como é a conta e o que separar na contagem de 31/12/2026."
+    },
+    {
+      "tipo": "texto",
+      "rotulo": "Quem tem direito",
+      "titulo": "Quem sai do cumulativo e entra na CBS.",
+      "texto": "A empresa no <b>PIS/Cofins cumulativo</b> em 31/12/2026, como a do lucro presumido, que passa a pagar CBS no <b>regime regular</b> em 2027. No lucro real, só a parte do estoque que não deu crédito.",
+      "fonte": "LC 214/2025, art. 381"
+    },
+    {
+      "tipo": "lista",
+      "titulo": "R$ 200 mil de estoque: a conta",
+      "itens": [
+        "Estoque que se enquadra: <b>R$ 200.000</b>",
+        "Crédito de 9,25%: <b>R$ 18.500</b>",
+        "Uso: <b>12 parcelas</b> de cerca de R$ 1.541,66",
+        "Só abate CBS: não vira dinheiro na conta."
+      ],
+      "fonte": "LC 214/2025, art. 381. Conta do site, não da calculadora da Receita"
+    },
+    {
+      "tipo": "lista",
+      "titulo": "O que fica de fora",
+      "itens": [
+        "Material de <b>uso e consumo</b>",
+        "<b>Máquinas, móveis e imóveis</b> da empresa",
+        "Mercadoria <b>de terceiros</b>",
+        "Itens com <b>alíquota zero, isenção ou suspensão</b> de PIS/Cofins",
+        "<b>Importados</b> têm conta própria"
+      ],
+      "fonte": "LC 214/2025, art. 381"
+    },
+    {
+      "tipo": "texto",
+      "rotulo": "E o adiamento?",
+      "titulo": "A cobrança foi para março. E a contagem?",
+      "texto": "O comunicado de 23/12 da Receita e do Comitê Gestor <b>não fala do estoque</b>. Até sair orientação nova, a data para contar é 31/12/2026.",
+      "fonte": "Comunicado conjunto, 23/12/2026; LC 214, art. 381"
+    },
+    {
+      "tipo": "lista",
+      "titulo": "O que separar com o contador",
+      "itens": [
+        "Inventário <b>item por item</b> em 31/12.",
+        "A <b>nota de entrada</b> e o custo de cada item.",
+        "Quais itens tiveram <b>PIS/Cofins</b> na compra.",
+        "Quem informa na EFD-Contribuições até <b>30/06/2027</b>."
+      ],
+      "fonte": "Decreto 12.955/2026, arts. 605 a 613; NT EFD-Contribuições 13/2026"
+    },
+    {
+      "tipo": "cta",
+      "titulo": "Calcule o crédito <mark>do seu estoque</mark>.",
+      "texto": "Digite o valor e veja o crédito e as 12 parcelas, com o artigo da lei. O contador confirma o que se enquadra.",
+      "chips": [
+        "Grátis",
+        "Sem cadastro",
+        "Sem gov.br"
+      ]
+    }
+  ]
+}

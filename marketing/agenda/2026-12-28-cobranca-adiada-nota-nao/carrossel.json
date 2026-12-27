@@ -1,0 +1,64 @@
+{
+  "slides": [
+    {
+      "tipo": "capa",
+      "kicker": "CBS e IBS: o que vale em janeiro",
+      "titulo": "A cobrança foi adiada. <mark>A nota, não.</mark>",
+      "subtitulo": "O que fazer em janeiro e fevereiro, e o que começa em 1º de março de 2027."
+    },
+    {
+      "tipo": "texto",
+      "rotulo": "O que aconteceu",
+      "titulo": "A cobrança começa em 1º de março.",
+      "texto": "O ministro Dias Toffoli, do STF, homologou em 21/12 o acordo que adia a cobrança da <b>CBS, das novas alíquotas do IBS e do Imposto Seletivo</b>. A decisão já vale. O plenário ainda vai julgar, sem data marcada.",
+      "fonte": "STF, ADIs 8.053 e 8.071"
+    },
+    {
+      "tipo": "lista",
+      "titulo": "Janeiro e fevereiro",
+      "itens": [
+        "<b>PIS, Cofins, IPI e IOF-Seguros</b> seguem com as regras atuais.",
+        "<b>Regime regular:</b> a nota continua destacando CBS e IBS, conforme o cronograma de cada documento.",
+        "O destaque é <b>teste</b>: não gera pagamento."
+      ],
+      "fonte": "Comunicado conjunto Receita Federal e CGIBS, 23/12/2026"
+    },
+    {
+      "tipo": "texto",
+      "rotulo": "E no Simples?",
+      "titulo": "Sem destaque até 28 de fevereiro.",
+      "texto": "Vale para a empresa do Simples que <b>não optou</b> por recolher CBS e IBS por fora do DAS. Quem optou segue a regra do regime regular.",
+      "fonte": "Comunicado conjunto Receita Federal e CGIBS, 23/12/2026"
+    },
+    {
+      "tipo": "lista",
+      "titulo": "Venda de R$ 1.000 numa loja de roupas",
+      "itens": [
+        "<b>Na nota:</b> CBS de R$ 104,00 e IBS de R$ 1,00.",
+        "<b>Em fevereiro:</b> só informação, sem pagar.",
+        "<b>Em março:</b> entra na apuração do mês."
+      ],
+      "fonte": "Calculadora do site (porte da Receita 1.7.3), São Paulo, regime regular, CBS 10,4% + IBS 0,1%"
+    },
+    {
+      "tipo": "lista",
+      "titulo": "O que fazer agora",
+      "itens": [
+        "Confira se o <b>emissor</b> já preenche os campos de CBS e IBS.",
+        "Guarde os créditos de <b>PIS e Cofins</b> de janeiro e fevereiro: eles podem entrar na conta da CBS a partir de março.",
+        "Acompanhe o <b>julgamento</b> no plenário do STF."
+      ],
+      "fonte": "Comunicado conjunto Receita Federal e CGIBS, 23/12/2026"
+    },
+    {
+      "tipo": "cta",
+      "titulo": "Veja a conta <mark>antes de março</mark>.",
+      "texto": "Escreva o que você vende e veja a CBS e o IBS de uma venda, com o artigo da lei.",
+      "chips": [
+        "Grátis",
+        "Sem cadastro",
+        "Sem gov.br"
+      ]
+    }
+  ]
+}

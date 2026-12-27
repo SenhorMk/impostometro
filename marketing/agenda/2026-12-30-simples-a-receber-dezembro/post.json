@@ -1,0 +1,25 @@
+{
+  "titulo": "Simples no regime de caixa: o que falta receber entra em dezembro",
+  "publicarEm": "2026-12-30T08:30:00-03:00",
+  "redes": {
+    "linkedin": {
+      "texto": "linkedin.txt",
+      "documento": "carrossel.pdf",
+      "tituloDocumento": "Simples Nacional: o que falta receber entra na apuração de dezembro",
+      "primeiroComentario": "Guia sobre o fim do regime de caixa no Simples, com a fonte da Receita: https://calculareforma.mkautobots.site/artigos/simples-nacional-imposto-na-emissao-da-nota?utm_source=linkedin&utm_campaign=simples-regime-caixa"
+    },
+    "instagram": {
+      "publicarEm": "2026-12-30T12:00:00-03:00",
+      "legenda": "instagram.txt",
+      "imagens": [
+        "slide-01.jpg",
+        "slide-02.jpg",
+        "slide-03.jpg",
+        "slide-04.jpg",
+        "slide-05.jpg",
+        "slide-06.jpg",
+        "slide-07.jpg"
+      ]
+    }
+  }
+}
