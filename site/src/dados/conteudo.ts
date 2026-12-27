@@ -31,6 +31,8 @@ export const FONTES = {
   lc238Orcamento: { titulo: "Ganhe Recompensa, 06/12/2026: a condição orçamentária do teto de R$ 110 mil (LC 238/2026, art. 3º)", url: "https://ganherecompensa.com.br/blog/limite-mei-110-mil-o-que-muda" },
   decreto13140: { titulo: "Decreto 13.140/2026: nanoempreendedor sem CNPJ e nota; DASN-Simei como documento fiscal do MEI", url: "https://horams.com.br/decreto-13140-nanoempreendedor-dispensa-cnpj-nota-mei-dasn-simei/" },
   meiNotaPf: { titulo: "Omie: nota fiscal do MEI para pessoa física em 2027 (Resolução CGSN nº 195/2026)", url: "https://www.omie.com.br/blog/fim-nota-fiscal-mei-2027/" },
+  stfAdiamento: { titulo: "Rota da Jurisprudência, 22/12/2026: Toffoli homologa acordo que adia CBS, IBS e Imposto Seletivo para 01/03/2027 (ADIs 8.053 e 8.071); Dino leva ao plenário presencial", url: "https://rotadajurisprudencia.com.br/2026/12/dino-leva-ao-plenario-presencial-acordo-que-adia-cbs-ibs-e-imposto-seletivo-para-marco-decisao-de-toffoli-segue-valida/" },
+  stfAdiamentoGazeta: { titulo: "Gazeta do Povo, 21/12/2026: Dino leva reforma tributária ao plenário físico; adiamento de Toffoli segue em vigor", url: "https://www.gazetadopovo.com.br/republica/dino-leva-reforma-tributaria-ao-plenario-fisico-do-supremo-adiamento-de-toffoli-segue-em-vigor/" },
   decreto13075: { titulo: "Decreto 13.075/2026: CNPJ e documento fiscal da pessoa física a partir de 01/01/2027", url: "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/D13075.htm" },
   pixReceita: { titulo: "Agência Gov, 14/01/2026: Receita Federal diz que não existe tributação do Pix", url: "https://agenciagov.ebc.com.br/noticias/202601/receita-federal-orienta-a-populacao-sobre-fake-news-envolvendo-pix-e-tributacao" },
   notaDebitoJuros: { titulo: "JK Contabilidade: juros e multa cobrados de clientes e a nota de débito (LC 214, art. 12, § 1º, II)", url: "https://www.contabiljk.com.br/artigos/reforma-juros-multa-clientes" },
@@ -192,11 +194,16 @@ export const ARTIGOS: Artigo[] = [
     slug: "o-que-muda-em-2027",
     titulo: "O que muda em 2027: split payment, Simples, CNPJ, aluguel, Imposto Seletivo e CIB",
     descricao: "As sete mudanças da reforma tributária que mais circulam nas redes, conferidas na lei e na Receita Federal: o que é verdade, o que é previsão e o que é exagero.",
-    atualizadoEm: "2026-12-14",
+    atualizadoEm: "2026-12-23",
     secoes: [
       { titulo: "Por que este resumo", paragrafos: [
         "Muitos posts sobre a reforma juntam regras certas com números sem contexto. Aqui cada ponto foi conferido na lei ou numa publicação da Receita Federal, com a fonte logo abaixo. Quando algo ainda é só previsão, dizemos isso.",
       ] },
+      { titulo: "Atualização de 21/12/2026: cobrança adiada para 1º de março", paragrafos: [
+        "O ministro Dias Toffoli, do STF, homologou em 21/12/2026 um acordo entre a União, o Comitê Gestor do IBS e entidades empresariais (ADIs 8.053 e 8.071). A cobrança da CBS, das novas alíquotas do IBS e do Imposto Seletivo passa de 1º de janeiro para 1º de março de 2027, em caráter excepcional e, segundo a decisão, improrrogável.",
+        "Em janeiro e fevereiro de 2027 continuam os tributos de hoje: PIS, Cofins, IPI, IOF sobre seguros, ICMS e ISS. A decisão já vale. O ministro Flávio Dino pediu que o caso seja julgado no plenário presencial do STF, ainda sem data; se o plenário mudar a data, este guia e a calculadora são atualizados.",
+        "A calculadora deste site já usa 1º/3/2027 como primeiro dia da CBS. A alíquota não mudou: 10,4% em 2027.",
+      ], fontes: ["stfAdiamento", "stfAdiamentoGazeta"] },
       { titulo: "1. O imposto separado na hora do pagamento (split payment)", paragrafos: [
         "Verdade, com uma ressalva. No split payment, quem processa o Pix, o cartão ou o boleto separa a CBS e o IBS antes de o dinheiro cair na conta de quem vendeu. Segundo a Receita, em 2027 ele começa aos poucos, como opção, nas vendas entre empresas. A obrigatoriedade em 2028 é uma previsão da Receita e ainda não está em nenhuma norma.",
         "O imposto não fica maior por causa disso. O que muda é o momento: o dinheiro do imposto deixa de passar pelo seu caixa.",
@@ -218,7 +225,7 @@ export const ARTIGOS: Artigo[] = [
         "Aluguel por temporada (até 90 dias) segue as regras de hotelaria, com redução de 40% na alíquota. Em 2027 isso dá poucos pontos percentuais, porque o IBS ainda está em teste. Números como “até 44%” somam o Imposto de Renda na faixa mais alta com uma estimativa de 2033, quando o IBS estará completo e a alíquota cheia nem foi fixada ainda.",
       ], fontes: ["lei"], link: { href: "/artigos/aluguel-por-temporada-2027", rotulo: "Aluguel por temporada em 2027: quem paga e quanto" } },
       { titulo: "6. Imposto Seletivo", paragrafos: [
-        "Verdade que ele começa em 2027: a cobrança começa em 2 de fevereiro (Medida Provisória 1.399/2026), sobre cigarros, bebidas alcoólicas, bebidas açucaradas, automóveis, aeronaves, embarcações e bens minerais. Mas “mais caro na prateleira” não é automático em 2027: segundo a Fenacon, as alíquotas de 2027 repetem para carros, cigarros e bebidas as alíquotas atuais do IPI. O projeto que incorporou a MP foi enviado à sanção em 11/12/2026.",
+        "Verdade que ele começa em 2027: a cobrança começa em 1º de março (a Medida Provisória 1.399/2026 dizia 2 de fevereiro, mas o STF adiou em 21/12/2026), sobre cigarros, bebidas alcoólicas, bebidas açucaradas, automóveis, aeronaves, embarcações e bens minerais. Mas “mais caro na prateleira” não é automático em 2027: segundo a Fenacon, as alíquotas de 2027 repetem para carros, cigarros e bebidas as alíquotas atuais do IPI. O projeto que incorporou a MP foi enviado à sanção em 11/12/2026.",
         "Também é verdade que o IPI fica com alíquota zero para quase todos os produtos a partir de 2027. A exceção são os produtos com industrialização incentivada na Zona Franca de Manaus. Nos produtos do Seletivo, a Emenda Constitucional 143/2026 mantém o IPI até o Seletivo começar.",
       ], fontes: ["fenaconIs", "ajusteEc143", "transicao"], link: { href: "/imposto-seletivo", rotulo: "Ver a lista oficial de produtos com Imposto Seletivo" } },
       { titulo: "7. O “CPF do imóvel” (CIB)", paragrafos: [
@@ -361,7 +368,7 @@ export const ARTIGOS: Artigo[] = [
     secoes: [
       { titulo: "Atualização de 13/12/2026: votação concluída", paragrafos: [
         "As duas propostas terminaram de passar pelo Congresso. A PEC do ajuste fiscal virou a Emenda Constitucional 143/2026, promulgada em 11 de dezembro. Entre outros pontos, ela mantém a cobrança do IPI até o Imposto Seletivo entrar em vigor.",
-        "O projeto de lei de arrecadação (PL 6.155/2026), que incorporou as alíquotas da medida provisória do Imposto Seletivo, foi aprovado pelo Senado em 10 de dezembro, voltou à Câmara para as emendas e foi enviado à sanção em 11 de dezembro. O Presidente tem até 4 de janeiro de 2027 para sancionar ou vetar. Pela medida provisória, o Imposto Seletivo começa a ser cobrado em 2 de fevereiro de 2027.",
+        "O projeto de lei de arrecadação (PL 6.155/2026), que incorporou as alíquotas da medida provisória do Imposto Seletivo, foi aprovado pelo Senado em 10 de dezembro, voltou à Câmara para as emendas e foi enviado à sanção em 11 de dezembro. O Presidente tem até 4 de janeiro de 2027 para sancionar ou vetar. A medida provisória marcava o início da cobrança do Imposto Seletivo para 2 de fevereiro de 2027, mas uma decisão do STF de 21/12/2026 adiou o início para 1º de março de 2027, junto com a CBS e o IBS.",
         "As seções abaixo são o texto original de 10/12/2026 e descrevem as etapas daquele dia.",
       ], fontes: ["ajusteEc143", "ajusteSancao", "fenaconIs"] },
       { titulo: "O que foi aprovado em cada Casa", paragrafos: [

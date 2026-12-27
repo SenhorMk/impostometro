@@ -117,7 +117,7 @@ export const FERRAMENTAS_DA_CONTA: FerramentaPrivada[] = [
     descricao:
       "Compara a CBS e o IBS que a PRÓPRIA NOTA destacou (campos do XML da reforma) com o que a calculadora oficial calculou, item por item. " +
       "Use com as notas guardadas (empresa e mes/de/ate) ou com XMLs mandados na conversa (arquivos; nada é guardado). " +
-      "Notas de 2026 (alíquotas de teste) não são comparadas. Diferença de até 1 centavo por item conta como arredondamento. Só compara; não muda nada.",
+      "Notas de antes de 01/03/2027 (alíquotas de teste; a cobrança começa em 01/03/2027 por decisão do STF) não são comparadas. Diferença de até 1 centavo por item conta como arredondamento. Só compara; não muda nada.",
     esquema: {
       type: "object",
       properties: {

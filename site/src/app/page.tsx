@@ -16,6 +16,7 @@ import { ARTIGOS } from "@/dados/conteudo";
 import { FERRAMENTAS } from "@/dados/ferramentas";
 import { faseDeTestes, modoDeAcesso } from "@/lib/acesso-regras";
 import { DESCRICAO_ALIQUOTA_2027 } from "@/lib/aliquotas";
+import { AVISO_ADIAMENTO } from "@/lib/calendario";
 import { ENDERECO_MCP, PLANOS, PRECO_ASSINATURA_NUMERO, SITE } from "@/lib/config";
 import { ATIVIDADES, atividadePorId, calcularExemplo, EXEMPLO_PADRAO } from "@/lib/exemplos";
 import { dataBR } from "@/lib/formato";
@@ -37,8 +38,12 @@ const PERGUNTAS = [
     r: "A Resolução do Senado nº 61/2026, publicada no Diário Oficial da União em 11/12/2026, fixou a alíquota de referência em 10,5% para 2027 (o TCU tinha calculado 11,3%). Em 2027 a CBS é cobrada com 0,1 ponto a menos, ou seja, 10,4%, porque o IBS entra em teste com 0,1%. Se uma lei mudar esse número, atualizamos a tabela, e cada resultado mostra a data da tabela usada.",
   },
   {
+    p: "A cobrança da CBS e do IBS foi adiada?",
+    r: "Sim. Por uma decisão do ministro Dias Toffoli, do STF, de 21/12/2026 (ADIs 8.053 e 8.071), a cobrança da CBS, do IBS e do Imposto Seletivo começa em 1º de março de 2027, e não mais em 1º de janeiro. Em janeiro e fevereiro de 2027 continuam PIS, Cofins, IPI, ICMS e ISS, como hoje. A decisão já vale, mas o caso ainda vai ser julgado no plenário do STF, sem data marcada. A alíquota não mudou, e a calculadora já usa 1º/3/2027.",
+  },
+  {
     p: "O que acontece com PIS e Cofins?",
-    r: "A CBS substitui o PIS e a Cofins a partir de 2027. O IBS vai substituir o ICMS e o ISS aos poucos, entre 2029 e 2033. Em 2027 e 2028 o IBS existe só em caráter de teste, com 0,1%.",
+    r: "A CBS substitui o PIS e a Cofins a partir de 1º de março de 2027. O IBS vai substituir o ICMS e o ISS aos poucos, entre 2029 e 2033. Em 2027 e 2028 o IBS existe só em caráter de teste, com 0,1%.",
   },
   {
     p: "Preciso de login gov.br?",
@@ -117,13 +122,16 @@ export default async function Inicio() {
         <section id="calculadora" className="scroll-mt-16">
           <div className="mx-auto grid max-w-6xl gap-8 px-4 pb-12 pt-8 md:grid-cols-[minmax(0,1fr)_27rem] md:gap-14 md:pb-20 md:pt-16">
             <div>
-              <p className="rotulo-secao">Lei Complementar 214/2025 · vale a partir de 01/01/2027</p>
+              <p className="rotulo-secao">Lei Complementar 214/2025 · cobrança a partir de 01/03/2027</p>
               <h1 className="mt-4 font-serif text-[2.35rem] font-semibold leading-[1.05] tracking-tight sm:text-6xl">
                 Quanto de imposto a sua empresa paga <span className="marcatexto">a partir de 2027</span>.
               </h1>
               <p className="mt-5 max-w-xl text-lg leading-relaxed text-suave">
-                A CBS substitui o PIS e a Cofins em janeiro. Diga o que você vende, o valor e a cidade: a calculadora
+                A CBS substitui o PIS e a Cofins em 1º de março de 2027 (data adiada pelo STF). Diga o que você vende, o valor e a cidade: a calculadora
                 mostra o imposto em reais e a conta inteira, linha por linha.
+              </p>
+              <p className="mt-3 max-w-xl text-sm leading-relaxed text-suave">
+                <strong className="text-tinta">Atualização:</strong> {AVISO_ADIAMENTO}
               </p>
               <Link href="/ia" className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-tinta underline underline-offset-4">
                 <span className="bg-tinta px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.12em] text-papel no-underline">Novo</span>

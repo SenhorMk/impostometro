@@ -20,6 +20,7 @@ import Link from "next/link";
 import { unzipSync } from "fflate";
 import { useMemo, useState } from "react";
 import { dataBR } from "@/lib/formato";
+import { INICIO_COBRANCA } from "@/lib/calendario";
 import type { NotaCalculada, NotaParaCalcular, RespostaLote } from "@/lib/lote";
 import { codigoDoItem, ErroZip, filtroXmlDoZip, lerNota, type EventoNota, type NotaLida } from "@/lib/nfe";
 import { documentoLegivel, mesLegivel, nomeDoMotivo, prepararAnalise, type Escopo, type MotivoFora } from "@/lib/preparo";
@@ -731,10 +732,10 @@ function Cobertura({
           </ul>
         </details>
       )}
-      {p.aceitas.some((x) => x.data < "2027-01-01") && (
+      {p.aceitas.some((x) => x.data < INICIO_COBRANCA) && (
         <p className="mt-3 text-sm text-suave">
-          A data de emissão de cada nota fica guardada como está. Para o cenário da reforma, notas de antes de 2027 são calculadas com a data de 01/01/2027,
-          porque a CBS e o IBS só começam em 2027.
+          A data de emissão de cada nota fica guardada como está. Para o cenário da reforma, notas de antes de 1º/3/2027 são calculadas com a data de 01/03/2027,
+          porque a cobrança da CBS e do IBS só começa nesse dia (decisão do STF de 21/12/2026).
         </p>
       )}
 

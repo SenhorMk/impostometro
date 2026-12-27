@@ -13,6 +13,7 @@
  *  3. traduz a resposta para um formato simples, com a memória de cálculo oficial;
  *  4. NUNCA inventa número: se a calculadora não calculou, devolvemos "não calculado" com o motivo.
  */
+import { INICIO_COBRANCA } from "./calendario.ts";
 import { calcularOperacao } from "../motor/observabilidade.ts";
 import { versao as versaoCalculadora } from "../motor/versao.ts";
 import { aliquotasPara, VERSAO_TABELA } from "./aliquotas.ts";
@@ -52,11 +53,14 @@ function parte(grupo: unknown, campoAliquota: string, campoValor: string, memori
   };
 }
 
-/** Data usada no cálculo: a informada, ou hoje; antes de 2027 usamos 01/01/2027. */
+/**
+ * Data usada no cálculo: a informada, ou hoje. Antes do início da cobrança (1º/3/2027, ver
+ * lib/calendario.ts) usamos o primeiro dia da cobrança: o resultado é o cenário da reforma.
+ */
 export function dataDoCalculo(data?: string): string {
   const hoje = new Date().toISOString().slice(0, 10);
   const d = data ?? hoje;
-  return d < "2027-01-01" ? "2027-01-01" : d;
+  return d < INICIO_COBRANCA ? INICIO_COBRANCA : d;
 }
 
 export async function calcular(pedido: PedidoCalculo): Promise<ResultadoCalculo> {

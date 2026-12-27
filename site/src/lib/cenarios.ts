@@ -289,7 +289,7 @@ export function compararCenarios(original: Cenario, alternativo: Cenario): Compa
 
 const ehRascunhoP = (p: Premissas | undefined) => Boolean(p && p.itensSugeridos > 0);
 
-/** O que mudou num item, em português: "cClassTrib 000001 → 200003; data 10/03/2027 → 01/01/2027". */
+/** O que mudou num item, em português: "cClassTrib 000001 → 200003; data 10/04/2027 → 01/03/2027". */
 export function mudancasDoItem(i: ItemComparado): string {
   const o = i.original;
   const n = i.alternativo;

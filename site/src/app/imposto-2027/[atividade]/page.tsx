@@ -90,7 +90,7 @@ export default async function ImpostoDoSetor({ params }: PageProps<"/imposto-202
       <section className="mt-10">
         <h2 className="font-serif text-2xl font-semibold tracking-tight">O que muda para {nome} em 2027</h2>
         <p className="mt-4 leading-7 text-suave">
-          A partir de janeiro de 2027, a CBS substitui o PIS e a Cofins. O IBS, que vai substituir o ICMS e o ISS, começa
+          A partir de 1º de março de 2027 (data adiada por decisão do STF de 21/12/2026), a CBS substitui o PIS e a Cofins. O IBS, que vai substituir o ICMS e o ISS, começa
           em teste com 0,1% e só cresce a partir de 2029. Por isso, em 2027 quase todo o imposto novo é CBS.
         </p>
         <p className="mt-4 leading-7 text-suave">

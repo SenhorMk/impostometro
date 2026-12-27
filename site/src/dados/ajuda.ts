@@ -10,6 +10,7 @@
  */
 
 import { aliquotasPara } from "@/lib/aliquotas";
+import { INICIO_COBRANCA } from "@/lib/calendario";
 
 export type Imagem = { arquivo: string; alt: string; largura: number; altura: number };
 
@@ -295,7 +296,7 @@ export const GUIAS: Guia[] = [
 export type Pergunta = { id: string; pergunta: string; resposta: string[]; link?: { href: string; rotulo: string } };
 
 /** A alíquota de 2027 vem da tabela versionada (aliquotas.json): a resposta nunca fica com número velho. */
-const PERIODO_2027 = aliquotasPara("2027-01-01");
+const PERIODO_2027 = aliquotasPara(INICIO_COBRANCA);
 
 /** `fase`: fase de testes (MODO_ACESSO=previa), quando nada é cobrado. */
 export function perguntas(fase: boolean): Pergunta[] {
@@ -485,7 +486,7 @@ export function perguntas(fase: boolean): Pergunta[] {
     id: "imposto-seletivo",
     pergunta: "Vendo bebida, cigarro ou carro. O site calcula?",
     resposta: [
-      "Esses produtos têm Imposto Seletivo a partir de 2 de fevereiro de 2027 (até lá continua o IPI). Se você revende (comprou pronto), o site calcula a CBS e o IBS normalmente: na simulação, escolha “Eu revendo”; na importação de XML, os itens com CFOP de revenda (como 5102 e 5405) são calculados sozinhos.",
+      "Esses produtos têm Imposto Seletivo a partir de 1º de março de 2027, data adiada pelo STF (até lá continua o IPI). Se você revende (comprou pronto), o site calcula a CBS e o IBS normalmente: na simulação, escolha “Eu revendo”; na importação de XML, os itens com CFOP de revenda (como 5102 e 5405) são calculados sozinhos.",
       "Se você fabrica, extrai ou importa, o item aparece como “não calculado”: o Imposto Seletivo entra na base da CBS e do IBS, e a Receita ainda não colocou as alíquotas dele na calculadora oficial.",
     ],
     link: { href: "/imposto-seletivo", rotulo: "Ver a lista oficial de produtos com Imposto Seletivo" },

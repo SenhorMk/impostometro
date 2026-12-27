@@ -12,18 +12,19 @@ import { cacheLife } from "next/cache";
 import atividades from "@/dados/atividades.json";
 import { calcular } from "./motor";
 import type { ResultadoCalculo } from "./tipos";
+import { INICIO_COBRANCA } from "./calendario";
 
 export type Atividade = (typeof atividades)[number];
 
 export const ATIVIDADES: Atividade[] = atividades;
 
-/** Venda de exemplo: R$ 1.000 em São Paulo (SP), no primeiro dia da CBS. */
+/** Venda de exemplo: R$ 1.000 em São Paulo (SP), no primeiro dia da cobrança da CBS. */
 export const EXEMPLO_PADRAO = {
   valor: 1000,
   municipio: 3550308,
   uf: "SP",
   cidade: "São Paulo (SP)",
-  data: "2027-01-01",
+  data: INICIO_COBRANCA,
 } as const;
 
 export function atividadePorId(id: string): Atividade | undefined {

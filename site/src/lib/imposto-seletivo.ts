@@ -29,6 +29,7 @@
  * aí é hora de ligar o cálculo para quem fabrica (docs/manutencao.md).
  */
 import { buscarAliquotaAdRem, buscarAliquotaAdValoremProduto } from "../motor/tabelas.ts";
+import { INICIO_COBRANCA } from "./calendario.ts";
 
 /** Id do Imposto Seletivo na tabela TRIBUTO da calculadora oficial. */
 const ID_TRIBUTO_IS = 1;
@@ -66,7 +67,7 @@ export type AvisoSeletivo = {
 export function avisoSeletivo(ncm: string, data: string): AvisoSeletivo | null {
   const codigo = ncm.replace(/\D/g, "");
   if (codigo.length !== 8) return null;
-  const dia = data < "2027-01-01" ? "2027-01-01" : data; // o IS só existe a partir de 2027
+  const dia = data < INICIO_COBRANCA ? INICIO_COBRANCA : data; // o IS só é cobrado a partir de 1º/3/2027 (lib/calendario.ts)
   const tipos: AvisoSeletivo["tipos"] = [];
   let publicada = false;
   const adValorem = buscarAliquotaAdValoremProduto(codigo, ID_TRIBUTO_IS, dia);

@@ -69,18 +69,20 @@ test("nfe: lê a CBS e o IBS destacados (NF-e por item e NFS-e nacional pelo tot
   assert.ok(semNada.ok && semNada.nota.itens[0].destacado === undefined);
 });
 
-test("conciliação: confere até 1 centavo, diferente acima, 2026 não é comparado", () => {
+test("conciliação: confere até 1 centavo, diferente acima, antes de 1º/3/2027 não é comparado", () => {
   const item = { numero: 1, descricao: "x", classificacao: "000001", ok: true, cbsCentavos: 1000, ibsCentavos: 10 };
-  assert.equal(conciliarItem({ ...item, destacado: { cbsCentavos: 1000 - TOLERANCIA_CENTAVOS, ibsCentavos: 10 } }, "2027-01-05").situacao, "confere");
-  const dif = conciliarItem({ ...item, destacado: { cbsCentavos: 990, ibsCentavos: 10 } }, "2027-01-05");
+  assert.equal(conciliarItem({ ...item, destacado: { cbsCentavos: 1000 - TOLERANCIA_CENTAVOS, ibsCentavos: 10 } }, "2027-03-05").situacao, "confere");
+  const dif = conciliarItem({ ...item, destacado: { cbsCentavos: 990, ibsCentavos: 10 } }, "2027-03-05");
   assert.equal(dif.situacao, "diferente");
   assert.deepEqual(dif.diferenca, { cbsCentavos: 10, ibsCentavos: 0 });
   assert.equal(conciliarItem({ ...item, destacado: { cbsCentavos: 90, ibsCentavos: 10 } }, "2026-11-05").situacao, "ano_de_teste");
-  assert.equal(conciliarItem(item, "2027-01-05").situacao, "sem_destaque");
-  assert.equal(conciliarItem({ ...item, ok: false, destacado: { cbsCentavos: 1, ibsCentavos: 1 } }, "2027-01-05").situacao, "nao_calculado");
+  // Adiamento do STF (21/12/2026): janeiro e fevereiro de 2027 seguem o ano de teste.
+  assert.equal(conciliarItem({ ...item, destacado: { cbsCentavos: 90, ibsCentavos: 10 } }, "2027-02-26").situacao, "ano_de_teste");
+  assert.equal(conciliarItem(item, "2027-03-05").situacao, "sem_destaque");
+  assert.equal(conciliarItem({ ...item, ok: false, destacado: { cbsCentavos: 1, ibsCentavos: 1 } }, "2027-03-05").situacao, "nao_calculado");
 
   const r = conciliar([
-    { chave: "a", modelo: "NF-e", numero: "1", data: "2027-01-05", itens: [{ ...item, destacado: { cbsCentavos: 990, ibsCentavos: 10 } }] },
+    { chave: "a", modelo: "NF-e", numero: "1", data: "2027-03-05", itens: [{ ...item, destacado: { cbsCentavos: 990, ibsCentavos: 10 } }] },
     { chave: "b", modelo: "NF-e", numero: "2", data: "2026-12-05", itens: [{ ...item, destacado: { cbsCentavos: 90, ibsCentavos: 10 } }] },
   ]);
   assert.equal(r.contagem.diferente, 1);

@@ -218,7 +218,7 @@ export async function simularTributos(entrada: unknown): Promise<Simulacao | Err
   const dataInformada = lerData(e.data);
   if (dataInformada === null) return erro("DATA_INVALIDA", "Data no formato AAAA-MM-DD, entre 2026 e 2099 (ex.: 2027-01-15).");
   const data = dataDoCalculo(dataInformada);
-  if (!dataInformada) premissas.push(`Sem data informada: usamos ${data} (hoje, ou 01/01/2027 enquanto for 2026).`);
+  if (!dataInformada) premissas.push(`Sem data informada: usamos ${data} (hoje, ou 01/03/2027, início da cobrança, se for antes disso).`);
   else if (data !== dataInformada) premissas.push(`A reforma começa em 2027: a data ${dataInformada} foi trocada por ${data}.`);
 
   // O que é vendido: código + classificação, ou uma atividade do nosso dicionário.

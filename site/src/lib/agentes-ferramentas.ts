@@ -28,7 +28,7 @@ export type Ferramenta = {
 const campoData: Esquema = {
   type: "string",
   pattern: "^\\d{4}-\\d{2}-\\d{2}$",
-  description: "Data da venda (AAAA-MM-DD). Opcional: sem ela usamos hoje, ou 01/01/2027 enquanto for 2026. Datas antes de 2027 viram 01/01/2027.",
+  description: "Data da venda (AAAA-MM-DD). Opcional: sem ela usamos hoje. Datas antes de 01/03/2027 (início da cobrança, adiado pelo STF) viram 01/03/2027.",
 };
 
 /** Campos de uma simulação (usados também em cada cenário da comparação). */
